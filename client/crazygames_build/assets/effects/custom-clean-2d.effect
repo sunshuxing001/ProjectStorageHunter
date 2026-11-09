@@ -1,0 +1,79 @@
+CCEffect %{
+  techniques:
+  - passes:
+    - vert: sprite-vs:vert
+      frag: sprite-fs:frag
+      depthStencilState:
+        depthTest: false
+        depthWrite: false
+      blendState:
+        targets:
+        - blend: true
+          blendSrc: src_alpha
+          blendDst: one_minus_src_alpha
+          blendDstAlpha: one_minus_src_alpha
+      rasterizerState:
+        cullMode: none
+      properties:
+        mainTex: { value: white }
+        dirtyTex: { value: white }
+        maskTex: { value: white }
+        shineColor: { value: [1.0, 0.84, 0.0, 1.0], editor: { type: color } }
+        shineIntensity: { value: 1.0 }
+}%
+
+CCProgram sprite-vs %{
+  precision highp float;
+  #include <builtin/uniforms/cc-global>
+  #include <builtin/uniforms/cc-local>
+
+  in vec3 a_position;
+  in vec2 a_texCoord;
+  in vec4 a_color;
+
+  out vec4 v_color;
+  out vec2 v_uv0;
+
+  vec4 vert () {
+    vec4 pos = vec4(a_position, 1);
+    pos = cc_matViewProj * cc_matWorld * pos;
+    v_uv0 = a_texCoord;
+    v_color = a_color;
+    return pos;
+  }
+}%
+
+CCProgram sprite-fs %{
+  precision highp float;
+  #include <legacy/output>
+
+  in vec2 v_uv0;
+  in vec4 v_color;
+  uniform sampler2D mainTex;   // 清洁状态贴图 (Clean Base)
+  uniform sampler2D dirtyTex;  // 脏污状态贴图 (Dirty Overlay)
+  uniform sampler2D maskTex;   // 笔刷渲染遮罩 (RenderTexture: R 通道 0.0=脏, 1.0=干净)
+
+  uniform UniformConstants {
+    vec4 shineColor;           // 抛光高光颜色 (HDR Golden)
+    float shineIntensity;      // 高光强度
+  };
+
+  vec4 frag () {
+    vec4 cleanColor = texture(mainTex, v_uv0);
+    vec4 dirtyColor = texture(dirtyTex, v_uv0);
+    float mask = texture(maskTex, v_uv0).r;
+
+    // 核心双层像素线性混合
+    vec4 finalColor = mix(dirtyColor, cleanColor, mask);
+
+    // 沿擦除边缘产生动态扫光高亮 (Edge Highlight)
+    float edge = smoothstep(0.85, 0.98, mask) * (1.0 - smoothstep(0.98, 1.0, mask));
+    finalColor.rgb += edge * shineColor.rgb * shineIntensity;
+
+    // 保留原始透明度通道 (保证道具边缘完全透明)
+    finalColor.a = cleanColor.a * v_color.a;
+
+    return CCFragOutput(finalColor);
+  }
+}%
+

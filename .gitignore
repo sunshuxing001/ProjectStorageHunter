@@ -1,0 +1,17 @@
+# Cocos Creator build and cache directories
+client/library/
+client/temp/
+client/local/
+client/profiles/
+client/native/
+
+# Node & package manager
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+*.log
