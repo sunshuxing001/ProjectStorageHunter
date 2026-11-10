@@ -258,6 +258,15 @@
             margin-top: 10px;
         }
 
+        @keyframes cardRefreshPop {
+            0% { opacity: 0.4; transform: translateY(10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .unit-card.refreshed-pop {
+            animation: cardRefreshPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
         .unit-card {
             background: rgba(30, 41, 59, 0.7);
             border: 2px solid var(--border-color);
@@ -4056,6 +4065,7 @@ salvageJunk: {
         ['faberge', 'sabre', 'apollo']
     ];
     let currentWaveIdx = 0;
+    let activeWaveLockers = [...WAREHOUSE_WAVES[0]];
     let unlockedRelics = {};
     let lockerOutcomes = {}; // unitKey -> 'authentic' | 'empty_junk' | 'counterfeit'
     let currentLockerOutcome = 'authentic';
@@ -4108,6 +4118,41 @@ salvageJunk: {
                 lockerOutcomes[trapKey] = 'empty_junk';
             }
         }
+    }
+
+    function refreshCandidateLockers(soldUnitKey) {
+        const allKeys = Object.keys(REPOSITORIES);
+        const pool = allKeys.filter(k => k !== soldUnitKey);
+        const affordableLimit = Math.max(playerCash, 280);
+
+        // Prioritize uncollected relics while keeping variety high
+        const weighted = pool.map(k => ({
+            key: k,
+            score: (!unlockedRelics[k] ? 2.2 : 0) + Math.random() * 2.5
+        })).sort((a, b) => b.score - a.score).map(x => x.key);
+
+        const nextThree = [];
+        const affordablePool = weighted.filter(k => REPOSITORIES[k].cost <= affordableLimit);
+        if (affordablePool.length > 0) {
+            nextThree.push(affordablePool[0]);
+        }
+        for (const k of weighted) {
+            if (nextThree.length >= 3) break;
+            if (!nextThree.includes(k)) nextThree.push(k);
+        }
+        nextThree.sort((a, b) => REPOSITORIES[a].cost - REPOSITORIES[b].cost);
+        activeWaveLockers = nextThree;
+
+        const matchedWave = WAREHOUSE_WAVES.findIndex(w => w.includes(nextThree[2] || nextThree[0]));
+        if (matchedWave >= 0) currentWaveIdx = matchedWave;
+
+        ensureWaveOutcomes(activeWaveLockers, true);
+        renderWarehouseWave();
+        document.querySelectorAll('#screen-warehouse .unit-card').forEach(c => {
+            c.classList.remove('refreshed-pop');
+            void c.offsetWidth;
+            c.classList.add('refreshed-pop');
+        });
     }
 
     // ========================================================
@@ -4430,7 +4475,8 @@ salvageJunk: {
         if (auctionInterval) clearInterval(auctionInterval);
 
         setTimeout(() => {
-            const passMsg = currentLang === 'es' ? 'Has pasado la subasta. Volvamos al almacén.' : currentLang === 'zh' ? '已放弃本轮竞拍，返回仓库大厅！' : 'You passed the auction. Returning to lockers!';
+            refreshCandidateLockers(selectedUnitKey);
+            const passMsg = currentLang === 'es' ? 'Has pasado la subasta. ¡Nuevos depósitos disponibles!' : currentLang === 'zh' ? '已放弃本轮竞拍，已为您刷新一批新候选仓库！' : 'Auction passed! Fresh candidate lockers arrived!';
             notice(passMsg, passMsg, passMsg);
             switchScreen('screen-warehouse');
         }, 600);
@@ -4440,8 +4486,9 @@ salvageJunk: {
         if (highestBidder === 'settled') return;
         if (highestBidder !== 'Dennis' || currentAuctionBid > playerCash) {
             highestBidder = 'settled';
+            refreshCandidateLockers(selectedUnitKey);
             switchScreen('screen-warehouse');
-            notice('Another bidder won. Choose a new locker.', 'Otro comprador ganó. Elige otro depósito.', '其他买家赢得了竞拍，请选择新的仓库。');
+            notice('Another bidder won. Fresh candidate lockers arrived!', 'Otro comprador ganó. ¡Nuevos depósitos disponibles!', '其他买家拍走了该仓，已刷新一批新候选仓库！');
             return;
         }
         highestBidder = 'settled';
@@ -5890,7 +5937,7 @@ salvageJunk: {
         else if (playerCash >= 2000) playerRank = Math.max(playerRank, 2);
         finalValuation = 0;
         rewardDoubled = false;
-        ensureWaveOutcomes(WAREHOUSE_WAVES[currentWaveIdx], true);
+        refreshCandidateLockers(selectedUnitKey);
         updateHud();
 
         document.getElementById('modal-tv-recap').classList.remove('active');
@@ -6031,6 +6078,7 @@ salvageJunk: {
                 const waveIdx = WAREHOUSE_WAVES.findIndex(w => w.includes(key));
                 if (waveIdx >= 0) {
                     currentWaveIdx = waveIdx;
+                    activeWaveLockers = [...WAREHOUSE_WAVES[waveIdx]];
                     renderWarehouseWave();
                 }
             };
@@ -6049,12 +6097,20 @@ salvageJunk: {
         if (crazyGames.adPending) return;
         audio.playTone(480, 0.12, 'sine', 0.18);
         currentWaveIdx = (currentWaveIdx + 1) % WAREHOUSE_WAVES.length;
-        ensureWaveOutcomes(WAREHOUSE_WAVES[currentWaveIdx], true);
+        activeWaveLockers = [...WAREHOUSE_WAVES[currentWaveIdx]];
+        ensureWaveOutcomes(activeWaveLockers, true);
         renderWarehouseWave();
+        document.querySelectorAll('#screen-warehouse .unit-card').forEach(c => {
+            c.classList.remove('refreshed-pop');
+            void c.offsetWidth;
+            c.classList.add('refreshed-pop');
+        });
     }
 
     function renderWarehouseWave() {
-        const waveKeys = WAREHOUSE_WAVES[currentWaveIdx];
+        const waveKeys = (Array.isArray(activeWaveLockers) && activeWaveLockers.length === 3)
+            ? activeWaveLockers
+            : WAREHOUSE_WAVES[currentWaveIdx];
         ensureWaveOutcomes(waveKeys);
         const theme = WAREHOUSE_THEMES[currentWaveIdx] || WAREHOUSE_THEMES[0];
         const whScreen = document.getElementById('screen-warehouse');
@@ -6321,6 +6377,7 @@ salvageJunk: {
         const screen = document.querySelector('.screen.active')?.id;
         const data = {version: 1, playerCash, playerRank, currentLang, selectedUnitKey,
             unlockedRelics, workshopToolTier, currentLockerOutcome, lockerOutcomes, totalEpisodesCompleted,
+            currentWaveIdx, activeWaveLockers,
             screen: screen === 'screen-auction' ? 'screen-warehouse' : screen,
             currentLockerCost, currentScrapClaimed, secondaryItemsClaimed, episodeEarnings,
             debris: [...document.querySelectorAll('.debris-box')].map(el => !!el.dataset.cleared),
@@ -6384,6 +6441,8 @@ salvageJunk: {
         if (data.currentLockerOutcome) currentLockerOutcome = data.currentLockerOutcome;
         if (data.lockerOutcomes && typeof data.lockerOutcomes === 'object') lockerOutcomes = {...data.lockerOutcomes};
         if (Number.isFinite(data.totalEpisodesCompleted)) totalEpisodesCompleted = data.totalEpisodesCompleted;
+        if (Number.isInteger(data.currentWaveIdx) && data.currentWaveIdx >= 0 && data.currentWaveIdx < WAREHOUSE_WAVES.length) currentWaveIdx = data.currentWaveIdx;
+        if (Array.isArray(data.activeWaveLockers) && data.activeWaveLockers.length === 3 && data.activeWaveLockers.every(k => REPOSITORIES[k])) activeWaveLockers = [...data.activeWaveLockers];
         if (data.unlockedRelics && typeof data.unlockedRelics === 'object') {
             unlockedRelics = {...unlockedRelics, ...data.unlockedRelics};
         }
