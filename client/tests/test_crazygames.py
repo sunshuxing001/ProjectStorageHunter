@@ -177,14 +177,17 @@ def run():
             assert basic_page.locator('.btn-coin-scan:visible').count() == 3
             basic_page.locator('.btn-coin-scan').first.click()
             assert basic_page.evaluate('playerCash') == 1210
-            # Verify Warehouse wave rotation & 7-relic Museum Vault
+            # Verify Warehouse 4-district rotation & 11-relic Museum Vault
             basic_page.locator('#btn-rotate-wave').click()
-            assert basic_page.evaluate("currentWaveIdx === 1 && document.getElementById('title-unit-gramophone') !== null")
+            assert basic_page.evaluate("currentWaveIdx === 1 && document.getElementById('title-unit-sextant') !== null")
             basic_page.locator('#btn-rotate-wave').click()
+            assert basic_page.evaluate("currentWaveIdx === 2 && document.getElementById('title-unit-sabre') !== null")
             basic_page.locator('#btn-rotate-wave').click()
-            assert basic_page.evaluate("currentWaveIdx === 0")
+            assert basic_page.evaluate("currentWaveIdx === 3 && document.getElementById('title-unit-apollo') !== null")
+            basic_page.locator('#btn-rotate-wave').click()
+            assert basic_page.evaluate("currentWaveIdx === 0 && document.getElementById('title-unit-arcade') !== null")
             basic_page.locator('#btn-museum').click()
-            assert basic_page.locator('#modal-museum .museum-item').count() == 7
+            assert basic_page.locator('#modal-museum .museum-item').count() == 11
             basic_page.evaluate("document.getElementById('modal-museum').classList.remove('active')")
 
             basic_page.evaluate("startAuctionPhase('collector');clearInterval(auctionInterval);finishAuction()")
@@ -211,8 +214,20 @@ def run():
             assert basic_page.evaluate("document.getElementById('cert-grade-char').innerText === 'S' && unlockedRelics.collector === true")
             assert not basic_page.locator('#btn-recap-double').is_visible()
             assert basic_page.locator('#btn-coin-double').is_visible()
+            # Test 14: Loading overlay clears cleanly, Master sound toggle mutes BGM+SFX, Dud locker settles without unlocking vault
+            basic_page.evaluate('claimEpisodeAndReturn()')
+            assert basic_page.evaluate("document.getElementById('loading-overlay').classList.contains('done')")
+            basic_page.locator('#btn-bgm-toggle').click()
+            assert basic_page.evaluate("audio.userMuted && audio.isMuted && (!audio.masterGain || audio.masterGain.gain.value === 0)")
+            basic_page.locator('#btn-bgm-toggle').click()
+            assert basic_page.evaluate("!audio.userMuted && !audio.isMuted")
+            basic_page.evaluate("lockerOutcomes.gramophone='empty_junk';startAuctionPhase('gramophone');clearInterval(auctionInterval);finishAuction()")
+            basic_page.evaluate("document.querySelectorAll('.debris-box').forEach(el=>clearDebris(el))")
+            assert basic_page.locator('#buried-container.dud-trap').is_visible()
+            basic_page.evaluate("settleDudLocker()")
+            assert basic_page.evaluate("!unlockedRelics.gramophone && finalValuation === 20")
             basic.close()
-            results.append('Production Basic Launch hides ads, permits coin rewards, verifies 7-relic vault, wave rotation, safe pass, and militaria tools')
+            results.append('Production Basic Launch hides ads, permits coin rewards, verifies 11-relic vault, 4 themed districts, loading overlay, master mute, and dud traps')
             assert not errors, errors
             browser.close()
     finally:

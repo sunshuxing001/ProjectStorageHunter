@@ -211,6 +211,46 @@
             font-size: 13px;
         }
 
+        .warehouse-district-banner {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--blue);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: all 0.35s ease;
+        }
+
+        .district-badge {
+            font-weight: 800;
+            color: var(--gold-light);
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .district-desc {
+            color: var(--text-sub);
+            font-size: 12px;
+        }
+
+        .auction-venue-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 800;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--gold-light);
+            margin-bottom: 4px;
+        }
+
         .units-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -689,7 +729,7 @@
             position: relative;
             width: 100%;
             max-width: 400px;
-            height: 220px;
+            height: 238px;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -703,8 +743,8 @@
 
         .buried-relic-container {
             position: relative;
-            width: 240px;
-            height: 170px;
+            width: 220px;
+            height: 196px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -763,12 +803,44 @@
             transform: translateX(-50%) translateY(0);
         }
 
+        .relic-found-badge.dud {
+            background: rgba(127, 29, 29, 0.95);
+            border-color: #f87171;
+            color: #fecaca;
+        }
+
+        .buried-relic-container.dud-trap {
+            background: radial-gradient(circle at 50% 45%, #27272a 0%, #09090b 100%);
+            border: 2px dashed rgba(239, 68, 68, 0.75);
+        }
+
+        .buried-relic-container.dud-trap .buried-relic-img {
+            opacity: 0.14;
+            filter: grayscale(1) contrast(1.4) brightness(0.4) !important;
+        }
+
+        .dud-overlay-visual {
+            display: none;
+            position: absolute;
+            inset: 0;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .buried-relic-container.dud-trap .dud-overlay-visual {
+            display: flex;
+        }
+
         .debris-layer {
             position: absolute;
-            inset: 8px;
+            inset: 10px;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(2, 105px);
+            grid-template-rows: repeat(2, minmax(0, 1fr));
             gap: 8px;
             z-index: 5;
             pointer-events: none;
@@ -1941,14 +2013,22 @@
             .auction-action-bar { padding: 8px 14px; }
             .current-bid-display strong { font-size: 22px; }
             .btn-bid, .btn-pass { padding: 8px 14px; font-size: 12px; }
-            #screen-unboxing { padding: 10px 16px; gap: 8px; }
-            .haul-three-columns { grid-template-columns: 205px 1fr 205px; gap: 10px; }
-            .haul-col-card { padding: 10px; gap: 6px; }
-            .bulk-scrap-box { padding: 8px; gap: 4px; }
-            #bulk-scrap-img { height: 64px !important; }
-            .safe-img-wrap { height: 76px; }
-            .unboxing-stage { height: 190px; margin: 4px auto; }
-            .debris-layer { grid-template-rows: repeat(2, 82px); gap: 6px; }
+            #screen-unboxing { padding: 8px 14px; gap: 6px; }
+            .unboxing-header h2 { font-size: 18px; margin-bottom: 2px; }
+            .unboxing-header p { font-size: 11px !important; }
+            .haul-three-columns { grid-template-columns: 205px 1fr 210px; gap: 10px; }
+            .haul-col-card { padding: 8px 10px; gap: 5px; }
+            .bulk-scrap-box { padding: 6px; gap: 4px; }
+            #bulk-scrap-img { height: 58px !important; }
+            .mystery-safe-box { gap: 5px; }
+            .safe-img-wrap { height: 52px; }
+            .safe-desc { display: none; }
+            .safe-options-grid { gap: 5px; }
+            .safe-opt-btn { padding: 5px; font-size: 10px; }
+            .safe-opt-sub { font-size: 9px; line-height: 1.15; }
+            .unboxing-stage { height: 196px; margin: 4px auto; }
+            .buried-relic-container { width: 176px; height: 160px; }
+            .debris-layer { inset: 8px; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 6px; }
             #screen-workshop { padding: 8px 12px; gap: 10px; }
             .ws-sidebar-left, .ws-sidebar-right { flex-basis: 170px; width: 170px; gap: 8px; }
             .item-info-card, .condition-meter { padding: 8px 10px; }
@@ -1981,9 +2061,108 @@
             display: none !important;
         }
 
+        /* Branded Loading Screen (Genuine Asset & SDK Initialization) */
+        #loading-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 35%, #1e293b 0%, #070b14 100%);
+            transition: opacity 0.28s ease;
+            padding: 24px;
+            text-align: center;
+        }
+
+        #loading-overlay.done {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-emblem {
+            font-size: 54px;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 18px rgba(245, 158, 11, 0.55));
+            animation: loadingPulse 1.6s ease-in-out infinite;
+        }
+
+        @keyframes loadingPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .loading-title {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--gold-light);
+            text-shadow: 0 2px 14px rgba(245, 158, 11, 0.35);
+            margin-bottom: 6px;
+        }
+
+        .loading-sub {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2.5px;
+            color: var(--text-sub);
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .loading-bar-track {
+            width: min(340px, 82vw);
+            height: 10px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            border-radius: 999px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+            margin-bottom: 10px;
+        }
+
+        .loading-bar-fill {
+            height: 100%;
+            width: 12%;
+            background: linear-gradient(90deg, #d97706, #fbbf24, #fef08a);
+            border-radius: 999px;
+            transition: width 0.2s ease;
+        }
+
+        .loading-status {
+            font-size: 12px;
+            color: #cbd5e1;
+            font-weight: 600;
+        }
+
     </style>
 </head>
 <body>
+<div id="loading-overlay" role="status" aria-live="polite">
+    <div class="loading-emblem">🔨</div>
+    <div class="loading-title" id="loading-title-text">STORAGE HUNTER</div>
+    <div class="loading-sub" id="loading-sub-text">AUCTION · RESTORE · APPRAISE</div>
+    <div class="loading-bar-track"><div class="loading-bar-fill" id="loading-bar-fill"></div></div>
+    <div class="loading-status" id="loading-status-text">Initializing Workshop... 12%</div>
+    <script>
+        (function(){
+            var l = (navigator.language || 'en').toLowerCase();
+            var t = document.getElementById('loading-title-text');
+            var s = document.getElementById('loading-sub-text');
+            var st = document.getElementById('loading-status-text');
+            if (l.startsWith('zh')) {
+                if (t) t.textContent = '仓库寻宝：打磨翻新工坊';
+                if (s) s.textContent = '竞拍盲仓 · 除锈修复 · 鉴宝致富';
+                if (st) st.textContent = '正在解封古董库房档案... 12%';
+            } else if (l.startsWith('es')) {
+                if (t) t.textContent = 'CAZADORES DE SUBASTAS';
+                if (s) s.textContent = 'SUBASTA · RESTAURA · VENDE';
+                if (st) st.textContent = 'Preparando el taller de restauración... 12%';
+            }
+        })();
+    </script>
+</div>
 <div id="ad-wait" hidden role="status" aria-live="polite">Loading video…</div>
 <div id="game-notice" hidden role="status" aria-live="polite"></div>
 
@@ -2007,7 +2186,8 @@
                 <span data-i18n="hud.rank">Rank:</span>
                 <span class="val-level" id="hud-rank-val">Lv.2 Skilled Restorer</span>
             </div>
-            <!-- Language Switcher -->
+            <!-- Master Sound Toggle & Language Switcher -->
+            <button id="btn-bgm-toggle" class="lang-btn active" onclick="toggleBgm()" title="Sound On/Off" aria-label="Toggle Game Sound" style="border:1px solid rgba(255,255,255,0.18); padding:4px 8px;">🔊</button>
             <div class="lang-switch">
                 <button class="lang-btn active" data-lang="en" onclick="setAppLanguage('en')">EN</button>
                 <button class="lang-btn" data-lang="es" onclick="setAppLanguage('es')">ES</button>
@@ -2023,7 +2203,12 @@
                 <h2 data-i18n="wh.title">Choose an Abandoned Storage Locker</h2>
                 <p data-i18n="wh.subtitle">Inspect subtle clues, win the locker, and restore forgotten treasures.</p>
             </div>
-            <button class="lang-btn" style="background:rgba(59,130,246,0.2); border:1px solid var(--blue); color:#93c5fd; padding:6px 12px; font-size:12px;" onclick="rotateWarehouseWave()" id="btn-rotate-wave">🔄 <span data-i18n="wh.rotate_wave">Next Locker Wave (4 More Relics)</span></button>
+            <button class="lang-btn" style="background:rgba(59,130,246,0.2); border:1px solid var(--blue); color:#93c5fd; padding:6px 12px; font-size:12px;" onclick="rotateWarehouseWave()" id="btn-rotate-wave">🔄 <span data-i18n="wh.rotate_wave">Next District (11 Relics)</span></button>
+        </div>
+
+        <div class="warehouse-district-banner" id="wh-district-banner">
+            <span class="district-badge" id="wh-district-badge">📍 SUBURBAN LOCKER YARD</span>
+            <span class="district-desc" id="wh-district-desc">Industrial storage units filled with vintage electronics, tools, and mechanical relics.</span>
         </div>
 
         <div id="resume-panel" hidden style="text-align:center">
@@ -2129,6 +2314,7 @@
                 <div class="auctioneer-box">
                     <div class="auctioneer-avatar">🎙️</div>
                     <div>
+                        <div class="auction-venue-pill" id="auction-venue-pill">📍 SUBURBAN LOCKER YARD</div>
                         <div style="font-weight:900; font-size:16px;" data-i18n="auction.auctioneers">Dan & Laura (Auctioneers)</div>
                         <div class="auctioneer-quote" id="txt-auctioneer-speech">“Door is rolling up! 30 seconds to look, keep behind the yellow line!”</div>
                     </div>
@@ -2252,6 +2438,10 @@
                 <div class="unboxing-stage">
                     <div class="buried-relic-container" id="buried-container">
                         <img id="buried-relic-img" class="buried-relic-img" src="assets/resources/items/generated/retro_boombox_1984.jpg" alt="Relic">
+                        <div class="dud-overlay-visual" id="dud-overlay-visual">
+                            <div style="font-size:46px; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.9));">🗑️</div>
+                            <div style="font-size:12px; font-weight:900; color:#fca5a5; letter-spacing:0.6px;" id="dud-overlay-label">EMPTY / MOLDY JUNK</div>
+                        </div>
                         <div class="relic-glow-aura" id="relic-glow"></div>
                         <div class="relic-found-badge" id="relic-found-badge">👑 <span id="txt-relic-found-title">1984 RETRO BOOMBOX</span></div>
                     </div>
@@ -2597,8 +2787,16 @@
         // --- 2. Warehouse Screen ---
         'wh.title': { en: 'Choose an Abandoned Storage Locker', es: 'Elige un Depósito Abandonado', zh: '选择今日拍卖的遗留仓库' },
         'wh.subtitle': { en: 'Inspect subtle clues, win the locker, and restore forgotten treasures.', es: 'Inspecciona pistas, gana la subasta y restaura tesoros olvidados.', zh: '仔细观察线索，低价拍下并开出蒙尘多年的传世孤品' },
-        'wh.rotate_wave': { en: 'Rotate Lockers (7 Relics)', es: 'Rotar Depósitos (7 Reliquias)', zh: '切换仓库批次 (共7件重宝)' },
-        'vault.title': { en: "🏛️ COLLECTOR'S RELIC VAULT & ARCHIVE", es: '🏛️ BÓVEDA Y ARCHIVO DE RELIQUIAS', zh: '🏛️ 传世古董典藏馆 (7大重宝)' },
+        'wh.rotate_wave': { en: 'Next District (11 Relics)', es: 'Siguiente Distrito (11 Reliquias)', zh: '切换寻宝分区 (共11件重宝)' },
+        'wh.theme_suburban': { en: '📍 SUBURBAN LOCKER YARD', es: '📍 PATIO DE TRASTEROS SUBURBANO', zh: '📍 郊区平价铁皮仓区' },
+        'wh.theme_suburban_desc': { en: 'Industrial storage units filled with vintage electronics, retro arcades, and mechanical relics.', es: 'Trasteros industriales con electrónica retro, recreativas y reliquias mecánicas.', zh: '布鲁克林工业废弃铁皮仓，多藏有复古电器、绝版街机与老式机械仪表。' },
+        'wh.theme_seaport': { en: '📍 SEAPORT CUSTOMS DOCKS', es: '📍 MUELLES Y ADUANAS DEL PUERTO', zh: '📍 海港保税海关集装箱区' },
+        'wh.theme_seaport_desc': { en: 'Weathered maritime shipping containers holding naval gear, optics, and overseas cargo.', es: 'Contenedores marítimos con instrumental naval, óptica y carga de ultramar.', zh: '远洋货轮港口集装箱，封存多年前的深潜铜盔、镀金航海六分仪与精密光学相机。' },
+        'wh.theme_vault': { en: '📍 BEVERLY HILLS ESTATE VAULT', es: '📍 BÓVEDA PRIVADA DE BEVERLY HILLS', zh: '📍 比弗利庄园私人地下金库' },
+        'wh.theme_vault_desc': { en: 'High-security luxury vaults safeguarding royal military antiques, timepieces, and imperial sabres.', es: 'Bóvedas de lujo con antigüedades militares reales, relojes y sables imperiales.', zh: '顶级富豪与贵族遗产托管金库，藏有维多利亚纯金怀表、圣殿骑士盔与拿破仑镶金军刀。' },
+        'wh.theme_archive': { en: '📍 CENTURY AUCTION HOUSE ARCHIVE', es: '📍 ARCHIVO DE SUBASTAS DEL SIGLO', zh: '📍 世纪拍卖行保密档案馆' },
+        'wh.theme_archive_desc': { en: 'Premier institutional archive holding legendary space race relics and imperial crown masterpieces.', es: 'Archivo de élite con reliquias espaciales y obras maestras imperiales.', zh: '最高等级的保密归档库，封存着阿波罗登月航天计时仪与沙俄帝国加冕彩蛋等传世绝品。' },
+        'vault.title': { en: "🏛️ COLLECTOR'S RELIC VAULT & ARCHIVE (11 Relics)", es: '🏛️ BÓVEDA Y ARCHIVO DE RELIQUIAS (11 Obras)', zh: '🏛️ 传世古董典藏馆 (11大重宝)' },
         'vault.subtitle': { en: 'Restore Crown Relics to unlock them in your museum, or click any relic to feature its locker!', es: '¡Restaura reliquias para desbloquearlas o haz clic para cargar su depósito!', zh: '翻新重宝点亮博物图鉴，点击任意藏品可直接调出对应仓库！' },
         'ws.onboarding_prompt': { en: '✋ HOLD & DRAG ACROSS RELIC TO SCRUB', es: '✋ MANTÉN Y ARRASTRA PARA FROTAR', zh: '✋ 按住并拖动鼠标擦除污垢' },
         'wh.buyout_price': { en: 'Starting Bid', es: 'Oferta Inicial', zh: '起拍底价' },
@@ -2888,15 +3086,25 @@
         constructor() {
             this.ctx = null;
             this.noiseSource = null;
+            this.noiseBuffer = null;
             this.gainNode = null;
             this.filterNode = null;
             this.masterGain = null;
+            this.bgmGain = null;
+            this.bgmFilter = null;
+            this.externalMuted = false;
+            this.userMuted = false;
             this.isMuted = false;
+            this.bgmEnabled = true;
+            this.bgmMood = 'chill';
+            this.bgmTimer = null;
+            this.bgmStep = 0;
         }
 
         init() {
             if (this.ctx) {
                 if (this.masterGain) this.masterGain.gain.value = this.isMuted ? 0 : 1.0;
+                if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
                 return;
             }
             const AudioContext = window.AudioContext || window.webkitAudioContext;
@@ -2906,12 +3114,23 @@
             this.masterGain.gain.value = this.isMuted ? 0 : 1.0;
             this.masterGain.connect(this.ctx.destination);
 
+            // Warm BGM bus routed strictly through masterGain for CrazyGames mute compliance
+            this.bgmGain = this.ctx.createGain();
+            this.bgmGain.gain.value = this.bgmEnabled ? 0.24 : 0;
+            this.bgmFilter = this.ctx.createBiquadFilter();
+            this.bgmFilter.type = 'lowpass';
+            this.bgmFilter.frequency.value = 1150;
+            this.bgmFilter.Q.value = 0.65;
+            this.bgmFilter.connect(this.bgmGain);
+            this.bgmGain.connect(this.masterGain);
+
             const bufSize = this.ctx.sampleRate * 2;
             const buf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
             const data = buf.getChannelData(0);
             for (let i = 0; i < bufSize; i++) {
                 data[i] = Math.random() * 2 - 1;
             }
+            this.noiseBuffer = buf;
 
             this.noiseSource = this.ctx.createBufferSource();
             this.noiseSource.buffer = buf;
@@ -2929,14 +3148,205 @@
             this.filterNode.connect(this.gainNode);
             this.gainNode.connect(this.masterGain);
             this.noiseSource.start();
+
+            if (this.bgmEnabled) {
+                this.startBgmLoop();
+            }
+        }
+
+        applyMuteState() {
+            this.isMuted = this.externalMuted || this.userMuted;
+            if (this.masterGain && this.ctx) {
+                const target = this.isMuted ? 0 : 1.0;
+                this.masterGain.gain.cancelScheduledValues?.(this.ctx.currentTime);
+                this.masterGain.gain.value = target;
+                this.masterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.03);
+            }
+            if (this.isMuted) {
+                this.stopScrub();
+                this.stopBgmLoop();
+            } else if (this.bgmEnabled && this.ctx) {
+                this.startBgmLoop();
+            }
         }
 
         setMuted(muted) {
-            this.isMuted = muted;
-            if (this.masterGain && this.ctx) {
-                this.masterGain.gain.value = muted ? 0 : 1.0;
-                this.masterGain.gain.setTargetAtTime(muted ? 0 : 1.0, this.ctx.currentTime, 0.05);
+            this.externalMuted = !!muted;
+            this.applyMuteState();
+        }
+
+        setUserMuted(muted) {
+            this.userMuted = !!muted;
+            this.bgmEnabled = !this.userMuted;
+            if (!this.userMuted && !this.ctx) this.init();
+            if (this.bgmGain && this.ctx) {
+                this.bgmGain.gain.setTargetAtTime(this.bgmEnabled ? 0.24 : 0, this.ctx.currentTime, 0.05);
             }
+            this.applyMuteState();
+            const btn = document.getElementById('btn-bgm-toggle');
+            if (btn) {
+                btn.classList.toggle('active', !this.userMuted);
+                btn.innerText = this.userMuted ? '🔇' : '🔊';
+            }
+        }
+
+        setBgmEnabled(enabled) {
+            this.setUserMuted(!enabled);
+        }
+
+        setBgmMood(mood) {
+            if (this.bgmMood === mood) return;
+            this.bgmMood = mood;
+            this.bgmStep = 0;
+            if (this.bgmEnabled && this.ctx) {
+                this.startBgmLoop();
+            }
+        }
+
+        startBgmLoop() {
+            this.stopBgmLoop();
+            if (!this.bgmEnabled) return;
+            const stepMs = this.bgmMood === 'auction' ? 260 : 400; // 115 BPM 8th vs 75 BPM 8th
+            this.bgmTimer = setInterval(() => this.tickBgmStep(), stepMs);
+        }
+
+        stopBgmLoop() {
+            if (this.bgmTimer) {
+                clearInterval(this.bgmTimer);
+                this.bgmTimer = null;
+            }
+        }
+
+        playRhodesVoice(freq, dur, vol = 0.08) {
+            if (!this.ctx || !this.bgmFilter) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const tine = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            const tg = this.ctx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            // Slight warm chorus detune
+            osc.detune.setValueAtTime((Math.random() - 0.5) * 7, now);
+
+            tine.type = 'triangle';
+            tine.frequency.setValueAtTime(freq * 2, now);
+            tg.gain.setValueAtTime(vol * 0.22, now);
+            tg.gain.exponentialRampToValueAtTime(0.0008, now + Math.min(0.28, dur * 0.4));
+
+            g.gain.setValueAtTime(0.0008, now);
+            g.gain.linearRampToValueAtTime(vol, now + 0.035);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+
+            osc.connect(g);
+            tine.connect(tg);
+            tg.connect(g);
+            g.connect(this.bgmFilter);
+
+            osc.start(now);
+            tine.start(now);
+            osc.stop(now + dur + 0.05);
+            tine.stop(now + dur + 0.05);
+        }
+
+        playBassVoice(freq, dur, vol = 0.16) {
+            if (!this.ctx || !this.bgmGain) return;
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const lp = this.ctx.createBiquadFilter();
+            const g = this.ctx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            lp.type = 'lowpass';
+            lp.frequency.setValueAtTime(320, now);
+
+            g.gain.setValueAtTime(0.001, now);
+            g.gain.linearRampToValueAtTime(vol, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+
+            osc.connect(lp);
+            lp.connect(g);
+            g.connect(this.bgmGain);
+            osc.start(now);
+            osc.stop(now + dur + 0.04);
+        }
+
+        playBrushPerc(vol = 0.028) {
+            if (!this.ctx || !this.noiseBuffer || !this.bgmGain) return;
+            const now = this.ctx.currentTime;
+            const src = this.ctx.createBufferSource();
+            src.buffer = this.noiseBuffer;
+            const hp = this.ctx.createBiquadFilter();
+            hp.type = 'bandpass';
+            hp.frequency.setValueAtTime(4200, now);
+            hp.Q.setValueAtTime(1.6, now);
+            const g = this.ctx.createGain();
+            g.gain.setValueAtTime(vol, now);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + 0.055);
+            src.connect(hp);
+            hp.connect(g);
+            g.connect(this.bgmGain);
+            src.start(now, Math.random() * 1.2, 0.06);
+        }
+
+        tickBgmStep() {
+            if (!this.bgmEnabled || this.isMuted || document.hidden || !this.ctx || this.ctx.state !== 'running') return;
+            const step = this.bgmStep % 32; // 4 bars of 8 eighth-notes
+            const bar = Math.floor(step / 8);
+            const beatInBar = step % 8;
+
+            if (this.bgmMood === 'auction') {
+                // Upbeat playful jazz-noir walking bass + staccato Rhodes stabs
+                const auctionBars = [
+                    { bass: [65.41, 77.78, 98.00, 116.54], chord: [155.56, 196.00, 233.08, 293.66] }, // Cm9
+                    { bass: [87.31, 110.00, 130.81, 155.56], chord: [155.56, 220.00, 261.63, 392.00] }, // F13
+                    { bass: [58.27, 73.42, 87.31, 110.00], chord: [146.83, 174.61, 220.00, 261.63] },  // Bbmaj7
+                    { bass: [49.00, 61.74, 73.42, 87.31], chord: [174.61, 246.94, 293.66, 415.30] }    // G7b9
+                ];
+                const cur = auctionBars[bar];
+                if (beatInBar % 2 === 0) {
+                    this.playBassVoice(cur.bass[beatInBar / 2], 0.36, 0.19);
+                }
+                if (beatInBar === 0 || beatInBar === 3 || beatInBar === 6) {
+                    const dur = beatInBar === 3 ? 0.32 : 0.24;
+                    cur.chord.forEach((f, idx) => {
+                        setTimeout(() => this.playRhodesVoice(f, dur, 0.055), idx * 14);
+                    });
+                }
+                if (beatInBar % 2 === 1) {
+                    this.playBrushPerc(0.035);
+                }
+            } else {
+                // Warm Lo-Fi Jazz II-V-I-vi Antique Shop progression (75 BPM)
+                const chillBars = [
+                    { bass: 73.42, chord: [174.61, 220.00, 261.63, 329.63], melody: [440.00, 523.25, 659.25] }, // Dm9
+                    { bass: 98.00, chord: [174.61, 246.94, 329.63, 440.00], melody: [587.33, 493.88, 392.00] }, // G13
+                    { bass: 65.41, chord: [164.81, 196.00, 246.94, 293.66], melody: [392.00, 493.88, 659.25] }, // Cmaj9
+                    { bass: 55.00, chord: [196.00, 277.18, 349.23, 493.88], melody: [554.37, 440.00, 329.63] }  // A7alt
+                ];
+                const cur = chillBars[bar];
+                if (beatInBar === 0) {
+                    this.playBassVoice(cur.bass, 1.4, 0.16);
+                    cur.chord.forEach((f, idx) => {
+                        setTimeout(() => this.playRhodesVoice(f, 2.5, 0.055), idx * 38);
+                    });
+                }
+                if (beatInBar === 4) {
+                    this.playBassVoice(cur.bass * 1.5, 0.85, 0.10);
+                }
+                if (beatInBar === 2 || beatInBar === 6) {
+                    this.playBrushPerc(0.018);
+                }
+                if (beatInBar === 3 || beatInBar === 5 || beatInBar === 7) {
+                    if (Math.random() < 0.65) {
+                        const mNote = cur.melody[Math.floor(Math.random() * cur.melody.length)];
+                        this.playRhodesVoice(mNote, 0.9, 0.042);
+                    }
+                }
+            }
+            this.bgmStep++;
         }
 
         startScrub(tool, speed = 1.0) {
@@ -2988,23 +3398,27 @@
         }
 
         playGavel() {
+            if (this.isMuted) return;
             if (!this.ctx) this.init();
             this.playTone(180, 0.18, 'square', 0.35);
             setTimeout(() => this.playTone(90, 0.25, 'triangle', 0.4), 30);
         }
 
         playCoin() {
+            if (this.isMuted) return;
             if (!this.ctx) this.init();
             this.playTone(987.77, 0.15, 'sine', 0.2);
             setTimeout(() => this.playTone(1318.51, 0.35, 'sine', 0.25), 80);
         }
 
         playScratchWarning() {
+            if (this.isMuted) return;
             if (!this.ctx) this.init();
             this.playTone(3200, 0.12, 'sawtooth', 0.25);
         }
 
         playDiscoveryChime() {
+            if (this.isMuted) return;
             if (!this.ctx) this.init();
             const notes = [523.25, 659.25, 783.99, 1046.50, 1318.51];
             notes.forEach((f, idx) => {
@@ -3016,6 +3430,18 @@
     }
 
     const audio = new ASMRSoundEngine();
+
+    function toggleBgm() {
+        audio.setUserMuted(!audio.userMuted);
+    }
+
+    ['pointerdown', 'keydown'].forEach(evt => {
+        document.addEventListener(evt, (e) => {
+            if (e.target && e.target.closest && e.target.closest('#btn-bgm-toggle')) return;
+            if (!audio.ctx && !audio.isMuted) audio.init();
+            else if (audio.ctx && audio.ctx.state === 'suspended' && !audio.isMuted) audio.ctx.resume().catch(() => {});
+        }, { passive: true });
+    });
 
     // ========================================================
     // 3. Relic & Locker Repositories (EN / ES / ZH)
@@ -3327,6 +3753,170 @@ salvageJunk: {
             ],
             stampName: { en: "1897 Carl Fabergé Imperial Double-Eagle Hallmark", es: "Sello Imperial Águila Bicéfala Fabergé 1897", zh: "1897 法贝热御用双头鹰皇室钢印" },
             stampPos: { x: 215, y: 70, w: 70, h: 65 }
+        },
+        arcade: {
+            category: 'tech',
+            counterfeitChance: 0.22,
+            fakeTitle: { en: "1980s Bootleg Clone Game Board", es: "Placa Clon Pirata de los 80", zh: "80年代小作坊杂牌山寨街机板" },
+            fakeDesc: { en: "Messy jumper wires and unmarked sanded DIP chips. Bootleg clone.", es: "Placa casera con chips lijados y cables sueltos.", zh: "芯片表面型号被粗糙打磨，跳线凌乱且缺少原厂加密芯片。" },
+            fakeVal: 50,
+            titles: { en: "1978 Space Invaders Arcade Master PCB", es: "Placa Madre Arcade Space Invaders 1978", zh: "1978 太空侵略者首发绝版街机主板" },
+            origins: { en: "Era: 1978 · Kyoto, Japan", es: "Año: 1978 · Kioto, Japón", zh: "年代：1978 · 产地：日本京都" },
+            lores: { en: "Original first-run Taito arcade sound and CPU motherboard from the birth of video gaming. Caked in cigarette smoke residue and flux crust. Scrubbing reveals ceramic ICs and gold fingers.", es: "Placa madre arcade Taito original de 1978. Cubierta de humo y polvo. Limpiar revela chips cerámicos y contactos dorados.", zh: "电子游戏黄金纪元的元祖开山之作。沉淀了街机厅的烟渍、松香结晶与积灰。小心擦除后重现陶封芯片、红色拨码开关与灿烂金手指。" },
+            lockerTags: { en: "Unit #112", es: "Unidad #112", zh: "电子 · 112号" },
+            lockerTitles: { en: "Vintage Arcade Warehouse Lockup (#112)", es: "Almacén de Máquinas Recreativas (#112)", zh: "废弃街机厅元器件库房 (#112)" },
+            lockerDescs: { en: "Stored since 1982 after a retro parlor closed. CRT monitors, wiring harnesses, and coin mechs.", es: "Cerrado desde 1982. Monitores CRT, cableado y monederos vintage.", zh: "80年代街机厅关闭后封存，堆满了厚重显像管配件、投币机总成与基板。" },
+            clueDoors: { en: "🔍 Doorway Clue: Green circuit board with ceramic DIP chips", es: "🔍 Pista: Placa de circuito verde con chips cerámicos", zh: "🔍 门缝线索：静电包装袋破口处露出整齐排布的陶瓷封装芯片" },
+            clueTags: { en: "🏷️ Locker Tag: 1978 Taito Corporation Tokyo Air Freight", es: "🏷️ Etiqueta: Flete Aéreo Taito Corp Tokio 1978", zh: "🏷️ 遗留标签：1978 日本太东株式会社航空运单" },
+            cost: 450,
+            baseAppraised: 2200,
+            icon: "🕹️",
+            mysterySafe: {
+                name: { en: "Arcade Heavy Cast-Iron Coin Vault", es: "Caja Fuerte de Monedas de Hierro", zh: "街机硬币重型铸铁防盗机箱" },
+                img: "assets/resources/items/generated/antique_heavy_safe.jpg",
+                flipVal: 380,
+                loot: {
+                    id: "gold_tokens_roll",
+                    name: { en: "1978 Taito First-Edition Brass Tokens (Roll)", es: "Rollo de Fichas de Latón Taito 1978", zh: "1978 太东原厂纯黄铜纪念代币整卷" },
+                    baseVal: 920,
+                    desc: { en: "Unopened sealed bank roll of solid brass tokens stamped with pixel alien.", es: "Rollo bancario sellado de fichas de latón con el alien pixelado.", zh: "银行未拆封牛皮纸封装，正面压铸经典的太空外星人像素图腾。" }
+                }
+            },
+            salvageJunk: {
+                name: { en: "CRT Copper Deflection Yokes & Transformers", es: "Bobinas de Cobre CRT y Transformadores", zh: "显像管铜偏转线圈与老式变压器" },
+                desc: { en: "Bulk electronic copper scrap liquidation.", es: "Liquidación de cobre y transformadores antiguos.", zh: "老电子变压器与纯铜线圈回收。" },
+                val: 110,
+                icon: "📺"
+            },
+            secondaryItems: [
+                { id: 'sec_marquee', name: { en: "1978 Space Invaders Acrylic Marquee", es: "Rótulo Acrílico Space Invaders 1978", zh: "1978 太空侵略者原版透光亚克力招牌" }, val: 135, icon: "👾", desc: { en: "Silk-screened neon plexiglass with no cracks.", es: "Plexiglás serigrafiado en perfecto estado.", zh: "丝网印刷荧光油墨，无任何裂痕。" } },
+                { id: 'sec_joystick', name: { en: "Industrial Steel Microswitch Joystick", es: "Joystick de Acero de 2 Posiciones", zh: "工业级全钢两向微动摇杆机构" }, val: 95, icon: "🕹️", desc: { en: "Cherry microswitches click loud and tactile.", es: "Microinterruptores Cherry con clic táctil.", zh: "樱桃微动开关回弹清脆，手感极度解压。" } }
+            ],
+            stampName: { en: "Taito Corp Tokyo Inspection Seal", es: "Sello de Inspección Taito Tokio", zh: "太东东京株式会社质检原厂金标" },
+            stampPos: { x: 330, y: 390, w: 90, h: 40 }
+        },
+        sextant: {
+            category: 'maritime',
+            counterfeitChance: 0.20,
+            fakeTitle: { en: "Modern Decorative Brass Sextant Replica", es: "Réplica Decorativa Moderna de Latón", zh: "现代旅游纪念品黄铜六分仪" },
+            fakeDesc: { en: "Thin cast brass with misaligned mirrors and glued plastic lens.", es: "Latón fundido fino con espejos desalineados.", zh: "薄冲压翻砂黄铜，刻度模糊且反光镜严重偏位。" },
+            fakeVal: 45,
+            titles: { en: "1720 Gilded Marine Navigational Sextant", es: "Sextante de Navegación Dorado 1720", zh: "1720 西班牙大帆船镀金航海六分仪" },
+            origins: { en: "Era: 1720 · Cadiz, Spain", es: "Año: 1720 · Cádiz, España", zh: "年代：1720 · 产地：西班牙加的斯" },
+            lores: { en: "Recovered from a maritime captain's sea chest. Covered in green verdigris encrustation and salt glaze. Scrubbing restores ornate acanthus engraving and ivory arc.", es: "Recuperado del cofre de un capitán. Cubierto de verdín y sal. La limpieza revela grabados y arco de marfil.", zh: "封存在大航海老船长海运木箱深处。沉淀着厚重的青绿色铜锈与结晶盐垢，擦拭后展现精美绝伦的镂空雕花与象牙刻度弧。" },
+            lockerTags: { en: "Unit #219", es: "Unidad #219", zh: "海港 · 219号" },
+            lockerTitles: { en: "Harbor Maritime Salvage Locker (#219)", es: "Almacén Marítimo Portuario (#219)", zh: "海港远洋打捞品集装箱 (#219)" },
+            lockerDescs: { en: "Impounded naval storage box with brass fittings, tarred rope, and damp oak timbers.", es: "Trastero portuario con herrajes de latón, cabos y madera de roble.", zh: "海港保税区查封集装箱，内有带黄铜锁扣的海图筒、沥青缆绳与沉船木箱。" },
+            clueDoors: { en: "🔍 Doorway Clue: Curved brass frame with verdigris patina", es: "🔍 Pista: Marco curvo de latón con pátina verde", zh: "🔍 门缝线索：破旧麻布缝中露出一弯深绿铜锈的弧形曲臂" },
+            clueTags: { en: "🏷️ Locker Tag: 1720 Royal Armada Maritime Ledger", es: "🏷️ Etiqueta: Registro Marítimo Real Armada 1720", zh: "🏷️ 遗留标签：1720 西班牙皇家舰队领航登记牌" },
+            cost: 820,
+            baseAppraised: 3600,
+            icon: "🧭",
+            mysterySafe: {
+                name: { en: "Brass-Banded Captain's Strongbox", es: "Cofre Fuerte de Capitán con Herrajes", zh: "加固黄铜箍大航海船长保密柜" },
+                img: "assets/resources/items/generated/antique_mystery_chest.jpg",
+                flipVal: 580,
+                loot: {
+                    id: "gold_astrolabe",
+                    name: { en: "1680 Solid Gilt Planispheric Astrolabe", es: "Astrolabio Planisférico Dorado 1680", zh: "1680 纯铜镀金浑天平面星盘" },
+                    baseVal: 1650,
+                    desc: { en: "Astronomical plate engraved with stellar coordinates and zodiac constellations.", es: "Placa astronómica con constelaciones zodiacales.", zh: "黄道十二宫刻线清晰锐利，大航海天文学传世至宝。" }
+                }
+            },
+            salvageJunk: {
+                name: { en: "Tackled Manila Ropes & Scrap Pulleys", es: "Cabos de Cáñamo y Poleas de Latón", zh: "陈旧马尼拉麻绳与生锈黄铜滑轮" },
+                desc: { en: "Salvage marine metal liquidation.", es: "Liquidación de chatarra náutica.", zh: "海运老旧杂物打包变现。" },
+                val: 180,
+                icon: "⚓"
+            },
+            secondaryItems: [
+                { id: 'sec_spyglass', name: { en: "18th C. Leather-Bound Brass Spyglass", es: "Catalejo de Latón Forrado en Cuero", zh: "18世纪真皮外包手持黄铜单筒望远镜" }, val: 190, icon: "🔭", desc: { en: "Multi-draw telescope with clear ground flint glass.", es: "Telescopio extensible con ópticas limpias.", zh: "四节拉伸顺畅，燧石光学镜片成像清晰。" } },
+                { id: 'sec_compass', name: { en: "Liquid-Damped Brass Gimbal Compass", es: "Brújula Cardán de Latón Líquida", zh: "带平衡万向支架航海磁罗盘" }, val: 140, icon: "🧭", desc: { en: "Self-leveling gimbal ring swinging freely in heavy bronze.", es: "Anillo cardán autonivelante de bronce.", zh: "青铜万向平衡架灵敏稳定，无卡滞现象。" } }
+            ],
+            stampName: { en: "Royal Spanish Admiralty Crest", es: "Sello del Almirantazgo Español", zh: "西班牙皇家海军军械所火漆金印" },
+            stampPos: { x: 310, y: 340, w: 90, h: 45 }
+        },
+        sabre: {
+            category: 'militaria',
+            counterfeitChance: 0.18,
+            fakeTitle: { en: "Theatrical Stage Prop Officer Sword", es: "Sable de Atrezzo Teatral", zh: "近代舞台剧空心合金道具指挥刀" },
+            fakeDesc: { en: "Chrome-plated cast pot metal blade with aluminum foil wrap.", es: "Hoja de calamina cromada con empuñadura falsa.", zh: "锌铝合金轻质刀胚，电镀反光假亮，无刃无实战价值。" },
+            fakeVal: 55,
+            titles: { en: "1805 Napoleonic Cavalry Gilt Sabre", es: "Sable de Oficial de Caballería Napoleónico 1805", zh: "1805 拿破仑近卫骑兵镶金指挥刀" },
+            origins: { en: "Era: 1805 · Versailles, France", es: "Año: 1805 · Versalles, Francia", zh: "年代：1805 · 产地：法国凡尔赛" },
+            lores: { en: "Carried by an Imperial Guard cavalry captain at Austerlitz. Blade bears blued-and-gilded historical inscriptions. Scrubbing clears crimson scabbard rust and hardened wax.", es: "Portado por un capitán de la Guardia Imperial. Hoja con grabados azulados y dorados. Limpiar elimina el óxido carmesí.", zh: "曾由法兰西近卫骑兵上尉佩带于奥斯特里茨战役。刀身刻有深邃蓝钢烤色与手工鎏金‘Garde Impériale’铭文，洗尽深红铁锈后寒光夺目。" },
+            lockerTags: { en: "Unit #308", es: "Unidad #308", zh: "豪宅 · 308号" },
+            lockerTitles: { en: "Aristocratic Estate Armoury Vault (#308)", es: "Armería de Finca Aristocrática (#308)", zh: "贵族庄园地下武器金库 (#308)" },
+            lockerDescs: { en: "Locked steel vault from a European estate liquidation. Velvet gun cases and antique military gear.", es: "Bóveda de acero con estuches de terciopelo y equipo militar histórico.", zh: "比弗利欧洲贵族家族拍卖遗留金库，天鹅绒枪箱与旧军官制服中隐现刀鞘。" },
+            clueDoors: { en: "🔍 Doorway Clue: Gilded Imperial Eagle hilt glittering", es: "🔍 Pista: Empuñadura dorada con águila imperial visible", zh: "🔍 门缝线索：丝绒布下露出雕铸着帝国神鹰的纯铜鎏金刀柄" },
+            clueTags: { en: "🏷️ Locker Tag: 1805 Manufacture de Versailles Mark", es: "🏷️ Etiqueta: Marca Armería de Versalles 1805", zh: "🏷️ 遗留标签：1805 凡尔赛皇家军工厂验核牌" },
+            cost: 1350,
+            baseAppraised: 5900,
+            icon: "⚔️",
+            mysterySafe: {
+                name: { en: "Napoleonic Iron-Clad Field Strongbox", es: "Caja de Campaña Blindada Napoleónica", zh: "拿破仑时期铁甲随军战地钱箱" },
+                img: "assets/resources/items/generated/antique_mystery_chest.jpg",
+                flipVal: 850,
+                loot: {
+                    id: "legion_honour_cross",
+                    name: { en: "1804 First-Issue Legion of Honour Cross", es: "Gran Cruz de la Legión de Honor 1804", zh: "1804 首版法国荣誉军团大十字勋章" },
+                    baseVal: 2100,
+                    desc: { en: "Solid silver and gold star centered with profile of Napoleon Bonaparte.", es: "Estrella de oro y plata con el perfil de Napoleón.", zh: "纯银镀金珐琅五臂星芒勋章，正中刻拿破仑侧身浮雕金像。" }
+                }
+            },
+            salvageJunk: {
+                name: { en: "Oxidized Iron Stirrups & Bridle Leather", es: "Estribos de Hierro y Cuero de Caballería", zh: "氧化马镫铁件与军马鞍具碎皮" },
+                desc: { en: "Vintage militaria scrap liquidation.", es: "Liquidación de restos militares.", zh: "批量军械辅件清理变现。" },
+                val: 280,
+                icon: "🛡️"
+            },
+            secondaryItems: [
+                { id: 'sec_cavalry_pistol', name: { en: "1805 Flintlock Cavalry Service Pistol", es: "Pistola de Chispa de Caballería 1805", zh: "1805 燧发骑兵制式随身短枪" }, val: 310, icon: "🔫", desc: { en: "Walnut stock with brass lockplate and cocking hammer.", es: "Culata de nogal con mecanismo de chispa en latón.", zh: "胡桃木枪托，黄铜压板与击发机击针完好。" } },
+                { id: 'sec_gorget', name: { en: "Gilded Officer Crescent Gorget", es: "Gola de Oficial Dorada en Media Luna", zh: "法军军官鎏金月牙护喉护颈牌" }, val: 160, icon: "🎖️", desc: { en: "Cast brass gorget engraved with regimental numbers.", es: "Gola de latón con número de regimiento grabado.", zh: "黄铜浮雕雕刻近卫骑兵团团号，品相庄严。" } }
+            ],
+            stampName: { en: "Versailles Royal Arsenal Forge Mark", es: "Sello de la Armería de Versalles", zh: "凡尔赛军械库皇室锻造鹰标" },
+            stampPos: { x: 260, y: 190, w: 90, h: 45 }
+        },
+        apollo: {
+            category: 'space',
+            counterfeitChance: 0.15,
+            fakeTitle: { en: "1970s Toy Astronaut Commemorative Watch", es: "Cronómetro de Juguete Conmemorativo 1970", zh: "1970 廉价塑料登月纪念发条表" },
+            fakeDesc: { en: "Tin stamped case with plastic crystal and basic escapement.", es: "Carcasa de chapa estampada con cristal de plástico.", zh: "马口铁冲压外壳与塑料面罩，仅为普通儿童发条玩具。" },
+            fakeVal: 60,
+            titles: { en: "1969 Apollo Moon Lunar Chronograph", es: "Cronógrafo Lunar Apolo 1969", zh: "1969 阿波罗登月航天计时仪" },
+            origins: { en: "Era: 1969 · Cape Canaveral, USA", es: "Año: 1969 · Cabo Cañaveral, EE. UU.", zh: "年代：1969 · 产地：美国卡纳维拉尔角" },
+            lores: { en: "Flight-certified manual chronograph tested under lunar vacuum. Caked in rocket carbon residue and oxidized grease. Scrubbing restores black tachymeter bezel and tritium lume.", es: "Cronógrafo certificado para el espacio. Cubierto de residuos de carbono y grasa. La limpieza revela bisel negro y lumen de tritio.", zh: "经历过高重力过载与极端真空考验的绝版登月航天时计。外壳附着致密的火箭排气积碳与高温氧化脂，彻底打磨后重现夜光刻度盘与测速圈。" },
+            lockerTags: { en: "Unit #409", es: "Unidad #409", zh: "绝密 · 409号" },
+            lockerTitles: { en: "Retired Aerospace Engineer Vault (#409)", es: "Bóveda de Ingeniero Aeroespacial (#409)", zh: "退役航天工程师保密金库 (#409)" },
+            lockerDescs: { en: "Sealed storage belonging to an Apollo program telemetry specialist. Heavy avionics crates inside.", es: "Bóveda de especialista de telemetría de Apolo con cajas de aviónica.", zh: "曾属于阿波罗测控工程师的绝密归档库，堆满遥测航空仪器箱与绝密图纸筒。" },
+            clueDoors: { en: "🔍 Doorway Clue: Matte-black tachymeter bezel visible", es: "🔍 Pista: Bisel taquimétrico negro visible", zh: "🔍 门缝线索：帆布堆下露出哑光黑色测速外圈" },
+            clueTags: { en: "🏷️ Locker Tag: NASA MSC Houston Avionics Seal 1969", es: "🏷️ Etiqueta: Sello Aviónica NASA Houston 1969", zh: "🏷️ 遗留标签：1969 NASA 休斯敦航天中心封签" },
+            cost: 1650,
+            baseAppraised: 6800,
+            icon: "🪐",
+            mysterySafe: {
+                name: { en: "Heavy Titanium Avionics Flight Box", es: "Caja de Vuelo de Titanio Blindada", zh: "钛合金密封航空黑匣强固箱" },
+                img: "assets/resources/items/generated/antique_heavy_safe.jpg",
+                flipVal: 920,
+                loot: {
+                    id: "lunar_module_altimeter",
+                    name: { en: "1969 Lunar Module Radar Altimeter", es: "Altímetro de Radar Módulo Lunar 1969", zh: "1969 登月舱精密雷达测高仪表" },
+                    baseVal: 2400,
+                    desc: { en: "Mil-spec aerospace gauge with gold-plated connectors and hermetic seal.", es: "Instrumento aeroespacial con conectores dorados.", zh: "航空军规真空密封表头，镀金插脚完好无损，极高航天收藏价值。" }
+                }
+            },
+            salvageJunk: {
+                name: { en: "Avionics Cable Harness & Aluminum Racks", es: "Cableado de Aviónica y Racks Aluminio", zh: "航空线缆总成与轻质铝架" },
+                desc: { en: "High-grade aircraft aluminum and copper salvage.", es: "Aluminio de aviación y cobre reciclable.", zh: "航空级特种铝材与高纯度铜导线废品回收。" },
+                val: 420,
+                icon: "🧰"
+            },
+            secondaryItems: [
+                { id: 'sec_flight_log', name: { en: "1969 Apollo 11 Mission Flight Plan", es: "Manual de Vuelo Misión Apolo 11", zh: "1969 阿波罗11号全套飞行手册" }, val: 340, icon: "📋", desc: { en: "Checklists with handwritten penciled trajectory notes.", es: "Listas de verificación con notas a lápiz.", zh: "内附工程师手写轨道微调铅笔批注。" } },
+                { id: 'sec_space_pen', name: { en: "Zero-G Pressurized Fisher Space Pen", es: "Bolígrafo Espacial Presurizado", zh: "零重力氮气增压宇航太空笔" }, val: 180, icon: "🖊️", desc: { en: "Solid brass body with nitrogen pressurized ink cartridge.", es: "Cuerpo de latón con cartucho de nitrógeno.", zh: "全黄铜笔身与超高压氮气墨芯，出墨均匀流利。" } }
+            ],
+            stampName: { en: "NASA Manned Spacecraft Flight Stamp", es: "Sello de Vuelo de la NASA", zh: "NASA 载人航天认证金印" },
+            stampPos: { x: 235, y: 155, w: 90, h: 45 }
         }
     };
 
@@ -3338,16 +3928,104 @@ salvageJunk: {
         gramophone: 'assets/resources/items/generated/victrola_gramophone.jpg',
         leica: 'assets/resources/items/generated/leica_m3_camera.jpg',
         diving: 'assets/resources/items/generated/mark_v_diving_helmet.jpg',
-        faberge: 'assets/resources/items/generated/faberge_imperial_egg.jpg'
+        faberge: 'assets/resources/items/generated/faberge_imperial_egg.jpg',
+        arcade: 'assets/resources/items/generated/arcade_motherboard_1978.jpg',
+        sextant: 'assets/resources/items/generated/spanish_gilded_sextant_1720.jpg',
+        sabre: 'assets/resources/items/generated/napoleon_cavalry_sabre_1805.jpg',
+        apollo: 'assets/resources/items/generated/apollo_chronograph_1969.jpg'
     };
 
+    const WAREHOUSE_THEMES = [
+        {
+            id: 'suburban',
+            badgeKey: 'wh.theme_suburban',
+            descKey: 'wh.theme_suburban_desc',
+            accent: '#38bdf8',
+            bg: 'radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%)'
+        },
+        {
+            id: 'seaport',
+            badgeKey: 'wh.theme_seaport',
+            descKey: 'wh.theme_seaport_desc',
+            accent: '#06b6d4',
+            bg: 'radial-gradient(circle at 50% 20%, #0c4a6e 0%, #022c43 100%)'
+        },
+        {
+            id: 'beverly_vault',
+            badgeKey: 'wh.theme_vault',
+            descKey: 'wh.theme_vault_desc',
+            accent: '#f59e0b',
+            bg: 'radial-gradient(circle at 50% 20%, #451a03 0%, #1c0a00 100%)'
+        },
+        {
+            id: 'heritage',
+            badgeKey: 'wh.theme_archive',
+            descKey: 'wh.theme_archive_desc',
+            accent: '#c084fc',
+            bg: 'radial-gradient(circle at 50% 20%, #3b0764 0%, #150228 100%)'
+        }
+    ];
+
     const WAREHOUSE_WAVES = [
-        ['mechanic', 'mansion', 'collector'],
-        ['gramophone', 'leica', 'diving'],
-        ['mechanic', 'diving', 'faberge']
+        ['mechanic', 'arcade', 'gramophone'],
+        ['leica', 'diving', 'sextant'],
+        ['mansion', 'collector', 'sabre'],
+        ['faberge', 'sabre', 'apollo']
     ];
     let currentWaveIdx = 0;
     let unlockedRelics = {};
+    let lockerOutcomes = {}; // unitKey -> 'authentic' | 'empty_junk' | 'counterfeit'
+    let currentLockerOutcome = 'authentic';
+    let totalEpisodesCompleted = 0;
+
+    const TRAP_CLUES = {
+        empty_junk: {
+            door: {
+                en: "🔍 Doorway Clue: Torn packing tape & hollow cardboard stack",
+                es: "🔍 Pista: Cinta de embalaje rota y cajas huecas apiladas",
+                zh: "🔍 门缝线索：封箱胶带被拆过，纸箱塌陷似为空箱"
+            },
+            tag: {
+                en: "🏷️ Locker Tag: ⚠️ Landlord note: Previous tenant cleared out?",
+                es: "🏷️ Etiqueta: ⚠️ Nota del dueño: ¿Vaciado por inquilino?",
+                zh: "🏷️ 遗留标签：⚠️ 物业备注“疑为前租客清退杂物仓”"
+            }
+        },
+        counterfeit: {
+            door: {
+                en: "🔍 Doorway Clue: Suspicious glossy plastic sheen, lightweight crate",
+                es: "🔍 Pista: Brillo plástico sospechoso y caja muy ligera",
+                zh: "🔍 门缝线索：反光手感似轻质塑料，木箱分量明显偏轻"
+            },
+            tag: {
+                en: "🏷️ Locker Tag: ⚠️ Unmarked bulk import lot (No factory serial)",
+                es: "🏷️ Etiqueta: ⚠️ Lote importado sin sello ni número de serie",
+                zh: "🏷️ 遗留标签：⚠️ 无编号散装杂货箱（缺原厂出厂批号）"
+            }
+        }
+    };
+
+    function ensureWaveOutcomes(waveKeys, forceReroll = false) {
+        if (!forceReroll && waveKeys.every(k => lockerOutcomes[k])) return;
+        // On initial boot of Wave 0, keep mechanic & arcade authentic and mark gramophone as an empty_junk trap
+        if (!forceReroll && currentWaveIdx === 0 && Object.keys(lockerOutcomes).length === 0) {
+            lockerOutcomes.mechanic = 'authentic';
+            lockerOutcomes.arcade = 'authentic';
+            lockerOutcomes.gramophone = 'empty_junk';
+            return;
+        }
+        waveKeys.forEach(k => { lockerOutcomes[k] = 'authentic'; });
+        const candidates = waveKeys.filter(k => k !== 'collector' && !(totalEpisodesCompleted === 0 && k === 'mechanic'));
+        if (candidates.length > 0 && Math.random() < 0.65) {
+            const trapKey = candidates[Math.floor(Math.random() * candidates.length)];
+            const repo = REPOSITORIES[trapKey];
+            if (repo && repo.fakeTitle && Math.random() < 0.45) {
+                lockerOutcomes[trapKey] = 'counterfeit';
+            } else {
+                lockerOutcomes[trapKey] = 'empty_junk';
+            }
+        }
+    }
 
     // ========================================================
     // 4. Game State Machine & Controller
@@ -3393,6 +4071,17 @@ salvageJunk: {
     let cSpark, ctxSpark;
     let hasSeenOnboarding = false;
 
+    function setLoadingProgress(pct, label) {
+        const fill = document.getElementById('loading-bar-fill');
+        const status = document.getElementById('loading-status-text');
+        if (fill) fill.style.width = `${Math.min(100, Math.max(10, pct))}%`;
+        if (status) {
+            const lang = (typeof currentLang !== 'undefined' && currentLang) || (navigator.language || 'en').toLowerCase().slice(0, 2);
+            const prefix = lang === 'zh' ? '正在解封古董库房档案...' : lang === 'es' ? 'Preparando taller de restauración...' : 'Preparing restoration vault...';
+            status.textContent = `${label || prefix} ${Math.round(pct)}%`;
+        }
+    }
+
     async function init() {
         cClean = document.getElementById('canvas-clean'); ctxClean = cClean.getContext('2d');
         cStamp = document.getElementById('canvas-stamp'); ctxStamp = cStamp.getContext('2d');
@@ -3400,10 +4089,14 @@ salvageJunk: {
         cMud   = document.getElementById('canvas-mud');   ctxMud   = cMud.getContext('2d');
         cSpark = document.getElementById('canvas-spark'); ctxSpark = cSpark.getContext('2d');
 
-        preloadRelicImages();
+        setLoadingProgress(20);
         bindPointerEvents();
         crazyGames.refreshAdButtons();
-        await crazyGames.init();
+        await Promise.all([
+            preloadRelicImages((loaded, total) => setLoadingProgress(20 + (loaded / Math.max(1, total)) * 65)),
+            crazyGames.init()
+        ]);
+        setLoadingProgress(92);
         try { crazyGames.systemInfo = crazyGames.sdk?.user?.systemInfo; } catch(e) {}
         setAppLanguage(detectLanguage());
         try { await restoreProgress(); } catch(error) {
@@ -3417,6 +4110,13 @@ salvageJunk: {
         updateNavigation();
         syncGameplay();
         crazyGames.refreshAdButtons();
+
+        setLoadingProgress(100);
+        const overlay = document.getElementById('loading-overlay');
+        if (overlay) {
+            overlay.classList.add('done');
+            setTimeout(() => { overlay.hidden = true; }, 300);
+        }
     }
 
     function updateHud() {
@@ -3437,6 +4137,7 @@ salvageJunk: {
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         const target = document.getElementById(screenId);
         if (target) target.classList.add('active');
+        audio.setBgmMood(screenId === 'screen-auction' ? 'auction' : 'chill');
         updateNavigation();
         syncGameplay();
         scheduleSave();
@@ -3458,12 +4159,29 @@ salvageJunk: {
         auctionClosing = false;
         selectedUnitKey = unitKey;
         const repo = REPOSITORIES[unitKey];
+        currentLockerOutcome = lockerOutcomes[unitKey] || 'authentic';
         currentLockerCost = repo.cost;
         currentAuctionBid = repo.cost;
         highestBidder = 'Dennis';
         auctionTimer = 14;
+        let aiFoldedTrap = false;
 
         switchScreen('screen-auction');
+
+        // Apply thematic auction backdrop & venue label matching locker tier
+        const themeWaveIdx = Math.max(0, WAREHOUSE_WAVES.findIndex(w => w.includes(unitKey)));
+        const theme = WAREHOUSE_THEMES[themeWaveIdx] || WAREHOUSE_THEMES[0];
+        const auctionScreen = document.getElementById('screen-auction');
+        if (auctionScreen && theme) {
+            auctionScreen.style.background = theme.bg;
+        }
+        const venuePill = document.getElementById('auction-venue-pill');
+        if (venuePill && theme) {
+            venuePill.innerText = I18N_DICT[theme.badgeKey][currentLang];
+            venuePill.style.borderColor = theme.accent;
+            venuePill.style.color = theme.accent;
+        }
+
         document.getElementById('txt-current-bid').innerText = `$${currentAuctionBid}`;
         document.getElementById('txt-leader-name').innerText = `(${currentLang === 'zh' ? 'Dennis - 你' : 'Dennis'})`;
         document.getElementById('speech-bidder-player').innerText = I18N_DICT['auction.player_speech'][currentLang];
@@ -3481,9 +4199,9 @@ salvageJunk: {
 
         // Clutter silhouettes
         document.getElementById('ico-clutter-1').innerText = '📦';
-        document.getElementById('ico-clutter-2').innerText = repo.salvageJunk.icon;
-        document.getElementById('ico-clutter-3').innerText = repo.secondaryItems[0].icon;
-        document.getElementById('ico-clutter-4').innerText = repo.icon;
+        document.getElementById('ico-clutter-2').innerText = currentLockerOutcome === 'empty_junk' ? '🗞️' : repo.salvageJunk.icon;
+        document.getElementById('ico-clutter-3').innerText = currentLockerOutcome === 'empty_junk' ? '🕸️' : repo.secondaryItems[0].icon;
+        document.getElementById('ico-clutter-4').innerText = currentLockerOutcome === 'empty_junk' ? '🗑️' : repo.icon;
 
         // Reset speech
         document.getElementById('txt-auctioneer-speech').innerText = I18N_DICT['auction.speech_intro'][currentLang];
@@ -3496,8 +4214,21 @@ salvageJunk: {
             auctionTimer--;
             updateAuctionTimerDisplay();
 
-            // Random AI bid
-            if (auctionTimer > 2 && Math.random() < 0.45 && highestBidder === 'Dennis') {
+            // Classic Storage Hunter tell: on trap/dud lockers, veterans abruptly fold!
+            if (currentLockerOutcome !== 'authentic' && auctionTimer <= 10 && !aiFoldedTrap) {
+                aiFoldedTrap = true;
+                const daveEl = document.getElementById('speech-bidder-dave');
+                const maryEl = document.getElementById('speech-bidder-mary');
+                const darrellEl = document.getElementById('speech-bidder-darrell');
+                if (daveEl) daveEl.innerText = ({ en: "Wait... those boxes look hollow. I'm OUT!", es: "Esas cajas parecen vacías... ¡Paso!", zh: "等等……纸箱看着像空的，我不抢了！" })[currentLang];
+                if (maryEl) maryEl.innerText = ({ en: "Smells like mold & fake plastic. Pass!", es: "Huele a moho y plástico falso. ¡Paso!", zh: "一股发霉和假塑料味，这仓我直接弃拍！" })[currentLang];
+                if (darrellEl) darrellEl.innerText = ({ en: "Total dud trap! Good luck, Dennis!", es: "¡Trampa vacía! ¡Suerte, Dennis!", zh: "妥妥的走眼大坑仓！Dennis 你自己玩吧！" })[currentLang];
+                document.getElementById('txt-auctioneer-speech').innerText = ({
+                    en: "“Wait—all the veterans suddenly folded! Do you want to Pass too?”",
+                    es: "“¡Todos los veteranos se retiraron! ¿Pasas tú también?”",
+                    zh: "“奇怪——老油条们突然集体缩手弃拍了！你要见好就收吗？”"
+                })[currentLang];
+            } else if (currentLockerOutcome === 'authentic' && auctionTimer > 2 && Math.random() < 0.45 && highestBidder === 'Dennis') {
                 aiPlaceBid();
             }
 
@@ -3513,13 +4244,34 @@ salvageJunk: {
     }
 
     function aiPlaceBid() {
+        const repo = REPOSITORIES[selectedUnitKey];
+        const cat = repo ? repo.category : 'tech';
+        const daveQuotes = {
+            space:     { en: "NASA space gear! I'm buying!", es: "¡Equipo espacial de la NASA! ¡Mío!", zh: "NASA 航天绝密备件！我要了！" },
+            maritime:  { en: "Sunken sea treasure! Big profits!", es: "¡Tesoro marino! ¡Grandes ganancias!", zh: "远洋沉船宝藏！绝对暴利！" },
+            militaria: { en: "Royal armoury steel! No backing down!", es: "¡Acero real! ¡No retrocedo!", zh: "皇家军械！绝不让步！" },
+            default:   { en: "YUUUP! Mine!", es: "¡SIII! ¡Es mío!", zh: "YUUUP！我的！" }
+        };
+        const maryQuotes = {
+            space:     { en: "Look at those titanium dials...", es: "Mira esos diales de titanio...", zh: "看那钛合金太空刻度……" },
+            maritime:  { en: "Authentic maritime brass patina...", es: "Auténtica pátina marítima...", zh: "真品大航海黄铜铜绿……" },
+            militaria: { en: "Exquisite imperial engraving...", es: "Grabado imperial exquisito...", zh: "看那鎏金御用纹章雕花……" },
+            default:   { en: "Look at that vintage patina...", es: "Mira la pátina vintage...", zh: "这复古质感极好……" }
+        };
+        const darrellQuotes = {
+            space:     { en: "Straight to a museum vault!", es: "¡Directo al museo!", zh: "这直接进博物馆级别！" },
+            maritime:  { en: "Ahoy! Jackpot incoming!", es: "¡A la orden! ¡Premio gordo!", zh: "海盗藏宝要出货了！" },
+            militaria: { en: "Collectors pay top dollar for this!", es: "¡Los coleccionistas pagan fortunas!", zh: "军品藏家绝对出天价！" },
+            default:   { en: "This is the WOW factor!", es: "¡Factor WOW!", zh: "这绝对有大宝藏！" }
+        };
         const bots = [
-            { id: 'dave', name: I18N_DICT['auction.dave_name'][currentLang], quotes: { en: "YUUUP! Mine!", es: "¡SIII! ¡Es mío!", zh: "YUUUP！我的！" } },
-            { id: 'mary', name: I18N_DICT['auction.mary_name'][currentLang], quotes: { en: "Look at that wood patina...", es: "Mira la pátina...", zh: "这木材质感极好……" } },
-            { id: 'darrell', name: I18N_DICT['auction.darrell_name'][currentLang], quotes: { en: "This is the WOW factor!", es: "¡Factor WOW!", zh: "这绝对有大宝藏！" } }
+            { id: 'dave', name: I18N_DICT['auction.dave_name'][currentLang], quotes: daveQuotes[cat] || daveQuotes.default },
+            { id: 'mary', name: I18N_DICT['auction.mary_name'][currentLang], quotes: maryQuotes[cat] || maryQuotes.default },
+            { id: 'darrell', name: I18N_DICT['auction.darrell_name'][currentLang], quotes: darrellQuotes[cat] || darrellQuotes.default }
         ];
         const bot = bots[Math.floor(Math.random() * bots.length)];
-        const raise = Math.floor(Math.random() * 2 + 1) * 30;
+        const baseStep = Math.max(30, Math.round((repo ? repo.cost : 300) * 0.08 / 10) * 10);
+        const raise = Math.floor(Math.random() * 2 + 1) * baseStep;
         currentAuctionBid += raise;
         highestBidder = bot.name;
 
@@ -3638,6 +4390,18 @@ salvageJunk: {
     // ========================================================
     let currentSafeClaimed = false;
 
+    function getActiveScrapVal() {
+        const repo = REPOSITORIES[selectedUnitKey];
+        if (!repo || !repo.salvageJunk) return 0;
+        return currentLockerOutcome === 'empty_junk' ? 15 : repo.salvageJunk.val;
+    }
+
+    function getActiveSecondaryVal(idx) {
+        const repo = REPOSITORIES[selectedUnitKey];
+        if (!repo || !repo.secondaryItems || !repo.secondaryItems[idx]) return 0;
+        return currentLockerOutcome === 'empty_junk' ? 10 : repo.secondaryItems[idx].val;
+    }
+
     function enterUnboxingPhase() {
         switchScreen('screen-unboxing');
         const repo = REPOSITORIES[selectedUnitKey];
@@ -3651,18 +4415,25 @@ salvageJunk: {
         document.getElementById('haul-cost-spent').innerText = `-$${currentLockerCost}`;
         document.getElementById('haul-cash-earned').innerText = `+$0`;
 
+        const isDud = currentLockerOutcome === 'empty_junk';
+        const scrapVal = getActiveScrapVal();
+
         // 1. Bulk Scrap Setup
-        document.getElementById('bulk-scrap-name').innerText = repo.salvageJunk.name[currentLang];
-        document.getElementById('bulk-scrap-desc').innerText = repo.salvageJunk.desc[currentLang];
-        document.getElementById('bulk-scrap-payout').innerText = `+$${repo.salvageJunk.val}`;
+        document.getElementById('bulk-scrap-name').innerText = isDud
+            ? ({ en: 'Moldy Cardboard & Worthless Trash', es: 'Cartón Mohoso y Basura Inservible', zh: '发霉烂纸板与废塑料堆' })[currentLang]
+            : repo.salvageJunk.name[currentLang];
+        document.getElementById('bulk-scrap-desc').innerText = isDud
+            ? ({ en: 'Damp ruined trash bags. Barely worth recycling.', es: 'Bolsas húmedas arruinadas. Casi sin valor.', zh: '前租客留下的受潮垃圾，废品站勉强按斤收点零钱。' })[currentLang]
+            : repo.salvageJunk.desc[currentLang];
+        document.getElementById('bulk-scrap-payout').innerText = `+$${scrapVal}`;
         
         const scrapBtn = document.getElementById('btn-scrap-claim');
         scrapBtn.classList.remove('claimed');
-        scrapBtn.innerText = currentLang === 'es' ? `Reciclar Chatarra (+ $${repo.salvageJunk.val}) 📦` : currentLang === 'zh' ? `清运回收废品 (+ $${repo.salvageJunk.val}) 📦` : `Recycle Scrap (+ $${repo.salvageJunk.val}) 📦`;
+        scrapBtn.innerText = currentLang === 'es' ? `Reciclar Chatarra (+ $${scrapVal}) 📦` : currentLang === 'zh' ? `清运回收废品 (+ $${scrapVal}) 📦` : `Recycle Scrap (+ $${scrapVal}) 📦`;
 
         const scrapAdBtn = document.getElementById('btn-scrap-ad');
         scrapAdBtn.classList.remove('claimed');
-        scrapAdBtn.innerText = currentLang === 'es' ? `🎬 Ver Anuncio: Doble (+ $${repo.salvageJunk.val * 2})` : currentLang === 'zh' ? `🎬 看广告双倍回收 (+ $${repo.salvageJunk.val * 2})` : `🎬 Watch Ad: 2x Recycler (+ $${repo.salvageJunk.val * 2})`;
+        scrapAdBtn.innerText = currentLang === 'es' ? `🎬 Ver Anuncio: Doble (+ $${scrapVal * 2})` : currentLang === 'zh' ? `🎬 看广告双倍回收 (+ $${scrapVal * 2})` : `🎬 Watch Ad: 2x Recycler (+ $${scrapVal * 2})`;
 
         // 1b. Secondary Finds Setup
         if (repo.secondaryItems) {
@@ -3670,16 +4441,24 @@ salvageJunk: {
                 const icoEl = document.getElementById(`sec-ico-${idx}`);
                 const nameEl = document.getElementById(`sec-name-${idx}`);
                 const btnEl = document.getElementById(`btn-sec-claim-${idx}`);
-                if (icoEl) icoEl.innerText = sec.icon || '📦';
-                if (nameEl) nameEl.innerText = sec.name[currentLang] || sec.name.en;
+                const secVal = getActiveSecondaryVal(idx);
+                if (icoEl) icoEl.innerText = isDud ? (idx === 0 ? '🗞️' : '🗑️') : (sec.icon || '📦');
+                if (nameEl) nameEl.innerText = isDud
+                    ? (idx === 0
+                        ? ({ en: 'Soggy Torn Newspapers', es: 'Periódicos Rotos Mojados', zh: '泡水发霉旧报纸捆' })[currentLang]
+                        : ({ en: 'Empty Crushed Foam Box', es: 'Caja de Espuma Vacía', zh: '压扁的空泡沫包装箱' })[currentLang])
+                    : (sec.name[currentLang] || sec.name.en);
                 if (btnEl) {
                     btnEl.classList.remove('claimed');
-                    btnEl.innerText = `+$${sec.val}`;
+                    btnEl.innerText = `+$${secVal}`;
                 }
             });
         }
 
         // 2. Crown Relic Debris Setup
+        const buriedContainer = document.getElementById('buried-container');
+        if (buriedContainer) buriedContainer.classList.remove('dud-trap');
+
         const relicImg = document.getElementById('buried-relic-img');
         const relicSrc = RELIC_TEXTURE_MAP[selectedUnitKey] || RELIC_TEXTURE_MAP.mechanic;
         if (relicImg) {
@@ -3690,14 +4469,21 @@ salvageJunk: {
         }
         const relicBadge = document.getElementById('relic-found-badge');
         if (relicBadge) {
-            relicBadge.classList.remove('visible');
-            const relicTitle = repo.titles[currentLang] || repo.titles.en;
+            relicBadge.classList.remove('visible', 'dud');
+            const relicTitle = isDud
+                ? ({ en: '⚠️ EMPTY CRATE & JUNK', es: '⚠️ CAJA VACÍA Y BASURA', zh: '⚠️ 走眼！空箱与发霉垃圾' })[currentLang]
+                : (repo.titles[currentLang] || repo.titles.en);
             document.getElementById('txt-relic-found-title').innerText = relicTitle;
         }
         const relicGlow = document.getElementById('relic-glow');
         if (relicGlow) relicGlow.style.boxShadow = 'inset 0 0 40px rgba(245, 158, 11, 0)';
 
-        document.getElementById('btn-enter-workshop').style.display = 'none';
+        const enterWsBtn = document.getElementById('btn-enter-workshop');
+        enterWsBtn.style.display = 'none';
+        enterWsBtn.innerText = I18N_DICT['haul.crown_btn'][currentLang];
+        enterWsBtn.setAttribute('onclick', 'goToWorkshop()');
+        enterWsBtn.style.background = '';
+        enterWsBtn.style.color = '';
 
         document.getElementById('unboxing-hint').innerHTML =
             `${({en: 'Tap debris to uncover the treasure. Remaining:', es: 'Retira los escombros. Restantes:', zh: '点击杂物揭开宝物，剩余：'})[currentLang]} <span id="debris-count" style="color:var(--gold);font-weight:800">6</span>`;
@@ -3763,20 +4549,21 @@ salvageJunk: {
 
         if (method === 'flip') {
             currentSafeClaimed = true;
+            const flipAmount = currentLockerOutcome === 'empty_junk' ? 20 : safe.flipVal;
             audio.playCoin();
             crazyGames.happytime();
-            playerCash += safe.flipVal;
-            episodeEarnings += safe.flipVal;
+            playerCash += flipAmount;
+            episodeEarnings += flipAmount;
             updateHud();
             document.getElementById('haul-cash-earned').innerText = `+$${episodeEarnings}`;
-            showSafeLootRevealed('flip', safe.flipVal, {
+            showSafeLootRevealed('flip', flipAmount, {
                 en: '📦 Unopened Mystery Box Sold',
                 es: '📦 Caja Misteriosa Vendida',
                 zh: '📦 原封未开盲盒已现金倒卖'
-            }, safe.flipVal, {
-                en: 'Flipped instantly to collectors with 0 risk.',
-                es: 'Vendida inmediatamente a coleccionistas sin riesgo.',
-                zh: '见好就收，无风险锁定现金落袋！'
+            }, flipAmount, {
+                en: currentLockerOutcome === 'empty_junk' ? 'Collector noticed rusted hollow box and paid scrap price.' : 'Flipped instantly to collectors with 0 risk.',
+                es: currentLockerOutcome === 'empty_junk' ? 'El comprador notó la caja hueca oxidada y pagó precio chatarra.' : 'Vendida inmediatamente a coleccionistas sin riesgo.',
+                zh: currentLockerOutcome === 'empty_junk' ? '买家掂出这箱子轻飘飘的，只肯出个铁皮废品价！' : '见好就收，无风险锁定现金落袋！'
             });
             return;
         }
@@ -3829,6 +4616,19 @@ salvageJunk: {
     }
 
     function executeSafeReveal(isMint, safe, isCritBonus = false) {
+        if (currentLockerOutcome === 'empty_junk') {
+            audio.playScratchWarning();
+            showSafeLootRevealed('empty', 0, {
+                en: '🕳️ Empty Looted Safe ($0)',
+                es: '🕳️ Caja Fuerte Vacía ($0)',
+                zh: '🕳️ 已被搬空的空铁箱 ($0)'
+            }, 0, {
+                en: 'Only cobwebs and an old IOU note inside. Zero cash recovered.',
+                es: 'Solo telarañas y una nota vieja dentro. Sin botín.',
+                zh: '里面连根毛都没剩，只有几张发黄的废欠条和蜘蛛网！'
+            });
+            return;
+        }
         audio.playDiscoveryChime();
         crazyGames.happytime();
         let finalVal = isMint ? safe.loot.baseVal : Math.floor(safe.loot.baseVal * 0.5);
@@ -3853,7 +4653,10 @@ salvageJunk: {
         lootBox.style.display = 'block';
 
         const tag = document.getElementById('loot-condition-tag');
-        if (type === 'crit') {
+        if (type === 'empty') {
+            tag.className = 'loot-result-tag damaged';
+            tag.innerText = currentLang === 'es' ? '🕸️ CAJA VACÍA (SIN BOTÍN)' : currentLang === 'zh' ? '🕸️ 走眼空柜 · 颗粒无收' : '🕸️ EMPTY LOOTED SAFE ($0)';
+        } else if (type === 'crit') {
             tag.className = 'loot-result-tag mint';
             tag.innerText = currentLang === 'es' ? '💎 ¡GOLPE CRÍTICO EN COMPARTIMENTO! (+$350)' : currentLang === 'zh' ? '💎 隐藏夹层完美暴击 (+$350 额外奖金)' : '💎 CRIT BONUS! SECRET COMPARTMENT (+$350)';
         } else if (type === 'mint') {
@@ -3875,8 +4678,7 @@ salvageJunk: {
     function liquidateBulkScrap() {
         if (crazyGames.adPending || currentScrapClaimed) return;
         currentScrapClaimed = true;
-        const repo = REPOSITORIES[selectedUnitKey];
-        const val = repo.salvageJunk.val;
+        const val = getActiveScrapVal();
 
         audio.playCoin();
         crazyGames.happytime();
@@ -3893,8 +4695,7 @@ salvageJunk: {
 
     function liquidateBulkScrapWithAd() {
         if (crazyGames.adPending || currentScrapClaimed) return;
-        const repo = REPOSITORIES[selectedUnitKey];
-        const doubleVal = repo.salvageJunk.val * 2;
+        const doubleVal = getActiveScrapVal() * 2;
 
         crazyGames.requestRewardedAd({
             adStarted: () => {},
@@ -3968,19 +4769,68 @@ salvageJunk: {
         }
 
         if (remaining <= 0) {
+            revealUnboxedTreasure(false);
+        }
+    }
+
+    function revealUnboxedTreasure(silent = false) {
+        const relicImg = document.getElementById('buried-relic-img');
+        const relicGlow = document.getElementById('relic-glow');
+        const relicBadge = document.getElementById('relic-found-badge');
+        const buriedContainer = document.getElementById('buried-container');
+        const enterBtn = document.getElementById('btn-enter-workshop');
+
+        if (currentLockerOutcome === 'empty_junk') {
+            if (!silent) {
+                audio.playScratchWarning();
+                setTimeout(() => audio.playTone(95, 0.35, 'triangle', 0.35), 110);
+            }
+            if (buriedContainer) buriedContainer.classList.add('dud-trap');
+            const dudLbl = document.getElementById('dud-overlay-label');
+            if (dudLbl) {
+                dudLbl.innerText = ({ en: 'EMPTY CRATE & MOLDY JUNK ($20)', es: 'CAJA VACÍA Y BASURA ($20)', zh: '空箱子与发霉废品堆 ($20)' })[currentLang];
+            }
+            if (relicGlow) relicGlow.style.boxShadow = 'inset 0 0 35px rgba(239, 68, 68, 0.7)';
+            if (relicBadge) {
+                relicBadge.classList.add('visible', 'dud');
+                document.getElementById('txt-relic-found-title').innerText = ({ en: 'EMPTY / MOLDY TRASH', es: 'SIN TESORO · BASURA', zh: '走眼血亏！开出空箱废品' })[currentLang];
+            }
+            enterBtn.style.display = 'inline-block';
+            enterBtn.style.background = '#dc2626';
+            enterBtn.style.color = '#fff';
+            enterBtn.innerText = ({ en: '💸 Liquidate Junk & View Loss Ledger ($20) ➔', es: '💸 Liquidar Basura y Ver Balance ($20) ➔', zh: '💸 认栽清仓 · 查看亏本账单 ($20) ➔' })[currentLang];
+            enterBtn.setAttribute('onclick', 'settleDudLocker()');
+            document.getElementById('unboxing-hint').innerHTML = `<span id="debris-count" hidden>0</span>💀 <strong style="color:#f87171;">${({ en: 'BUSTED LOCKER! Only empty boxes and moldy trash inside...', es: '¡DEPÓSITO VACÍO! Solo cajas vacías y basura...', zh: '走眼了！里面只有被搬空的木箱和发霉垃圾……' })[currentLang]}</strong>`;
+            return;
+        }
+
+        if (!silent) {
             audio.playDiscoveryChime();
             crazyGames.happytime();
-            if (relicImg) {
-                relicImg.classList.add('revealed');
-            }
-            const relicGlow = document.getElementById('relic-glow');
-            if (relicGlow) relicGlow.style.boxShadow = 'inset 0 0 40px rgba(245, 158, 11, 0.9)';
-            const relicBadge = document.getElementById('relic-found-badge');
-            if (relicBadge) relicBadge.classList.add('visible');
-
-            document.getElementById('btn-enter-workshop').style.display = 'inline-block';
-            document.getElementById('unboxing-hint').innerHTML = `<span id="debris-count" hidden>0</span>✨ <strong style="color:var(--gold);">${currentLang === 'es' ? '¡TESORO PRINCIPAL AL DESCUBIERTO!' : currentLang === 'zh' ? '传世压轴大奖已现世！' : 'CROWN RELIC EXPOSED!'}</strong>`;
         }
+        if (relicImg) relicImg.classList.add('revealed');
+        if (relicGlow) relicGlow.style.boxShadow = 'inset 0 0 40px rgba(245, 158, 11, 0.9)';
+        if (relicBadge) relicBadge.classList.add('visible');
+
+        enterBtn.style.display = 'inline-block';
+        enterBtn.style.background = '';
+        enterBtn.style.color = '';
+        enterBtn.innerText = I18N_DICT['haul.crown_btn'][currentLang];
+        enterBtn.setAttribute('onclick', 'goToWorkshop()');
+        document.getElementById('unboxing-hint').innerHTML = `<span id="debris-count" hidden>0</span>✨ <strong style="color:var(--gold);">${currentLang === 'es' ? '¡TESORO PRINCIPAL AL DESCUBIERTO!' : currentLang === 'zh' ? '传世压轴大奖已现世！' : 'CROWN RELIC EXPOSED!'}</strong>`;
+    }
+
+    function settleDudLocker() {
+        const repo = REPOSITORIES[selectedUnitKey];
+        if (!currentScrapClaimed && repo.salvageJunk) liquidateBulkScrap();
+        if (repo.secondaryItems) {
+            repo.secondaryItems.forEach((_, idx) => {
+                if (!secondaryItemsClaimed[idx]) claimSecondaryItem(idx);
+            });
+        }
+        finalValuation = 20;
+        rewardDoubled = false;
+        openTvRecapModal();
     }
 
     function goToWorkshop() {
@@ -4145,15 +4995,40 @@ salvageJunk: {
 
     const relicImageCache = {};
 
-    function preloadRelicImages() {
-        for (const k in RELIC_TEXTURE_MAP) {
-            const src = RELIC_TEXTURE_MAP[k];
-            if (src && !relicImageCache[src]) {
-                const img = new Image();
-                img.onload = () => { relicImageCache[src] = img; };
-                img.src = src;
+    function preloadRelicImages(onProgress) {
+        const urls = new Set(Object.values(RELIC_TEXTURE_MAP).filter(Boolean));
+        const scrapImg = document.getElementById('bulk-scrap-img')?.getAttribute('src');
+        const safeImg = REPOSITORIES.mechanic?.mysterySafe?.img;
+        if (scrapImg) urls.add(scrapImg);
+        if (safeImg) urls.add(safeImg);
+
+        const list = [...urls];
+        let done = 0;
+        const step = () => {
+            done++;
+            if (typeof onProgress === 'function') onProgress(done, list.length);
+        };
+        const promises = list.map(src => new Promise(resolve => {
+            if (relicImageCache[src] && relicImageCache[src].complete) {
+                step();
+                resolve();
+                return;
             }
-        }
+            const img = new Image();
+            const finish = () => {
+                relicImageCache[src] = img;
+                step();
+                resolve();
+            };
+            img.onload = finish;
+            img.onerror = finish;
+            img.src = src;
+            if (img.complete && img.naturalWidth > 0) finish();
+        }));
+        return Promise.race([
+            Promise.all(promises),
+            new Promise(resolve => setTimeout(resolve, 1800))
+        ]);
     }
 
     function drawCleanBase(key) {
@@ -4210,6 +5085,7 @@ salvageJunk: {
 
     function drawStampSeal(key) {
         ctxStamp.clearRect(0, 0, 500, 500);
+        if (currentLockerOutcome !== 'authentic') return;
         const repo = REPOSITORIES[key];
         const sp = repo.stampPos;
 
@@ -4502,6 +5378,12 @@ salvageJunk: {
             return;
         }
         radarEl.style.display = 'inline-block';
+        if (currentLockerOutcome !== 'authentic') {
+            radarEl.style.borderColor = '#ef4444';
+            radarEl.style.color = '#fca5a5';
+            radarEl.innerText = ({ en: '⚠️ NO SEAL SIGNAL: Hollow / Suspicious Alloy!', es: '⚠️ SIN SELLO: Aleación Sospechosa', zh: '⚠️ 警告：未检测到任何原厂钢印信号！' })[currentLang];
+            return;
+        }
         const repo = REPOSITORIES[selectedUnitKey];
         if (!repo || !repo.stampPos) return;
         const sp = repo.stampPos;
@@ -4577,7 +5459,7 @@ salvageJunk: {
     }
 
     function checkSealDiscovery(x, y) {
-        if (stampDiscovered) return;
+        if (stampDiscovered || currentLockerOutcome !== 'authentic') return;
         const repo = REPOSITORIES[selectedUnitKey];
         const sp = repo.stampPos;
         if (x >= sp.x - 15 && x <= sp.x + sp.w + 15 && y >= sp.y - 15 && y <= sp.y + sp.h + 15) {
@@ -4665,12 +5547,16 @@ salvageJunk: {
         mudRemaining = 0.02;
         rustRemaining = 0.02;
         lusterAchieved = 0.96;
-        stampDiscovered = true;
+        stampDiscovered = currentLockerOutcome === 'authentic';
         ctxMud.clearRect(0, 0, 500, 500);
         ctxRust.clearRect(0, 0, 500, 500);
-        audio.playDiscoveryChime();
-        crazyGames.happytime();
-        checkSealDiscovery(REPOSITORIES[selectedUnitKey].stampPos.x + 10, REPOSITORIES[selectedUnitKey].stampPos.y + 10);
+        if (currentLockerOutcome === 'authentic') {
+            audio.playDiscoveryChime();
+            crazyGames.happytime();
+            checkSealDiscovery(REPOSITORIES[selectedUnitKey].stampPos.x + 10, REPOSITORIES[selectedUnitKey].stampPos.y + 10);
+        } else {
+            audio.playScratchWarning();
+        }
         updateConditionUI();
     }
 
@@ -4732,13 +5618,9 @@ salvageJunk: {
     // ========================================================
     function openAppraisalModal() {
         scheduleSave();
-        audio.playDiscoveryChime();
         crazyGames.gameplayStop();
         const repo = REPOSITORIES[selectedUnitKey];
-
-        // Unlock relic in Museum Vault
-        unlockedRelics[selectedUnitKey] = true;
-        updateVaultCountUI();
+        const isCounterfeit = currentLockerOutcome === 'counterfeit';
 
         const mudPct = Math.round((1 - mudRemaining) * 100);
         const rustPct = Math.round((1 - rustRemaining) * 100);
@@ -4746,23 +5628,30 @@ salvageJunk: {
 
         let grade = 'D';
         let mult = 0.5;
-        if (mudPct >= 95 && rustPct >= 95 && lusterPct >= 85 && scratchDamage < 3) {
-            grade = 'S';
-            mult = 1.6;
-        } else if (mudPct >= 85 && rustPct >= 80 && scratchDamage < 6) {
-            grade = 'A';
-            mult = 1.3;
-        } else if (mudPct >= 70 && rustPct >= 60) {
-            grade = 'B';
-            mult = 1.0;
-        } else if (mudPct >= 50) {
-            grade = 'C';
-            mult = 0.75;
+        if (isCounterfeit) {
+            audio.playScratchWarning();
+            grade = 'FAKE';
+            finalValuation = repo.fakeVal || 40;
+        } else {
+            audio.playDiscoveryChime();
+            unlockedRelics[selectedUnitKey] = true;
+            updateVaultCountUI();
+            if (mudPct >= 95 && rustPct >= 95 && lusterPct >= 85 && scratchDamage < 3) {
+                grade = 'S';
+                mult = 1.6;
+            } else if (mudPct >= 85 && rustPct >= 80 && scratchDamage < 6) {
+                grade = 'A';
+                mult = 1.3;
+            } else if (mudPct >= 70 && rustPct >= 60) {
+                grade = 'B';
+                mult = 1.0;
+            } else if (mudPct >= 50) {
+                grade = 'C';
+                mult = 0.75;
+            }
+            if (stampDiscovered) mult *= 2.0;
+            finalValuation = Math.floor(repo.baseAppraised * mult);
         }
-
-        if (stampDiscovered) mult *= 2.0;
-
-        finalValuation = Math.floor(repo.baseAppraised * mult);
         rewardDoubled = false;
 
         const certImgEl = document.getElementById('cert-relic-img');
@@ -4770,19 +5659,35 @@ salvageJunk: {
             certImgEl.src = RELIC_TEXTURE_MAP[selectedUnitKey];
         }
         const certTitleEl = document.getElementById('cert-relic-title');
-        if (certTitleEl) certTitleEl.innerText = repo.titles[currentLang] || repo.titles.en;
+        if (certTitleEl) {
+            certTitleEl.innerText = isCounterfeit && repo.fakeTitle
+                ? (repo.fakeTitle[currentLang] || repo.fakeTitle.en)
+                : (repo.titles[currentLang] || repo.titles.en);
+        }
         const certOriginEl = document.getElementById('cert-relic-origin');
-        if (certOriginEl) certOriginEl.innerText = repo.origins[currentLang] || repo.origins.en;
+        if (certOriginEl) {
+            certOriginEl.innerText = isCounterfeit && repo.fakeDesc
+                ? `⚠️ ${repo.fakeDesc[currentLang] || repo.fakeDesc.en}`
+                : (repo.origins[currentLang] || repo.origins.en);
+        }
 
-        document.getElementById('cert-grade-char').innerText = grade;
+        const gradeEl = document.getElementById('cert-grade-char');
+        gradeEl.innerText = grade;
+        gradeEl.style.color = isCounterfeit ? '#dc2626' : '';
+        gradeEl.style.fontSize = isCounterfeit ? '28px' : '';
+
         document.getElementById('cert-clean-pct').innerText = `${Math.floor((mudPct + rustPct) / 2)}%`;
         document.getElementById('cert-scratch-pct').innerText = scratchDamage === 0 ? (currentLang === 'es' ? '0 (Impecable)' : currentLang === 'zh' ? '0 (完美无瑕)' : '0 (Flawless)') : `${scratchDamage}`;
         document.getElementById('cert-luster-pct').innerText = `${lusterPct}%`;
         
         const stampStatusEl = document.getElementById('cert-stamp-status');
-        stampStatusEl.style.color = 'var(--gold)';
-        stampStatusEl.innerText = stampDiscovered ? (currentLang === 'es' ? 'Autenticado (+100%)' : currentLang === 'zh' ? '已认证原厂金印 (+100%)' : 'Verified Authentic (+100%)') : (currentLang === 'es' ? 'Sin Sello' : currentLang === 'zh' ? '未发现特殊钢印' : 'Standard Production');
-        document.getElementById('cert-grade-char').style.color = '';
+        if (isCounterfeit) {
+            stampStatusEl.style.color = '#ef4444';
+            stampStatusEl.innerText = ({ en: '❌ NO SEAL (Counterfeit Replica)', es: '❌ SIN SELLO (Réplica Falsa)', zh: '❌ 查无防伪钢印（山寨赝品）' })[currentLang];
+        } else {
+            stampStatusEl.style.color = 'var(--gold)';
+            stampStatusEl.innerText = stampDiscovered ? (currentLang === 'es' ? 'Autenticado (+100%)' : currentLang === 'zh' ? '已认证原厂金印 (+100%)' : 'Verified Authentic (+100%)') : (currentLang === 'es' ? 'Sin Sello' : currentLang === 'zh' ? '未发现特殊钢印' : 'Standard Production');
+        }
 
         document.getElementById('cert-cost-price').innerText = `$${currentLockerCost}`;
         document.getElementById('cert-sell-price').innerText = `$${finalValuation}`;
@@ -4797,8 +5702,8 @@ salvageJunk: {
         document.getElementById('modal-tv-recap').classList.add('active');
 
         const repo = REPOSITORIES[selectedUnitKey];
-        const scrapVal = currentScrapClaimed ? repo.salvageJunk.val : 0;
-        const secondariesVal = repo.secondaryItems.reduce((total, item, i) => total + (secondaryItemsClaimed[i] ? item.val : 0), 0);
+        const scrapVal = currentScrapClaimed ? getActiveScrapVal() : 0;
+        const secondariesVal = repo.secondaryItems.reduce((total, item, i) => total + (secondaryItemsClaimed[i] ? getActiveSecondaryVal(i) : 0), 0);
         const safeVal = Math.max(0, episodeEarnings - scrapVal - secondariesVal);
 
         const totalRevenue = episodeEarnings + finalValuation;
@@ -4834,7 +5739,7 @@ salvageJunk: {
     }
 
     function updateCoinOffers() {
-        document.querySelectorAll('.btn-xray').forEach(adButton => {
+        document.querySelectorAll('.btn-xray:not(.btn-coin-scan)').forEach(adButton => {
             let button = adButton.parentElement.querySelector('.btn-coin-scan');
             if (!button) {
                 button = document.createElement('button');
@@ -4891,11 +5796,13 @@ salvageJunk: {
         if (crazyGames.adPending || !document.getElementById('modal-tv-recap').classList.contains('active')) return;
         audio.playCoin();
         playerCash += finalValuation;
+        totalEpisodesCompleted++;
         if (playerCash >= 8000) playerRank = 4;
         else if (playerCash >= 4000) playerRank = Math.max(playerRank, 3);
         else if (playerCash >= 2000) playerRank = Math.max(playerRank, 2);
         finalValuation = 0;
         rewardDoubled = false;
+        ensureWaveOutcomes(WAREHOUSE_WAVES[currentWaveIdx], true);
         updateHud();
 
         document.getElementById('modal-tv-recap').classList.remove('active');
@@ -4912,9 +5819,34 @@ salvageJunk: {
     }
 
     function revealLocker(unitKey) {
+        const repo = REPOSITORIES[unitKey];
+        const outcome = lockerOutcomes[unitKey] || 'authentic';
+        if (outcome === 'empty_junk') {
+            audio.playScratchWarning();
+            notice(
+                `🚨 TRAP ALERT: Thermal X-Ray shows hollow boxes & moldy trash! DO NOT BID!`,
+                `🚨 ¡ALERTA DE TRAMPA!: Rayos X detectan cajas vacías y basura. ¡NO OFERTES!`,
+                `🚨 高危预警：透视显示里面全是空木箱与发霉废品！千万别拍！`
+            );
+            return;
+        }
+        if (outcome === 'counterfeit') {
+            audio.playScratchWarning();
+            const fakeName = repo.fakeTitle ? repo.fakeTitle[currentLang] : 'Replica';
+            notice(
+                `⚠️ FAKE ALERT: Material scan flags counterfeit "${fakeName}" (~$${repo.fakeVal})!`,
+                `⚠️ ¡FALSIFICACIÓN!: Escáner detecta réplica falsa "${fakeName}" (~$${repo.fakeVal}).`,
+                `⚠️ 赝品警报：材质扫描疑似山寨假货【${fakeName}】（仅值 ~$${repo.fakeVal}）！`
+            );
+            return;
+        }
         audio.playDiscoveryChime();
-        const title = REPOSITORIES[unitKey].titles[currentLang];
-        notice(`Scanner found: ${title}`, `Escáner: ${title}`, `扫描发现：${title}`);
+        const title = repo.titles[currentLang];
+        notice(
+            `✅ Verified Genuine: ${title} (~$${repo.baseAppraised.toLocaleString()})`,
+            `✅ Auténtico Verificado: ${title} (~$${repo.baseAppraised.toLocaleString()})`,
+            `✅ 扫描验证真品：【${title}】（高价值真品，估值 ~$${repo.baseAppraised.toLocaleString()}）`
+        );
     }
 
     function updateVaultCountUI() {
@@ -4957,11 +5889,30 @@ salvageJunk: {
         if (crazyGames.adPending) return;
         audio.playTone(480, 0.12, 'sine', 0.18);
         currentWaveIdx = (currentWaveIdx + 1) % WAREHOUSE_WAVES.length;
+        ensureWaveOutcomes(WAREHOUSE_WAVES[currentWaveIdx], true);
         renderWarehouseWave();
     }
 
     function renderWarehouseWave() {
         const waveKeys = WAREHOUSE_WAVES[currentWaveIdx];
+        ensureWaveOutcomes(waveKeys);
+        const theme = WAREHOUSE_THEMES[currentWaveIdx] || WAREHOUSE_THEMES[0];
+        const whScreen = document.getElementById('screen-warehouse');
+        if (whScreen && theme) {
+            whScreen.style.background = theme.bg;
+        }
+        const banner = document.getElementById('wh-district-banner');
+        const badgeEl = document.getElementById('wh-district-badge');
+        const themeDescEl = document.getElementById('wh-district-desc');
+        if (banner && theme) banner.style.borderLeftColor = theme.accent;
+        if (badgeEl && theme) {
+            badgeEl.innerText = I18N_DICT[theme.badgeKey][currentLang];
+            badgeEl.style.color = theme.accent;
+        }
+        if (themeDescEl && theme) {
+            themeDescEl.innerText = I18N_DICT[theme.descKey][currentLang];
+        }
+
         const cards = document.querySelectorAll('#screen-warehouse .unit-card');
         const diffBadges = [
             { cls: 'diff-easy', i18n: 'wh.unit1_diff', stars: '★☆☆' },
@@ -4972,11 +5923,17 @@ salvageJunk: {
             const key = waveKeys[idx];
             const repo = REPOSITORIES[key];
             if (!repo) return;
+            card.setAttribute('data-unit', key);
             card.setAttribute('onclick', `startAuctionPhase('${key}')`);
             const img = card.querySelector('.unit-visual-banner img');
             if (img) {
                 img.src = RELIC_TEXTURE_MAP[key];
                 img.alt = repo.titles[currentLang];
+            }
+            const pillEl = card.querySelector('.unit-mystery-pill');
+            if (pillEl) {
+                pillEl.id = `pill-unit-${key}`;
+                pillEl.innerText = `${repo.icon} ${repo.titles[currentLang]}`;
             }
             const tagEl = card.querySelector('.unit-tag');
             if (tagEl) {
@@ -4993,19 +5950,37 @@ salvageJunk: {
                 descEl.id = `desc-unit-${key}`;
                 descEl.innerText = repo.lockerDescs[currentLang];
             }
+            const haulVals = card.querySelectorAll('.unit-haul-preview .haul-row strong');
+            const secTotal = (repo.secondaryItems || []).reduce((acc, s) => acc + (s.val || 0), 0);
+            if (haulVals[0]) haulVals[0].innerText = `+$${repo.salvageJunk.val}`;
+            if (haulVals[1]) haulVals[1].innerText = `~$${secTotal}`;
+            if (haulVals[2]) haulVals[2].innerText = `~$${repo.baseAppraised.toLocaleString()}`;
+
+            const outcome = lockerOutcomes[key] || 'authentic';
             const clues = card.querySelectorAll('.clue-item');
             if (clues[0]) {
                 clues[0].id = `clue-door-${key}`;
-                clues[0].innerText = repo.clueDoors[currentLang];
+                clues[0].innerText = TRAP_CLUES[outcome] ? TRAP_CLUES[outcome].door[currentLang] : repo.clueDoors[currentLang];
             }
             if (clues[1]) {
                 clues[1].id = `clue-tag-${key}`;
-                clues[1].innerText = repo.clueTags[currentLang];
+                clues[1].innerText = TRAP_CLUES[outcome] ? TRAP_CLUES[outcome].tag[currentLang] : repo.clueTags[currentLang];
             }
-            const priceEl = card.querySelector('.price-val');
-            if (priceEl) priceEl.innerText = `$${repo.cost}`;
+            const costEl = card.querySelector('.cost-val');
+            if (costEl) {
+                costEl.id = `cost-unit-${key}`;
+                costEl.innerText = `$${repo.cost.toLocaleString()}`;
+            }
+            const enterBtn = card.querySelector('.btn-enter-unit');
+            if (enterBtn) {
+                enterBtn.id = `enter-unit-${key}`;
+                enterBtn.setAttribute('onclick', `event.stopPropagation(); startAuctionPhase('${key}')`);
+            }
             const xrayBtn = card.querySelector('.btn-xray:not(.btn-coin-scan)');
-            if (xrayBtn) xrayBtn.setAttribute('onclick', `onAdXray(event, '${key}')`);
+            if (xrayBtn) {
+                xrayBtn.id = `xray-unit-${key}`;
+                xrayBtn.setAttribute('onclick', `onAdXray(event, '${key}')`);
+            }
             const diffBadge = card.querySelector('.difficulty-badge');
             if (diffBadge && diffBadges[idx]) {
                 diffBadge.className = `difficulty-badge ${diffBadges[idx].cls}`;
@@ -5095,7 +6070,7 @@ salvageJunk: {
         const repo = REPOSITORIES[selectedUnitKey];
         if (!repo || !repo.secondaryItems || !repo.secondaryItems[i]) return;
         secondaryItemsClaimed[i] = true;
-        const val = repo.secondaryItems[i].val;
+        const val = getActiveSecondaryVal(i);
         audio.playCoin();
         episodeEarnings += val;
         playerCash += val;
@@ -5185,7 +6160,7 @@ salvageJunk: {
         if (!progressReady) return;
         const screen = document.querySelector('.screen.active')?.id;
         const data = {version: 1, playerCash, playerRank, currentLang, selectedUnitKey,
-            unlockedRelics, workshopToolTier,
+            unlockedRelics, workshopToolTier, currentLockerOutcome, lockerOutcomes, totalEpisodesCompleted,
             screen: screen === 'screen-auction' ? 'screen-warehouse' : screen,
             currentLockerCost, currentScrapClaimed, secondaryItemsClaimed, episodeEarnings,
             debris: [...document.querySelectorAll('.debris-box')].map(el => !!el.dataset.cleared),
@@ -5246,6 +6221,9 @@ salvageJunk: {
         if (!data || data.version !== 1 || !Number.isFinite(data.playerCash) || data.playerCash < 0 || !REPOSITORIES[data.selectedUnitKey]) return;
         selectedUnitKey = data.selectedUnitKey;
         currentLockerCost = data.currentLockerCost;
+        if (data.currentLockerOutcome) currentLockerOutcome = data.currentLockerOutcome;
+        if (data.lockerOutcomes && typeof data.lockerOutcomes === 'object') lockerOutcomes = {...data.lockerOutcomes};
+        if (Number.isFinite(data.totalEpisodesCompleted)) totalEpisodesCompleted = data.totalEpisodesCompleted;
         if (data.unlockedRelics && typeof data.unlockedRelics === 'object') {
             unlockedRelics = {...unlockedRelics, ...data.unlockedRelics};
         }
@@ -5274,11 +6252,7 @@ salvageJunk: {
             debrisClearedCount = data.debris?.filter(Boolean).length || 0;
             document.getElementById('debris-count').innerText = document.querySelectorAll('.debris-box').length - debrisClearedCount;
             if (debrisClearedCount === document.querySelectorAll('.debris-box').length) {
-                const relicImg = document.getElementById('buried-relic-img');
-                if (relicImg) relicImg.classList.add('revealed');
-                const relicBadge = document.getElementById('relic-found-badge');
-                if (relicBadge) relicBadge.classList.add('visible');
-                document.getElementById('btn-enter-workshop').style.display = 'inline-block';
+                revealUnboxedTreasure(true);
             }
             if (data.screen === 'screen-workshop') {
                 goToWorkshop();
