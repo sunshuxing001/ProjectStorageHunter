@@ -72,7 +72,9 @@ def record(browser, base_url, portrait):
     encoder.evaluate('recorder.stop()')
     encoded=encoder.evaluate('encoded')
     path=ROOT/'submission'/('preview_portrait_1080x1620.mp4' if portrait else 'preview_landscape_1920x1080.mp4')
-    path.write_bytes(base64.b64decode(encoded))
+    raw_bytes = base64.b64decode(encoded)
+    path.write_bytes(raw_bytes)
+    (ROOT/'crazygames_build'/path.name).write_bytes(raw_bytes)
     print(path.name, path.stat().st_size, flush=True)
     context.close()
 

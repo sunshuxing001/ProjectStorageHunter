@@ -1,10 +1,10 @@
 {
-  "version": "1.0.2-basic",
+  "version": "1.1.0-basic",
   "engine": "HTML5 / Canvas 2D",
   "launchMode": "Basic Launch (ads disabled)",
-  "archive": "storage_hunter_crazygames_v1.0.2-basic.zip",
-  "archiveBytes": 36242,
-  "uncompressedBytes": 153421,
+  "archive": "storage_hunter_crazygames_v1.1.0-basic.zip",
+  "archiveBytes": 1662106,
+  "uncompressedBytes": 2357307,
   "fileCount": 1,
-  "entrySha256": "49f7dd24e6e9533c408e409e08ab8384fd0ecdf098a52680cfe242485f617236"
+  "entrySha256": "de0c59ebb9f84fc9c0a0f9e5e6a2b8bb4f3598697707a4c730ed73118aeefdf2"
 }

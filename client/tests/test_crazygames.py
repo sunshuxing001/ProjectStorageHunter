@@ -177,14 +177,42 @@ def run():
             assert basic_page.locator('.btn-coin-scan:visible').count() == 3
             basic_page.locator('.btn-coin-scan').first.click()
             assert basic_page.evaluate('playerCash') == 1210
-            basic_page.evaluate("startAuctionPhase('mechanic');clearInterval(auctionInterval);finishAuction()")
+            # Verify Warehouse wave rotation & 7-relic Museum Vault
+            basic_page.locator('#btn-rotate-wave').click()
+            assert basic_page.evaluate("currentWaveIdx === 1 && document.getElementById('title-unit-gramophone') !== null")
+            basic_page.locator('#btn-rotate-wave').click()
+            basic_page.locator('#btn-rotate-wave').click()
+            assert basic_page.evaluate("currentWaveIdx === 0")
+            basic_page.locator('#btn-museum').click()
+            assert basic_page.locator('#modal-museum .museum-item').count() == 7
+            basic_page.evaluate("document.getElementById('modal-museum').classList.remove('active')")
+
+            basic_page.evaluate("startAuctionPhase('collector');clearInterval(auctionInterval);finishAuction()")
             basic_page.wait_for_timeout(1500)
             assert basic_page.evaluate("!events.includes('midgame') && !events.includes('rewarded') && !crazyGames.adPending")
-            basic_page.evaluate('goToWorkshop();quickCleanCheat();openAppraisalModal();openTvRecapModal()')
+            # Verify Guild Master Pass opens Mystery Safe for free at 100% Mint in Basic Mode
+            cash_before_safe = basic_page.evaluate('playerCash')
+            basic_page.evaluate("crackSafe('ad')")
+            assert basic_page.evaluate('currentSafeClaimed')
+            assert basic_page.evaluate('playerCash') > cash_before_safe
+            # Verify Locker #3 (collector / militaria) tools scrub mud & rust and onboarding hides on pointerdown
+            basic_page.evaluate('goToWorkshop()')
+            assert basic_page.locator('#ws-onboarding-guide').is_visible()
+            wb = basic_page.locator('#workbench-box').bounding_box()
+            basic_page.mouse.move(wb['x'] + wb['width'] * 0.5, wb['y'] + wb['height'] * 0.5)
+            basic_page.mouse.down()
+            basic_page.mouse.move(wb['x'] + wb['width'] * 0.6, wb['y'] + wb['height'] * 0.6)
+            basic_page.mouse.up()
+            assert not basic_page.locator('#ws-onboarding-guide').is_visible()
+            assert basic_page.evaluate("mudRemaining < 1.0")
+            basic_page.evaluate("selectTool('wirebrush');scrubAt(250,250);selectTool('ultrasonic');scrubAt(250,250)")
+            assert basic_page.evaluate("rustRemaining < 1.0")
+            basic_page.evaluate('quickCleanCheat();openAppraisalModal();openTvRecapModal()')
+            assert basic_page.evaluate("document.getElementById('cert-grade-char').innerText === 'S' && unlockedRelics.collector === true")
             assert not basic_page.locator('#btn-recap-double').is_visible()
             assert basic_page.locator('#btn-coin-double').is_visible()
             basic.close()
-            results.append('Production Basic Launch hides ads, permits coin rewards, and never requests midgame/rewarded ads')
+            results.append('Production Basic Launch hides ads, permits coin rewards, verifies 7-relic vault, wave rotation, safe pass, and militaria tools')
             assert not errors, errors
             browser.close()
     finally:

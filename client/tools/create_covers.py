@@ -1,72 +1,203 @@
-"""Create original, consistent submission covers using only vector-like Pillow drawing."""
+"""Create high-resolution submission covers compositing the game's photorealistic relic artwork
+with a before/after restoration split effect and crisp title typography.
+"""
+import math
+import random
+import shutil
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import math, random
-OUT = Path(__file__).resolve().parents[1] / 'submission'
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'submission'
+BUILD = ROOT / 'crazygames_build'
+ASSETS = ROOT / 'assets' / 'resources' / 'items' / 'generated'
 FONT = '/System/Library/Fonts/Supplemental/Arial Black.ttf'
 
-def make(width, height, filename):
+
+def make_split_relic_card(img_path: Path, size: int, split_ratio: float = 0.46) -> Image.Image:
+    """Create a rounded relic card showing dirty/rusted patina on the left and gleaming restored relic on the right."""
+    src = Image.open(img_path).convert('RGBA').resize((size, size), Image.Resampling.LANCZOS)
+    if 'retro_boombox' in img_path.name:
+        sd_clean = ImageDraw.Draw(src)
+        sd_clean.rectangle(
+            (int(size * 0.375), int(size * 0.752), int(size * 0.495), int(size * 0.776)),
+            fill=(164, 167, 162, 255),
+        )
+    clean = ImageEnhance.Contrast(src).enhance(1.12)
+    clean = ImageEnhance.Color(clean).enhance(1.15)
+
+    # Create a weathered/rusted left side
+    dirty = ImageEnhance.Color(src).enhance(0.35)
+    dirty = ImageEnhance.Brightness(dirty).enhance(0.55)
+    grime = Image.new('RGBA', (size, size), (68, 38, 18, 145))
+    rng = random.Random(42)
+    gd = ImageDraw.Draw(grime)
+    for _ in range(280):
+        rx = rng.randint(0, size)
+        ry = rng.randint(0, size)
+        rr = rng.randint(2, max(4, size // 45))
+        col = rng.choice([(42, 22, 10, 190), (112, 52, 20, 175), (88, 64, 38, 165)])
+        gd.ellipse((rx - rr, ry - rr, rx + rr, ry + rr), fill=col)
+    dirty = Image.alpha_composite(dirty, grime)
+
+    # Combine dirty (left) and clean (right) with diagonal split
+    combined = clean.copy()
+    mask = Image.new('L', (size, size), 0)
+    md = ImageDraw.Draw(mask)
+    split_xTop = int(size * (split_ratio + 0.06))
+    split_xBot = int(size * (split_ratio - 0.06))
+    md.polygon([(0, 0), (split_xTop, 0), (split_xBot, size), (0, size)], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(2))
+    combined.paste(dirty, (0, 0), mask)
+
+    # Draw glowing golden restoration laser line along split
+    overlay = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    od = ImageDraw.Draw(overlay)
+    od.line([(split_xTop, 0), (split_xBot, size)], fill=(251, 191, 36, 235), width=max(4, size // 95))
+    od.line([(split_xTop, 0), (split_xBot, size)], fill=(255, 250, 220, 255), width=max(2, size // 200))
+
+    # Rounded corner mask & metallic gold frame
+    card_mask = Image.new('L', (size, size), 0)
+    cd = ImageDraw.Draw(card_mask)
+    radius = int(size * 0.07)
+    cd.rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=255)
+
+    framed = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+    combined = Image.alpha_composite(combined, overlay)
+    framed.paste(combined, (0, 0), card_mask)
+
+    fd = ImageDraw.Draw(framed)
+    fd.rounded_rectangle(
+        (2, 2, size - 3, size - 3),
+        radius=radius,
+        outline=(245, 158, 11, 230),
+        width=max(4, size // 90),
+    )
+    return framed
+
+
+def draw_sparkle(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color='#fef08a'):
+    draw.polygon(
+        [
+            (cx - r, cy),
+            (cx - int(r * 0.2), cy - int(r * 0.2)),
+            (cx, cy - r),
+            (cx + int(r * 0.2), cy - int(r * 0.2)),
+            (cx + r, cy),
+            (cx + int(r * 0.2), cy + int(r * 0.2)),
+            (cx, cy + r),
+            (cx - int(r * 0.2), cy + int(r * 0.2)),
+        ],
+        fill=color,
+    )
+
+
+def make(width: int, height: int, filename: str):
     scale = 2
     w, h = width * scale, height * scale
-    im = Image.new('RGB', (w,h))
-    px = im.load()
-    for y in range(h):
-        for x in range(w):
-            glow = max(0, 1-math.hypot((x-w*.55)/w, (y-h*.58)/h)*1.6)
-            px[x,y] = (int(9+glow*16), int(18+glow*29), int(32+glow*39))
-    d = ImageDraw.Draw(im)
+    im = Image.new('RGBA', (w, h), (11, 15, 25, 255))
+
+    # Rich radial warehouse spotlight background
+    bg = Image.new('RGBA', (w, h), (11, 15, 25, 255))
+    bpx = bg.load()
+    for y in range(0, h, 2):
+        for x in range(0, w, 2):
+            glow = max(0.0, 1.0 - math.hypot((x - w * 0.5) / (w * 0.65), (y - h * 0.58) / (h * 0.65)))
+            r = int(11 + glow * 38)
+            g = int(16 + glow * 32)
+            b = int(28 + glow * 42)
+            bpx[x, y] = (r, g, b, 255)
+            if x + 1 < w:
+                bpx[x + 1, y] = (r, g, b, 255)
+            if y + 1 < h:
+                bpx[x, y + 1] = (r, g, b, 255)
+            if x + 1 < w and y + 1 < h:
+                bpx[x + 1, y + 1] = (r, g, b, 255)
+    im = bg
+
     portrait = height > width
     landscape = width / height > 1.5
-    fs = int(w * (.057 if landscape else .095))
+
+    # Supporting side relics (Imperial Faberge Egg & Templar Crusader Great Helm)
+    if landscape:
+        side_size = int(h * 0.42)
+        left_card = make_split_relic_card(ASSETS / 'faberge_imperial_egg.jpg', side_size, 0.42)
+        right_card = make_split_relic_card(ASSETS / 'crusader_helmet.jpg', side_size, 0.45)
+        left_rot = left_card.rotate(10, expand=True, resample=Image.Resampling.BICUBIC)
+        right_rot = right_card.rotate(-10, expand=True, resample=Image.Resampling.BICUBIC)
+        im.alpha_composite(left_rot, (int(w * 0.08), int(h * 0.42)))
+        im.alpha_composite(right_rot, (int(w * 0.92 - right_rot.width), int(h * 0.42)))
+
+    # Hero Centerpiece Card (1984 Boombox Before/After Restoration)
+    hero_size = int(h * 0.58 if landscape else (w * 0.68 if portrait else w * 0.58))
+    hero_card = make_split_relic_card(ASSETS / 'retro_boombox_1984.jpg', hero_size, 0.46)
+    hx = (w - hero_size) // 2
+    hy = int(h * (0.36 if landscape else (0.39 if portrait else 0.37)))
+
+    # Drop shadow under hero card
+    shadow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    sd.rounded_rectangle(
+        (hx - 12, hy + 18, hx + hero_size + 12, hy + hero_size + 28),
+        radius=int(hero_size * 0.08),
+        fill=(0, 0, 0, 190),
+    )
+    shadow = shadow.filter(ImageFilter.GaussianBlur(28))
+    im = Image.alpha_composite(im, shadow)
+    im.alpha_composite(hero_card, (hx, hy))
+
+    d = ImageDraw.Draw(im)
+
+    # Sparkles on the restored right half of hero card
+    draw_sparkle(d, hx + int(hero_size * 0.82), hy + int(hero_size * 0.20), int(hero_size * 0.065))
+    draw_sparkle(d, hx + int(hero_size * 0.68), hy + int(hero_size * 0.76), int(hero_size * 0.05))
+    draw_sparkle(d, hx + int(hero_size * 0.92), hy + int(hero_size * 0.52), int(hero_size * 0.045))
+
+    # Crisp Title Typography
+    fs = int(w * (0.048 if landscape else 0.076))
     font = ImageFont.truetype(FONT, fs)
-    small = ImageFont.truetype(FONT, int(fs*.34))
-    top = int(h*.05)
-    for text, y in [('STORAGE',top),('HUNTER',top+int(fs*1.03))]:
-        box=d.textbbox((0,0),text,font=font);tw=box[2]-box[0]
-        d.text(((w-tw)/2,y),text,font=font,fill='#f5dfab',stroke_width=1)
-    label='CLEAN & FLIP'; box=d.textbbox((0,0),label,font=small)
-    d.text(((w-box[2])/2,top+int(fs*2.3)),label,font=small,fill='#e8edf2')
-    rw=int(w*(.48 if landscape else (.86 if portrait else .76)));rh=int(rw*.60)
-    cx=w//2;cy=int(h*(.64 if portrait else (.68 if landscape else .71)))
-    if portrait: cy=int(h*.64)
-    x0=cx-rw//2;y0=cy-rh//2;x1=x0+rw;y1=y0+rh
-    shadow=Image.new('RGBA',(w,h));sd=ImageDraw.Draw(shadow)
-    sd.ellipse((x0-rw*.05,y1-rh*.08,x1+rw*.05,y1+rh*.18),fill=(0,0,0,170))
-    im=Image.alpha_composite(im.convert('RGBA'),shadow.filter(ImageFilter.GaussianBlur(rw*.035)));d=ImageDraw.Draw(im)
-    d.rounded_rectangle((x0+rw*.20,y0-rh*.18,x1-rw*.20,y0+rh*.06),radius=int(rw*.045),outline='#a7b5c3',width=int(rw*.027))
-    d.rounded_rectangle((x0,y0,x1,y1),radius=int(rw*.035),fill='#c4ccd1',outline='#f7efda',width=int(rw*.009))
-    d.rounded_rectangle((x0+rw*.02,y0+rh*.04,cx,y1-rh*.03),radius=int(rw*.025),fill='#776855')
-    rng=random.Random(17)
-    for _ in range(650):
-        x=rng.uniform(x0+rw*.02,cx);y=rng.uniform(y0+rh*.04,y1-rh*.03);r=rng.uniform(1,rw*.009)
-        d.ellipse((x-r,y-r,x+r,y+r),fill=rng.choice(['#6b5740','#8a7759','#594d40']))
-    r=int(rw*.165)
-    for sx in [x0+rw*.215,x0+rw*.785]:
-        sy=y0+rh*.56
-        for factor,color in [(1.08,'#d9bc7b'),(1,'#263342'),(.90,'#0b1724'),(.72,'#526473'),(.67,'#152537'),(.48,'#273a4b'),(.29,'#a0adb4'),(.22,'#243442')]:
-            rr=r*factor;d.ellipse((sx-rr,sy-rr,sx+rr,sy+rr),fill=color)
-        for k in range(25):
-            xx=sx-r*.65+k*r*1.3/24
-            length=math.sqrt(max(0,(r*.68)**2-(xx-sx)**2))
-            d.line((xx,sy-length,xx,sy+length),fill='#354758',width=max(1,int(rw*.0015)))
-    d.rounded_rectangle((cx-rw*.095,y0+rh*.19,cx+rw*.095,y0+rh*.60),radius=int(rw*.009),fill='#182635',outline='#d5aa54',width=int(rw*.004))
-    for k in range(9):
-        xx=cx-rw*.07+k*rw*.0175
-        d.line((xx,y0+rh*.24,xx,y0+rh*.33),fill='#d5aa54',width=max(1,int(rw*.002)))
-    d.rectangle((cx-rw*.065,y0+rh*.39,cx+rw*.065,y0+rh*.53),fill='#485866')
-    for k in range(5):
-        xx=cx-rw*.07+k*rw*.035
-        d.rounded_rectangle((xx,y0+rh*.70,xx+rw*.023,y0+rh*.84),radius=int(rw*.003),fill='#1b2b3b')
-    # A diagonal gleam, sparkles, and a few coins imply restoration and resale.
-    for sx,sy,rr in [(x1-rw*.06,y0+rh*.05,rw*.05),(x1+rw*.035,y0+rh*.44,rw*.025)]:
-        d.polygon([(sx-rr,sy),(sx-rr*.18,sy-rr*.18),(sx,sy-rr),(sx+rr*.18,sy-rr*.18),(sx+rr,sy),(sx+rr*.18,sy+rr*.18),(sx,sy+rr),(sx-rr*.18,sy+rr*.18)],fill='#fff2b8')
-    for k in range(3):
-        xx=x0+rw*(.70+k*.075);yy=y1+rh*(.05+k*.015);rr=rw*.033
-        d.ellipse((xx-rr,yy-rr*.45,xx+rr,yy+rr*.45),fill='#e4b657',outline='#fff0b7',width=int(rw*.003))
-    im.convert('RGB').resize((width,height),Image.Resampling.LANCZOS).save(OUT/filename)
+    sub_font = ImageFont.truetype(FONT, int(fs * 0.35))
+    top = int(h * (0.032 if landscape else 0.045))
+
+    for text, y_off, fill_col in [
+        ('STORAGE', top, '#fef08a'),
+        ('HUNTER', top + int(fs * 0.96), '#f59e0b'),
+    ]:
+        box = d.textbbox((0, 0), text, font=font)
+        tw = box[2] - box[0]
+        tx = (w - tw) // 2
+        d.text((tx, y_off + 6), text, font=font, fill=(0, 0, 0, 210), stroke_width=6, stroke_fill=(0, 0, 0, 210))
+        d.text((tx, y_off), text, font=font, fill=fill_col, stroke_width=3, stroke_fill='#451a03')
+
+    label = 'CLEAN & FLIP'
+    box = d.textbbox((0, 0), label, font=sub_font)
+    lw = box[2] - box[0]
+    lh = box[3] - box[1]
+    pill_y = top + int(fs * 2.34)
+    pill_pad_x = int(lw * 0.18)
+    pill_pad_y = int(lh * 0.35)
+    d.rounded_rectangle(
+        ((w - lw) // 2 - pill_pad_x, pill_y - pill_pad_y, (w + lw) // 2 + pill_pad_x, pill_y + lh + pill_pad_y),
+        radius=int(lh * 0.6),
+        fill=(15, 23, 42, 230),
+        outline=(245, 158, 11, 220),
+        width=4,
+    )
+    d.text(((w - lw) // 2, pill_y - box[1]), label, font=sub_font, fill='#f8fafc')
+
+    out_img = im.convert('RGB').resize((width, height), Image.Resampling.LANCZOS)
+    OUT.mkdir(exist_ok=True)
+    BUILD.mkdir(exist_ok=True)
+    out_img.save(OUT / filename, quality=95)
+    shutil.copy2(OUT / filename, BUILD / filename)
+
 
 if __name__ == '__main__':
-    OUT.mkdir(exist_ok=True)
-    for w,h,name in [(1920,1080,'cover_landscape_1920x1080.png'),(800,1200,'cover_portrait_800x1200.png'),(800,800,'cover_square_800x800.png')]:
-        make(w,h,name)
-        print(OUT/name)
+    for w, h, name in [
+        (1920, 1080, 'cover_landscape_1920x1080.png'),
+        (800, 1200, 'cover_portrait_800x1200.png'),
+        (800, 800, 'cover_square_800x800.png'),
+    ]:
+        make(w, h, name)
+        print(OUT / name)
+
