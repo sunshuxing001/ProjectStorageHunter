@@ -2136,6 +2136,79 @@
             font-weight: 600;
         }
 
+        /* Post-Sale Transaction ROI Feedback Popup */
+        .deal-feedback-popup {
+            position: fixed;
+            top: 52%;
+            left: 50%;
+            transform: translate(-50%, -46%) scale(0.92);
+            width: min(410px, 88vw);
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.98));
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            padding: 22px 24px 18px;
+            text-align: center;
+            z-index: 6000;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), 0 0 30px rgba(245, 158, 11, 0.25);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .deal-feedback-popup.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .deal-feedback-popup.is-loss {
+            border-color: #ef4444;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), 0 0 28px rgba(239, 68, 68, 0.25);
+        }
+
+        .deal-roi-badge {
+            display: inline-block;
+            font-size: 30px;
+            font-weight: 900;
+            padding: 6px 18px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #34d399;
+            margin: 10px 0 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .deal-feedback-popup.is-loss .deal-roi-badge {
+            background: rgba(239, 68, 68, 0.16);
+            border-color: rgba(239, 68, 68, 0.5);
+            color: #f87171;
+        }
+
+        .deal-feedback-msg {
+            font-size: 13px;
+            line-height: 1.55;
+            color: #e2e8f0;
+            margin: 8px 0 16px;
+        }
+
+        .deal-feedback-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #000;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .deal-feedback-popup.is-loss .deal-feedback-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: #fff;
+        }
+
     </style>
 </head>
 <body>
@@ -2768,6 +2841,16 @@
             💰 Collect All Profits & Back to Lockers
         </button>
     </div>
+</div>
+
+<!-- FLOATING POST-SALE ROI FEEDBACK POPUP -->
+<div class="deal-feedback-popup" id="deal-feedback-popup" role="dialog" aria-live="polite">
+    <div id="deal-feedback-emoji" style="font-size:44px;">🏆</div>
+    <div id="deal-feedback-title" style="font-size:18px; font-weight:900; color:#fff; margin-top:4px;">LEGENDARY FLIP!</div>
+    <div class="deal-roi-badge" id="deal-roi-badge">+450%</div>
+    <div id="deal-feedback-sub" style="font-size:12px; font-weight:700; color:var(--text-sub);">Net Profit: +$1,960</div>
+    <p class="deal-feedback-msg" id="deal-feedback-msg">What an eye for antiques! The whole auction district is talking about your haul!</p>
+    <button class="deal-feedback-btn" id="deal-feedback-btn" onclick="dismissDealFeedback()">👍 Keep Hunting</button>
 </div>
 
 <script>
@@ -4147,6 +4230,7 @@ salvageJunk: {
     // 5. LIVE AUCTION DUEL (Storage Hunter TV AI)
     // ========================================================
     function startAuctionPhase(unitKey) {
+        dismissDealFeedback();
         if (crazyGames.adPending) return;
         if (playerCash < REPOSITORIES[unitKey].cost) {
             notice('Not enough cash for this locker.', 'No tienes suficiente efectivo.', '现金不足，请选择价格更低的仓库。'); return;
@@ -5708,6 +5792,7 @@ salvageJunk: {
 
         const totalRevenue = episodeEarnings + finalValuation;
         const netProfit = totalRevenue - currentLockerCost;
+        const roiPct = currentLockerCost > 0 ? Math.round((netProfit / currentLockerCost) * 100) : 0;
 
         document.getElementById('recap-cost-val').innerText = `-$${currentLockerCost}`;
         document.getElementById('recap-salvage-val').innerText = `+$${scrapVal}`;
@@ -5717,14 +5802,14 @@ salvageJunk: {
         document.getElementById('recap-jackpot-val').innerText = `+$${finalValuation}`;
 
         const profitEl = document.getElementById('recap-profit-val');
-        const lossLabel = currentLang === 'zh' ? '亏损' : currentLang === 'es' ? 'PÉRDIDA' : 'NET LOSS';
+        const lossLabel = currentLang === 'zh' ? '亏损' : currentLang === 'es' ? 'PÉRDIDA' : 'LOSS';
         const profitLabel = currentLang === 'zh' ? '净赚' : currentLang === 'es' ? 'GANANCIA' : 'PROFIT';
         if (netProfit < 0) {
             profitEl.style.color = '#ef4444';
-            profitEl.innerText = `-$${Math.abs(netProfit).toLocaleString()} (${lossLabel})`;
+            profitEl.innerText = `-$${Math.abs(netProfit).toLocaleString()} (${lossLabel} ${roiPct}%)`;
         } else {
             profitEl.style.color = 'var(--green)';
-            profitEl.innerText = `+$${netProfit.toLocaleString()} (${profitLabel}!)`;
+            profitEl.innerText = `+$${netProfit.toLocaleString()} (${profitLabel} +${roiPct}%)`;
         }
 
         const btnDouble = document.getElementById('btn-recap-double');
@@ -5794,6 +5879,9 @@ salvageJunk: {
 
     function claimEpisodeAndReturn() {
         if (crazyGames.adPending || !document.getElementById('modal-tv-recap').classList.contains('active')) return;
+        const netProfit = (episodeEarnings + finalValuation) - currentLockerCost;
+        const roiPct = currentLockerCost > 0 ? Math.round((netProfit / currentLockerCost) * 100) : 0;
+
         audio.playCoin();
         playerCash += finalValuation;
         totalEpisodesCompleted++;
@@ -5808,6 +5896,76 @@ salvageJunk: {
         document.getElementById('modal-tv-recap').classList.remove('active');
         switchScreen('screen-warehouse');
         crazyGames.gameplayStop();
+        showDealFeedbackPopup(netProfit, roiPct);
+    }
+
+    function showDealFeedbackPopup(netProfit, roiPct) {
+        const popup = document.getElementById('deal-feedback-popup');
+        if (!popup) return;
+        const isLoss = netProfit < 0;
+        popup.classList.toggle('is-loss', isLoss);
+
+        let emoji, titles, msgs;
+        if (roiPct >= 300) {
+            emoji = '🏆';
+            titles = { en: 'LEGENDARY JACKPOT FLIP!', es: '¡NEGOCIO LEGENDARIO!', zh: '传奇捡漏 · 暴赚封神！' };
+            msgs = {
+                en: 'What an extraordinary eye for hidden gems! The whole auction district is buzzing about your legendary haul!',
+                es: '¡Qué ojo extraordinario para las reliquias! Todo el distrito habla de tu increíble ganancia.',
+                zh: '眼光如炬、手艺绝伦！这一仓直接赚得盆满钵满，整条街的古董商都在打听你的名号！'
+            };
+        } else if (roiPct >= 100) {
+            emoji = '🌟';
+            titles = { en: 'HUGE AUCTION PROFIT!', es: '¡GRAN GANANCIA EN SUBASTA!', zh: '眼光独到 · 大赚一笔！' };
+            msgs = {
+                en: 'Masterful restoration and sharp bidding! Every dollar spent multiplied—keep the momentum going!',
+                es: '¡Restauración magistral y puja inteligente! Cada dólar se multiplicó. ¡Sigue así!',
+                zh: '漂亮的判断与细腻的打磨！本金直接翻倍以上，离古董大亨又近了一步，继续乘胜追击！'
+            };
+        } else if (roiPct >= 0) {
+            emoji = '👍';
+            titles = { en: 'SOLID PROFITABLE DEAL', es: 'BUEN TRATO RENTABLE', zh: '稳健盈利 · 积少成多！' };
+            msgs = {
+                en: 'A clean profit in the bank! Every steady win builds your war chest for rarer luxury vaults.',
+                es: '¡Ganancia asegurada en el banco! Cada victoria sólida aumenta tu capital para mejores subastas.',
+                zh: '稳扎稳打也是真本事！每一次正向现金流都在为你积累冲击顶级金库的底气！'
+            };
+        } else if (roiPct >= -45) {
+            emoji = '🤝';
+            titles = { en: 'TOUGH BREAK · SMALL LOSS', es: 'TROPIEZO LEVE · ÁNIMO', zh: '小亏当学费 · 下局必回本！' };
+            msgs = {
+                en: 'Win some, lose some—that is the thrill of storage hunting! Keep an eye on doorway clues next round.',
+                es: 'A veces se gana y a veces se aprende. ¡Observa las pistas de la puerta y vuelve con fuerza!',
+                zh: '常在河边走难免小打眼！这次亏得不多，记住门缝的蛛丝马迹，下一仓连本带利赢回来！'
+            };
+        } else {
+            emoji = '🫂';
+            titles = { en: 'BUSTED LOCKER · STAY STRONG!', es: '¡DEPÓSITO TRAMPA · NO TE RINDAS!', zh: '走眼踩坑了 · 别灰心！' };
+            msgs = {
+                en: 'Even seasoned hunters hit a dud crate sometimes! Tip: use the $40 Scan or watch if rivals fold early next time.',
+                es: '¡Incluso los expertos caen en trampas! Consejo: usa el Escáner de $40 o vigila si los rivales pasan rápido.',
+                zh: '老马也有失蹄时，千万别气馁！小秘诀：下次留意对手是不是突然秒弃，或花 $40 用透视扫描提前排雷！'
+            };
+        }
+
+        document.getElementById('deal-feedback-emoji').innerText = emoji;
+        document.getElementById('deal-feedback-title').innerText = titles[currentLang] || titles.en;
+        document.getElementById('deal-roi-badge').innerText = `${roiPct >= 0 ? '+' : ''}${roiPct}% ROI`;
+        const profitPrefix = isLoss
+            ? ({ en: 'Net Loss:', es: 'Pérdida Neta:', zh: '本单净亏损：' })[currentLang]
+            : ({ en: 'Net Profit:', es: 'Beneficio Neto:', zh: '本单净盈利：' })[currentLang];
+        document.getElementById('deal-feedback-sub').innerText = `${profitPrefix} ${isLoss ? '-' : '+'}$${Math.abs(netProfit).toLocaleString()}`;
+        document.getElementById('deal-feedback-msg').innerText = msgs[currentLang] || msgs.en;
+        document.getElementById('deal-feedback-btn').innerText = isLoss
+            ? ({ en: '💪 Brush It Off & Hunt Again', es: '💪 Seguir Adelante', zh: '💪 调整心态 · 再战下一仓' })[currentLang]
+            : ({ en: '👍 Awesome! Keep Hunting', es: '👍 ¡Genial! Seguir Buscando', zh: '👍 太棒了 · 继续寻宝' })[currentLang];
+
+        popup.classList.add('active');
+    }
+
+    function dismissDealFeedback() {
+        const popup = document.getElementById('deal-feedback-popup');
+        if (popup) popup.classList.remove('active');
     }
 
     // ========================================================
@@ -5858,6 +6016,7 @@ salvageJunk: {
     }
 
     function openMuseumModal() {
+        dismissDealFeedback();
         const grid = document.getElementById('museum-grid-box');
         if (!grid) return;
         grid.innerHTML = '';
@@ -5886,6 +6045,7 @@ salvageJunk: {
     }
 
     function rotateWarehouseWave() {
+        dismissDealFeedback();
         if (crazyGames.adPending) return;
         audio.playTone(480, 0.12, 'sine', 0.18);
         currentWaveIdx = (currentWaveIdx + 1) % WAREHOUSE_WAVES.length;

@@ -214,9 +214,13 @@ def run():
             assert basic_page.evaluate("document.getElementById('cert-grade-char').innerText === 'S' && unlockedRelics.collector === true")
             assert not basic_page.locator('#btn-recap-double').is_visible()
             assert basic_page.locator('#btn-coin-double').is_visible()
-            # Test 14: Loading overlay clears cleanly, Master sound toggle mutes BGM+SFX, Dud locker settles without unlocking vault
+            # Test 14: Loading overlay clears cleanly, ROI feedback popup displays %, Master sound toggle mutes BGM+SFX, Dud locker settles with comfort popup
             basic_page.evaluate('claimEpisodeAndReturn()')
             assert basic_page.evaluate("document.getElementById('loading-overlay').classList.contains('done')")
+            assert basic_page.locator('#deal-feedback-popup.active').is_visible()
+            assert '%' in basic_page.locator('#deal-roi-badge').inner_text()
+            basic_page.locator('#deal-feedback-btn').click()
+            assert not basic_page.locator('#deal-feedback-popup.active').is_visible()
             basic_page.locator('#btn-bgm-toggle').click()
             assert basic_page.evaluate("audio.userMuted && audio.isMuted && (!audio.masterGain || audio.masterGain.gain.value === 0)")
             basic_page.locator('#btn-bgm-toggle').click()
@@ -226,8 +230,11 @@ def run():
             assert basic_page.locator('#buried-container.dud-trap').is_visible()
             basic_page.evaluate("settleDudLocker()")
             assert basic_page.evaluate("!unlockedRelics.gramophone && finalValuation === 20")
+            basic_page.evaluate('claimEpisodeAndReturn()')
+            assert basic_page.locator('#deal-feedback-popup.is-loss.active').is_visible()
+            assert '-' in basic_page.locator('#deal-roi-badge').inner_text()
             basic.close()
-            results.append('Production Basic Launch hides ads, permits coin rewards, verifies 11-relic vault, 4 themed districts, loading overlay, master mute, and dud traps')
+            results.append('Production Basic Launch hides ads, permits coin rewards, verifies 11-relic vault, 4 themed districts, loading overlay, ROI feedback popup, master mute, and dud traps')
             assert not errors, errors
             browser.close()
     finally:
