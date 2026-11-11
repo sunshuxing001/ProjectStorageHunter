@@ -5325,7 +5325,7 @@
         <div class="hub-container">
             <div class="sanctuary-top-bar">
                 <div class="sanctuary-title-block">
-                    <h2 id="sanctuary-main-title">🏛️ STORAGE HUNTER: MAIN HUB</h2>
+                    <h2 id="sanctuary-main-title">🏛️ STORAGE HUNTER</h2>
                     <p id="sanctuary-main-sub">Choose your next move: bid on abandoned storage lockers or enter your Private Museum to collect ticket revenue!</p>
                 </div>
                 <div class="sanctuary-stats-bar">
@@ -5349,7 +5349,7 @@
                         <span class="hub-mini-pill" id="hub-auction-pill-2">🎲 2~5 Mystery Crates + Vault Safe</span>
                     </div>
                     <button type="button" class="btn-sanctuary-auction" id="btn-sanctuary-auction" onclick="event.stopPropagation(); enterWarehouseFromSanctuary()">
-                        🔨 1. Enter Storage Locker Auction ➔
+                        🔨 Enter Storage Auction ➔
                     </button>
                 </div>
 
@@ -5367,7 +5367,7 @@
                         <span class="hub-mini-pill" id="hub-museum-pill-2">🎫 Ticket Rate: +$0 / round</span>
                     </div>
                     <button type="button" class="btn-sanctuary-vault" id="btn-sanctuary-vault" onclick="event.stopPropagation(); openMuseumScreen()">
-                        🏛️ 2. Enter Museum & Collect Tickets ➔
+                        🏛️ Enter Museum & Tickets ➔
                     </button>
                 </div>
             </div>
@@ -5383,7 +5383,7 @@
         <div class="museum-screen-top">
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                 <button type="button" class="btn-exit-to-hub" id="btn-museum-exit" onclick="openSanctuaryScreen()">
-                    ⬅️ <span id="txt-museum-exit">Exit to Dual-Choice Hub</span>
+                    ⬅️ <span id="txt-museum-exit">Back to Hub</span>
                 </button>
                 <div class="sanctuary-title-block">
                     <h2 id="museum-screen-title">🏛️ PRIVATE MUSEUM & TICKET BOX OFFICE</h2>
@@ -5421,7 +5421,7 @@
         <div class="warehouse-header" style="display:flex; justify-content:space-between; align-items:center; text-align:left; flex-wrap:wrap; gap:8px;">
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                 <button type="button" class="btn-exit-to-hub" id="btn-warehouse-exit" onclick="openSanctuaryScreen()">
-                    ⬅️ <span id="txt-warehouse-exit">Exit to Dual-Choice Hub</span>
+                    ⬅️ <span id="txt-warehouse-exit">Back to Hub</span>
                 </button>
                 <div>
                     <h2 data-i18n="wh.title">Choose an Abandoned Storage Locker</h2>
@@ -5553,7 +5553,7 @@
                 </div>
                 <div style="display:flex; align-items:center; gap:10px;">
                     <button type="button" class="btn-exit-to-hub" id="btn-auction-exit" onclick="openSanctuaryScreen()">
-                        ⬅️ <span id="txt-auction-exit">Exit to Main Hub</span>
+                        ⬅️ <span id="txt-auction-exit">Back to Hub</span>
                     </button>
                     <div class="auction-timer">
                         <span>⏱️</span>
@@ -8331,16 +8331,16 @@ salvageJunk: {
 
         if (titleEl) {
             titleEl.innerText = ({
-                en: "🏛️ STORAGE HUNTER: DUAL-CHOICE MAIN HUB",
-                es: "🏛️ CAZADOR DE TRASTEROS: SALA PRINCIPAL",
-                zh: "🏛️ 仓库寻宝大亨 · 双选主界面"
+                en: "🏛️ STORAGE HUNTER: COLLECTOR'S CLUB",
+                es: "🏛️ CAZADOR DE TRASTEROS: CLUB DEL COLECCIONISTA",
+                zh: "🏛️ 仓库寻宝大亨"
             })[currentLang];
         }
         if (subEl) {
             subEl.innerText = ({
-                en: "Choose your action: [1] Bid in the Storage Locker Auction, or [2] Enter your Private Museum to collect ticket revenue!",
-                es: "Elige tu acción: [1] Participar en la Subasta de Trasteros, o [2] Entrar al Museo Privado a cobrar entradas.",
-                zh: "请选择您的行动：【1. 参与盲仓竞拍】淘金寻宝，或【2. 进入博物馆收取门票款】鉴赏馆藏真品！"
+                en: "Choose your action: hunt treasures in live storage auctions, or enter your Private Museum to collect ticket revenue!",
+                es: "Elige tu acción: puja en la subasta de trasteros o entra a tu Museo Privado a cobrar entradas.",
+                zh: "选择今日行动：参与盲仓竞拍淘金，或进入私人博物馆收取门票款！"
             })[currentLang];
         }
         if (statRelicsEl) {
@@ -8388,9 +8388,9 @@ salvageJunk: {
         setTxt('hub-auction-pill-2', { en: '🎲 Genuine / Fake / Empty Gambling', es: '🎲 Apuesta Real / Falso / Vacío', zh: '🎲 真品 / 赝品 / 空箱博弈' });
         if (auctionBtnEl) {
             auctionBtnEl.innerText = ({
-                en: '🔨 1. Join Storage Locker Auction ➔',
-                es: '🔨 1. Ir a la Subasta de Depósitos ➔',
-                zh: '🔨 1. 立即参与盲仓竞拍 ➔'
+                en: '🔨 Join Storage Auction ➔',
+                es: '🔨 Ir a la Subasta ➔',
+                zh: '🔨 前往盲仓竞拍 ➔'
             })[currentLang];
         }
 
@@ -8422,9 +8422,9 @@ salvageJunk: {
         });
         if (vaultBtnEl) {
             vaultBtnEl.innerText = ({
-                en: `🏛️ 2. Enter Museum & Collect Tickets (${unlockedKeys.length}/${total}) ➔`,
-                es: `🏛️ 2. Entrar al Museo y Cobrar Entradas (${unlockedKeys.length}/${total}) ➔`,
-                zh: `🏛️ 2. 进入博物馆收取门票款 (${unlockedKeys.length}/${total}) ➔`
+                en: `🏛️ Enter Museum & Collect Tickets (${unlockedKeys.length}/${total}) ➔`,
+                es: `🏛️ Entrar al Museo y Cobrar (${unlockedKeys.length}/${total}) ➔`,
+                zh: `🏛️ 进博物馆收门票 (${unlockedKeys.length}/${total}) ➔`
             })[currentLang];
         }
 
@@ -8451,10 +8451,10 @@ salvageJunk: {
         }
 
         // 2. Update Exit Button labels in Warehouse, Auction, and Museum
-        setTxt('txt-warehouse-exit', { en: 'Exit to Dual-Choice Hub', es: 'Salir al Menú Principal', zh: '退出到双选界面' });
-        setTxt('txt-auction-exit', { en: 'Exit to Dual-Choice Hub', es: 'Salir al Menú Principal', zh: '退出到双选界面' });
-        setTxt('txt-museum-exit', { en: 'Exit to Dual-Choice Hub', es: 'Salir al Menú Principal', zh: '退出到双选界面' });
-        setTxt('txt-museum-bottom-exit', { en: 'Exit to Dual-Choice Hub', es: 'Salir al Menú Principal', zh: '退出到双选界面' });
+        setTxt('txt-warehouse-exit', { en: 'Back to Hub', es: 'Volver al Menú', zh: '返回大厅' });
+        setTxt('txt-auction-exit', { en: 'Back to Hub', es: 'Volver al Menú', zh: '返回大厅' });
+        setTxt('txt-museum-exit', { en: 'Back to Hub', es: 'Volver al Menú', zh: '返回大厅' });
+        setTxt('txt-museum-bottom-exit', { en: 'Back to Hub', es: 'Volver al Menú', zh: '返回大厅' });
         setTxt('txt-museum-to-auction', { en: 'Go to Storage Auction ➔', es: 'Ir a la Subasta ➔', zh: '直接去参与竞拍 ➔' });
         setTxt('museum-screen-title', {
             en: `🏛️ PRIVATE MUSEUM & TICKET BOX OFFICE (${unlockedKeys.length}/${total})`,
