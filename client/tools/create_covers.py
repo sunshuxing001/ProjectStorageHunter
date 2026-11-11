@@ -118,19 +118,19 @@ def make(width: int, height: int, filename: str):
     portrait = height > width
     landscape = width / height > 1.5
 
-    # Supporting side relics (Imperial Faberge Egg & Templar Crusader Great Helm)
+    # Supporting side relics (Imperial Faberge Egg & Pharaoh Gold Scarab Pectoral)
     if landscape:
         side_size = int(h * 0.42)
         left_card = make_split_relic_card(ASSETS / 'faberge_imperial_egg.jpg', side_size, 0.42)
-        right_card = make_split_relic_card(ASSETS / 'crusader_helmet.jpg', side_size, 0.45)
+        right_card = make_split_relic_card(ASSETS / 'pharaoh_gold_scarab_pectoral_1330bc.jpg', side_size, 0.45)
         left_rot = left_card.rotate(10, expand=True, resample=Image.Resampling.BICUBIC)
         right_rot = right_card.rotate(-10, expand=True, resample=Image.Resampling.BICUBIC)
         im.alpha_composite(left_rot, (int(w * 0.08), int(h * 0.42)))
         im.alpha_composite(right_rot, (int(w * 0.92 - right_rot.width), int(h * 0.42)))
 
-    # Hero Centerpiece Card (1984 Boombox Before/After Restoration)
+    # Hero Centerpiece Card (1415 Ming Yongle Blue-and-White Dragon Meiping Vase Before/After Restoration)
     hero_size = int(h * 0.58 if landscape else (w * 0.68 if portrait else w * 0.58))
-    hero_card = make_split_relic_card(ASSETS / 'retro_boombox_1984.jpg', hero_size, 0.46)
+    hero_card = make_split_relic_card(ASSETS / 'ming_blue_dragon_meiping_1415.jpg', hero_size, 0.46)
     hx = (w - hero_size) // 2
     hy = int(h * (0.36 if landscape else (0.39 if portrait else 0.37)))
 
@@ -193,11 +193,13 @@ def make(width: int, height: int, filename: str):
 
 
 if __name__ == '__main__':
-    for w, h, name in [
+    targets = [
         (1920, 1080, 'cover_landscape_1920x1080.png'),
+        (800, 450, 'cover_800x450.png'),
         (800, 1200, 'cover_portrait_800x1200.png'),
         (800, 800, 'cover_square_800x800.png'),
-    ]:
+    ]
+    for w, h, name in targets:
         make(w, h, name)
         print(OUT / name)
 

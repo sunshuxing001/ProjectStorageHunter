@@ -102,7 +102,9 @@ def run():
             results.append('Passing an auction stops gameplay events')
 
             # Obtain a real checkpoint by completing the auction and clearing its contents.
-            page.evaluate("startAuctionPhase('mechanic');clearInterval(auctionInterval);finishAuction();liquidateBulkScrap();claimSecondaryItem(0)")
+            page.evaluate("startAuctionPhase('mechanic');clearInterval(auctionInterval);playerPlaceBid(30);finishAuction()")
+            page.locator("#btn-enter-won-locker").click()
+            page.evaluate("liquidateBulkScrap();claimSecondaryItem(0)")
             page.locator('.debris-box').first.click()
             page.wait_for_timeout(250)
             checkpoint_cash = page.evaluate('playerCash')
@@ -125,16 +127,18 @@ def run():
             page.reload();page.wait_for_function('progressReady')
             assert page.locator('#btn-resume').is_visible()
             paused_cash = page.evaluate('playerCash')
-            page.locator('.btn-coin-scan').first.click()
-            assert page.evaluate('playerCash') == paused_cash - 40
+            assert page.locator('.btn-xray:visible').count() == 0
+            assert page.locator('.btn-coin-scan').count() == 0
             page.locator('#btn-resume').click();page.wait_for_function('progressReady')
-            assert page.evaluate('playerCash') == paused_cash - 40
+            assert page.evaluate('playerCash') == paused_cash
             assert page.evaluate('mudRemaining') == .02
             assert page.evaluate('cMud.toDataURL()') == original_mask
             results.append('Home button suspends an episode; refresh preserves the Continue action without losing progress')
 
-            for width, height in [(907,510),(1216,684),(1077,606),(821,462),(1366,768),(1920,1080),(1536,864),(1280,720),(800,450),(1080,607),(390,844)]:
+            for width, height in [(907,510),(1216,684),(1077,606),(821,462),(1366,768),(1920,1080),(1536,864),(1280,720),(800,450),(844,390),(1080,607),(390,844)]:
                 page.set_viewport_size({'width':width, 'height':height})
+                if (width, height) in [(800, 450), (844, 390)]:
+                    assert page.evaluate("document.getElementById('btn-to-appraisal').getBoundingClientRect().bottom <= window.innerHeight"), (width, height)
                 page.locator('#btn-to-appraisal').scroll_into_view_if_needed()
                 page.locator('#btn-to-appraisal').click()
                 assert page.locator('#modal-appraisal').is_visible()
@@ -142,7 +146,7 @@ def run():
                 mat = page.locator('#workbench-box').bounding_box()
                 assert abs(mat['width']-mat['height']) < 2, (width,height,mat)
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width,height)
-            results.append('Appraisal reachable at all ten official sizes plus mobile portrait; square canvas preserved')
+            results.append('Appraisal reachable at all ten official sizes plus mobile portrait and 844x390 landscape; square canvas preserved')
 
             page.evaluate('openAppraisalModal();openTvRecapModal();saveProgress()')
             assert not page.evaluate('crazyGames.playing')
@@ -153,14 +157,20 @@ def run():
             assert page.evaluate('rewardDoubled && finalValuation') == base * 2
             assert page.locator('#btn-recap-double').is_disabled()
             cash = page.evaluate('playerCash')
+            dividend = page.evaluate('currentMuseumDividend')
             page.evaluate('claimEpisodeAndReturn();claimEpisodeAndReturn();saveProgress()')
-            assert page.evaluate('playerCash') == cash + base * 2
+            assert page.evaluate('playerCash') == cash + base * 2 + dividend
             reload_and_continue()
-            assert page.evaluate('playerCash') == cash + base * 2
+            assert page.evaluate('playerCash') == cash + base * 2 + dividend
             assert page.evaluate("document.querySelector('.screen.active').id") == 'screen-warehouse'
             results.append('Reward and settlement persist across reload; claiming twice cannot duplicate cash')
 
-            page.evaluate("startAuctionPhase('mechanic');clearInterval(auctionInterval);finishAuction()")
+            page.evaluate("startAuctionPhase('mechanic');clearInterval(auctionInterval);playerPlaceBid(30);finishAuction()")
+            assert page.evaluate("document.querySelector('.screen.active').id === 'screen-auction'")
+            assert page.locator('#modal-auction-won.active').is_visible()
+            page.locator('#btn-enter-won-locker').click()
+            assert page.evaluate("document.querySelector('.screen.active').id === 'screen-unboxing'")
+            assert not page.locator('#modal-auction-won.active').is_visible()
             assert page.evaluate("document.getElementById('debris-count').innerText") == '6'
             for debris in page.locator('.debris-box').all():
                 debris.click()
@@ -173,34 +183,159 @@ def run():
             basic.route('https://sdk.crazygames.com/**', lambda route: route.fulfill(status=200, content_type='application/javascript', body=SDK))
             basic_page = basic.new_page(); basic_page.goto(url); basic_page.wait_for_function('progressReady')
             assert basic_page.evaluate("RELEASE_MODE === 'basic' && crazyGames.adsDisabled")
-            assert basic_page.locator('.btn-xray:not(.btn-coin-scan):visible').count() == 0
-            assert basic_page.locator('.btn-coin-scan:visible').count() == 3
-            basic_page.locator('.btn-coin-scan').first.click()
-            assert basic_page.evaluate('playerCash') == 1210
-            # Verify Warehouse 4-district rotation & 11-relic Museum Vault
+            # Verify Post-Loading Dual-Choice Hub (#screen-sanctuary) gives player 2 choices:
+            # 1. Join Auction (#card-choice-auction / #btn-sanctuary-auction)
+            # 2. Enter Museum & Collect Tickets (#card-choice-museum / #btn-sanctuary-vault)
+            # And both Auction and Museum have clear exit buttons returning to Dual-Choice Hub
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-sanctuary'")
+            assert basic_page.locator('#card-choice-auction').is_visible()
+            assert basic_page.locator('#card-choice-museum').is_visible()
+            assert basic_page.locator('#btn-sanctuary-auction').is_visible()
+            assert basic_page.locator('#btn-sanctuary-vault').is_visible()
+
+            # Test Choice 2: Enter Museum, verify ticket collection UI & pedestals, then exit back to hub
+            basic_page.locator('#card-choice-museum').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-museum'")
+            assert basic_page.locator('#btn-collect-museum-tickets').is_visible()
+            assert basic_page.locator('#sanctuary-pedestals-grid .sanctuary-pedestal').count() == 3
+            basic_page.locator('#btn-museum-exit').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-sanctuary'")
+
+            # Test Choice 1: Join Auction, verify exit button returns to hub, then re-enter auction
+            basic_page.locator('#btn-sanctuary-auction').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-warehouse'")
+            basic_page.locator('#btn-warehouse-exit').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-sanctuary'")
+            basic_page.locator('#btn-sanctuary-auction').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-warehouse'")
+            assert basic_page.locator('#unit-card-0.onboarding-focus').count() == 1
+            # Verify all 3 primary auction CTAs fit above the fold at CrazyGames default 907x510 embedded iframe
+            assert basic_page.evaluate("Array.from(document.querySelectorAll('.btn-enter-unit')).every(b => { const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; })")
+            assert basic_page.locator('.btn-xray:visible').count() == 0
+            assert basic_page.locator('.btn-coin-scan').count() == 0
+            assert basic_page.evaluate('playerCash') == 1250
+            # Verify zero bounding-box overlap between .unit-tag and .unit-scan-badge when scanned, and between .unit-restored-badge and .unit-mystery-pill when restored
+            assert basic_page.evaluate("""(() => {
+                const noOverlap = (a, b) => !(a.right > b.left && a.left < b.right && a.bottom > b.top && a.top < b.bottom);
+                const c = document.getElementById('unit-card-0');
+                scannedLockers[activeWaveLockers[0]] = 'authentic';
+                unlockedRelics[activeWaveLockers[0]] = true;
+                renderWarehouseWave();
+                const tag = c.querySelector('.unit-tag').getBoundingClientRect();
+                const scan = c.querySelector('.unit-scan-badge').getBoundingClientRect();
+                const rest = c.querySelector('.unit-restored-badge').getBoundingClientRect();
+                const pill = c.querySelector('.unit-mystery-pill').getBoundingClientRect();
+                delete scannedLockers[activeWaveLockers[0]];
+                delete unlockedRelics[activeWaveLockers[0]];
+                renderWarehouseWave();
+                return tag.width > 0 && scan.width > 0 && rest.width > 0 && pill.width > 0 && noOverlap(tag, scan) && noOverlap(rest, pill);
+            })()""")
+            # Verify zero horizontal overflow on #screen-warehouse at 800x450 and 844x390
+            for vw, vh in [(800, 450), (844, 390)]:
+                basic_page.set_viewport_size({'width': vw, 'height': vh})
+                assert basic_page.evaluate("(() => { const w = document.getElementById('screen-warehouse'); return w.scrollWidth <= w.clientWidth; })()"), (vw, vh)
+            basic_page.set_viewport_size({'width': 907, 'height': 510})
+            # Verify Warehouse 7-district rotation, Turn 1 affordability across all 7 districts, & 20-relic Museum Vault
+            cards_fit_js = "Array.from(document.querySelectorAll('#screen-warehouse .unit-card')).every(c => { const r = c.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth && r.top >= 0 && r.bottom <= window.innerHeight; }) && Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0) && typeof getEffectiveStartBid === 'function' && activeWaveLockers.every(k => getEffectiveStartBid(k) <= playerCash) && Array.from(document.querySelectorAll('#screen-warehouse .cost-val')).every(el => parseInt(el.innerText.replace(/[^0-9]/g, ''), 10) <= playerCash)"
+            assert basic_page.evaluate(cards_fit_js)
             basic_page.locator('#btn-rotate-wave').click()
-            assert basic_page.evaluate("currentWaveIdx === 1 && document.getElementById('title-unit-sextant') !== null")
+            assert basic_page.evaluate("currentWaveIdx === 1 && document.getElementById('title-unit-sextant') !== null && " + cards_fit_js)
             basic_page.locator('#btn-rotate-wave').click()
-            assert basic_page.evaluate("currentWaveIdx === 2 && document.getElementById('title-unit-sabre') !== null")
+            assert basic_page.evaluate("currentWaveIdx === 2 && document.getElementById('title-unit-sabre') !== null && " + cards_fit_js)
             basic_page.locator('#btn-rotate-wave').click()
-            assert basic_page.evaluate("currentWaveIdx === 3 && document.getElementById('title-unit-apollo') !== null")
+            basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
+            assert basic_page.evaluate("currentWaveIdx === 3 && ['ming_vase','jade_seal','bronze_ding'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
             basic_page.locator('#btn-rotate-wave').click()
-            assert basic_page.evaluate("currentWaveIdx === 0 && document.getElementById('title-unit-arcade') !== null")
+            basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
+            assert basic_page.evaluate("currentWaveIdx === 4 && ['rembrandt','water_lilies','faberge'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
+            basic_page.locator('#btn-rotate-wave').click()
+            basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
+            assert basic_page.evaluate("currentWaveIdx === 5 && ['benin_mask','aztec_mask','tiki_totem'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
+            basic_page.locator('#btn-rotate-wave').click()
+            basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
+            assert basic_page.evaluate("currentWaveIdx === 6 && ['scarab_amulet','apollo','faberge'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
+            basic_page.locator('#btn-rotate-wave').click()
+            assert basic_page.evaluate("currentWaveIdx === 0 && document.getElementById('title-unit-arcade') !== null && " + cards_fit_js)
             basic_page.locator('#btn-museum').click()
-            assert basic_page.locator('#modal-museum .museum-item').count() == 11
+            assert basic_page.locator('#modal-museum .museum-item').count() == 20
+            basic_page.wait_for_function("Array.from(document.querySelectorAll('#modal-museum .museum-item img')).every(img => img.complete && img.naturalWidth > 0)")
+            assert basic_page.evaluate("Array.from(document.querySelectorAll('#modal-museum .museum-item img')).every(img => img.complete && img.naturalWidth > 0)")
             basic_page.evaluate("document.getElementById('modal-museum').classList.remove('active')")
 
-            basic_page.evaluate("startAuctionPhase('collector');clearInterval(auctionInterval);finishAuction()")
+            # Verify mystery obscurity before scan, realistic auction opening, illustrated scene & flashlight cone, and bailout in Basic Mode
+            assert basic_page.locator('#unit-card-0.mystery-obscured').count() == 1
+            basic_page.evaluate("startAuctionPhase('collector');clearInterval(auctionInterval)")
+            assert basic_page.evaluate("highestBidder === 'None'")
+            basic_page.set_viewport_size({'width': 844, 'height': 390})
+            assert basic_page.evaluate("document.getElementById('auction-viewport').getBoundingClientRect().height >= 95")
+            basic_page.set_viewport_size({'width': 907, 'height': 510})
+            assert basic_page.evaluate("document.getElementById('auction-silhouette-img').complete && document.getElementById('auction-silhouette-img').naturalWidth > 0")
+            assert basic_page.evaluate("Array.from(document.querySelectorAll('.bidder-portrait-img')).every(img => img.complete && img.naturalWidth > 0)")
+            basic_page.evaluate("updateFlashlightBeamAt(50, 54)")
+            assert basic_page.locator('#auction-flashlight-clue.lit').count() == 1
+            basic_page.evaluate("playerPlaceBid(30)")
+            assert basic_page.evaluate("highestBidder === 'Dennis'")
+            basic_page.evaluate("playerPass()")
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-auction'")
+            basic_page.evaluate("finishAuction()")
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-auction'")
+            assert basic_page.locator('#modal-auction-won.active').is_visible()
+            assert 'CONGRATULATIONS' in basic_page.locator('#won-modal-title').inner_text()
+            for vw, vh in [(800, 450), (844, 390), (907, 510), (390, 844), (1920, 1080)]:
+                basic_page.set_viewport_size({'width': vw, 'height': vh})
+                assert basic_page.evaluate("(() => { const b = document.getElementById('btn-enter-won-locker').getBoundingClientRect(); const c = document.querySelector('#modal-auction-won .auction-won-card').getBoundingClientRect(); return c.top >= 0 && b.bottom <= window.innerHeight && c.right <= window.innerWidth; })()"), (vw, vh)
+            basic_page.set_viewport_size({'width': 907, 'height': 510})
+            basic_page.locator('#btn-enter-won-locker').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-unboxing'")
+            assert not basic_page.locator('#modal-auction-won.active').is_visible()
             basic_page.wait_for_timeout(1500)
             assert basic_page.evaluate("!events.includes('midgame') && !events.includes('rewarded') && !crazyGames.adPending")
-            # Verify Guild Master Pass opens Mystery Safe for free at 100% Mint in Basic Mode
+            # Verify Multi-Crate Gambling Unboxing (2-5 Mystery Crates & 2-4 Heavy Crates mixing genuine/counterfeit/empty)
+            assert basic_page.evaluate("""(() => {
+                const counts = new Set();
+                const outcomes = new Set();
+                for (let i = 0; i < 15; i++) {
+                    const boxes = generateMysteryBoxes('collector', 'authentic');
+                    if (boxes.length < 2 || boxes.length > 5) return false;
+                    counts.add(boxes.length);
+                    boxes.forEach(b => outcomes.add(b.outcome));
+                }
+                return Array.isArray(currentMysteryBoxes) && currentMysteryBoxes.length >= 2 && currentMysteryBoxes.length <= 5 && counts.size >= 2 && outcomes.has('authentic') && (outcomes.has('counterfeit') || outcomes.has('empty'));
+            })()""")
+            # Verify progressive excavation concealment & Crowbar Timing QTE
+            assert basic_page.locator('#safe-slot-wrap.is-concealed').count() == 1
+            basic_page.evaluate("const bs = document.querySelectorAll('.debris-box'); for(let i=0;i<5;i++) clearDebris(bs[i]);")
+            assert basic_page.locator('#safe-slot-wrap.is-concealed').count() == 0
             cash_before_safe = basic_page.evaluate('playerCash')
-            basic_page.evaluate("crackSafe('ad')")
+            basic_page.evaluate("startCrowbarQTE()")
+            assert basic_page.locator('#safe-qte-panel.active').is_visible()
+            basic_page.evaluate("qtePos = 50; strikeCrowbarQTE()")
             assert basic_page.evaluate('currentSafeClaimed')
             assert basic_page.evaluate('playerCash') > cash_before_safe
-            # Verify Locker #3 (collector / militaria) tools scrub mud & rust and onboarding hides on pointerdown
+            # Clear the 6th debris box to reveal 2-4 Heavy Vault Crates and verify crate selection updates selectedUnitKey & currentLockerOutcome
+            basic_page.evaluate("const bs = document.querySelectorAll('.debris-box'); clearDebris(bs[5]);")
+            assert basic_page.locator('#heavy-crates-grid').is_visible()
+            assert basic_page.evaluate("""(() => {
+                if (!Array.isArray(currentHeavyCrates) || currentHeavyCrates.length < 2 || currentHeavyCrates.length > 4) return false;
+                const altIdx = currentHeavyCrates.findIndex((c, idx) => idx > 0 && c.outcome !== 'empty_junk');
+                if (altIdx > 0) {
+                    selectHeavyCrate(altIdx, true);
+                    if (selectedUnitKey !== currentHeavyCrates[altIdx].unitKey || currentLockerOutcome !== currentHeavyCrates[altIdx].outcome) return false;
+                }
+                selectHeavyCrate(0, true);
+                return selectedUnitKey === 'collector' && currentLockerOutcome === 'authentic';
+            })()""")
+            # Verify Locker #3 (collector / militaria) 8x8 spatial dirt grid, tool step guidance, power buffer guard, and onboarding hide
             basic_page.evaluate('goToWorkshop()')
             assert basic_page.locator('#ws-onboarding-guide').is_visible()
+            assert basic_page.locator('.tool-card[data-tool="sponge"].step-recommended').count() == 1
+            # Corner-only scrubbing cannot wipe the whole relic
+            basic_page.evaluate("for(let i=0;i<25;i++) scrubAt(55,55)")
+            assert basic_page.evaluate("mudRemaining > 0.70")
+            # Power buffer rejects skipping before 75% cleaned
+            cash_before_buf = basic_page.evaluate('playerCash')
+            basic_page.evaluate("usePowerBuffer()")
+            assert basic_page.evaluate("playerCash === " + str(cash_before_buf) + " && mudRemaining > 0.70")
             wb = basic_page.locator('#workbench-box').bounding_box()
             basic_page.mouse.move(wb['x'] + wb['width'] * 0.5, wb['y'] + wb['height'] * 0.5)
             basic_page.mouse.down()
@@ -210,11 +345,33 @@ def run():
             assert basic_page.evaluate("mudRemaining < 1.0")
             basic_page.evaluate("selectTool('wirebrush');scrubAt(250,250);selectTool('ultrasonic');scrubAt(250,250)")
             assert basic_page.evaluate("rustRemaining < 1.0")
-            basic_page.evaluate('quickCleanCheat();openAppraisalModal();openTvRecapModal()')
-            assert basic_page.evaluate("document.getElementById('cert-grade-char').innerText === 'S' && unlockedRelics.collector === true")
+            # Verify usePowerBuffer() discovers Maker's Seal and Continental Set bonus works
+            basic_page.evaluate("mudGrid.fill(0.08); rustGrid.fill(0.08); recomputeGridMetrics(); stampDiscovered = false; usePowerBuffer()")
+            assert basic_page.evaluate("Boolean(stampDiscovered || window.sealDiscovered) === true && lusterAchieved >= 0.95")
+            assert basic_page.evaluate("""(() => {
+                const prev = Object.assign({}, unlockedRelics);
+                WAREHOUSE_WAVES[3].forEach(k => { unlockedRelics[k] = true; });
+                const sets = getCompletedDistrictSets();
+                const divWithSet = getMuseumDividend();
+                WAREHOUSE_WAVES[3].forEach(k => { if (!prev[k]) delete unlockedRelics[k]; });
+                return sets >= 1 && divWithSet >= 3 * 30 + 120;
+            })()""")
+            basic_page.evaluate('quickCleanCheat();openAppraisalModal()')
+            assert basic_page.locator('#buyer-haggle-desk').is_visible()
+            assert basic_page.locator('#btn-sell-relic').is_visible()
+            assert basic_page.locator('#btn-keep-museum').is_visible()
+            assert basic_page.evaluate("!unlockedRelics.collector")
+            gallery_val = basic_page.evaluate('finalValuation')
+            basic_page.evaluate('attemptBuyerHaggle()')
+            assert basic_page.evaluate("haggleAttempted && selectedBuyerKey === 'vip' && finalValuation !== " + str(gallery_val))
+            # Verify choosing 'sell' does NOT add the sold relic to unlockedRelics, whereas choosing 'museum' enshrines it and increases ticket dividend
+            basic_page.evaluate("chooseRelicDisposition('sell')")
+            assert basic_page.evaluate("!unlockedRelics.collector && relicDisposition === 'sell' && finalValuation > 0")
+            basic_page.evaluate("chooseRelicDisposition('museum')")
+            assert basic_page.evaluate("document.getElementById('cert-grade-char').innerText === 'S' && unlockedRelics.collector === true && relicRecords.collector.grade === 'S' && finalValuation === 0 && getMuseumDividend() >= 140")
             assert not basic_page.locator('#btn-recap-double').is_visible()
-            assert basic_page.locator('#btn-coin-double').is_visible()
-            # Test 14: Loading overlay clears cleanly, ROI feedback popup displays %, candidate lockers refresh after auctions, Master mute works, Dud locker settles with comfort popup
+            assert not basic_page.locator('#btn-coin-double').is_visible()
+            # Test 14: Loading overlay clears cleanly, ROI feedback popup displays %, candidate lockers refresh after auctions, Master mute works, Dud locker settles, Bailout works in Basic Mode
             basic_page.evaluate('claimEpisodeAndReturn()')
             assert basic_page.evaluate("document.getElementById('loading-overlay').classList.contains('done')")
             assert basic_page.evaluate("activeWaveLockers.length === 3 && !activeWaveLockers.includes('collector')")
@@ -222,14 +379,85 @@ def run():
             assert '%' in basic_page.locator('#deal-roi-badge').inner_text()
             basic_page.locator('#deal-feedback-btn').click()
             assert not basic_page.locator('#deal-feedback-popup.active').is_visible()
+            # Verify Hub & Dedicated Museum: collect ticket revenue and liquidate relic
+            basic_page.locator('#btn-sanctuary-nav').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-sanctuary'")
+            # Enter Museum from Hub
+            basic_page.locator('#card-choice-museum').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-museum'")
+            assert basic_page.locator('#sanctuary-pedestals-grid .sanctuary-pedestal.occupied').count() == 1
+            # Collect ticket revenue
+            cash_before_tickets = basic_page.evaluate('playerCash')
+            basic_page.locator('#btn-collect-museum-tickets').click()
+            assert basic_page.evaluate("playerCash > " + str(cash_before_tickets) + " && pendingMuseumTickets === 0")
+            # Liquidate relic
+            cash_before_liq = basic_page.evaluate('playerCash')
+            basic_page.locator('#btn-pedestal-sell-collector').click()
+            assert basic_page.evaluate("playerCash > " + str(cash_before_liq) + " && !unlockedRelics.collector && getMuseumDividend() === 0")
+            # Exit to Dual-Choice Hub, then join auction
+            basic_page.locator('#btn-museum-exit').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-sanctuary'")
+            basic_page.locator('#btn-sanctuary-auction').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-warehouse'")
             basic_page.locator('#btn-bgm-toggle').click()
             assert basic_page.evaluate("audio.userMuted && audio.isMuted && (!audio.masterGain || audio.masterGain.gain.value === 0)")
             basic_page.locator('#btn-bgm-toggle').click()
             assert basic_page.evaluate("!audio.userMuted && !audio.isMuted")
-            basic_page.evaluate("startAuctionPhase('mechanic');playerPass()")
+            # Verify 3-second rule: if player does not bid for 3 ticks (14 -> 11), an NPC automatically opens the bid, and botMaxBids ceilings fold bots when exceeded
+            basic_page.evaluate("lockerOutcomes.mechanic='authentic';startAuctionPhase('mechanic');auctionTimer=12")
+            basic_page.wait_for_timeout(1150)
+            assert basic_page.evaluate("clearInterval(auctionInterval); auctionTimer <= 11 && highestBidder !== 'None' && botMaxBids && botMaxBids.dave > 0")
+            basic_page.evaluate("highestBidder='Dennis'; currentAuctionBid = Math.max(botMaxBids.dave, botMaxBids.mary, botMaxBids.darrell) + 60; syncBotFoldStates(currentAuctionBid + 30)")
+            assert basic_page.evaluate("['dave','mary','darrell'].every(id => document.getElementById('card-bidder-' + id).classList.contains('folded')) && auctionTimer <= 3")
+            basic_page.evaluate("highestBidder='None'; playerPass()")
             basic_page.wait_for_timeout(750)
             assert basic_page.evaluate("!activeWaveLockers.includes('mechanic')")
-            basic_page.evaluate("lockerOutcomes.gramophone='empty_junk';startAuctionPhase('gramophone');clearInterval(auctionInterval);finishAuction()")
+            # Verify counterfeit lockers or Grade D overbid lockers result in netProfit < 0 (real loss)
+            assert basic_page.evaluate("""(() => {
+                lockerOutcomes.arcade = 'counterfeit';
+                startAuctionPhase('arcade');
+                clearInterval(auctionInterval);
+                playerPlaceBid(30);
+                finishAuction();
+                confirmEnterWonLocker();
+                liquidateBulkScrap();
+                claimSecondaryItem(0);
+                claimSecondaryItem(1);
+                executeSafeReveal(true, REPOSITORIES.arcade.mysterySafe, false, 0);
+                openAppraisalModal();
+                const fakeLoss = (episodeEarnings + finalValuation + getMuseumDividend() - currentLockerCost) < 0;
+                document.getElementById('modal-appraisal').classList.remove('active');
+                lockerOutcomes.arcade = 'authentic';
+                startAuctionPhase('arcade');
+                clearInterval(auctionInterval);
+                currentAuctionBid = Math.round(getEffectiveStartBid('arcade') * 1.75);
+                highestBidder = 'Dennis';
+                finishAuction();
+                confirmEnterWonLocker();
+                mudRemaining = 0.85;
+                rustRemaining = 0.85;
+                lusterAchieved = 0.10;
+                stampDiscovered = false;
+                openAppraisalModal();
+                const overbidGradeDLoss = (episodeEarnings + finalValuation + getMuseumDividend() - currentLockerCost) < 0;
+                document.getElementById('modal-appraisal').classList.remove('active');
+                switchScreen('screen-warehouse');
+                return fakeLoss && overbidGradeDLoss;
+            })()""")
+            # Verify counterfeit lockers do NOT fold all bots at auctionTimer === 9, Mary holds back after first AI bid while Dave/Darrell keep bidding, and rival winning counterfeit shows sharp-eye notice
+            basic_page.evaluate("lockerOutcomes.mansion='counterfeit';startAuctionPhase('mansion');auctionTimer=10")
+            basic_page.wait_for_timeout(1150)
+            assert basic_page.evaluate("clearInterval(auctionInterval); auctionTimer <= 9 && document.querySelectorAll('#card-bidder-dave.folded, #card-bidder-mary.folded, #card-bidder-darrell.folded').length === 0")
+            basic_page.evaluate("aiPlaceBid('dave', true);aiPlaceBid()")
+            assert basic_page.evaluate("aiBidRounds >= 2 && document.getElementById('card-bidder-mary').classList.contains('folded') && !document.getElementById('card-bidder-dave').classList.contains('folded') && !document.getElementById('card-bidder-darrell').classList.contains('folded') && document.getElementById('mood-bidder-mary').innerText === '🧐' && document.getElementById('speech-bidder-mary').innerText.includes('patina sheen')")
+            basic_page.evaluate("finishAuction()")
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-warehouse' && document.getElementById('game-notice').innerText.includes('counterfeit')")
+            basic_page.evaluate("lockerOutcomes.gramophone='empty_junk';startAuctionPhase('gramophone');clearInterval(auctionInterval);playerPlaceBid(30);finishAuction()")
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-auction'")
+            assert basic_page.locator('#modal-auction-won.active').is_visible()
+            basic_page.locator('#btn-enter-won-locker').click()
+            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-unboxing'")
+            assert not basic_page.locator('#modal-auction-won.active').is_visible()
             basic_page.evaluate("document.querySelectorAll('.debris-box').forEach(el=>clearDebris(el))")
             assert basic_page.locator('#buried-container.dud-trap').is_visible()
             basic_page.evaluate("settleDudLocker()")
@@ -238,8 +466,15 @@ def run():
             assert basic_page.evaluate("!activeWaveLockers.includes('gramophone')")
             assert basic_page.locator('#deal-feedback-popup.is-loss.active').is_visible()
             assert '-' in basic_page.locator('#deal-roi-badge').inner_text()
+            basic_page.locator('#deal-feedback-btn').click()
+            # Verify Basic Mode low-cash Bailout triggers & grants +$600 cleanly
+            basic_page.evaluate("playerCash = 120; checkBailoutCondition()")
+            assert basic_page.locator('#modal-bailout.active').is_visible()
+            basic_page.locator('#modal-bailout .btn-bailout-claim').click()
+            assert basic_page.evaluate("playerCash === 720")
+            assert not basic_page.locator('#modal-bailout.active').is_visible()
             basic.close()
-            results.append('Production Basic Launch hides ads, permits coin rewards, verifies 11-relic vault, 4 themed districts, auto-refreshing crates, loading overlay, ROI feedback popup, master mute, and dud traps')
+            results.append('Production Basic Launch passes P0/P1/P2 upgrades: no-spoiler mystery cards, real bidding & leading pass guard, basic-mode bailout, 8x8 dirt grid, progressive unboxing, museum dividend & best-grade vault, ROI popup, and dud traps')
             assert not errors, errors
             browser.close()
     finally:
