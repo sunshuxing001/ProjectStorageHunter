@@ -192,6 +192,9 @@ def run():
             assert basic_page.locator('#card-choice-museum').is_visible()
             assert basic_page.locator('#btn-sanctuary-auction').is_visible()
             assert basic_page.locator('#btn-sanctuary-vault').is_visible()
+            assert basic_page.locator('#tutorial-coach-dock').is_visible()
+            assert '1/12' in basic_page.locator('#tutorial-step-pill').inner_text()
+            assert basic_page.locator('#tutorial-spotlight-ring.active').count() == 1
 
             # Test Choice 2: Enter Museum, verify ticket collection UI & pedestals, then exit back to hub
             basic_page.locator('#card-choice-museum').click()
@@ -386,10 +389,20 @@ def run():
             basic_page.locator('#card-choice-museum').click()
             assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-museum'")
             assert basic_page.locator('#sanctuary-pedestals-grid .sanctuary-pedestal.occupied').count() == 1
-            # Collect ticket revenue
+            # Collect ticket revenue & graduate First Fortune 12-step tutorial (+$1,500 bonus)
             cash_before_tickets = basic_page.evaluate('playerCash')
             basic_page.locator('#btn-collect-museum-tickets').click()
             assert basic_page.evaluate("playerCash > " + str(cash_before_tickets) + " && pendingMuseumTickets === 0")
+            assert basic_page.locator('#tutorial-coach-dock').is_visible()
+            assert '12/12' in basic_page.locator('#tutorial-step-pill').inner_text()
+            assert basic_page.locator('#btn-claim-first-fortune').is_visible()
+            cash_before_fortune = basic_page.evaluate('playerCash')
+            basic_page.locator('#btn-claim-first-fortune').click()
+            assert basic_page.evaluate("playerCash === " + str(cash_before_fortune + 1500) + " && tutorialCompleted && tutorialBonusClaimed")
+            assert basic_page.locator('#tutorial-coach-dock').is_hidden()
+            basic_page.evaluate('claimFirstFortuneBonus()')
+            assert basic_page.evaluate("playerCash === " + str(cash_before_fortune + 1500))
+            results.append('First Fortune 12-step end-to-end onboarding tutorial chains every game feature and awards +$1,500 graduation grant once without duplicate payout')
             # Liquidate relic
             cash_before_liq = basic_page.evaluate('playerCash')
             basic_page.locator('#btn-pedestal-sell-collector').click()
