@@ -3139,16 +3139,40 @@
             height: 0;
             pointer-events: none;
             z-index: 6200;
-            border: 2.5px solid #fbbf24;
+            border: 3px solid #fbbf24;
             border-radius: 12px;
-            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28), 0 0 24px rgba(251, 191, 36, 0.72);
+            /* 9999px spread shadow dims the entire screen around the target */
+            box-shadow: 0 0 0 9999px rgba(3, 7, 18, 0.78), 0 0 0 4px rgba(245, 158, 11, 0.45), 0 0 28px rgba(251, 191, 36, 0.9);
             opacity: 0;
-            transition: top 0.16s ease, left 0.16s ease, width 0.16s ease, height 0.16s ease, opacity 0.15s ease;
+            transition: top 0.2s cubic-bezier(0.16, 1, 0.3, 1), left 0.2s cubic-bezier(0.16, 1, 0.3, 1), width 0.2s cubic-bezier(0.16, 1, 0.3, 1), height 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.18s ease;
             animation: tutRingPulse 1.6s ease-in-out infinite;
         }
 
         #tutorial-spotlight-ring.active {
             opacity: 1;
+        }
+
+        #tutorial-spotlight-ring.nudge {
+            animation: tutRingNudge 0.38s ease-in-out;
+        }
+
+        @keyframes tutRingNudge {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.05); }
+            50% { transform: scale(0.97); }
+            75% { transform: scale(1.03); }
+        }
+
+        .tutorial-coach-card.nudge {
+            animation: tutCardShake 0.36s ease-in-out;
+        }
+
+        @keyframes tutCardShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
         }
 
         @keyframes tutRingPulse {
@@ -14606,6 +14630,7 @@
                     return {
                         step: 11,
                         targetSelector: '#deal-feedback-btn',
+                        allowedSelector: '#deal-feedback-btn, #deal-feedback-btn *',
                         tag: pick({ en: '👆 Step 11/12 · View ROI & Continue', es: '👆 Paso 11/12 · Ver Rentabilidad', zh: '👆 第 11/12 步 · 收起捷报去展馆' }),
                         msg: pick({
                             en: 'Awesome return on your debut hunt! Close this report and let’s visit your Private Museum Box Office!',
@@ -14617,6 +14642,7 @@
                 return {
                     step: 2,
                     targetSelector: '#deal-feedback-btn',
+                    allowedSelector: '#deal-feedback-btn, #deal-feedback-btn *',
                     tag: pick({ en: '👆 Step 2/12 · Try Recommended Locker', es: '👆 Paso 2/12 · Elegir Trastero Bueno', zh: '👆 第 2/12 步 · 换挑真宝盲仓' }),
                     msg: pick({
                         en: 'That locker was an emptied trap! Dismiss the report and pick a locker with strong doorway clues!',
@@ -14632,6 +14658,7 @@
                     return {
                         step: 2,
                         targetSelector: '.btn-recap-claim',
+                        allowedSelector: '.btn-recap-claim, .btn-recap-claim *',
                         tag: pick({ en: '👆 Step 2/12 · Salvage & Retry', es: '👆 Paso 2/12 · Recuperar y Seguir', zh: '👆 第 2/12 步 · 结算残值重选' }),
                         msg: pick({
                             en: 'Empty trap locker! Claim the small salvage value and let’s pick a genuine treasure locker next.',
@@ -14643,6 +14670,7 @@
                 return {
                     step: 11,
                     targetSelector: '.btn-recap-claim',
+                    allowedSelector: '.btn-recap-claim, .btn-recap-claim *',
                     tag: pick({ en: '💰 Step 11/12 · Bank Haul Profits', es: '💰 Paso 11/12 · Cobrar Balance', zh: '💰 第 11/12 步 · 结算本仓总账单' }),
                     msg: pick({
                         en: 'Review your full cost & loot ledger! Click [Collect All Profits] at the bottom to bank your haul!',
@@ -14658,6 +14686,7 @@
                     return {
                         step: 10,
                         targetSelector: '#btn-sell-relic',
+                        allowedSelector: '#btn-sell-relic, #btn-sell-relic *',
                         tag: pick({ en: '🤝 Step 10/12 · Liquidate Replica', es: '🤝 Paso 10/12 · Vender Réplica', zh: '🤝 第 10/12 步 · 处理高仿品' }),
                         msg: pick({
                             en: 'This piece turned out to be a replica (cannot enter the Museum). Sell it to the buyer to recover cash!',
@@ -14670,6 +14699,7 @@
                     return {
                         step: 10,
                         targetSelector: '#btn-buyer-haggle',
+                        allowedSelector: '#btn-buyer-haggle, #btn-buyer-haggle *',
                         tag: pick({ en: '💬 Step 10/12 · Haggle +18% Offer', es: '💬 Paso 10/12 · Regatear +18%', zh: '💬 第 10/12 步 · 与藏家谈判抬价' }),
                         msg: pick({
                             en: 'Certified authentic! Before closing the deal, click [💬 Haggle +18%] to negotiate a higher bid from Lord Sterling!',
@@ -14681,6 +14711,7 @@
                 return {
                     step: 10,
                     targetSelector: '#btn-keep-museum',
+                    allowedSelector: '#btn-keep-museum, #btn-keep-museum *, #btn-sell-relic, #btn-sell-relic *',
                     tag: pick({ en: '🏛️ Step 10/12 · Enshrine for Tickets', es: '🏛️ Paso 10/12 · Exponer en Museo', zh: '🏛️ 第 10/12 步 · 留馆陈列收门票' }),
                     msg: pick({
                         en: 'Haggle won! Pro move: click [🏛️ Enshrine in Museum] to earn passive ticket cash every round (you can still sell it anytime)!',
@@ -14695,6 +14726,7 @@
                 return {
                     step: 5,
                     targetSelector: '#btn-enter-won-locker',
+                    allowedSelector: '#btn-enter-won-locker, #btn-enter-won-locker *',
                     tag: pick({ en: '🔓 Step 5/12 · Cut Padlock & Raid', es: '🔓 Paso 5/12 · Cortar Candado', zh: '🔓 第 5/12 步 · 剪断挂锁入仓' }),
                     msg: pick({
                         en: 'Gavel down—the locker is yours! Click [Cut Padlock & Enter Locker] to raid the scrap, mystery boxes & safe!',
@@ -14710,6 +14742,7 @@
                     return {
                         step: 1,
                         targetSelector: '.sanctuary-cta-row .btn-sanctuary-auction',
+                        allowedSelector: '.sanctuary-cta-row .btn-sanctuary-auction, #btn-museum-exit, #btn-museum-bottom-exit',
                         tag: pick({ en: '🔨 Step 1/12 · Win Your First Relic', es: '🔨 Paso 1/12 · Ganar Primera Reliquia', zh: '🔨 第 1/12 步 · 先去拍首件藏品' }),
                         msg: pick({
                             en: 'This is your Private Museum & Box Office! Pedestals are empty right now—click [Enter Storage Auction] below to hunt your first treasure!',
@@ -14722,6 +14755,7 @@
                     return {
                         step: 12,
                         targetSelector: '#btn-collect-museum-tickets',
+                        allowedSelector: '#btn-collect-museum-tickets, #btn-collect-museum-tickets *',
                         tag: pick({ en: '🎫 Step 12/12 · Collect Ticket Cash', es: '🎫 Paso 12/12 · Cobrar Taquilla', zh: '🎫 第 12/12 步 · 售票处收取门票款' }),
                         msg: pick({
                             en: 'Your treasure is on display! Complete 3-relic district sets for bonuses or check the 20-Relic Catalog. Click [🎫 Collect Ticket Revenue]!',
@@ -14732,7 +14766,8 @@
                 }
                 return {
                     step: 12,
-                    targetSelector: '',
+                    targetSelector: '#btn-claim-first-fortune',
+                    allowedSelector: '#btn-claim-first-fortune, #btn-claim-first-fortune *',
                     showClaimBonus: true,
                     tag: pick({ en: '🏆 Step 12/12 · First Fortune Graduation', es: '🏆 Paso 12/12 · Graduación', zh: '🏆 第 12/12 步 · 满贯结业领首桶金' }),
                     msg: tutorialBonusClaimed
@@ -14755,6 +14790,7 @@
                     return {
                         step: 11,
                         targetSelector: '#card-choice-museum',
+                        allowedSelector: '#card-choice-museum, #card-choice-museum *, #btn-sanctuary-vault, #btn-sanctuary-vault *',
                         tag: pick({ en: '🏛️ Step 11/12 · Enter Private Museum', es: '🏛️ Paso 11/12 · Entrar al Museo', zh: '🏛️ 第 11/12 步 · 步入私人博物馆' }),
                         msg: pick({
                             en: 'Final stop! Click [Private Museum & Box Office] on the right to collect ticket dividends and claim your First Fortune Grant!',
@@ -14766,6 +14802,7 @@
                 return {
                     step: 1,
                     targetSelector: '#btn-sanctuary-auction',
+                    allowedSelector: '#btn-sanctuary-auction, #btn-sanctuary-auction *, #card-choice-auction, #card-choice-auction *',
                     tag: pick({ en: '🔨 Step 1/12 · Start First Hunt', es: '🔨 Paso 1/12 · Primera Subasta', zh: '🔨 第 1/12 步 · 开启首桶金实战' }),
                     msg: pick({
                         en: 'Welcome aboard! With $1,250 seed capital, follow me through one full run to experience every feature & earn your First Fortune! Click [Enter Storage Auction]!',
@@ -14781,6 +14818,7 @@
                     return {
                         step: 11,
                         targetSelector: '#btn-warehouse-exit',
+                        allowedSelector: '#btn-warehouse-exit, #btn-warehouse-exit *',
                         tag: pick({ en: '⬅️ Step 11/12 · Return to Lobby', es: '⬅️ Paso 11/12 · Volver al Salón', zh: '⬅️ 第 11/12 步 · 返回大厅进博物馆' }),
                         msg: pick({
                             en: 'Great haul! Click [Back to Lobby] top-left so we can visit your Private Museum Box Office and claim your First Fortune!',
@@ -14793,6 +14831,7 @@
                     return {
                         step: 2,
                         targetSelector: '#btn-resume',
+                        allowedSelector: '#btn-resume, #btn-resume *',
                         tag: pick({ en: '▶️ Step 2/12 · Resume Locker', es: '▶️ Paso 2/12 · Continuar Partida', zh: '▶️ 第 2/12 步 · 继续盲仓进度' }),
                         msg: pick({
                             en: 'You have an active locker in progress! Click [Continue saved game] or pick a fresh locker below.',
@@ -14806,6 +14845,7 @@
                 return {
                     step: 2,
                     targetSelector: `#unit-card-${bestCardIdx} .btn-enter-unit`,
+                    allowedSelector: `#unit-card-${bestCardIdx}, #unit-card-${bestCardIdx} *`,
                     tag: pick({ en: '🔍 Step 2/12 · Scout Clues & Bid', es: '🔍 Paso 2/12 · Revisar Pistas', zh: '🔍 第 2/12 步 · 勘察门缝线索开拍' }),
                     msg: pick({
                         en: 'Read Doorway Clues & Tags to dodge empty traps (top-right rotates across 7 global districts). Click [Start Live Auction] on this promising locker!',
@@ -14821,6 +14861,7 @@
                     return {
                         step: 3,
                         targetSelector: '#auction-viewport',
+                        allowedSelector: '#auction-viewport, #auction-viewport *',
                         tag: pick({ en: '🔦 Step 3/12 · Sweep Flashlight', es: '🔦 Paso 3/12 · Mover Linterna', zh: '🔦 第 3/12 步 · 探照手电筒透视' }),
                         msg: pick({
                             en: 'Shutter is open! Move or drag your Flashlight across the dark locker to illuminate the hidden silhouette & clues!',
@@ -14832,6 +14873,7 @@
                 return {
                     step: 4,
                     targetSelector: '#btn-bid-low',
+                    allowedSelector: '#btn-bid-low, #btn-bid-low *, #btn-bid-high, #btn-bid-high *, #btn-buyout, #btn-buyout *',
                     tag: pick({ en: '🔨 Step 4/12 · Outbid Rivals', es: '🔨 Paso 4/12 · Superar Ofertas', zh: '🔨 第 4/12 步 · 举牌压制对手' }),
                     msg: pick({
                         en: 'Watch rival tells—Mary folds early on fakes! This locker is solid gold: click [Bid +$30] or [Instant Buyout] to win it!',
@@ -14843,10 +14885,12 @@
 
             // 9. Locker Unboxing, Mystery Boxes, Safe QTE & Heavy Crates (#screen-unboxing)
             if (screenId === 'screen-unboxing') {
+                const unboxingAllowed = '#screen-unboxing button, #screen-unboxing button *, #debris-container, .debris-box, .debris-box *, .heavy-crate-item, .heavy-crate-item *, #safe-qte-panel, #safe-qte-panel *';
                 if (document.getElementById('buried-container')?.classList.contains('dud-trap')) {
                     return {
                         step: 6,
                         targetSelector: '#btn-enter-workshop',
+                        allowedSelector: unboxingAllowed,
                         tag: pick({ en: '⚠️ Step 6/12 · Empty Trap Locker', es: '⚠️ Paso 6/12 · Trastero Vacío', zh: '⚠️ 第 6/12 步 · 空箱陷阱结算' }),
                         msg: pick({
                             en: 'Oof—the previous tenant cleared this one out! Click below to settle salvage and pick an authentic locker next.',
@@ -14860,6 +14904,7 @@
                     return {
                         step: 6,
                         targetSelector: '#btn-scrap-claim',
+                        allowedSelector: unboxingAllowed,
                         tag: pick({ en: '♻️ Step 6/12 · Cash In Bulk Scrap', es: '♻️ Paso 6/12 · Reciclar Chatarra', zh: '♻️ 第 6/12 步 · 废品清运秒回血' }),
                         msg: pick({
                             en: 'Step 1 of unpacking: click [Recycle Scrap] on the left to liquidate loose metal & recover instant cash!',
@@ -14872,6 +14917,7 @@
                     return {
                         step: 6,
                         targetSelector: '#debris-container',
+                        allowedSelector: unboxingAllowed,
                         tag: pick({ en: '📦 Step 6/12 · Clear Clutter', es: '📦 Paso 6/12 · Quitar Escombros', zh: '📦 第 6/12 步 · 搬开障碍挖盲盒' }),
                         msg: pick({
                             en: 'Tap the clutter obstacles in the center to toss them aside and uncover buried Mystery Crates!',
@@ -14885,6 +14931,7 @@
                     return {
                         step: 6,
                         targetSelector: '#btn-sec-claim-0',
+                        allowedSelector: unboxingAllowed,
                         tag: pick({ en: '🎲 Step 6/12 · Pry Mystery Crate', es: '🎲 Paso 6/12 · Abrir Caja Ciega', zh: '🎲 第 6/12 步 · 开启封存小盲盒' }),
                         msg: pick({
                             en: 'Sealed Mystery Crates uncovered on the left! They mix genuine finds, fakes & empty boxes—click [Pry Open]!',
@@ -14897,6 +14944,7 @@
                     return {
                         step: 6,
                         targetSelector: '#debris-container',
+                        allowedSelector: unboxingAllowed,
                         tag: pick({ en: '📦 Step 6/12 · Dig Out Heavy Safe', es: '📦 Paso 6/12 · Desenterrar Caja Fuerte', zh: '📦 第 6/12 步 · 挖出深处保险箱' }),
                         msg: pick({
                             en: 'Nice! Keep tapping center clutter until 5 obstacles are cleared to pull out the Heavy Safe!',
@@ -14910,6 +14958,7 @@
                         return {
                             step: 7,
                             targetSelector: '#btn-qte-strike',
+                            allowedSelector: unboxingAllowed,
                             tag: pick({ en: '🎯 Step 7/12 · Hit Green Sweet Spot', es: '🎯 Paso 7/12 · Golpear Zona Verde', zh: '🎯 第 7/12 步 · 瞄准绿区暴击开锁' }),
                             msg: pick({
                                 en: 'Watch the moving needle! Click [🔨 STRIKE LATCH NOW!] inside the green Sweet Spot for Mint-condition loot!',
@@ -14921,6 +14970,7 @@
                     return {
                         step: 7,
                         targetSelector: '.btn-crowbar',
+                        allowedSelector: unboxingAllowed,
                         tag: pick({ en: '🔐 Step 7/12 · Crack Heavy Safe', es: '🔐 Paso 7/12 · Abrir Caja Fuerte', zh: '🔐 第 7/12 步 · 撬棍破译保险箱' }),
                         msg: pick({
                             en: 'Heavy Safe revealed on the right! Try [🔨 Crowbar (Free)] to test your timing skill (or hire the Locksmith / sell blind)!',
@@ -14933,6 +14983,7 @@
                     return {
                         step: 8,
                         targetSelector: '#debris-container',
+                        allowedSelector: unboxingAllowed,
                         tag: pick({ en: '📦 Step 8/12 · Reveal Heavy Crates', es: '📦 Paso 8/12 · Revelar Cofres', zh: '📦 第 8/12 步 · 揭晓重型镇仓木箱' }),
                         msg: pick({
                             en: 'Safe cracked! Tap the last obstacle in the center to uncover the Heavy Vault Crates!',
@@ -14946,6 +14997,7 @@
                     return {
                         step: 8,
                         targetSelector: `#heavy-crate-${authCrateIdx}`,
+                        allowedSelector: unboxingAllowed,
                         tag: pick({ en: '⚠️ Step 8/12 · Switch to Real Crate', es: '⚠️ Paso 8/12 · Elegir Cofre Real', zh: '⚠️ 第 8/12 步 · 改选真品重宝木箱' }),
                         msg: pick({
                             en: 'Careful—that crate shows replica signs! Tap the crate with [Intact Seal · Natural Patina] before heading to the Workshop!',
@@ -14957,6 +15009,7 @@
                 return {
                     step: 8,
                     targetSelector: '#btn-enter-workshop',
+                    allowedSelector: unboxingAllowed,
                     tag: pick({ en: '🔧 Step 8/12 · Send to Workshop', es: '🔧 Paso 8/12 · Llevar al Taller', zh: '🔧 第 8/12 步 · 选定真品送入工坊' }),
                     msg: pick({
                         en: 'Sharp eye! Heavy crates mix genuine relics, fakes & empty straw. With the authentic crate picked, click [Send to Restoration Bench]!',
@@ -14968,6 +15021,7 @@
 
             // 10. ASMR Restoration Workshop (#screen-workshop)
             if (screenId === 'screen-workshop') {
+                const workshopAllowed = '#screen-workshop button, #screen-workshop button *, .tool-card, .tool-card *, #workbench-box, #workbench-box *, #workshop-canvas-container, canvas';
                 const mudPct = Math.round((1 - mudRemaining) * 100);
                 const rustPct = Math.round((1 - rustRemaining) * 100);
                 const lusterPct = Math.round(lusterAchieved * 100);
@@ -14977,6 +15031,7 @@
                     return {
                         step: 9,
                         targetSelector: needSponge ? '.tool-card[data-tool="sponge"]' : '#workbench-box',
+                        allowedSelector: workshopAllowed,
                         tag: pick({ en: `🧽 Step 9/12 · Scrub Mud (${mudPct}%/75%)`, es: `🧽 Paso 9/12 · Limpiar Lodo (${mudPct}%/75%)`, zh: `🧽 第 9/12 步 · 海绵除泥垢 (${mudPct}%/75%)` }),
                         msg: pick({
                             en: 'Workshop Step 1: select [Magic Nano Sponge] and drag across the relic to clear at least 75% of surface mud!',
@@ -14990,6 +15045,7 @@
                     return {
                         step: 9,
                         targetSelector: needBrush ? '.tool-card[data-tool="wirebrush"]' : '#workbench-box',
+                        allowedSelector: workshopAllowed,
                         tag: pick({ en: `🪥 Step 9/12 · Strip Rust (${rustPct}%/75%)`, es: `🪥 Paso 9/12 · Quitar Óxido (${rustPct}%/75%)`, zh: `🪥 第 9/12 步 · 钢丝刷除铁锈 (${rustPct}%/75%)` }),
                         msg: pick({
                             en: needBrush
@@ -15009,6 +15065,7 @@
                     return {
                         step: 9,
                         targetSelector: canAffordBuffer ? '#btn-power-buffer' : '.tool-card[data-tool="polish"]',
+                        allowedSelector: workshopAllowed,
                         tag: pick({ en: '✨ Step 9/12 · Mirror Buff & Seal', es: '✨ Paso 9/12 · Pulido Espejo y Sello', zh: '✨ 第 9/12 步 · 镜面精抛寻防伪金印' }),
                         msg: pick({
                             en: '75%+ clean! Step 3: click [⚡ Power Buffer Detail] (or buff with Diamond Paste) to reveal the hidden Maker’s Seal (+55%) & hit Grade S!',
@@ -15020,6 +15077,7 @@
                 return {
                     step: 9,
                     targetSelector: '#btn-to-appraisal',
+                    allowedSelector: workshopAllowed,
                     tag: pick({ en: '📜 Step 9/12 · Certify Grade S', es: '📜 Paso 9/12 · Tasar Grado S', zh: '📜 第 9/12 步 · 送交官方鉴定' }),
                     msg: pick({
                         en: '✨ Magnificent Grade-S shine! (Tip: top-right upgrades your Toolbox radius.) Click [Send to Workshop Appraisal]!',
@@ -15174,9 +15232,45 @@
             positionTutorialOverlay(info);
         }
 
+        function nudgeTutorialFocus() {
+            const ring = document.getElementById('tutorial-spotlight-ring');
+            const card = document.getElementById('tutorial-coach-card');
+            if (ring) {
+                ring.classList.remove('nudge');
+                void ring.offsetWidth;
+                ring.classList.add('nudge');
+            }
+            if (card) {
+                card.classList.remove('nudge');
+                void card.offsetWidth;
+                card.classList.add('nudge');
+            }
+            audio.playScratchWarning();
+        }
+
+        function isTutorialActionPermitted(e) {
+            if (!progressReady || !isFirstFortuneTutorialActive()) return true;
+            const info = computeTutorialStep();
+            if (!info || !info.targetSelector) return true;
+            const allowedSel = info.allowedSelector || info.targetSelector;
+            const inTarget = !!(e.target && e.target.closest && e.target.closest(allowedSel));
+            const inCoach = !!(e.target && e.target.closest && e.target.closest('#tutorial-coach-dock'));
+            const inNavEscape = !!(e.target && e.target.closest && e.target.closest('#top-nav, #modal-museum, #btn-warehouse-exit, #btn-rotate-wave, .modal-close'));
+            return inTarget || inCoach || inNavEscape;
+        }
+
         function initFirstFortuneTutorialTracker() {
             if (tutorialTrackerBound) return;
             tutorialTrackerBound = true;
+            const blockOutside = (e) => {
+                if (!isTutorialActionPermitted(e)) {
+                    e.stopPropagation();
+                    e.preventDefault();
+                    nudgeTutorialFocus();
+                }
+            };
+            document.addEventListener('click', blockOutside, true);
+            document.addEventListener('pointerdown', blockOutside, true);
             const triggerSync = () => {
                 if (progressReady && isFirstFortuneTutorialActive()) {
                     setTimeout(syncTutorialUI, 0);

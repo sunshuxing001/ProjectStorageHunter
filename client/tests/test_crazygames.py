@@ -196,12 +196,8 @@ def run():
             assert '1/12' in basic_page.locator('#tutorial-step-pill').inner_text()
             assert basic_page.locator('#tutorial-spotlight-ring.active').count() == 1
 
-            # Test Choice 2: Enter Museum, verify ticket collection UI & pedestals, then exit back to hub
+            # Verify forced tutorial intercept: clicking non-target (#card-choice-museum) is blocked
             basic_page.locator('#card-choice-museum').click()
-            assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-museum'")
-            assert basic_page.locator('#btn-collect-museum-tickets').is_visible()
-            assert basic_page.locator('#sanctuary-pedestals-grid .sanctuary-pedestal').count() == 3
-            basic_page.locator('#btn-museum-exit').click()
             assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-sanctuary'")
 
             # Test Choice 1: Join Auction, verify exit button returns to hub, then re-enter auction
