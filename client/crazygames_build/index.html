@@ -3179,11 +3179,136 @@
 
             0%,
             100% {
-                box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25), 0 0 18px rgba(251, 191, 36, 0.6);
+                box-shadow: 0 0 0 9999px rgba(3, 7, 18, 0.78), 0 0 0 3px rgba(245, 158, 11, 0.35), 0 0 18px rgba(251, 191, 36, 0.65);
             }
 
             50% {
-                box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.42), 0 0 30px rgba(251, 191, 36, 0.92);
+                box-shadow: 0 0 0 9999px rgba(3, 7, 18, 0.78), 0 0 0 7px rgba(245, 158, 11, 0.55), 0 0 32px rgba(251, 191, 36, 0.95);
+            }
+        }
+
+        #tutorial-spotlight-ring.is-claim-bonus {
+            z-index: 6260;
+            border-color: #34d399;
+            box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.6), 0 0 26px rgba(16, 185, 129, 0.95);
+            animation: none;
+        }
+
+        .tutorial-hand-pointer {
+            position: absolute;
+            left: 56%;
+            top: 58%;
+            width: 44px;
+            height: 44px;
+            pointer-events: none;
+            z-index: 5;
+            transform-origin: 18px 6px;
+            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 10px rgba(251, 191, 36, 0.55));
+            animation: tutHandTap 1.05s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+        }
+
+        #tutorial-spotlight-ring.hand-top .tutorial-hand-pointer {
+            top: 18%;
+        }
+
+        #tutorial-spotlight-ring.hand-left .tutorial-hand-pointer {
+            left: 32%;
+        }
+
+        #tutorial-spotlight-ring.is-swipe .tutorial-hand-pointer {
+            left: calc(50% - 22px);
+            top: calc(52% - 14px);
+            animation: tutHandSwipe 1.65s ease-in-out infinite;
+        }
+
+        .tutorial-hand-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transform: rotate(-18deg);
+        }
+
+        .tutorial-tap-ripple {
+            position: absolute;
+            left: 8px;
+            top: -5px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2.5px solid #fde68a;
+            background: rgba(251, 191, 36, 0.28);
+            pointer-events: none;
+            animation: tutTapRipple 1.05s ease-out infinite;
+        }
+
+        #tutorial-spotlight-ring.is-swipe .tutorial-tap-ripple {
+            width: 26px;
+            height: 26px;
+            left: 6px;
+            top: -7px;
+            border-style: dashed;
+            animation: tutSwipeRipple 1.65s ease-in-out infinite;
+        }
+
+        @keyframes tutHandTap {
+
+            0%,
+            100% {
+                transform: translate3d(11px, 13px, 0) scale(1.06);
+            }
+
+            42% {
+                transform: translate3d(0px, 0px, 0) scale(0.88);
+            }
+
+            58% {
+                transform: translate3d(2px, 2px, 0) scale(0.92);
+            }
+        }
+
+        @keyframes tutTapRipple {
+
+            0%,
+            28% {
+                transform: scale(0.35);
+                opacity: 0;
+            }
+
+            44% {
+                transform: scale(0.92);
+                opacity: 0.95;
+            }
+
+            88%,
+            100% {
+                transform: scale(1.95);
+                opacity: 0;
+            }
+        }
+
+        @keyframes tutHandSwipe {
+
+            0%,
+            100% {
+                transform: translate3d(-42px, 6px, 0) rotate(-8deg) scale(0.95);
+            }
+
+            50% {
+                transform: translate3d(42px, -6px, 0) rotate(8deg) scale(0.95);
+            }
+        }
+
+        @keyframes tutSwipeRipple {
+
+            0%,
+            100% {
+                transform: scale(0.85);
+                opacity: 0.45;
+            }
+
+            50% {
+                transform: scale(1.25);
+                opacity: 0.9;
             }
         }
 
@@ -6551,6 +6676,14 @@
     <div id="fx-overlay-layer" aria-hidden="true"></div>
     <div id="tutorial-spotlight-ring" aria-hidden="true">
         <span class="tutorial-spotlight-tag" id="tutorial-spotlight-tag">👆 Step 1/12</span>
+        <div class="tutorial-hand-pointer" id="tutorial-hand-pointer">
+            <span class="tutorial-tap-ripple"></span>
+            <svg class="tutorial-hand-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26 8C26 5.23858 28.2386 3 31 3C33.7614 3 36 5.23858 36 8V25.5L46.8 27.6C50.4 28.3 53 31.5 53 35.2V44C53 52.8366 45.8366 60 37 60H26.5C21.8 60 17.4 57.6 14.9 53.6L7.6 42C6.1 39.6 6.8 36.4 9.2 34.9C11.5 33.5 14.5 34.1 16.1 36.3L21 43V26H26V8Z" fill="#FEF3C7" stroke="#090D16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M26 8C26 5.23858 28.2386 3 31 3C33.7614 3 36 5.23858 36 8V28H26V8Z" fill="#FFFFFF" stroke="#090D16" stroke-width="3.5" />
+                <circle cx="31" cy="8" r="2.2" fill="#F59E0B" />
+            </svg>
+        </div>
     </div>
     <div id="tutorial-coach-dock" hidden role="region" aria-live="polite" aria-label="Mentor Guide">
         <div class="tutorial-coach-card" id="tutorial-coach-card">
@@ -15097,10 +15230,25 @@
             if (!ring || !dock) return;
 
             const screenId = document.querySelector('.screen.active')?.id || '';
+            const navBottom = document.getElementById('top-nav')?.getBoundingClientRect().bottom || 46;
+            const topSlot = `${Math.max(48, Math.round(navBottom + 6))}px`;
+
+            if (tutorialMinimized) {
+                ring.classList.remove('active', 'is-swipe', 'is-claim-bonus', 'hand-top', 'hand-left');
+                dock.style.top = topSlot;
+                dock.style.bottom = 'auto';
+                return;
+            }
+
+            if (screenId === 'screen-museum') {
+                dock.style.top = 'auto';
+                dock.style.bottom = '50px';
+            }
+
             let targetEl = null;
             let rect = null;
 
-            if (info && info.targetSelector && !tutorialMinimized && !info.showClaimBonus) {
+            if (info && info.targetSelector) {
                 targetEl = document.querySelector(info.targetSelector);
                 if (targetEl) {
                     const r = targetEl.getBoundingClientRect();
@@ -15116,30 +15264,23 @@
                 const top = Math.max(2, Math.round(rect.top - pad));
                 const right = Math.min(window.innerWidth - 2, Math.round(rect.right + pad));
                 const bottom = Math.min(window.innerHeight - 2, Math.round(rect.bottom + pad));
+                const isSwipe = info.gesture === 'swipe' || info.targetSelector === '#auction-viewport' || info.targetSelector === '#workbench-box';
                 ring.style.left = `${left}px`;
                 ring.style.top = `${top}px`;
                 ring.style.width = `${Math.max(12, right - left)}px`;
                 ring.style.height = `${Math.max(12, bottom - top)}px`;
                 ring.classList.toggle('tag-below', top < 30);
+                ring.classList.toggle('is-swipe', isSwipe);
+                ring.classList.toggle('is-claim-bonus', !!info.showClaimBonus);
+                ring.classList.toggle('hand-top', !isSwipe && bottom > window.innerHeight - 48);
+                ring.classList.toggle('hand-left', !isSwipe && right > window.innerWidth - 52);
                 if (tagEl) tagEl.innerText = info.tag || '';
                 ring.classList.add('active');
             } else {
-                ring.classList.remove('active');
-            }
-
-            // Smart non-colliding vertical placement for Mentor Dock
-            const navBottom = document.getElementById('top-nav')?.getBoundingClientRect().bottom || 46;
-            const topSlot = `${Math.max(48, Math.round(navBottom + 6))}px`;
-
-            if (tutorialMinimized) {
-                dock.style.top = topSlot;
-                dock.style.bottom = 'auto';
-                return;
+                ring.classList.remove('active', 'is-swipe', 'is-claim-bonus', 'hand-top', 'hand-left');
             }
 
             if (screenId === 'screen-museum') {
-                dock.style.top = 'auto';
-                dock.style.bottom = '50px';
                 return;
             }
 

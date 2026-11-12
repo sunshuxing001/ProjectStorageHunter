@@ -195,6 +195,7 @@ def run():
             assert basic_page.locator('#tutorial-coach-dock').is_visible()
             assert '1/12' in basic_page.locator('#tutorial-step-pill').inner_text()
             assert basic_page.locator('#tutorial-spotlight-ring.active').count() == 1
+            assert basic_page.locator('#tutorial-hand-pointer').is_visible()
 
             # Verify forced tutorial intercept: clicking non-target (#card-choice-museum) is blocked
             basic_page.locator('#card-choice-museum').click()
