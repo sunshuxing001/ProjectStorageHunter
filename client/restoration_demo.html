@@ -800,8 +800,13 @@
             font-weight: 800;
             padding: 12px 7px 5px;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+        }
+
+        .won-district-tag::-webkit-scrollbar {
+            display: none;
         }
 
         .won-stats-grid {
@@ -866,10 +871,10 @@
             font-weight: 600;
             color: #e2e8f0;
             line-height: 1.35;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            display: block;
+            max-height: 2.8em;
+            overflow-y: auto;
+            scrollbar-width: thin;
         }
 
         .won-rivals-strip {
@@ -1089,8 +1094,13 @@
         .relic-found-badge {
             position: absolute;
             bottom: 8px;
-            left: 50%;
-            transform: translateX(-50%) translateY(15px);
+            left: 6px;
+            right: 6px;
+            margin: 0 auto;
+            width: fit-content;
+            max-width: calc(100% - 12px);
+            box-sizing: border-box;
+            transform: translateY(15px);
             background: rgba(0, 0, 0, 0.9);
             border: 1px solid var(--gold);
             color: var(--gold);
@@ -1099,16 +1109,24 @@
             padding: 4px 12px;
             border-radius: 20px;
             white-space: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            text-align: center;
             letter-spacing: 0.5px;
             opacity: 0;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             z-index: 4;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
         }
 
+        .relic-found-badge::-webkit-scrollbar {
+            display: none;
+        }
+
         .relic-found-badge.visible {
             opacity: 1;
-            transform: translateX(-50%) translateY(0);
+            transform: translateY(0);
         }
 
         .relic-found-badge.dud {
@@ -2601,8 +2619,9 @@
             max-width: calc(100% - 118px);
             z-index: 4;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
             background: rgba(0, 0, 0, 0.78);
             border: 1px solid rgba(245, 158, 11, 0.5);
             color: var(--gold-light);
@@ -2611,6 +2630,10 @@
             padding: 2px 8px;
             border-radius: 12px;
             letter-spacing: 0.4px;
+        }
+
+        .unit-mystery-pill::-webkit-scrollbar {
+            display: none;
         }
 
         /* Secondary Finds Mini List inside Unboxing Col 1 */
@@ -2630,6 +2653,7 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 6px;
             background: rgba(0, 0, 0, 0.28);
             padding: 6px 8px;
             border-radius: 8px;
@@ -2643,6 +2667,23 @@
             gap: 6px;
             font-weight: 700;
             color: #e2e8f0;
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .sec-mini-info > span:last-child {
+            display: block;
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+        }
+
+        .sec-mini-info > span:last-child::-webkit-scrollbar {
+            display: none;
         }
 
         /* Interactive Visual Onboarding Overlay on Workbench */
@@ -3684,10 +3725,15 @@
             border: 1px solid rgba(148, 163, 184, 0.28);
             border-radius: 6px;
             padding: 2px 7px;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
             white-space: nowrap;
             max-width: 64%;
+        }
+
+        .pedestal-era-tag::-webkit-scrollbar {
+            display: none;
         }
 
         .pedestal-grade-tag {
@@ -3732,6 +3778,7 @@
             display: flex;
             flex-direction: column;
             gap: 3px;
+            min-width: 0;
         }
 
         .pedestal-relic-title {
@@ -3739,8 +3786,15 @@
             font-weight: 900;
             color: #fde68a;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .pedestal-relic-title::-webkit-scrollbar {
+            display: none;
         }
 
         .pedestal-metrics-row {
@@ -3865,11 +3919,17 @@
             pointer-events: auto;
         }
 
+        .unboxing-stage.multi-crates-active .buried-relic-container {
+            width: calc(100% - 12px);
+            height: calc(100% - 12px);
+        }
+
         .unboxing-stage.multi-crates-active .relic-found-badge {
             bottom: auto;
             top: 6px;
             font-size: 10px;
             padding: 2px 10px;
+            max-width: calc(100% - 12px);
         }
 
         .heavy-crate-card {
@@ -3886,6 +3946,8 @@
             transition: all 0.18s ease;
             text-align: center;
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.75);
+            min-width: 0;
+            overflow: hidden;
         }
 
         .heavy-crate-card:hover {
@@ -3914,20 +3976,39 @@
         }
 
         .heavy-crate-title {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
             font-size: 9.5px;
             font-weight: 800;
             color: #f8fafc;
-            line-height: 1.15;
-            display: -webkit-box;
-            -webkit-line-clamp: 1;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            text-align: center;
+        }
+
+        .heavy-crate-title::-webkit-scrollbar,
+        .heavy-crate-odds::-webkit-scrollbar,
+        .crate-patina-hint::-webkit-scrollbar,
+        .crate-select-pill::-webkit-scrollbar {
+            display: none;
         }
 
         .heavy-crate-odds {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
             font-size: 8.5px;
             color: #cbd5e1;
-            line-height: 1.1;
+            line-height: 1.15;
+            white-space: nowrap;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            text-align: center;
         }
 
         .crate-patina-hint {
@@ -3938,9 +4019,13 @@
             background: rgba(245, 158, 11, 0.16);
             color: #fde68a;
             white-space: nowrap;
+            width: fit-content;
             max-width: 100%;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            box-sizing: border-box;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
+            text-align: center;
         }
 
         .crate-select-pill {
@@ -3950,6 +4035,13 @@
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.1);
             color: #e2e8f0;
+            white-space: nowrap;
+            width: fit-content;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
         }
 
         .heavy-crate-card.selected .crate-select-pill {
@@ -4152,10 +4244,10 @@
             .unit-desc {
                 min-height: 0;
                 font-size: 11px;
-                display: -webkit-box;
-                -webkit-line-clamp: 2;
-                -webkit-box-orient: vertical;
-                overflow: hidden;
+                display: block;
+                max-height: 2.8em;
+                overflow-y: auto;
+                scrollbar-width: thin;
             }
 
             .unit-haul-preview {
@@ -4795,9 +4887,14 @@
             transition: all 0.2s ease;
             pointer-events: none;
             max-width: 60%;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: none;
             white-space: nowrap;
+        }
+
+        .flashlight-clue-tag::-webkit-scrollbar {
+            display: none;
         }
 
         .flashlight-clue-tag.lit {
@@ -5420,14 +5517,18 @@
                 font-size: 13px;
                 line-height: 1.2;
                 white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scrollbar-width: none;
             }
 
             .unit-desc {
                 font-size: 10px;
                 line-height: 1.25;
-                -webkit-line-clamp: 1;
+                display: block;
+                max-height: 1.45em;
+                overflow-y: auto;
+                scrollbar-width: none;
                 min-height: 0;
             }
 
@@ -5447,14 +5548,17 @@
                 background: rgba(15, 23, 42, 0.55);
                 border-radius: 5px;
                 padding: 2px 3px;
+                min-width: 0;
             }
 
             .unit-haul-preview .haul-row span {
                 font-size: 8.5px;
                 color: var(--text-sub);
                 white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scrollbar-width: none;
+                width: 100%;
                 max-width: 100%;
             }
 
@@ -5470,8 +5574,9 @@
 
             .clue-item {
                 white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scrollbar-width: none;
             }
 
             .unit-cost {
@@ -5589,8 +5694,9 @@
                 white-space: nowrap;
                 flex: 1;
                 min-width: 0;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scrollbar-width: none;
             }
 
             .units-grid {
@@ -6246,7 +6352,10 @@
 
             .won-clue-text {
                 font-size: 10px;
-                -webkit-line-clamp: 1;
+                display: block;
+                max-height: 1.5em;
+                overflow-y: auto;
+                scrollbar-width: none;
             }
 
             .won-rivals-strip {
@@ -6262,8 +6371,9 @@
             .won-rivals-text {
                 font-size: 10px;
                 white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                overflow-x: auto;
+                overflow-y: hidden;
+                scrollbar-width: none;
             }
 
             .btn-enter-won-locker {
@@ -6299,7 +6409,10 @@
             }
 
             .won-clue-text {
-                -webkit-line-clamp: 1;
+                display: block;
+                max-height: 1.6em;
+                overflow-y: auto;
+                scrollbar-width: none;
             }
 
             .won-rivals-strip {
@@ -6712,6 +6825,147 @@
                 padding: 11px 14px;
                 font-size: 13.5px;
             }
+        }
+
+        /* ========================================================
+           Multilingual Overflow-Scroll System (EN / ES / ZH)
+           Replaces text truncation/clipping with smooth scrolling
+           ======================================================== */
+        #relic-found-badge,
+        .heavy-crate-title,
+        .heavy-crate-odds,
+        .crate-patina-hint,
+        .crate-select-pill,
+        .unit-title,
+        .unit-mystery-pill,
+        .clue-item,
+        .unit-haul-preview .haul-row span,
+        .district-desc,
+        .flashlight-clue-tag,
+        .won-district-tag,
+        .won-rivals-text,
+        .pedestal-relic-title,
+        .pedestal-era-tag,
+        .sec-mini-info > span:last-child,
+        .bulk-scrap-name,
+        #safe-name,
+        #loot-item-title,
+        .btn-safe-opt .opt-title,
+        .btn-safe-opt .opt-sub,
+        #ws-item-title,
+        #ws-item-origin,
+        .tool-name,
+        .tool-target,
+        .cert-relic-name,
+        .cert-relic-origin,
+        .buyer-name-sm {
+            overflow-x: auto;
+            overflow-y: hidden;
+            text-overflow: clip !important;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            min-width: 0;
+            box-sizing: border-box;
+        }
+
+        #relic-found-badge::-webkit-scrollbar,
+        .heavy-crate-title::-webkit-scrollbar,
+        .heavy-crate-odds::-webkit-scrollbar,
+        .crate-patina-hint::-webkit-scrollbar,
+        .crate-select-pill::-webkit-scrollbar,
+        .unit-title::-webkit-scrollbar,
+        .unit-mystery-pill::-webkit-scrollbar,
+        .clue-item::-webkit-scrollbar,
+        .unit-haul-preview .haul-row span::-webkit-scrollbar,
+        .district-desc::-webkit-scrollbar,
+        .flashlight-clue-tag::-webkit-scrollbar,
+        .won-district-tag::-webkit-scrollbar,
+        .won-rivals-text::-webkit-scrollbar,
+        .pedestal-relic-title::-webkit-scrollbar,
+        .pedestal-era-tag::-webkit-scrollbar,
+        .sec-mini-info > span:last-child::-webkit-scrollbar,
+        .bulk-scrap-name::-webkit-scrollbar,
+        #safe-name::-webkit-scrollbar,
+        #loot-item-title::-webkit-scrollbar,
+        .btn-safe-opt .opt-title::-webkit-scrollbar,
+        .btn-safe-opt .opt-sub::-webkit-scrollbar,
+        #ws-item-title::-webkit-scrollbar,
+        #ws-item-origin::-webkit-scrollbar,
+        .tool-name::-webkit-scrollbar,
+        .tool-target::-webkit-scrollbar,
+        .cert-relic-name::-webkit-scrollbar,
+        .cert-relic-origin::-webkit-scrollbar,
+        .buyer-name-sm::-webkit-scrollbar {
+            display: none;
+        }
+
+        .btn-safe-opt {
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .btn-safe-opt .opt-title,
+        .btn-safe-opt .opt-sub {
+            display: block;
+            width: 100%;
+            white-space: nowrap;
+        }
+
+        .tool-card > div:last-child,
+        .cert-relic-meta {
+            min-width: 0;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        #ws-item-title,
+        #ws-item-origin,
+        .tool-name,
+        .tool-target,
+        .cert-relic-name,
+        .cert-relic-origin,
+        .buyer-name-sm,
+        .bulk-scrap-name,
+        #safe-name,
+        #loot-item-title {
+            white-space: nowrap;
+            display: block;
+            width: 100%;
+        }
+
+        .unit-desc,
+        .won-clue-text,
+        .item-lore,
+        .bulk-scrap-desc,
+        #safe-desc,
+        #loot-item-desc,
+        #heavy-crates-rule-tip,
+        .buyer-quote-text,
+        .hub-card-desc,
+        .tutorial-coach-desc,
+        .deal-feedback-msg {
+            overflow-y: auto;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(245, 158, 11, 0.45) transparent;
+        }
+
+        .item-lore {
+            max-height: 4.6em;
+        }
+
+        .bulk-scrap-desc,
+        #safe-desc,
+        #loot-item-desc {
+            max-height: 2.8em;
+        }
+
+        #heavy-crates-rule-tip {
+            max-height: 3.4em;
+        }
+
+        .buyer-quote-text {
+            max-height: 3.1em;
         }
     </style>
 </head>
@@ -8065,8 +8319,8 @@
                         'auction.darrell_speech': { en: '“This is the WOW factor!”', es: '“¡Esto tiene factor WOW!”', zh: '“老弟，这绝对能开出惊天爆款！”' },
 
                         // --- 4. Unboxing & Haul Screen ---
-                        'tv.stage_haul_title': { en: 'LOCKER HAUL: UNPACKING & APPRAISAL', es: 'BOTÍN DEL DEPÓSITO: DESEMPAQUE Y TASACIÓN', zh: '开箱清点：真赝盲盒博弈与压轴重宝' },
-                        'haul.subtitle': { en: 'Locker won! Pry open mystery crates (Real, Fake, or Empty mix!) and inspect the vault chests!', es: '¡Depósito ganado! Abre cajas misteriosas (¡mezcla de real, falso o vacío!) y revisa los cofres.', zh: '成功拿下仓库！仓库内混杂着真品、赝品与空木箱，连压轴重宝也有真假博弈，凭眼力开箱淘宝！' },
+                        'tv.stage_haul_title': { en: 'LOCKER HAUL: GAMBLE CRATES & PICK 1 CROWN RELIC', es: 'BOTÍN DEL DEPÓSITO: COFRES Y ELIGE 1 GRAN RELIQUIA', zh: '开箱清点：盲盒博弈与压轴重宝（木箱选 1 件送工坊）' },
+                        'haul.subtitle': { en: 'Locker won! Liquidate scrap, open secondary blind boxes, and pick 1 heavy crate to restore in the workshop!', es: '¡Depósito ganado! Liquida chatarra, abre cajas secundarias y elige 1 cofre pesado para restaurar en el taller.', zh: '仓库拍下！现场清运废品、现开二手盲盒与保险箱；底层重箱真假空混杂，挑出最看好的 1 口送入工坊！' },
                         'haul.safe_title': { en: '🔐 Heavy Mystery Safe / Lockbox', es: '🔐 Caja Fuerte Misteriosa / Cofre', zh: '🔐 重型防盗保险箱 / 密封盲盒' },
                         'haul.safe_desc': { en: '🎲 Gambling Box: May hold genuine treasure, a fake replica, or be empty! Crack it or sell blind!', es: '🎲 Apuesta Ciega: ¡Puede contener tesoro real, réplica falsa o estar vacía! ¡Ábrela o véndela ciega!', zh: '🎲 盲盒博弈：箱内可能藏有传世秘宝、高仿假货或空柜！可冒险撬开或直接原封卖盲盒！' },
                         'haul.opt_crowbar': { en: '🔨 Crowbar (Free)', es: '🔨 Palanca (Gratis)', zh: '🔨 撬棍技巧拆锁 (免费)' },
@@ -8087,9 +8341,9 @@
                         'haul.cash_earned': { en: 'Haul Cash Earned:', es: 'Ganancia del Botín:', zh: '现场累计进账:' },
                         'haul.salvage_title': { en: '🗑️ Bulk Junk Scrap Liquidation', es: '🗑️ Liquidación de Chatarra y Residuos', zh: '🗑️ 杂物废品整仓清运变现' },
                         'haul.secondaries_title': { en: '🎲 Mystery Crates (Real/Fake/Empty Mix)', es: '🎲 Cajas Ciegas (Real/Falso/Vacío)', zh: '🎲 封存盲盒箱（真品/赝品/空箱混杂）' },
-                        'haul.crown_title': { en: '👑 VAULT HEAVY CRATES (GAMBLING PICK)', es: '👑 COFRES PESADOS (ELECCIÓN CIEGA)', zh: '👑 底层重型木箱群（真赝空混杂 · 选一送检）' },
-                        'haul.crown_hint': { en: 'Clear debris to uncover 2-4 heavy crates! Watch out for empty crates & counterfeits!', es: '¡Retira escombros para descubrir 2-4 cofres! ¡Cuidado con cajas vacías y falsificaciones!', zh: '移开杂物揭晓 2~4 口重型木箱！混杂真品、高仿赝品与空木箱，细看封条包浆挑选送检！' },
-                        'haul.crown_btn': { en: '🔧 Send Selected Relic Crate to Workshop ➔', es: '🔧 Llevar Cofre Seleccionado al Taller ➔', zh: '🔧 将选中重宝木箱送入工坊打磨验真伪 ➔' },
+                        'haul.crown_title': { en: '👑 THE CROWN RELIC DILEMMA (PICK 1 TO RESTORE)', es: '👑 DILEMA DE LA GRAN RELIQUIA (ELIGE 1 PARA RESTAURAR)', zh: '👑 底层重型木箱群（真假空混杂 · 选 1 件送检打磨）' },
+                        'haul.crown_hint': { en: 'Toss away remaining obstacles to uncover heavy crates, then pick 1 to restore!', es: '¡Retira los obstáculos para descubrir los cofres y elige 1 para restaurar!', zh: '移开覆盖杂物揭晓 2~4 口重宝木箱！仔细甄别后选定 1 件运回工坊！' },
+                        'haul.crown_btn': { en: '🔧 Send Selected Relic Crate to Workshop (Pick 1) ➔', es: '🔧 Llevar Cofre Seleccionado al Taller (Elige 1) ➔', zh: '🔧 选定此件重宝木箱送入工坊打磨验真伪（限选1件） ➔' },
 
                         // --- 5. Debris Types ---
                         'debris.box': { en: '📦 Old Cardboard', es: '📦 Cartón Viejo', zh: '📦 破旧纸箱' },
@@ -8173,7 +8427,157 @@
                         if (document.getElementById('modal-museum')?.classList.contains('active')) {
                             openMuseumModal();
                         }
+                        if (typeof refreshOverflowScrolls === 'function') refreshOverflowScrolls(true);
                     }
+
+                    // ========================================================
+                    // 0B. Universal Multilingual Overflow Auto-Scroll Engine
+                    // Smoothly scrolls overflowing single-line (X) & multi-line (Y) text
+                    // ========================================================
+                    const OVERFLOW_SCROLL_X_SELECTOR = [
+                        '#relic-found-badge',
+                        '.heavy-crate-title',
+                        '.heavy-crate-odds',
+                        '.crate-patina-hint',
+                        '.crate-select-pill',
+                        '.unit-title',
+                        '.unit-mystery-pill',
+                        '.clue-item',
+                        '.unit-haul-preview .haul-row span',
+                        '.district-desc',
+                        '.flashlight-clue-tag',
+                        '.won-district-tag',
+                        '.won-rivals-text',
+                        '.pedestal-relic-title',
+                        '.pedestal-era-tag',
+                        '.sec-mini-info > span:last-child',
+                        '.bulk-scrap-name',
+                        '#safe-name',
+                        '#loot-item-title',
+                        '.btn-safe-opt .opt-title',
+                        '.btn-safe-opt .opt-sub',
+                        '#ws-item-title',
+                        '#ws-item-origin',
+                        '.tool-name',
+                        '.tool-target',
+                        '.cert-relic-name',
+                        '.cert-relic-origin',
+                        '.buyer-name-sm'
+                    ].join(', ');
+
+                    const OVERFLOW_SCROLL_Y_SELECTOR = [
+                        '.unit-desc',
+                        '.won-clue-text',
+                        '.item-lore',
+                        '.bulk-scrap-desc',
+                        '#safe-desc',
+                        '#loot-item-desc',
+                        '#heavy-crates-rule-tip',
+                        '.buyer-quote-text',
+                        '.hub-card-desc',
+                        '.tutorial-coach-desc',
+                        '.deal-feedback-msg'
+                    ].join(', ');
+
+                    const _overflowScrollMap = new WeakMap();
+
+                    function refreshOverflowScrolls(resetPositions = false) {
+                        const now = performance.now();
+                        document.querySelectorAll(OVERFLOW_SCROLL_X_SELECTOR).forEach(el => {
+                            const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+                            if (maxScroll > 2) {
+                                el.setAttribute('data-overflow-scroll', 'x');
+                                if (resetPositions || !_overflowScrollMap.has(el)) {
+                                    el.scrollLeft = 0;
+                                    _overflowScrollMap.set(el, { pos: 0, dir: 1, pauseUntil: now + 900 });
+                                }
+                            } else {
+                                el.removeAttribute('data-overflow-scroll');
+                                if (el.scrollLeft !== 0) el.scrollLeft = 0;
+                            }
+                        });
+                        document.querySelectorAll(OVERFLOW_SCROLL_Y_SELECTOR).forEach(el => {
+                            const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+                            if (maxScroll > 2) {
+                                el.setAttribute('data-overflow-scroll', 'y');
+                                if (resetPositions || !_overflowScrollMap.has(el)) {
+                                    el.scrollTop = 0;
+                                    _overflowScrollMap.set(el, { pos: 0, dir: 1, pauseUntil: now + 1100 });
+                                }
+                            } else {
+                                el.removeAttribute('data-overflow-scroll');
+                                if (el.scrollTop !== 0) el.scrollTop = 0;
+                            }
+                        });
+                    }
+
+                    (function initOverflowAutoScroller() {
+                        setInterval(() => {
+                            const now = performance.now();
+                            const roots = document.querySelectorAll('.screen.active, .modal-mask.active, #top-nav, #tutorial-coach-dock, #deal-feedback-popup.active');
+                            roots.forEach(root => {
+                                root.querySelectorAll(OVERFLOW_SCROLL_X_SELECTOR).forEach(el => {
+                                    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+                                    if (maxScroll <= 2) {
+                                        if (el.hasAttribute('data-overflow-scroll')) el.removeAttribute('data-overflow-scroll');
+                                        if (el.scrollLeft !== 0) el.scrollLeft = 0;
+                                        return;
+                                    }
+                                    if (!el.hasAttribute('data-overflow-scroll')) {
+                                        el.setAttribute('data-overflow-scroll', 'x');
+                                    }
+                                    if (el.matches(':hover')) return;
+                                    let st = _overflowScrollMap.get(el);
+                                    if (!st) {
+                                        st = { pos: el.scrollLeft || 0, dir: 1, pauseUntil: now + 900 };
+                                        _overflowScrollMap.set(el, st);
+                                    }
+                                    if (now < st.pauseUntil) return;
+                                    st.pos += st.dir * 1.15;
+                                    if (st.pos >= maxScroll) {
+                                        st.pos = maxScroll;
+                                        st.dir = -1;
+                                        st.pauseUntil = now + 1250;
+                                    } else if (st.pos <= 0) {
+                                        st.pos = 0;
+                                        st.dir = 1;
+                                        st.pauseUntil = now + 1250;
+                                    }
+                                    el.scrollLeft = Math.round(st.pos);
+                                });
+                                root.querySelectorAll(OVERFLOW_SCROLL_Y_SELECTOR).forEach(el => {
+                                    const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
+                                    if (maxScroll <= 2) {
+                                        if (el.hasAttribute('data-overflow-scroll')) el.removeAttribute('data-overflow-scroll');
+                                        if (el.scrollTop !== 0) el.scrollTop = 0;
+                                        return;
+                                    }
+                                    if (!el.hasAttribute('data-overflow-scroll')) {
+                                        el.setAttribute('data-overflow-scroll', 'y');
+                                    }
+                                    if (el.matches(':hover')) return;
+                                    let st = _overflowScrollMap.get(el);
+                                    if (!st) {
+                                        st = { pos: el.scrollTop || 0, dir: 1, pauseUntil: now + 1100 };
+                                        _overflowScrollMap.set(el, st);
+                                    }
+                                    if (now < st.pauseUntil) return;
+                                    st.pos += st.dir * 0.55;
+                                    if (st.pos >= maxScroll) {
+                                        st.pos = maxScroll;
+                                        st.dir = -1;
+                                        st.pauseUntil = now + 1400;
+                                    } else if (st.pos <= 0) {
+                                        st.pos = 0;
+                                        st.dir = 1;
+                                        st.pauseUntil = now + 1400;
+                                    }
+                                    el.scrollTop = Math.round(st.pos);
+                                });
+                            });
+                        }, 40);
+                        window.addEventListener('resize', () => refreshOverflowScrolls(false));
+                    })();
 
                     // ========================================================
                     // 1. CRAZYGAMES SDK ADAPTER (v3 Compliance & Basic/Full Switch)
@@ -14580,6 +14984,7 @@
                 </div>
             `;
                         }).join('');
+                        if (typeof refreshOverflowScrolls === 'function') refreshOverflowScrolls(false);
                     }
 
                     function openHeavyCrate(idx) {
@@ -15636,18 +16041,19 @@
                         enterBtn.style.background = '';
                         enterBtn.style.color = '';
                         enterBtn.innerText = currentLang === 'zh'
-                            ? `🔧 将选中【${selTitle}】送入工坊打磨验真伪 ➔`
+                            ? `🔧 选定此件【${selTitle}】送入工坊打磨验真伪（限选1件） ➔`
                             : currentLang === 'es'
-                                ? `🔧 Llevar 【${selTitle}】 al Taller ➔`
-                                : `🔧 Send 【${selTitle}】 to Restoration Bench ➔`;
+                                ? `🔧 Llevar 【${selTitle}】 al Taller (Elige 1) ➔`
+                                : `🔧 Send 【${selTitle}】 to Restoration Bench (Pick 1) ➔`;
                         enterBtn.setAttribute('onclick', 'goToWorkshop()');
                         const crateCnt = currentHeavyCrates.length;
                         document.getElementById('unboxing-hint').innerHTML = `<span id="debris-count" hidden>0</span>🎲 <strong style="color:var(--gold);">${currentLang === 'es'
-                            ? `¡${crateCnt} COFRES DESCUBIERTOS (REAL/FALSO/VACÍO)! Elige cuál llevar al taller:`
+                            ? `¡${crateCnt} COFRES DESCUBIERTOS (REAL/FALSO/VACÍO · ELIGE 1)! Toca arriba para cambiar de cofre`
                             : currentLang === 'zh'
-                                ? `挖出 ${crateCnt} 口重型木箱（混杂真品/赝品/空箱）！可点击改选送检木箱：`
-                                : `${crateCnt} HEAVY CRATES UNCOVERED (Real/Fake/Empty Mix)! Tap any crate to switch:`
+                                ? `挖出 ${crateCnt} 口重型木箱（混杂真品/赝品/空箱 · 限选 1 口送检）！点击上方木箱卡片可改选`
+                                : `${crateCnt} HEAVY CRATES UNCOVERED (Real/Fake/Empty Mix · Pick 1)! Tap any crate card above to switch`
                             }</strong>`;
+                        if (typeof refreshOverflowScrolls === 'function') refreshOverflowScrolls(true);
                     }
 
                     function settleDudLocker() {

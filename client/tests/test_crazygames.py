@@ -516,6 +516,17 @@ def run():
                     if (selectedUnitKey !== currentHeavyCrates[altIdx].unitKey || currentLockerOutcome !== currentHeavyCrates[altIdx].outcome) return false;
                 }
                 selectHeavyCrate(0, true);
+                for (const lg of ['en', 'es', 'zh']) {
+                    setAppLanguage(lg);
+                    const bRect = document.getElementById('relic-found-badge').getBoundingClientRect();
+                    const cRect = document.getElementById('buried-container').getBoundingClientRect();
+                    if (bRect.left < cRect.left - 1.5 || bRect.right > cRect.right + 1.5) return false;
+                    const badgeStyle = getComputedStyle(document.getElementById('relic-found-badge'));
+                    const titleEl = document.querySelector('.heavy-crate-title');
+                    const titleStyle = titleEl ? getComputedStyle(titleEl) : null;
+                    if (badgeStyle.overflowX !== 'auto' || !titleStyle || titleStyle.overflowX !== 'auto') return false;
+                }
+                setAppLanguage('en');
                 return selectedUnitKey === 'collector' && currentLockerOutcome === 'authentic';
             })()""")
             # Verify Locker #3 (collector / militaria) 8x8 spatial dirt grid, tool step guidance, power buffer guard, and onboarding hide
