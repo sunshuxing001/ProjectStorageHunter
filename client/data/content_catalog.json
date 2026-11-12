@@ -1,0 +1,3006 @@
+{
+  "schemaVersion": "1.1.0",
+  "districts": [
+    {
+      "id": "suburban",
+      "badgeKey": "wh.theme_suburban",
+      "descKey": "wh.theme_suburban_desc",
+      "badge": {
+        "en": "📍 SUBURBAN LOCKER YARD (USA)",
+        "es": "📍 PATIO DE TRASTEROS SUBURBANO",
+        "zh": "📍 布鲁克林工业铁皮仓 (欧美复古)"
+      },
+      "desc": {
+        "en": "Industrial storage units filled with vintage electronics, retro arcades, and mechanical relics.",
+        "es": "Trasteros industriales con electrónica retro, recreativas y reliquias mecánicas.",
+        "zh": "封存数十年的老街机厅与工程师车库，多藏有复古电器、绝版街机主板与留声机。"
+      },
+      "accent": "#38bdf8",
+      "bg": "radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%)",
+      "wingMeta": {
+        "ico": "🕹️",
+        "en": "Retro Tech",
+        "es": "Retro Tech",
+        "zh": "复古黄金厅"
+      },
+      "relicKeys": [
+        "mechanic",
+        "arcade",
+        "gramophone"
+      ]
+    },
+    {
+      "id": "seaport",
+      "badgeKey": "wh.theme_seaport",
+      "descKey": "wh.theme_seaport_desc",
+      "badge": {
+        "en": "📍 SEAPORT CUSTOMS DOCKS (MARITIME)",
+        "es": "📍 MUELLES Y ADUANAS DEL PUERTO",
+        "zh": "📍 大西洋海港海关查封仓 (远洋航海)"
+      },
+      "desc": {
+        "en": "Weathered maritime shipping containers holding naval gear, optics, and overseas cargo.",
+        "es": "Contenedores marítimos con instrumental naval, óptica y carga de ultramar.",
+        "zh": "远洋货轮港口集装箱，封存多年前的深潜铜盔、西班牙镀金六分仪与战地徕卡相机。"
+      },
+      "accent": "#06b6d4",
+      "bg": "radial-gradient(circle at 50% 20%, #0c4a6e 0%, #022c43 100%)",
+      "wingMeta": {
+        "ico": "⚓",
+        "en": "Maritime",
+        "es": "Marítimo",
+        "zh": "深海探险厅"
+      },
+      "relicKeys": [
+        "leica",
+        "diving",
+        "sextant"
+      ]
+    },
+    {
+      "id": "beverly_vault",
+      "badgeKey": "wh.theme_vault",
+      "descKey": "wh.theme_vault_desc",
+      "badge": {
+        "en": "📍 EUROPEAN ARISTOCRATIC ARMORY",
+        "es": "📍 ARMERÍA ARISTOCRÁTICA EUROPEA",
+        "zh": "📍 欧洲旧贵族庄园地下武器库 (皇家军武)"
+      },
+      "desc": {
+        "en": "High-security luxury vaults safeguarding royal military antiques, timepieces, and imperial sabres.",
+        "es": "Bóvedas de lujo con antigüedades militares reales, relojes y sables imperiales.",
+        "zh": "欧洲名门家族托管地窖，藏有维多利亚镂空怀表、圣殿骑士巨盔与拿破仑镶金佩刀。"
+      },
+      "accent": "#f59e0b",
+      "bg": "radial-gradient(circle at 50% 20%, #451a03 0%, #1c0a00 100%)",
+      "wingMeta": {
+        "ico": "⚔️",
+        "en": "Militaria",
+        "es": "Militaria",
+        "zh": "欧陆勋章厅"
+      },
+      "relicKeys": [
+        "mansion",
+        "collector",
+        "sabre"
+      ]
+    },
+    {
+      "id": "legation_1900",
+      "badgeKey": "wh.theme_legation",
+      "descKey": "wh.theme_legation_desc",
+      "badge": {
+        "en": "📍 1900 LEGATION QUARTER EXPEDITION VAULT",
+        "es": "📍 BÓVEDA DIPLOMÁTICA DE LAS LEGACIONES 1900",
+        "zh": "📍 1900 旧公使馆远征队遗留密室 (东方遗珍)"
+      },
+      "desc": {
+        "en": "Sealed diplomatic trunks from Eight-Nation Alliance officers holding lost Ming porcelain, Yuanmingyuan jade seals, and Shang bronzes.",
+        "es": "Baúles diplomáticos sellados con porcelana Ming, sellos de jade imperial y bronces Shang.",
+        "zh": "八国联军旧军官与公使秘密封存的樟木箱，惊现圆明园散佚乾隆碧玉玺、永乐青花梅瓶与商代青铜方鼎！"
+      },
+      "accent": "#f43f5e",
+      "bg": "radial-gradient(circle at 50% 20%, #4c0519 0%, #19020a 100%)",
+      "wingMeta": {
+        "ico": "🐉",
+        "en": "Imperial East",
+        "es": "Oriente Imperial",
+        "zh": "东方皇朝厅"
+      },
+      "relicKeys": [
+        "ming_vase",
+        "jade_seal",
+        "bronze_ding"
+      ]
+    },
+    {
+      "id": "louvre_freeport",
+      "badgeKey": "wh.theme_louvre",
+      "descKey": "wh.theme_louvre_desc",
+      "badge": {
+        "en": "📍 PARIS & AMSTERDAM OLD MASTER FREEPORT",
+        "es": "📍 PUERTO FRANCO DE PINTURA EUROPEA",
+        "zh": "📍 巴黎与阿姆斯特丹保税名画金库 (传世画作/高仿陷阱)"
+      },
+      "desc": {
+        "en": "Climate-controlled fine art vaults storing Dutch Golden Age portraits, Impressionist canvases, and cunningly aged art forgeries.",
+        "es": "Bóvedas de arte con retratos del Siglo de Oro, lienzos impresionistas y astutas falsificaciones.",
+        "zh": "欧洲艺术品自由港恒温画库，封存伦勃朗派肖像、莫奈睡莲真迹及沙皇彩蛋——小心画商混入的高仿赝品！"
+      },
+      "accent": "#fbbf24",
+      "bg": "radial-gradient(circle at 50% 20%, #422006 0%, #170b02 100%)",
+      "wingMeta": {
+        "ico": "🎨",
+        "en": "Fine Art",
+        "es": "Bellas Artes",
+        "zh": "欧洲艺术厅"
+      },
+      "relicKeys": [
+        "rembrandt",
+        "water_lilies",
+        "faberge"
+      ]
+    },
+    {
+      "id": "explorer_guild",
+      "badgeKey": "wh.theme_explorer",
+      "descKey": "wh.theme_explorer_desc",
+      "badge": {
+        "en": "📍 ROYAL GEOGRAPHIC EXPLORER EXPEDITION CRATES",
+        "es": "📍 CAJAS DE EXPEDICIÓN DE EXPLORADOR REAL",
+        "zh": "📍 皇家地理学会探险家遗产木箱 (部落图腾/秘境圣物)"
+      },
+      "desc": {
+        "en": "Expedition steamer trunks packed with Benin royal ivory masks, Aztec turquoise idols, and Polynesian chief totems.",
+        "es": "Baúles de expedición con máscaras de marfil de Benín, ídolos aztecas de turquesa y tótems polinesios.",
+        "zh": "传奇探险家尘封百年的探险行囊，堆满贝宁皇室象牙面具、阿兹特克羽蛇神绿松石面具与大洋洲酋长黑铁木图腾。"
+      },
+      "accent": "#10b981",
+      "bg": "radial-gradient(circle at 50% 20%, #064e3b 0%, #022018 100%)",
+      "wingMeta": {
+        "ico": "🗿",
+        "en": "Expedition",
+        "es": "Expedición",
+        "zh": "秘境图腾厅"
+      },
+      "relicKeys": [
+        "benin_mask",
+        "aztec_mask",
+        "tiki_totem"
+      ]
+    },
+    {
+      "id": "supreme_archive",
+      "badgeKey": "wh.theme_archive",
+      "descKey": "wh.theme_archive_desc",
+      "badge": {
+        "en": "📍 CAIRO & HOUSTON SUPREME ARCHIVE",
+        "es": "📍 ARCHIVO SUPREMO DE EL CAIRO Y HOUSTON",
+        "zh": "📍 开罗与休斯敦世纪绝密档案馆 (古文明与登月传奇)"
+      },
+      "desc": {
+        "en": "Top-clearance vaults holding Pharaoh Tutankhamun gold scarab pectorals, Apollo lunar chronographs, and royal treasures.",
+        "es": "Archivo de máxima seguridad con pectorales de oro faraónicos y cronógrafos lunares Apolo.",
+        "zh": "最高权限机密库房，封存着古埃及法老纯金圣甲虫胸饰与阿波罗11号登月计时仪等旷世奇珍。"
+      },
+      "accent": "#c084fc",
+      "bg": "radial-gradient(circle at 50% 20%, #3b0764 0%, #150228 100%)",
+      "wingMeta": {
+        "ico": "👑",
+        "en": "Royal Crown",
+        "es": "Corona Real",
+        "zh": "王室圣物厅"
+      },
+      "relicKeys": [
+        "scarab_amulet",
+        "apollo",
+        "faberge"
+      ]
+    }
+  ],
+  "relics": {
+    "mechanic": {
+      "texture": "assets/resources/items/generated/retro_boombox_1984.jpg",
+      "category": "tech",
+      "counterfeitChance": 0.25,
+      "fakeTitle": {
+        "en": "1978 Plastic Imitation Boombox",
+        "es": "Imitación Plástica de 1978",
+        "zh": "1978 塑料空壳假收录机"
+      },
+      "fakeDesc": {
+        "en": "Hollow casing without radio circuitry. Low-grade vintage prop.",
+        "es": "Carcasa vacía sin circuitos de radio. Atrezzo sin valor.",
+        "zh": "内部无电路与磁头，仅为早期舞台空壳道具。"
+      },
+      "fakeVal": 35,
+      "titles": {
+        "en": "1984 Retro Dual-Deck Boombox",
+        "es": "Radiocasete Retro Doble Pletina 1984",
+        "zh": "80年代经典双卡收录机"
+      },
+      "origins": {
+        "en": "Era: 1984 · Origin: Tokyo, Japan",
+        "es": "Año: 1984 · Origen: Tokio, Japón",
+        "zh": "年代：1984 · 产地：日本东京"
+      },
+      "lores": {
+        "en": "Locked in a mechanic locker for 35 years. Heavily caked with battery acid corrosion and dirt. Scrubbing reveals brushed chrome finish.",
+        "es": "Guardado en un taller durante 35 años. Cubierto de corrosión y lodo. El pulido revela un acabado de cromo cepillado.",
+        "zh": "封存在机修车间 35 年，机身覆盖厚重的陈泥与电池酸蚀黑锈。擦除后展现高级镀铬金属拉丝外壳。"
+      },
+      "lockerTags": {
+        "en": "Unit #104",
+        "es": "Unidad #104",
+        "zh": "普通 · 104号"
+      },
+      "lockerTitles": {
+        "en": "Mechanic Lockup (#104)",
+        "es": "Taller Mecánico (#104)",
+        "zh": "老无线电工程师车库 (104号)"
+      },
+      "lockerDescs": {
+        "en": "Locked for 35+ years. Shelves crammed with electronic vacuum tubes and cassette cases.",
+        "es": "Cerrado por más de 35 años. Repisas llenas de tubos de vacío y cintas magnéticas.",
+        "zh": "封存超过 35 年，货架摆满各种复古元器件与磁带盒。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Heavy metallic handle reflection",
+        "es": "🔍 Pista: Reflejo de manija metálica pesada",
+        "zh": "🔍 门缝线索：露出一角厚重的金属把手"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1984 Industrial import from Tokyo",
+        "es": "🏷️ Etiqueta: Importación industrial de Tokio 1984",
+        "zh": "🏷️ 遗留标签：1984 年日本进口工业品"
+      },
+      "cost": 280,
+      "baseAppraised": 520,
+      "icon": "📻",
+      "mysterySafe": {
+        "name": {
+          "en": "1970s Industrial Cast-Steel Strongbox",
+          "es": "Caja Fuerte Industrial de Acero 1970",
+          "zh": "1970年代工业重型铸钢保险柜"
+        },
+        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "flipVal": 480,
+        "loot": {
+          "id": "chronograph_watch",
+          "name": {
+            "en": "1970s Mechanical Flyback Chronograph",
+            "es": "Cronógrafo Mecánico Flyback 1970",
+            "zh": "1970年代绝版机械飞返计时码表"
+          },
+          "baseVal": 1150,
+          "desc": {
+            "en": "Stainless steel case, high-beat column wheel movement running crisp and smooth.",
+            "es": "Caja de acero inoxidable, movimiento mecánico impecable.",
+            "zh": "不锈钢硬核表壳，导柱轮精密机械机芯走时清脆有力，工程师当年至爱藏品。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Bulk Vintage Wiring & Scrap Metal Crate",
+          "es": "Caja de Cables Vintage y Metal",
+          "zh": "成捆老电线与杂物废铜箱"
+        },
+        "desc": {
+          "en": "Instant liquidation to industrial recycling scrap yard.",
+          "es": "Liquidación inmediata en el centro de reciclaje.",
+          "zh": "一键清运至废品回收站变现。"
+        },
+        "val": 95,
+        "icon": "🧰"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_skateboard",
+          "name": {
+            "en": "1982 Santa Monica Pro Skateboard",
+            "es": "Monopatín Pro Santa Mónica 1982",
+            "zh": "1982 圣莫尼卡复古滑板"
+          },
+          "val": 70,
+          "icon": "🛹",
+          "desc": {
+            "en": "Original maple deck with vintage grip tape.",
+            "es": "Tabla original de arce con lija vintage.",
+            "zh": "原厂枫木板身，砂纸与轮桥成色优良。"
+          }
+        },
+        {
+          "id": "sec_camera",
+          "name": {
+            "en": "Mechanical 35mm Rangefinder Camera",
+            "es": "Cámara Mecánica 35mm",
+            "zh": "复古 35mm 机械胶卷相机"
+          },
+          "val": 85,
+          "icon": "📷",
+          "desc": {
+            "en": "Shutter clicks smoothly, brass gears intact.",
+            "es": "Obturador suave, engranajes intactos.",
+            "zh": "快门咬合清脆，机械过片顺畅。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "1984 Tokyo Gold Inspection Seal",
+        "es": "Sello Dorado de Inspección Tokio 1984",
+        "zh": "1984 原厂镀金防伪标签"
+      },
+      "stampPos": {
+        "x": 280,
+        "y": 310,
+        "w": 90,
+        "h": 40
+      },
+      "startBid": 280
+    },
+    "mansion": {
+      "texture": "assets/resources/items/generated/antique_pocket_watch_1888.jpg",
+      "category": "luxury",
+      "counterfeitChance": 0.22,
+      "fakeTitle": {
+        "en": "Quartz Brass-Plated Pocket Watch Replica",
+        "es": "Réplica de Cuarzo Chapada en Latón",
+        "zh": "现代石英机芯电镀怀表高仿品"
+      },
+      "fakeDesc": {
+        "en": "Battery quartz movement inside thin electroplated zinc case.",
+        "es": "Movimiento de cuarzo a pila en carcasa de zinc.",
+        "zh": "表盖撬开为廉价纽扣电池石英芯，外壳为薄镀铜锌合金。"
+      },
+      "fakeVal": 45,
+      "titles": {
+        "en": "Victorian 1888 Royal Skeleton Watch",
+        "es": "Reloj de Bolsillo Real Victoriano 1888",
+        "zh": "维多利亚 1888 皇家镂空怀表"
+      },
+      "origins": {
+        "en": "Era: 1888 · Origin: London, England",
+        "es": "Año: 1888 · Origen: Londres, Inglaterra",
+        "zh": "年代：1888 · 产地：英国伦敦"
+      },
+      "lores": {
+        "en": "Solid brass case oxidized with century-old patina. Scrubbing clears hardened grease, exposing moving gears and gold stamps.",
+        "es": "Caja de latón oxidada con pátina centenaria. Limpiar revela engranajes y sellos de oro.",
+        "zh": "纯铜外壳经历了百年氧化铜绿，清洗后展现精湛镂空齿轮与皇室火漆钢印。"
+      },
+      "lockerTags": {
+        "en": "Rare #217",
+        "es": "Raro #217",
+        "zh": "珍稀 · 217号"
+      },
+      "lockerTitles": {
+        "en": "Old Concession Clock Vault (#217)",
+        "es": "Cámara de Relojes Antigua (#217)",
+        "zh": "旧租界老钟表庄密室 (217号)"
+      },
+      "lockerDescs": {
+        "en": "Solid mahogany armoire firmly locked. Floor scattered with micro gears and velvet pouches.",
+        "es": "Armario de caoba maciza. Suelo con engranajes de precisión y bolsas.",
+        "zh": "老式红木柜紧锁，地面散落精密齿轮与油纸包装盒。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Gilded brass luster and velvet cloth",
+        "es": "🔍 Pista: Brillo de latón dorado y terciopelo",
+        "zh": "🔍 门缝线索：黄铜底座反光与天鹅绒内衬"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: London Workshop archival wax stamp",
+        "es": "🏷️ Etiqueta: Sello de archivo Taller Londres",
+        "zh": "🏷️ 遗留标签：伦敦古董行历史留档印章"
+      },
+      "cost": 650,
+      "baseAppraised": 1200,
+      "icon": "⏱️",
+      "mysterySafe": {
+        "name": {
+          "en": "Victorian Brass Filigree Lockbox",
+          "es": "Cofre Victoriano de Latón y Roble",
+          "zh": "维多利亚镀金花丝古董木盒"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 620,
+        "loot": {
+          "id": "diamond_cameo_brooch",
+          "name": {
+            "en": "Edwardian Natural Pearl & Diamond Brooch",
+            "es": "Broche Eduardiano de Perlas y Diamantes",
+            "zh": "爱德华时期天然珍珠钻石胸针"
+          },
+          "baseVal": 1480,
+          "desc": {
+            "en": "Platinum setting with old European cut diamonds and lustrous teardrop pearl.",
+            "es": "Montura de platino con diamantes corte antiguo y perla brillante.",
+            "zh": "铂金镂空底座镶嵌老式欧洲切工钻石与天然水滴珍珠。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Watchmaker Brass Scrap & Velvet Pouches",
+          "es": "Chatarra de Latón de Relojero y Bolsas",
+          "zh": "钟表匠废旧铜料与绒布收纳袋"
+        },
+        "desc": {
+          "en": "Sold to local jeweler for parts and smelted brass.",
+          "es": "Vendido a joyero local por piezas y latón fundido.",
+          "zh": "送往首饰加工行作为备件及金属熔炼回收。"
+        },
+        "val": 210,
+        "icon": "⚙️"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_binoculars",
+          "name": {
+            "en": "Victorian Brass Field Binoculars",
+            "es": "Prismáticos de Campaña Victoriano",
+            "zh": "维多利亚双筒黄铜野战望远镜"
+          },
+          "val": 160,
+          "icon": "🔭",
+          "desc": {
+            "en": "Ground optics with leather neckstrap.",
+            "es": "Ópticas pulidas con correa de cuero.",
+            "zh": "老式光学消色差镜片，附原装牛皮背带。"
+          }
+        },
+        {
+          "id": "sec_pen",
+          "name": {
+            "en": "1920s Gilded Fountain Pen Set",
+            "es": "Pluma Estilográfica 1920",
+            "zh": "1920年代 纯金雕花墨水笔礼盒"
+          },
+          "val": 190,
+          "icon": "✒️",
+          "desc": {
+            "en": "14k solid gold nib with hand-chased barrels.",
+            "es": "Plumilla de oro de 14k.",
+            "zh": "14K金尖保存完好，笔身巴洛克花纹清晰。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "1888 London Workshop Royal Seal",
+        "es": "Sello Real Taller Londres 1888",
+        "zh": "1888 伦敦皇家纯金钢印"
+      },
+      "stampPos": {
+        "x": 220,
+        "y": 220,
+        "w": 60,
+        "h": 60
+      },
+      "startBid": 650
+    },
+    "collector": {
+      "texture": "assets/resources/items/generated/crusader_helmet.jpg",
+      "category": "militaria",
+      "counterfeitChance": 0,
+      "titles": {
+        "en": "12th-Century Templar Crusader Great Helm",
+        "es": "Gran Yelmo Cruzado Templario Siglo XII",
+        "zh": "12世纪圣殿骑士团十字军巨盔"
+      },
+      "origins": {
+        "en": "Era: 1189 · Origin: Citadel of Acre",
+        "es": "Año: 1189 · Origen: Ciudadela de Acre",
+        "zh": "年代：1189 · 产地：阿卡古城军械库"
+      },
+      "lores": {
+        "en": "Hand-forged high-carbon steel helm adorned with a riveted brass cross. Heavy oxidation and vault dust conceal the royal armourer crest.",
+        "es": "Yelmo de acero forjado a mano con cruz de latón remachada. La oxidación oculta el sello real.",
+        "zh": "手工锻造高碳钢巨盔，正面铆接黄铜十字徽章。厚重铁锈与地窖尘垢掩盖了皇家军械师铭文。"
+      },
+      "lockerTags": {
+        "en": "Legendary #309",
+        "es": "Legendario #309",
+        "zh": "传世 · 309号"
+      },
+      "lockerTitles": {
+        "en": "Templar Armory Vault (#309)",
+        "es": "Bóveda de Armería Templaria (#309)",
+        "zh": "圣殿骑士团古军械密室 (309号)"
+      },
+      "lockerDescs": {
+        "en": "Stone-lined medieval vault containing riveted steel armor plates, chainmail links, and royal heraldry.",
+        "es": "Bóveda medieval con placas de acero remachadas, cota de malla y heráldica real.",
+        "zh": "石砌中世纪密室，存放着铆接钢甲、锁子甲环与古老王室纹章。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Gilded brass cross gleaming through iron visor",
+        "es": "🔍 Pista: Cruz de latón dorado brillando en la visera",
+        "zh": "🔍 门缝线索：铁面罩缝隙透出黄铜十字金光"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1189 Citadel of Acre Royal Armourer Seal",
+        "es": "🏷️ Etiqueta: Sello Real de Armero Ciudadela de Acre 1189",
+        "zh": "🏷️ 遗留标签：1189 年阿卡要塞皇家军械封印"
+      },
+      "cost": 980,
+      "baseAppraised": 1810,
+      "icon": "🛡️",
+      "mysterySafe": {
+        "name": {
+          "en": "12th-Century Templar Iron-Bound Reliquary Chest",
+          "es": "Cofre Relicario Templario Siglo XII",
+          "zh": "12世纪圣殿骑士团铁箍圣物铁匣"
+        },
+        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "flipVal": 480,
+        "loot": {
+          "id": "damascus_dagger",
+          "name": {
+            "en": "Crusader Pattern-Welded Damascus Dagger",
+            "es": "Daga Templaria de Acero Damasco",
+            "zh": "十字军大马士革花纹钢刺剑"
+          },
+          "baseVal": 1150,
+          "desc": {
+            "en": "Rippling crucible steel blade with gilded crossguard and pommel.",
+            "es": "Hoja de acero de damasco con guarda dorada.",
+            "zh": "折叠锻打水波花纹刀身寒光内敛，鎏金十字剑格与骑士团徽章完好无损。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Forged Chainmail Links & Oak Armor Stand",
+          "es": "Cota de Malla y Soporte de Roble",
+          "zh": "古锁子甲残片与百年橡木盔架"
+        },
+        "desc": {
+          "en": "Historical ironwork liquidated to museum prop restorers.",
+          "es": "Herrería histórica liquidada a restauradores de museos.",
+          "zh": "历史铁艺残件与橡木底座打包出售给博物馆修复商。"
+        },
+        "val": 310,
+        "icon": "⛓️"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_gauntlet",
+          "name": {
+            "en": "Gothic Articulated Steel Gauntlet",
+            "es": "Guantelete Gótico de Acero",
+            "zh": "哥特式铰接精钢护手铁手套"
+          },
+          "val": 240,
+          "icon": "🧤",
+          "desc": {
+            "en": "Fluted finger plates with brass rivets intact.",
+            "es": "Placas articuladas con remaches de latón.",
+            "zh": "指节甲片活动自如，黄铜铆钉保存完好。"
+          }
+        },
+        {
+          "id": "sec_chalice",
+          "name": {
+            "en": "Chased Silver & Gilt Heraldic Chalice",
+            "es": "Cáliz Heráldico de Plata Dorada",
+            "zh": "中世纪鎏金锤揲纹章圣杯"
+          },
+          "val": 280,
+          "icon": "🏆",
+          "desc": {
+            "en": "Heavy sterling goblet engraved with crusader lions.",
+            "es": "Copa de plata grabada con leones heráldicos.",
+            "zh": "厚重纯银内壁鎏金，浮雕十字军雄狮纹章。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "1189 Acre Grand Master Armourer Crest",
+        "es": "Sello del Gran Maestre de Acre 1189",
+        "zh": "1189 阿卡大团长皇家军械钢印"
+      },
+      "stampPos": {
+        "x": 215,
+        "y": 195,
+        "w": 70,
+        "h": 70
+      },
+      "startBid": 980,
+      "fakeTitle": {
+        "en": "Modern Tourist Replica (12th-Century Templar Crusader Great Helm)",
+        "es": "Réplica Turística Moderna (Gran Yelmo Cruzado Templario Siglo XII)",
+        "zh": "现代小作坊高仿工艺品（12世纪圣殿骑士团十字军巨盔）"
+      },
+      "fakeDesc": {
+        "en": "Mass-produced souvenir alloy with artificial chemical aging and zero historical value.",
+        "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
+        "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
+      },
+      "fakeVal": 50
+    },
+    "gramophone": {
+      "texture": "assets/resources/items/generated/victrola_gramophone.jpg",
+      "category": "luxury",
+      "counterfeitChance": 0,
+      "titles": {
+        "en": "1915 Victrola Brass Horn Phonograph",
+        "es": "Fonógrafo Victrola de Bocina 1915",
+        "zh": "1915 维克多纯铜大喇叭留声机"
+      },
+      "origins": {
+        "en": "Era: 1915 · Origin: Camden, New Jersey",
+        "es": "Año: 1915 · Origen: Nueva Jersey, EE. UU.",
+        "zh": "年代：1915 · 产地：美国新泽西"
+      },
+      "lores": {
+        "en": "Quarter-sawn mahogany cabinet with a hammered petal brass horn. Removing tarnish restores its warm acoustic resonance.",
+        "es": "Gabinete de caoba con bocina de latón martillado. Pulirlo devuelve su brillo acústico.",
+        "zh": "精选桃花心木底座配锤纹黄铜花瓣大号角，除垢抛光后重现百年前沙龙金声。"
+      },
+      "lockerTags": {
+        "en": "Vintage #118",
+        "es": "Clásico #118",
+        "zh": "复古 · 118号"
+      },
+      "lockerTitles": {
+        "en": "Jazz Age Parlor Locker (#118)",
+        "es": "Salón de la Era del Jazz (#118)",
+        "zh": "爵士时代百老汇歌剧库房 (118号)"
+      },
+      "lockerDescs": {
+        "en": "Packed with 78 RPM shellac records, brass acoustic horns, and velvet curtains.",
+        "es": "Lleno de discos de 78 RPM, bocinas de latón y cortinas de terciopelo.",
+        "zh": "堆满 78 转虫胶老唱片、黄铜号角与丝绒舞台帷幕。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Flared petal brass horn gleaming in dust",
+        "es": "🔍 Pista: Bocina de latón brillando entre el polvo",
+        "zh": "🔍 门缝线索：花瓣状硕大黄铜号角在灰尘中反光"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1915 Victor Talking Machine Co. plaque",
+        "es": "🏷️ Etiqueta: Placa Victor Talking Machine 1915",
+        "zh": "🏷️ 遗留标签：1915 年胜利留声机公司原厂铜牌"
+      },
+      "cost": 420,
+      "baseAppraised": 780,
+      "icon": "🎺",
+      "mysterySafe": {
+        "name": {
+          "en": "Victorian Brass Filigree Lockbox",
+          "es": "Cofre Victoriano de Latón y Roble",
+          "zh": "维多利亚镀金花丝古董木盒"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 540,
+        "loot": {
+          "id": "opera_glasses",
+          "name": {
+            "en": "Mother-of-Pearl Opera Glasses",
+            "es": "Gemelos de Ópera de Nácar",
+            "zh": "1910年代巴黎珍珠母贝歌剧望远镜"
+          },
+          "baseVal": 1280,
+          "desc": {
+            "en": "Iridescent shell inlay with gilded brass barrels.",
+            "es": "Incrustaciones de nácar con tubos de latón dorado.",
+            "zh": "虹彩天然母贝镶嵌，镀金镜筒伸缩顺滑。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Crates of 78 RPM Shellac Records & Needles",
+          "es": "Cajas de Discos de 78 RPM y Agujas",
+          "zh": "整箱 78 转虫胶唱片与钢针盒"
+        },
+        "desc": {
+          "en": "Sold to vintage vinyl & jazz collectors.",
+          "es": "Vendido a coleccionistas de jazz vintage.",
+          "zh": "全套打包转让给复古黑胶与爵士乐收藏家。"
+        },
+        "val": 260,
+        "icon": "💿"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_mic",
+          "name": {
+            "en": "1930s Chrome Ribbon Microphone",
+            "es": "Micrófono de Cinta Cromado 1930",
+            "zh": "1930年代镀铬铝带广播麦克风"
+          },
+          "val": 380,
+          "icon": "🎙️",
+          "desc": {
+            "en": "Classic broadcast studio mic.",
+            "es": "Micrófono clásico de radio.",
+            "zh": "黄金年代电台录音室经典造型。"
+          }
+        },
+        {
+          "id": "sec_metronome",
+          "name": {
+            "en": "Mahogany Pyramid Metronome",
+            "es": "Metrónomo Piramidal de Caoba",
+            "zh": "德国红木棱锥机械节拍器"
+          },
+          "val": 310,
+          "icon": "🎼",
+          "desc": {
+            "en": " Brass pendulum ticks with precision.",
+            "es": "Péndulo de latón preciso.",
+            "zh": "发条动力强劲，黄铜摆杆节奏精准。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "1915 His Master's Voice Brass Medallion",
+        "es": "Medallón de Latón 1915",
+        "zh": "1915 原厂鎏金犬听留声机铭牌"
+      },
+      "stampPos": {
+        "x": 200,
+        "y": 340,
+        "w": 80,
+        "h": 55
+      },
+      "startBid": 420,
+      "fakeTitle": {
+        "en": "Modern Tourist Replica (1915 Victrola Brass Horn Phonograph)",
+        "es": "Réplica Turística Moderna (Fonógrafo Victrola de Bocina 1915)",
+        "zh": "现代小作坊高仿工艺品（1915 维克多纯铜大喇叭留声机）"
+      },
+      "fakeDesc": {
+        "en": "Mass-produced souvenir alloy with artificial chemical aging and zero historical value.",
+        "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
+        "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
+      },
+      "fakeVal": 50
+    },
+    "leica": {
+      "texture": "assets/resources/items/generated/leica_m3_camera.jpg",
+      "category": "tech",
+      "counterfeitChance": 0,
+      "titles": {
+        "en": "1954 Leica M3 Chrome Rangefinder",
+        "es": "Cámara Leica M3 Cromada 1954",
+        "zh": "1954 徕卡 M3 银铬旁轴相机"
+      },
+      "origins": {
+        "en": "Era: 1954 · Origin: Wetzlar, Germany",
+        "es": "Año: 1954 · Origen: Wetzlar, Alemania",
+        "zh": "年代：1954 · 产地：德国威茨拉尔"
+      },
+      "lores": {
+        "en": "First-batch double-stroke Leica M3 with Summarit 50mm f/1.5 lens. Cleaning vulcanite leather and brass top-plate reveals optical perfection.",
+        "es": "Leica M3 de primer lote con lente Summarit 50mm. Limpiarla revela perfección óptica.",
+        "zh": "首批次双拨片过片徕卡 M3 配 50mm f/1.5 镜头，清理蒙皮与顶盖后尽显德系光学巅峰。"
+      },
+      "lockerTags": {
+        "en": "Rare #205",
+        "es": "Raro #205",
+        "zh": "珍稀 · 205号"
+      },
+      "lockerTitles": {
+        "en": "Photojournalist Darkroom (#205)",
+        "es": "Cuarto Oscuro de Fotógrafo (#205)",
+        "zh": "老战地记者暗房档案库 (205号)"
+      },
+      "lockerDescs": {
+        "en": "Filled with silver gelatin prints, brass enlarger lenses, and leather camera cases.",
+        "es": "Lleno de lentes de latón, impresiones en plata y estuches de cuero.",
+        "zh": "存放着银盐老照片、黄铜放大机镜头与真皮相机套。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Coated glass lens reflection & silver chrome",
+        "es": "🔍 Pista: Reflejo de lente óptico y cromo plateado",
+        "zh": "🔍 门缝线索：多层镀膜光学镜片泛出幽蓝反光"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: Ernst Leitz Wetzlar 1954 export crate",
+        "es": "🏷️ Etiqueta: Caja de exportación Ernst Leitz Wetzlar 1954",
+        "zh": "🏷️ 遗留标签：1954 德国徕茨原厂光学仪器封条"
+      },
+      "cost": 540,
+      "baseAppraised": 1000,
+      "icon": "📷",
+      "mysterySafe": {
+        "name": {
+          "en": "19th-Century Heavy Cast-Iron Safe",
+          "es": "Caja Fuerte de Hierro Siglo XIX",
+          "zh": "19世纪重型铸铁防盗保险箱"
+        },
+        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "flipVal": 550,
+        "loot": {
+          "id": "zeiss_lens",
+          "name": {
+            "en": "Carl Zeiss Planar 85mm Gold Prototype Lens",
+            "es": "Lente Prototipo Carl Zeiss Planar",
+            "zh": "蔡司 Planar 85mm 纪念版大光圈镜头"
+          },
+          "baseVal": 1380,
+          "desc": {
+            "en": "Crystal-clear lanthanum glass elements without haze.",
+            "es": "Elementos de cristal impecables sin neblina.",
+            "zh": "镧系光学玻璃通透无霉，光圈叶片油润顺滑。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Darkroom Copper Trays & Film Reels",
+          "es": "Bandejas de Cobre y Carretes",
+          "zh": "暗房纯铜显影盘与不锈钢胶片罐"
+        },
+        "desc": {
+          "en": "Recycled to analog photography studio.",
+          "es": "Reciclado a estudio de fotografía analógica.",
+          "zh": "转让给胶片摄影工作室循环利用。"
+        },
+        "val": 310,
+        "icon": "🎞️"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_lightmeter",
+          "name": {
+            "en": "Weston Master Selenium Light Meter",
+            "es": "Fotómetro Weston Master",
+            "zh": "威斯顿硒光电池复古测光表"
+          },
+          "val": 420,
+          "icon": "🧭",
+          "desc": {
+            "en": "Needle responds instantly to light.",
+            "es": "La aguja responde al instante.",
+            "zh": "无需电池，硒光感应指针灵敏准确。"
+          }
+        },
+        {
+          "id": "sec_tripod",
+          "name": {
+            "en": " Brass & Walnut Surveyor Tripod",
+            "es": "Trípode de Latón y Nogal",
+            "zh": "胡桃木配纯铜云台古董三脚架"
+          },
+          "val": 490,
+          "icon": "📐",
+          "desc": {
+            "en": "Heavy-duty geared center column.",
+            "es": "Columna central con engranajes.",
+            "zh": "齿轮升降中轴，手工抛光胡桃木支腿。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "1954 Ernst Leitz Wetzlar Serial #700001",
+        "es": "Número de Serie Ernst Leitz 1954",
+        "zh": "1954 徕茨威茨拉尔传奇首发序列号"
+      },
+      "stampPos": {
+        "x": 250,
+        "y": 120,
+        "w": 95,
+        "h": 45
+      },
+      "startBid": 540,
+      "fakeTitle": {
+        "en": "Modern Tourist Replica (1954 Leica M3 Chrome Rangefinder)",
+        "es": "Réplica Turística Moderna (Cámara Leica M3 Cromada 1954)",
+        "zh": "现代小作坊高仿工艺品（1954 徕卡 M3 银铬旁轴相机）"
+      },
+      "fakeDesc": {
+        "en": "Mass-produced souvenir alloy with artificial chemical aging and zero historical value.",
+        "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
+        "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
+      },
+      "fakeVal": 50
+    },
+    "diving": {
+      "texture": "assets/resources/items/generated/mark_v_diving_helmet.jpg",
+      "category": "militaria",
+      "counterfeitChance": 0,
+      "titles": {
+        "en": "1928 US Navy Mark V Copper Diving Helmet",
+        "es": "Casco de Buceo US Navy Mark V 1928",
+        "zh": "1928 美国海军 Mark V 纯铜重潜头盔"
+      },
+      "origins": {
+        "en": "Era: 1928 · Origin: Brooklyn, New York",
+        "es": "Año: 1928 · Origen: Brooklyn, Nueva York",
+        "zh": "年代：1928 · 产地：美国纽约布鲁克林"
+      },
+      "lores": {
+        "en": "Spun red copper shell with heavy cast-brass breastplate and grilled viewports. Encrusted with sea salt and green verdigris.",
+        "es": "Casco de cobre rojo con peto de latón fundido. Cubierto de sal marina y cardenillo.",
+        "zh": "厚重紫铜旋压盔体配铸造黄铜领盘与格栅观察窗，去除海盐铜绿后闪耀深海玫瑰金光泽。"
+      },
+      "lockerTags": {
+        "en": "Epic #288",
+        "es": "Épico #288",
+        "zh": "史诗 · 288号"
+      },
+      "lockerTitles": {
+        "en": "Harbor Salvage Boathouse (#288)",
+        "es": "Hangar de Salvamento Marítimo (#288)",
+        "zh": "老船长深海打捞船坞仓 (288号)"
+      },
+      "lockerDescs": {
+        "en": "Smells of sea salt and tarred hemp rope. Stacked with brass portholes and ship telegraphs.",
+        "es": "Huele a sal marina. Apilado con ojos de buey de latón y telégrafos navales.",
+        "zh": "弥漫着海盐与麻绳气息，堆满黄铜舷窗与轮机舱传令钟。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Heavy grilled brass viewport & copper dome",
+        "es": "🔍 Pista: Escotilla de latón con rejilla y domo de cobre",
+        "zh": "🔍 门缝线索：厚重黄铜护网观察窗与紫铜圆顶"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: A. Schrader's Son Brooklyn Navy Yard 1928",
+        "es": "🏷️ Etiqueta: Astillero Naval de Brooklyn 1928",
+        "zh": "🏷️ 遗留标签：1928 布鲁克林海军造船厂铭牌"
+      },
+      "cost": 780,
+      "baseAppraised": 1440,
+      "icon": "⚓",
+      "mysterySafe": {
+        "name": {
+          "en": "Victorian Brass Filigree Lockbox",
+          "es": "Cofre Victoriano de Latón y Roble",
+          "zh": "维多利亚镀金花丝古董木盒"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 650,
+        "loot": {
+          "id": "sextant",
+          "name": {
+            "en": "1890 Royal Navy Brass Sextant in Teak Box",
+            "es": "Sextante Real de Latón 1890",
+            "zh": "1890 皇家海军纯铜六分仪（附柚木箱）"
+          },
+          "baseVal": 1520,
+          "desc": {
+            "en": "Silver vernier scale and celestial mirrors pristine.",
+            "es": "Escala de plata y espejos celestes impecables.",
+            "zh": "纯银游标刻度清晰，天文观测反射镜完好无损。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Solid Brass Ship Portholes & Anchor Chain",
+          "es": "Ojos de Buey de Latón y Cadena",
+          "zh": "报废纯铜船用舷窗与重型锚链"
+        },
+        "desc": {
+          "en": "Sold to maritime salvage metalworks.",
+          "es": "Vendido a fundición marítima.",
+          "zh": "高纯度船用黄铜按重量溢价回收。"
+        },
+        "val": 410,
+        "icon": "⛓️"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_compass",
+          "name": {
+            "en": "Gimbaled Brass Binnacle Ship Compass",
+            "es": "Brújula Naval de Latón",
+            "zh": "万向节黄铜罗经船用航海罗盘"
+          },
+          "val": 640,
+          "icon": "🧭",
+          "desc": {
+            "en": "Floats smoothly in oil bath.",
+            "es": "Flota suavemente en baño de aceite.",
+            "zh": "油浸式罗盘刻度盘平衡稳定。"
+          }
+        },
+        {
+          "id": "sec_telegraph",
+          "name": {
+            "en": "Engine Room Brass Order Telegraph",
+            "es": "Telégrafo de Sala de Máquinas",
+            "zh": "轮机舱全速前进黄铜传令钟"
+          },
+          "val": 780,
+          "icon": "🔔",
+          "desc": {
+            "en": "Internal bell rings loud when lever moves.",
+            "es": "La campana interna suena fuerte.",
+            "zh": "拉动手柄内部铜铃清脆响亮。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "1928 US Navy Mark V Schrader Oval Plaque",
+        "es": "Placa Ovalada US Navy Mark V 1928",
+        "zh": "1928 美国海军造船局原厂椭圆铜铭牌"
+      },
+      "stampPos": {
+        "x": 255,
+        "y": 365,
+        "w": 95,
+        "h": 55
+      },
+      "startBid": 780,
+      "fakeTitle": {
+        "en": "Modern Tourist Replica (1928 US Navy Mark V Copper Diving Helmet)",
+        "es": "Réplica Turística Moderna (Casco de Buceo US Navy Mark V 1928)",
+        "zh": "现代小作坊高仿工艺品（1928 美国海军 Mark V 纯铜重潜头盔）"
+      },
+      "fakeDesc": {
+        "en": "Mass-produced souvenir alloy with artificial chemical aging and zero historical value.",
+        "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
+        "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
+      },
+      "fakeVal": 50
+    },
+    "faberge": {
+      "texture": "assets/resources/items/generated/faberge_imperial_egg.jpg",
+      "category": "luxury",
+      "counterfeitChance": 0,
+      "titles": {
+        "en": "1897 Imperial Romanov Guilloché Jeweled Egg",
+        "es": "Huevo Imperial Fabergé Romanov 1897",
+        "zh": "1897 沙皇罗曼诺夫皇室蓝珐琅彩蛋"
+      },
+      "origins": {
+        "en": "Era: 1897 · Origin: St. Petersburg, Russia",
+        "es": "Año: 1897 · Origen: San Petersburgo, Rusia",
+        "zh": "年代：1897 · 产地：俄国圣彼得堡"
+      },
+      "lores": {
+        "en": "Cobalt blue guilloché enamel over 24k gold lattice set with rose-cut diamonds, rubies, and emeralds. The ultimate crown treasure.",
+        "es": "Esmalte azul cobalto sobre oro de 24k con diamantes, rubíes y esmeraldas.",
+        "zh": "钴蓝玑镂珐琅衬底，24K黄金花丝镶嵌玫瑰切工钻石、红宝石与祖母绿，堪称传世无价之宝。"
+      },
+      "lockerTags": {
+        "en": "Mythic #401",
+        "es": "Mítico #401",
+        "zh": "神话 · 401号"
+      },
+      "lockerTitles": {
+        "en": "Diplomat's Sealed Embassy Vault (#401)",
+        "es": "Bóveda Diplomática Sellada (#401)",
+        "zh": "欧洲旧贵族公使馆机密金库 (401号)"
+      },
+      "lockerDescs": {
+        "en": "Double-locked steel doors lined with royal velvet, porcelain сервиз crates, and gilded frames.",
+        "es": "Puertas de acero con terciopelo real, porcelana y marcos dorados.",
+        "zh": "双层钢门密封，内部铺设皇室天鹅绒、名贵瓷器箱与金箔画框。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Cobalt enamel & diamond fire in the dark",
+        "es": "🔍 Pista: Esmalte azul cobalto y fuego de diamantes",
+        "zh": "🔍 门缝线索：钴蓝珐琅与钻石火彩在暗处闪耀"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: House of Fabergé St. Petersburg Imperial Wax Seal",
+        "es": "🏷️ Etiqueta: Sello Imperial Fabergé San Petersburgo",
+        "zh": "🏷️ 遗留标签：圣彼得堡法贝热御用工坊双头鹰火漆"
+      },
+      "cost": 1150,
+      "baseAppraised": 2130,
+      "icon": "👑",
+      "mysterySafe": {
+        "name": {
+          "en": "Victorian Brass Filigree Lockbox",
+          "es": "Cofre Victoriano de Latón y Roble",
+          "zh": "维多利亚镀金花丝古董木盒"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 780,
+        "loot": {
+          "id": "tiara_comb",
+          "name": {
+            "en": "Imperial Sapphire & Pearl Court Comb",
+            "es": "Peineta Imperial de Zafiros y Perlas",
+            "zh": "沙皇宫廷蓝宝石珍珠冠冕发梳"
+          },
+          "baseVal": 1850,
+          "desc": {
+            "en": "Ceylon sapphires mounted in silver-topped gold.",
+            "es": "Zafiros de Ceilán montados en oro y plata.",
+            "zh": "斯里兰卡皇家蓝宝石配天然海水珍珠。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Gilded Picture Frames & Silver Cutlery Chest",
+          "es": "Marcos Dorados y Cubiertos de Plata",
+          "zh": "巴洛克金箔画框与纯银餐具箱"
+        },
+        "desc": {
+          "en": "Sold to estate auction house.",
+          "es": "Vendido a casa de subastas.",
+          "zh": "由古董庄园拍卖行整批收购。"
+        },
+        "val": 580,
+        "icon": "🍴"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_snuffbox",
+          "name": {
+            "en": "18th-Century Enamel Gold Snuffbox",
+            "es": "Caja de Rapé de Oro y Esmalte",
+            "zh": "18世纪欧洲宫廷微绘珐琅纯金鼻烟盒"
+          },
+          "val": 980,
+          "icon": "💎",
+          "desc": {
+            "en": "Hand-painted miniature portrait on lid.",
+            "es": "Retrato en miniatura pintado a mano.",
+            "zh": "盒盖手工微绘贵族肖像，金铰链严丝合缝。"
+          }
+        },
+        {
+          "id": "sec_candelabra",
+          "name": {
+            "en": "Pair of Ormolu Bronze Candelabras",
+            "es": "Candelabros de Bronce Dorado",
+            "zh": "一对法式鎏金青铜五头烛台"
+          },
+          "val": 1220,
+          "icon": "🕯️",
+          "desc": {
+            "en": "Mercury-gilded rococo acanthus scrolls.",
+            "es": "Bronce dorado al mercurio estilo rococó.",
+            "zh": "洛可可卷草纹水银鎏金，奢华厚重。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "1897 Carl Fabergé Imperial Double-Eagle Hallmark",
+        "es": "Sello Imperial Águila Bicéfala Fabergé 1897",
+        "zh": "1897 法贝热御用双头鹰皇室钢印"
+      },
+      "stampPos": {
+        "x": 215,
+        "y": 70,
+        "w": 70,
+        "h": 65
+      },
+      "startBid": 1150,
+      "fakeTitle": {
+        "en": "Modern Tourist Replica (1897 Imperial Romanov Guilloché Jeweled Egg)",
+        "es": "Réplica Turística Moderna (Huevo Imperial Fabergé Romanov 1897)",
+        "zh": "现代小作坊高仿工艺品（1897 沙皇罗曼诺夫皇室蓝珐琅彩蛋）"
+      },
+      "fakeDesc": {
+        "en": "Mass-produced souvenir alloy with artificial chemical aging and zero historical value.",
+        "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
+        "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
+      },
+      "fakeVal": 50
+    },
+    "arcade": {
+      "texture": "assets/resources/items/generated/arcade_motherboard_1978.jpg",
+      "category": "tech",
+      "counterfeitChance": 0.22,
+      "fakeTitle": {
+        "en": "1980s Bootleg Clone Game Board",
+        "es": "Placa Clon Pirata de los 80",
+        "zh": "80年代小作坊杂牌山寨街机板"
+      },
+      "fakeDesc": {
+        "en": "Messy jumper wires and unmarked sanded DIP chips. Bootleg clone.",
+        "es": "Placa casera con chips lijados y cables sueltos.",
+        "zh": "芯片表面型号被粗糙打磨，跳线凌乱且缺少原厂加密芯片。"
+      },
+      "fakeVal": 50,
+      "titles": {
+        "en": "1978 Space Invaders Arcade Master PCB",
+        "es": "Placa Madre Arcade Space Invaders 1978",
+        "zh": "1978 太空侵略者首发绝版街机主板"
+      },
+      "origins": {
+        "en": "Era: 1978 · Kyoto, Japan",
+        "es": "Año: 1978 · Kioto, Japón",
+        "zh": "年代：1978 · 产地：日本京都"
+      },
+      "lores": {
+        "en": "Original first-run Taito arcade sound and CPU motherboard from the birth of video gaming. Caked in cigarette smoke residue and flux crust. Scrubbing reveals ceramic ICs and gold fingers.",
+        "es": "Placa madre arcade Taito original de 1978. Cubierta de humo y polvo. Limpiar revela chips cerámicos y contactos dorados.",
+        "zh": "电子游戏黄金纪元的元祖开山之作。沉淀了街机厅的烟渍、松香结晶与积灰。小心擦除后重现陶封芯片、红色拨码开关与灿烂金手指。"
+      },
+      "lockerTags": {
+        "en": "Unit #112",
+        "es": "Unidad #112",
+        "zh": "电子 · 112号"
+      },
+      "lockerTitles": {
+        "en": "Vintage Arcade Warehouse Lockup (#112)",
+        "es": "Almacén de Máquinas Recreativas (#112)",
+        "zh": "废弃街机厅元器件库房 (#112)"
+      },
+      "lockerDescs": {
+        "en": "Stored since 1982 after a retro parlor closed. CRT monitors, wiring harnesses, and coin mechs.",
+        "es": "Cerrado desde 1982. Monitores CRT, cableado y monederos vintage.",
+        "zh": "80年代街机厅关闭后封存，堆满了厚重显像管配件、投币机总成与基板。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Green circuit board with ceramic DIP chips",
+        "es": "🔍 Pista: Placa de circuito verde con chips cerámicos",
+        "zh": "🔍 门缝线索：静电包装袋破口处露出整齐排布的陶瓷封装芯片"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1978 Taito Corporation Tokyo Air Freight",
+        "es": "🏷️ Etiqueta: Flete Aéreo Taito Corp Tokio 1978",
+        "zh": "🏷️ 遗留标签：1978 日本太东株式会社航空运单"
+      },
+      "cost": 450,
+      "baseAppraised": 830,
+      "icon": "🕹️",
+      "mysterySafe": {
+        "name": {
+          "en": "Arcade Heavy Cast-Iron Coin Vault",
+          "es": "Caja Fuerte de Monedas de Hierro",
+          "zh": "街机硬币重型铸铁防盗机箱"
+        },
+        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "flipVal": 380,
+        "loot": {
+          "id": "gold_tokens_roll",
+          "name": {
+            "en": "1978 Taito First-Edition Brass Tokens (Roll)",
+            "es": "Rollo de Fichas de Latón Taito 1978",
+            "zh": "1978 太东原厂纯黄铜纪念代币整卷"
+          },
+          "baseVal": 920,
+          "desc": {
+            "en": "Unopened sealed bank roll of solid brass tokens stamped with pixel alien.",
+            "es": "Rollo bancario sellado de fichas de latón con el alien pixelado.",
+            "zh": "银行未拆封牛皮纸封装，正面压铸经典的太空外星人像素图腾。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "CRT Copper Deflection Yokes & Transformers",
+          "es": "Bobinas de Cobre CRT y Transformadores",
+          "zh": "显像管铜偏转线圈与老式变压器"
+        },
+        "desc": {
+          "en": "Bulk electronic copper scrap liquidation.",
+          "es": "Liquidación de cobre y transformadores antiguos.",
+          "zh": "老电子变压器与纯铜线圈回收。"
+        },
+        "val": 110,
+        "icon": "📺"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_marquee",
+          "name": {
+            "en": "1978 Space Invaders Acrylic Marquee",
+            "es": "Rótulo Acrílico Space Invaders 1978",
+            "zh": "1978 太空侵略者原版透光亚克力招牌"
+          },
+          "val": 135,
+          "icon": "👾",
+          "desc": {
+            "en": "Silk-screened neon plexiglass with no cracks.",
+            "es": "Plexiglás serigrafiado en perfecto estado.",
+            "zh": "丝网印刷荧光油墨，无任何裂痕。"
+          }
+        },
+        {
+          "id": "sec_joystick",
+          "name": {
+            "en": "Industrial Steel Microswitch Joystick",
+            "es": "Joystick de Acero de 2 Posiciones",
+            "zh": "工业级全钢两向微动摇杆机构"
+          },
+          "val": 95,
+          "icon": "🕹️",
+          "desc": {
+            "en": "Cherry microswitches click loud and tactile.",
+            "es": "Microinterruptores Cherry con clic táctil.",
+            "zh": "樱桃微动开关回弹清脆，手感极度解压。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Taito Corp Tokyo Inspection Seal",
+        "es": "Sello de Inspección Taito Tokio",
+        "zh": "太东东京株式会社质检原厂金标"
+      },
+      "stampPos": {
+        "x": 330,
+        "y": 390,
+        "w": 90,
+        "h": 40
+      },
+      "startBid": 450
+    },
+    "sextant": {
+      "texture": "assets/resources/items/generated/spanish_gilded_sextant_1720.jpg",
+      "category": "maritime",
+      "counterfeitChance": 0.2,
+      "fakeTitle": {
+        "en": "Modern Decorative Brass Sextant Replica",
+        "es": "Réplica Decorativa Moderna de Latón",
+        "zh": "现代旅游纪念品黄铜六分仪"
+      },
+      "fakeDesc": {
+        "en": "Thin cast brass with misaligned mirrors and glued plastic lens.",
+        "es": "Latón fundido fino con espejos desalineados.",
+        "zh": "薄冲压翻砂黄铜，刻度模糊且反光镜严重偏位。"
+      },
+      "fakeVal": 45,
+      "titles": {
+        "en": "1720 Gilded Marine Navigational Sextant",
+        "es": "Sextante de Navegación Dorado 1720",
+        "zh": "1720 西班牙大帆船镀金航海六分仪"
+      },
+      "origins": {
+        "en": "Era: 1720 · Cadiz, Spain",
+        "es": "Año: 1720 · Cádiz, España",
+        "zh": "年代：1720 · 产地：西班牙加的斯"
+      },
+      "lores": {
+        "en": "Recovered from a maritime captain's sea chest. Covered in green verdigris encrustation and salt glaze. Scrubbing restores ornate acanthus engraving and ivory arc.",
+        "es": "Recuperado del cofre de un capitán. Cubierto de verdín y sal. La limpieza revela grabados y arco de marfil.",
+        "zh": "封存在大航海老船长海运木箱深处。沉淀着厚重的青绿色铜锈与结晶盐垢，擦拭后展现精美绝伦的镂空雕花与象牙刻度弧。"
+      },
+      "lockerTags": {
+        "en": "Unit #219",
+        "es": "Unidad #219",
+        "zh": "海港 · 219号"
+      },
+      "lockerTitles": {
+        "en": "Harbor Maritime Salvage Locker (#219)",
+        "es": "Almacén Marítimo Portuario (#219)",
+        "zh": "海港远洋打捞品集装箱 (#219)"
+      },
+      "lockerDescs": {
+        "en": "Impounded naval storage box with brass fittings, tarred rope, and damp oak timbers.",
+        "es": "Trastero portuario con herrajes de latón, cabos y madera de roble.",
+        "zh": "海港保税区查封集装箱，内有带黄铜锁扣的海图筒、沥青缆绳与沉船木箱。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Curved brass frame with verdigris patina",
+        "es": "🔍 Pista: Marco curvo de latón con pátina verde",
+        "zh": "🔍 门缝线索：破旧麻布缝中露出一弯深绿铜锈的弧形曲臂"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1720 Royal Armada Maritime Ledger",
+        "es": "🏷️ Etiqueta: Registro Marítimo Real Armada 1720",
+        "zh": "🏷️ 遗留标签：1720 西班牙皇家舰队领航登记牌"
+      },
+      "cost": 820,
+      "baseAppraised": 1520,
+      "icon": "🧭",
+      "mysterySafe": {
+        "name": {
+          "en": "Brass-Banded Captain's Strongbox",
+          "es": "Cofre Fuerte de Capitán con Herrajes",
+          "zh": "加固黄铜箍大航海船长保密柜"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 580,
+        "loot": {
+          "id": "gold_astrolabe",
+          "name": {
+            "en": "1680 Solid Gilt Planispheric Astrolabe",
+            "es": "Astrolabio Planisférico Dorado 1680",
+            "zh": "1680 纯铜镀金浑天平面星盘"
+          },
+          "baseVal": 1650,
+          "desc": {
+            "en": "Astronomical plate engraved with stellar coordinates and zodiac constellations.",
+            "es": "Placa astronómica con constelaciones zodiacales.",
+            "zh": "黄道十二宫刻线清晰锐利，大航海天文学传世至宝。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Tackled Manila Ropes & Scrap Pulleys",
+          "es": "Cabos de Cáñamo y Poleas de Latón",
+          "zh": "陈旧马尼拉麻绳与生锈黄铜滑轮"
+        },
+        "desc": {
+          "en": "Salvage marine metal liquidation.",
+          "es": "Liquidación de chatarra náutica.",
+          "zh": "海运老旧杂物打包变现。"
+        },
+        "val": 180,
+        "icon": "⚓"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_spyglass",
+          "name": {
+            "en": "18th C. Leather-Bound Brass Spyglass",
+            "es": "Catalejo de Latón Forrado en Cuero",
+            "zh": "18世纪真皮外包手持黄铜单筒望远镜"
+          },
+          "val": 190,
+          "icon": "🔭",
+          "desc": {
+            "en": "Multi-draw telescope with clear ground flint glass.",
+            "es": "Telescopio extensible con ópticas limpias.",
+            "zh": "四节拉伸顺畅，燧石光学镜片成像清晰。"
+          }
+        },
+        {
+          "id": "sec_compass",
+          "name": {
+            "en": "Liquid-Damped Brass Gimbal Compass",
+            "es": "Brújula Cardán de Latón Líquida",
+            "zh": "带平衡万向支架航海磁罗盘"
+          },
+          "val": 140,
+          "icon": "🧭",
+          "desc": {
+            "en": "Self-leveling gimbal ring swinging freely in heavy bronze.",
+            "es": "Anillo cardán autonivelante de bronce.",
+            "zh": "青铜万向平衡架灵敏稳定，无卡滞现象。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Royal Spanish Admiralty Crest",
+        "es": "Sello del Almirantazgo Español",
+        "zh": "西班牙皇家海军军械所火漆金印"
+      },
+      "stampPos": {
+        "x": 310,
+        "y": 340,
+        "w": 90,
+        "h": 45
+      },
+      "startBid": 820
+    },
+    "sabre": {
+      "texture": "assets/resources/items/generated/napoleon_cavalry_sabre_1805.jpg",
+      "category": "militaria",
+      "counterfeitChance": 0.18,
+      "fakeTitle": {
+        "en": "Theatrical Stage Prop Officer Sword",
+        "es": "Sable de Atrezzo Teatral",
+        "zh": "近代舞台剧空心合金道具指挥刀"
+      },
+      "fakeDesc": {
+        "en": "Chrome-plated cast pot metal blade with aluminum foil wrap.",
+        "es": "Hoja de calamina cromada con empuñadura falsa.",
+        "zh": "锌铝合金轻质刀胚，电镀反光假亮，无刃无实战价值。"
+      },
+      "fakeVal": 55,
+      "titles": {
+        "en": "1805 Napoleonic Cavalry Gilt Sabre",
+        "es": "Sable de Oficial de Caballería Napoleónico 1805",
+        "zh": "1805 拿破仑近卫骑兵镶金指挥刀"
+      },
+      "origins": {
+        "en": "Era: 1805 · Versailles, France",
+        "es": "Año: 1805 · Versalles, Francia",
+        "zh": "年代：1805 · 产地：法国凡尔赛"
+      },
+      "lores": {
+        "en": "Carried by an Imperial Guard cavalry captain at Austerlitz. Blade bears blued-and-gilded historical inscriptions. Scrubbing clears crimson scabbard rust and hardened wax.",
+        "es": "Portado por un capitán de la Guardia Imperial. Hoja con grabados azulados y dorados. Limpiar elimina el óxido carmesí.",
+        "zh": "曾由法兰西近卫骑兵上尉佩带于奥斯特里茨战役。刀身刻有深邃蓝钢烤色与手工鎏金‘Garde Impériale’铭文，洗尽深红铁锈后寒光夺目。"
+      },
+      "lockerTags": {
+        "en": "Unit #308",
+        "es": "Unidad #308",
+        "zh": "豪宅 · 308号"
+      },
+      "lockerTitles": {
+        "en": "Aristocratic Estate Armoury Vault (#308)",
+        "es": "Armería de Finca Aristocrática (#308)",
+        "zh": "贵族庄园地下武器金库 (#308)"
+      },
+      "lockerDescs": {
+        "en": "Locked steel vault from a European estate liquidation. Velvet gun cases and antique military gear.",
+        "es": "Bóveda de acero con estuches de terciopelo y equipo militar histórico.",
+        "zh": "比弗利欧洲贵族家族拍卖遗留金库，天鹅绒枪箱与旧军官制服中隐现刀鞘。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Gilded Imperial Eagle hilt glittering",
+        "es": "🔍 Pista: Empuñadura dorada con águila imperial visible",
+        "zh": "🔍 门缝线索：丝绒布下露出雕铸着帝国神鹰的纯铜鎏金刀柄"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1805 Manufacture de Versailles Mark",
+        "es": "🏷️ Etiqueta: Marca Armería de Versalles 1805",
+        "zh": "🏷️ 遗留标签：1805 凡尔赛皇家军工厂验核牌"
+      },
+      "cost": 1350,
+      "baseAppraised": 2500,
+      "icon": "⚔️",
+      "mysterySafe": {
+        "name": {
+          "en": "Napoleonic Iron-Clad Field Strongbox",
+          "es": "Caja de Campaña Blindada Napoleónica",
+          "zh": "拿破仑时期铁甲随军战地钱箱"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 850,
+        "loot": {
+          "id": "legion_honour_cross",
+          "name": {
+            "en": "1804 First-Issue Legion of Honour Cross",
+            "es": "Gran Cruz de la Legión de Honor 1804",
+            "zh": "1804 首版法国荣誉军团大十字勋章"
+          },
+          "baseVal": 2100,
+          "desc": {
+            "en": "Solid silver and gold star centered with profile of Napoleon Bonaparte.",
+            "es": "Estrella de oro y plata con el perfil de Napoleón.",
+            "zh": "纯银镀金珐琅五臂星芒勋章，正中刻拿破仑侧身浮雕金像。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Oxidized Iron Stirrups & Bridle Leather",
+          "es": "Estribos de Hierro y Cuero de Caballería",
+          "zh": "氧化马镫铁件与军马鞍具碎皮"
+        },
+        "desc": {
+          "en": "Vintage militaria scrap liquidation.",
+          "es": "Liquidación de restos militares.",
+          "zh": "批量军械辅件清理变现。"
+        },
+        "val": 280,
+        "icon": "🛡️"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_cavalry_pistol",
+          "name": {
+            "en": "1805 Flintlock Cavalry Service Pistol",
+            "es": "Pistola de Chispa de Caballería 1805",
+            "zh": "1805 燧发骑兵制式随身短枪"
+          },
+          "val": 310,
+          "icon": "🔫",
+          "desc": {
+            "en": "Walnut stock with brass lockplate and cocking hammer.",
+            "es": "Culata de nogal con mecanismo de chispa en latón.",
+            "zh": "胡桃木枪托，黄铜压板与击发机击针完好。"
+          }
+        },
+        {
+          "id": "sec_gorget",
+          "name": {
+            "en": "Gilded Officer Crescent Gorget",
+            "es": "Gola de Oficial Dorada en Media Luna",
+            "zh": "法军军官鎏金月牙护喉护颈牌"
+          },
+          "val": 160,
+          "icon": "🎖️",
+          "desc": {
+            "en": "Cast brass gorget engraved with regimental numbers.",
+            "es": "Gola de latón con número de regimiento grabado.",
+            "zh": "黄铜浮雕雕刻近卫骑兵团团号，品相庄严。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Versailles Royal Arsenal Forge Mark",
+        "es": "Sello de la Armería de Versalles",
+        "zh": "凡尔赛军械库皇室锻造鹰标"
+      },
+      "stampPos": {
+        "x": 260,
+        "y": 190,
+        "w": 90,
+        "h": 45
+      },
+      "startBid": 1350
+    },
+    "apollo": {
+      "texture": "assets/resources/items/generated/apollo_chronograph_1969.jpg",
+      "category": "space",
+      "counterfeitChance": 0.15,
+      "fakeTitle": {
+        "en": "1970s Toy Astronaut Commemorative Watch",
+        "es": "Cronómetro de Juguete Conmemorativo 1970",
+        "zh": "1970 廉价塑料登月纪念发条表"
+      },
+      "fakeDesc": {
+        "en": "Tin stamped case with plastic crystal and basic escapement.",
+        "es": "Carcasa de chapa estampada con cristal de plástico.",
+        "zh": "马口铁冲压外壳与塑料面罩，仅为普通儿童发条玩具。"
+      },
+      "fakeVal": 60,
+      "titles": {
+        "en": "1969 Apollo Moon Lunar Chronograph",
+        "es": "Cronógrafo Lunar Apolo 1969",
+        "zh": "1969 阿波罗登月航天计时仪"
+      },
+      "origins": {
+        "en": "Era: 1969 · Cape Canaveral, USA",
+        "es": "Año: 1969 · Cabo Cañaveral, EE. UU.",
+        "zh": "年代：1969 · 产地：美国卡纳维拉尔角"
+      },
+      "lores": {
+        "en": "Flight-certified manual chronograph tested under lunar vacuum. Caked in rocket carbon residue and oxidized grease. Scrubbing restores black tachymeter bezel and tritium lume.",
+        "es": "Cronógrafo certificado para el espacio. Cubierto de residuos de carbono y grasa. La limpieza revela bisel negro y lumen de tritio.",
+        "zh": "经历过高重力过载与极端真空考验的绝版登月航天时计。外壳附着致密的火箭排气积碳与高温氧化脂，彻底打磨后重现夜光刻度盘与测速圈。"
+      },
+      "lockerTags": {
+        "en": "Unit #409",
+        "es": "Unidad #409",
+        "zh": "绝密 · 409号"
+      },
+      "lockerTitles": {
+        "en": "Retired Aerospace Engineer Vault (#409)",
+        "es": "Bóveda de Ingeniero Aeroespacial (#409)",
+        "zh": "退役航天工程师保密金库 (#409)"
+      },
+      "lockerDescs": {
+        "en": "Sealed storage belonging to an Apollo program telemetry specialist. Heavy avionics crates inside.",
+        "es": "Bóveda de especialista de telemetría de Apolo con cajas de aviónica.",
+        "zh": "曾属于阿波罗测控工程师的绝密归档库，堆满遥测航空仪器箱与绝密图纸筒。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Matte-black tachymeter bezel visible",
+        "es": "🔍 Pista: Bisel taquimétrico negro visible",
+        "zh": "🔍 门缝线索：帆布堆下露出哑光黑色测速外圈"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: NASA MSC Houston Avionics Seal 1969",
+        "es": "🏷️ Etiqueta: Sello Aviónica NASA Houston 1969",
+        "zh": "🏷️ 遗留标签：1969 NASA 休斯敦航天中心封签"
+      },
+      "cost": 1650,
+      "baseAppraised": 3050,
+      "icon": "🪐",
+      "mysterySafe": {
+        "name": {
+          "en": "Heavy Titanium Avionics Flight Box",
+          "es": "Caja de Vuelo de Titanio Blindada",
+          "zh": "钛合金密封航空黑匣强固箱"
+        },
+        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "flipVal": 920,
+        "loot": {
+          "id": "lunar_module_altimeter",
+          "name": {
+            "en": "1969 Lunar Module Radar Altimeter",
+            "es": "Altímetro de Radar Módulo Lunar 1969",
+            "zh": "1969 登月舱精密雷达测高仪表"
+          },
+          "baseVal": 2400,
+          "desc": {
+            "en": "Mil-spec aerospace gauge with gold-plated connectors and hermetic seal.",
+            "es": "Instrumento aeroespacial con conectores dorados.",
+            "zh": "航空军规真空密封表头，镀金插脚完好无损，极高航天收藏价值。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Avionics Cable Harness & Aluminum Racks",
+          "es": "Cableado de Aviónica y Racks Aluminio",
+          "zh": "航空线缆总成与轻质铝架"
+        },
+        "desc": {
+          "en": "High-grade aircraft aluminum and copper salvage.",
+          "es": "Aluminio de aviación y cobre reciclable.",
+          "zh": "航空级特种铝材与高纯度铜导线废品回收。"
+        },
+        "val": 420,
+        "icon": "🧰"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_flight_log",
+          "name": {
+            "en": "1969 Apollo 11 Mission Flight Plan",
+            "es": "Manual de Vuelo Misión Apolo 11",
+            "zh": "1969 阿波罗11号全套飞行手册"
+          },
+          "val": 340,
+          "icon": "📋",
+          "desc": {
+            "en": "Checklists with handwritten penciled trajectory notes.",
+            "es": "Listas de verificación con notas a lápiz.",
+            "zh": "内附工程师手写轨道微调铅笔批注。"
+          }
+        },
+        {
+          "id": "sec_space_pen",
+          "name": {
+            "en": "Zero-G Pressurized Fisher Space Pen",
+            "es": "Bolígrafo Espacial Presurizado",
+            "zh": "零重力氮气增压宇航太空笔"
+          },
+          "val": 180,
+          "icon": "🖊️",
+          "desc": {
+            "en": "Solid brass body with nitrogen pressurized ink cartridge.",
+            "es": "Cuerpo de latón con cartucho de nitrógeno.",
+            "zh": "全黄铜笔身与超高压氮气墨芯，出墨均匀流利。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "NASA Manned Spacecraft Flight Stamp",
+        "es": "Sello de Vuelo de la NASA",
+        "zh": "NASA 载人航天认证金印"
+      },
+      "stampPos": {
+        "x": 235,
+        "y": 155,
+        "w": 90,
+        "h": 45
+      },
+      "startBid": 1650
+    },
+    "ming_vase": {
+      "texture": "assets/resources/items/generated/ming_blue_dragon_meiping_1415.jpg",
+      "category": "oriental",
+      "counterfeitChance": 0.25,
+      "fakeTitle": {
+        "en": "1990s Jingdezhen Chemical-Cobalt Tourist Vase",
+        "es": "Florero Turístico de Cobalto Químico 1990",
+        "zh": "90年代景德镇化学钴料现代仿古旅游瓶"
+      },
+      "fakeDesc": {
+        "en": "Harsh synthetic blue glaze lacking authentic Ming heaped-and-piled iron spots.",
+        "es": "Esmalte azul sintético sin las manchas de hierro Ming auténticas.",
+        "zh": "发色死板刺眼，毫无永乐苏麻离青特有的铁锈斑结晶与橘皮纹。"
+      },
+      "fakeVal": 45,
+      "titles": {
+        "en": "1415 Ming Yongle Imperial Dragon Meiping Vase",
+        "es": "Florero Imperial Meiping Dragón Ming Yongle 1415",
+        "zh": "1415 明永乐青花海水云龙纹梅瓶"
+      },
+      "origins": {
+        "en": "Era: 1415 · Imperial Kiln, Jingdezhen, China",
+        "es": "Año: 1415 · Horno Imperial, Jingdezhen, China",
+        "zh": "年代：1415 · 产地：中国景德镇御窑厂"
+      },
+      "lores": {
+        "en": "Smuggled in a camphorwood trunk during the 1900 Legation Quarter siege. Coated in century-old coal soot and tallow wax. Careful cleaning reveals imported Sumali cobalt blue dragon motifs.",
+        "es": "Oculto en un baúl de alcanfor en 1900. Cubierto de hollín y cera. Limpiar revela dragones en azul cobalto Sumali.",
+        "zh": "1900年庚子战乱后由公使馆武官秘密装箱带出。器表裹满百年煤烟与封蜡老垢，洗净后苏麻离青苍翠欲滴，五爪云龙腾跃于惊涛骇浪之间。"
+      },
+      "lockerTags": {
+        "en": "Legation #501",
+        "es": "Legación #501",
+        "zh": "公使 · 501号"
+      },
+      "lockerTitles": {
+        "en": "Eight-Nation Alliance 1900 Colonel's Trunk (#501)",
+        "es": "Baúl del Coronel de las Legaciones 1900 (#501)",
+        "zh": "1900 八国联军旧武官樟木密箱 (#501)"
+      },
+      "lockerDescs": {
+        "en": "Brass-bound camphorwood expedition chest sealed with diplomatic red wax, straw padding, and silk scrolls.",
+        "es": "Baúl de alcanfor con herrajes de latón, lacre diplomático, paja y rollos de seda.",
+        "zh": "尘封百年的包铜樟木远征箱，残留着旧公使馆火漆封条、防震稻草与泛黄丝绸画轴。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Cobalt-blue porcelain curve under straw",
+        "es": "🔍 Pista: Curva de porcelana azul cobalto bajo la paja",
+        "zh": "🔍 门缝线索：防震稻草缝隙中透出一抹深邃苍翠的苏麻离青瓷光"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1900 Peking Legation Diplomatic Baggage",
+        "es": "🏷️ Etiqueta: Equipaje Diplomático Legación Pekín 1900",
+        "zh": "🏷️ 遗留标签：1900 驻京公使馆外交豁免押运封条"
+      },
+      "cost": 1280,
+      "baseAppraised": 2370,
+      "icon": "🏺",
+      "mysterySafe": {
+        "name": {
+          "en": "Imperial Rosewood Zitan Document Box",
+          "es": "Cofre Imperial de Palisandro Zitan",
+          "zh": "明清宫廷紫檀包铜百宝匣"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 790,
+        "loot": {
+          "id": "chenghua_cup",
+          "name": {
+            "en": "1475 Ming Chenghua Doucai Chicken Cup",
+            "es": "Copa Pollo Doucai Ming Chenghua 1475",
+            "zh": "1475 明成化斗彩鸡缸杯"
+          },
+          "baseVal": 2200,
+          "desc": {
+            "en": "Paper-thin porcelain painted with vibrant overglaze enamels.",
+            "es": "Porcelana finísima pintada con esmaltes vibrantes.",
+            "zh": "胎质洁白细腻如脂，斗彩子母鸡图灵动传神，宫廷御用孤品。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Camphorwood Planks & Brass Trunk Fittings",
+          "es": "Tablas de Alcanfor y Herrajes de Latón",
+          "zh": "老樟木箱板与纯铜包角锁扣"
+        },
+        "desc": {
+          "en": "Sold to antique furniture restorer.",
+          "es": "Vendido a restaurador de muebles antiguos.",
+          "zh": "老料樟木与包浆铜活件由古家具商溢价收购。"
+        },
+        "val": 320,
+        "icon": "🪵"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_snuff_bottle",
+          "name": {
+            "en": "Inside-Painted Agate Snuff Bottle",
+            "es": "Botella de Rapé de Ágata Pintada",
+            "zh": "清代玛瑙内画山水珊瑚盖鼻烟壶"
+          },
+          "val": 420,
+          "icon": "🍶",
+          "desc": {
+            "en": "Microscopic landscape brushwork painted from inside.",
+            "es": "Paisaje microscópico pintado desde el interior.",
+            "zh": "寸幅之间内绘千里江山，红珊瑚匙盖完好。"
+          }
+        },
+        {
+          "id": "sec_silver_tael",
+          "name": {
+            "en": "Qing Dynasty 50-Tael Official Silver Sycee",
+            "es": "Lingote de Plata Oficial Qing de 50 Taels",
+            "zh": "清代五十两官铸足银元宝（带铭文）"
+          },
+          "val": 560,
+          "icon": "🪙",
+          "desc": {
+            "en": "Stamped with treasury silversmith hallmarks.",
+            "es": "Sellado con marcas de platero imperial.",
+            "zh": "银锭蜂窝细密，正面深打户部官银匠铺年号钢印。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Ming Yongle Six-Character Imperial Reign Mark",
+        "es": "Sello Imperial Ming Yongle de Seis Caracteres",
+        "zh": "“大明永乐年制”六字篆书御窑铁线款"
+      },
+      "stampPos": {
+        "x": 225,
+        "y": 120,
+        "w": 85,
+        "h": 45
+      },
+      "startBid": 1280
+    },
+    "jade_seal": {
+      "texture": "assets/resources/items/generated/yuanmingyuan_jade_seal_1790.jpg",
+      "category": "oriental",
+      "counterfeitChance": 0.22,
+      "fakeTitle": {
+        "en": "Dyed Green Quartz Glass Tourist Paperweight",
+        "es": "Pisapapeles Turístico de Cuarzo Teñido",
+        "zh": "现代染色绿石英玻璃旅游镇纸"
+      },
+      "fakeDesc": {
+        "en": "Air bubbles visible inside glass matrix and machine-ground base.",
+        "es": "Burbujas de aire visibles y base tallada a máquina.",
+        "zh": "强光下可见内部玻璃气泡与酸洗染色网格，底印为电脑激光浅刻。"
+      },
+      "fakeVal": 40,
+      "titles": {
+        "en": "1790 Yuanmingyuan Qianlong Imperial Jade Seal",
+        "es": "Sello Imperial de Jade Qianlong Yuanmingyuan 1790",
+        "zh": "1790 圆明园散佚·乾隆御制碧玉交龙钮宝玺"
+      },
+      "origins": {
+        "en": "Era: 1790 · Old Summer Palace, Beijing, China",
+        "es": "Año: 1790 · Antiguo Palacio de Verano, Pekín",
+        "zh": "年代：1790 · 产地：北京圆明园造办处"
+      },
+      "lores": {
+        "en": "Carved from a single boulder of Khotan spinach-green nephrite jade with intertwined imperial dragons. Caked in dried cinnabar ink paste and palace ash. Polishing restores its unctuous mutton-fat sheen.",
+        "es": "Tallado en jade nefrita verde espinaca con dragones entrelazados. Cubierto de cinabrio seco y ceniza. El pulido restaura su brillo imperial.",
+        "zh": "采整块新疆和田极品菠菜绿碧玉精雕交龙印钮，双龙瞠目怒吼、鳞爪锋利。洗去干涸的百年朱砂印泥与宫苑烟尘后，玉质温润凝脂、宝光内敛。"
+      },
+      "lockerTags": {
+        "en": "Legation #508",
+        "es": "Legación #508",
+        "zh": "公使 · 508号"
+      },
+      "lockerTitles": {
+        "en": "1900 Legation Diplomatic Attaché Cedar Crate (#508)",
+        "es": "Caja de Cedro del Agregado Diplomático 1900 (#508)",
+        "zh": "1900 旧公使馆参赞雪松木机密箱 (#508)"
+      },
+      "lockerDescs": {
+        "en": "Hidden beneath diplomatic dispatches and brocade silk pouches from an attaché's private estate.",
+        "es": "Oculto bajo despachos diplomáticos y bolsas de brocado de seda.",
+        "zh": "封存于欧洲老外交官家族地窖，明黄色御用云锦囊与火漆密函下暗藏玄机。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Deep spinach-green jade dragon claw",
+        "es": "🔍 Pista: Garra de dragón en jade verde espinaca",
+        "zh": "🔍 门缝线索：破损明黄云锦袋口露出一角深绿温润的雕龙玉爪"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: Imperial Palace Inventory Yellow Silk Slip",
+        "es": "🏷️ Etiqueta: Cinta de Seda Amarilla del Palacio Imperial",
+        "zh": "🏷️ 遗留标签：清宫内务府造办处黄绫题签"
+      },
+      "cost": 1550,
+      "baseAppraised": 2870,
+      "icon": "🐉",
+      "mysterySafe": {
+        "name": {
+          "en": "Gilded Cloisonné Enamel Palace Casket",
+          "es": "Cofre de Palacio en Esmalte Cloisonné Dorado",
+          "zh": "清乾隆掐丝珐琅鎏金缠枝莲纹宝匣"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 890,
+        "loot": {
+          "id": "court_beads",
+          "name": {
+            "en": "Imperial Tourmaline &东珠 Court Necklace (Chaozhu)",
+            "es": "Collar Imperial de Corte con Perlas y Turmalina",
+            "zh": "清宫御用东珠碧玺一百零八颗朝珠"
+          },
+          "baseVal": 2350,
+          "desc": {
+            "en": "Manchurian freshwater pearls with ruby-pink tourmaline佛头.",
+            "es": "Perlas imperiales con turmalina rosa tallada.",
+            "zh": "松花江天然大东珠配老坑红碧玺佛头塔，皇家礼制巅峰之作。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Embroidered Brocade Remnants & Inkstones",
+          "es": "Restos de Brocado Imperial y Tinteros",
+          "zh": "残损宫廷织金云锦与老端砚批件"
+        },
+        "desc": {
+          "en": "Sold to Oriental textile & calligraphy collector.",
+          "es": "Vendido a coleccionista de caligrafía y textiles.",
+          "zh": "由古籍善本与文房藏家整批收购。"
+        },
+        "val": 380,
+        "icon": "📜"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_ruyiscepter",
+          "name": {
+            "en": "Carved Boxwood & Jade-Inlaid Ruyi Scepter",
+            "es": "Cetro Ruyi con Incrustaciones de Jade",
+            "zh": "黄杨木嵌白玉三镶吉祥如意"
+          },
+          "val": 520,
+          "icon": "🪄",
+          "desc": {
+            "en": "Three mutton-fat jade plaques set in aged boxwood.",
+            "es": "Tres placas de jade blanco sobre madera tallada.",
+            "zh": "首尾镶嵌三块和田白玉瓦子，木雕流云纹包浆醇厚。"
+          }
+        },
+        {
+          "id": "sec_cinnabar_box",
+          "name": {
+            "en": "Qianlong Carved Cinnabar Lacquer Seal Paste Box",
+            "es": "Caja de Laca Cinabrio Tallada Qianlong",
+            "zh": "乾隆剔红海水江崖纹朱砂印泥盒"
+          },
+          "val": 460,
+          "icon": "🔴",
+          "desc": {
+            "en": "Hundreds of layers of red lacquer deeply relief-carved.",
+            "es": "Cientos de capas de laca roja talladas en relieve.",
+            "zh": "百层朱漆精雕细琢，盒内仍存乾隆年间八宝印泥余香。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Qianlong 'Gu Xi Tian Zi' Imperial Seal Script",
+        "es": "Inscripción Imperial 'Gu Xi Tian Zi' de Qianlong",
+        "zh": "“古稀天子之宝”阳文满汉篆书御印"
+      },
+      "stampPos": {
+        "x": 195,
+        "y": 310,
+        "w": 110,
+        "h": 65
+      },
+      "startBid": 1550
+    },
+    "bronze_ding": {
+      "texture": "assets/resources/items/generated/shang_bronze_taotie_ding_1100bc.jpg",
+      "category": "oriental",
+      "counterfeitChance": 0.2,
+      "fakeTitle": {
+        "en": "Acid-Aged Brass Foundry Souvenir Cauldron",
+        "es": "Caldero de Latón Envejecido con Ácido",
+        "zh": "近代硫酸做旧黄铜翻砂旅游工艺鼎"
+      },
+      "fakeDesc": {
+        "en": "Smells of vinegar and green paint; crudely cast modern brass.",
+        "es": "Huele a vinagre y pintura verde; latón moderno tosco.",
+        "zh": "绿色伪锈一抠即掉，散发刺鼻酸臭味，底部可见砂轮打磨痕迹。"
+      },
+      "fakeVal": 55,
+      "titles": {
+        "en": "1100 BC Shang Royal Gilded Bronze Taotie Ding",
+        "es": "Caldero Real de Bronce Shang Taotie 1100 a.C.",
+        "zh": "商晚期·王室鎏金兽面纹青铜方鼎"
+      },
+      "origins": {
+        "en": "Era: 1100 BC · Anyang Yin Ruins, China",
+        "es": "Año: 1100 a.C. · Ruinas de Yin, Anyang, China",
+        "zh": "年代：公元前1100年 · 产地：安阳殷墟王陵区"
+      },
+      "lores": {
+        "en": "Sacred ritual vessel cast for a Shang Dynasty king. Encrusted in 3,000 years of malachite mineralization and loess soil. Removing the outer earth crust reveals razor-sharp Taotie mask reliefs and gold inlay.",
+        "es": "Vasija ritual sagrada de la dinastía Shang. Cubierta de malaquita y tierra de 3.000 años. Limpiar revela máscaras Taotie y oro.",
+        "zh": "三千年前商王祭祀天地社稷的无上礼器。外壁凝结着厚重的黄土钙化层与孔雀石绿锈，精心剔除浮土后，狰狞威严的饕餮兽面雷纹与错金铭文震撼现世。"
+      },
+      "lockerTags": {
+        "en": "Treaty #519",
+        "es": "Puerto #519",
+        "zh": "商埠 · 519号"
+      },
+      "lockerTitles": {
+        "en": "Overseas Collector's Treaty-Port Vault (#519)",
+        "es": "Bóveda de Coleccionista del Puerto Franco (#519)",
+        "zh": "近代远东通商口岸大藏家地库 (#519)"
+      },
+      "lockerDescs": {
+        "en": "Reinforced concrete vault holding excavated archaic bronzes, oracle bones, and wax rubbings.",
+        "es": "Bóveda reforzada con bronces arcaicos, huesos oraculares y calcos.",
+        "zh": "上世纪初远东古董巨贾秘密封存的地下金库，堆满拓片木匣与出土青铜器皿。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Flanged bronze leg with malachite patina",
+        "es": "🔍 Pista: Pata de bronce con pátina de malaquita",
+        "zh": "🔍 门缝线索：麻布破口处露出一截布满翠绿孔雀石结晶的扉棱鼎足"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1928 Anyang Archaeological Syndicate Crate",
+        "es": "🏷️ Etiqueta: Caja Arqueológica Anyang 1928",
+        "zh": "🏷️ 遗留标签：1928 殷墟甲骨金石考藏木牌"
+      },
+      "cost": 1480,
+      "baseAppraised": 2740,
+      "icon": "⚱️",
+      "mysterySafe": {
+        "name": {
+          "en": "Han Dynasty Bronze-Locked Lacquer Chest",
+          "es": "Cofre Lacado con Cerradura de Bronce Han",
+          "zh": "汉代青铜铺首衔环朱漆秘匣"
+        },
+        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "flipVal": 860,
+        "loot": {
+          "id": "jade_bi_disc",
+          "name": {
+            "en": "Warring States Glassy Nephrite Dragon Bi Disc",
+            "es": "Disco Bi Imperial de Jade con Dragones",
+            "zh": "战国出廓双龙谷纹和田白玉大璧"
+          },
+          "baseVal": 2280,
+          "desc": {
+            "en": "Translucent archaic jade ritual disc with open-work twin dragons.",
+            "es": "Disco ritual de jade translúcido con dragones calados.",
+            "zh": "玉质晶莹剔透带天然牛毛沁，透雕双龙灵动刚劲，礼天重器。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Ancient Coin Strings & Ink Rubbing Scrolls",
+          "es": "Cuerdas de Monedas Antiguas y Calcos",
+          "zh": "成串古钱币刀布与金石全形拓片"
+        },
+        "desc": {
+          "en": "Sold to numismatic & epigraphy institute.",
+          "es": "Vendido a instituto numismático.",
+          "zh": "金石学拓片与古泉币由博物馆钱币部全数收购。"
+        },
+        "val": 350,
+        "icon": "🪙"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_bronze_mirror",
+          "name": {
+            "en": "Tang Dynasty Sea-Beast & Grape Silvered Mirror",
+            "es": "Espejo de Bronce Plateado Dinastía Tang",
+            "zh": "唐代海兽葡萄纹水银古黑漆铜镜"
+          },
+          "val": 480,
+          "icon": "🪞",
+          "desc": {
+            "en": "High-tin silvery bronze with deep high-relief animals.",
+            "es": "Bronce rico en estaño con animales en alto relieve.",
+            "zh": "水银古包浆光亮鉴人，高浮雕瑞兽葡萄纹细腻入微。"
+          }
+        },
+        {
+          "id": "sec_oracle_bone",
+          "name": {
+            "en": "Inscribed Anyang Tortoise Plastron Oracle Bone",
+            "es": "Hueso Oracular con Inscripciones Arcaicas",
+            "zh": "商代契刻贞人卜辞龟甲残片"
+          },
+          "val": 540,
+          "icon": "🦴",
+          "desc": {
+            "en": "Incised divination characters filled with ancient vermilion.",
+            "es": "Caracteres adivinatorios rellenos de bermellón antiguo.",
+            "zh": "甲骨契刻刀法凌厉，字口仍残留三千年前涂朱痕迹。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Shang Clan Emblem & 'Fu Hao' Cast Pictograph",
+        "es": "Pictograma Real Shang Fundido en Interior",
+        "zh": "内壁铸刻商王族徽“司母”金文铭记"
+      },
+      "stampPos": {
+        "x": 210,
+        "y": 215,
+        "w": 95,
+        "h": 55
+      },
+      "startBid": 1480
+    },
+    "rembrandt": {
+      "texture": "assets/resources/items/generated/dutch_golden_age_portrait_1655.jpg",
+      "category": "fineart",
+      "counterfeitChance": 0.3,
+      "fakeTitle": {
+        "en": "1950s Art Student Baked-Oil Forgery",
+        "es": "Falsificación al Óleo Horneada de 1950",
+        "zh": "1950年代画商烘烤做旧高仿赝品油画"
+      },
+      "fakeDesc": {
+        "en": "Titanium white pigment detected under UV and artificial oven-baked craquelure.",
+        "es": "Blanco de titanio moderno bajo UV y craquelado artificial.",
+        "zh": "紫外荧光检测惊现现代钛白颜料，龟裂纹系人工烤箱急剧加热伪造。"
+      },
+      "fakeVal": 60,
+      "titles": {
+        "en": "1655 Dutch Golden Age 'Nobleman in Golden Helmet'",
+        "es": "Obra Maestra 'Noble con Yelmo de Oro' 1655",
+        "zh": "1655 荷兰黄金时代《戴金盔的贵族》传世油画"
+      },
+      "origins": {
+        "en": "Era: 1655 · Amsterdam Guild of St. Luke, Holland",
+        "es": "Año: 1655 · Gremio de San Lucas, Ámsterdam",
+        "zh": "年代：1655 · 产地：荷兰阿姆斯特丹圣路加画家公会"
+      },
+      "lores": {
+        "en": "Lost Rembrandt-circle chiaroscuro oil on Baltic oak panel. Obscured by 300 years of yellowed linseed varnish and fireplace soot. Dissolving the dark oxidized varnish reveals luminous impasto gold highlights.",
+        "es": "Óleo claroscuro sobre roble báltico. Oculto tras 300 años de barniz amarillento y hollín. Limpiar revela destellos de oro en impasto.",
+        "zh": "失传三百年的荷兰黄金时代明暗法（Chiaroscuro）大师真迹。画面被厚重发黑的氧化亚麻籽清漆与壁炉烟垢完全遮蔽，用专业溶剂脱除老漆后，头盔上的厚涂金光恍若神迹。"
+      },
+      "lockerTags": {
+        "en": "Freeport #604",
+        "es": "Puerto Franco #604",
+        "zh": "保税 · 604号"
+      },
+      "lockerTitles": {
+        "en": "Amsterdam Old Master Freeport Vault (#604)",
+        "es": "Bóveda de Pintura Antigua de Ámsterdam (#604)",
+        "zh": "阿姆斯特丹保税港古典名画库 (#604)"
+      },
+      "lockerDescs": {
+        "en": "High-security art storage containing custom cedar stretcher crates, gilded frames, and easel racks.",
+        "es": "Depósito de arte con cajas de cedro, marcos dorados y caballetes.",
+        "zh": "欧洲免税艺术港恒温储藏间，摆放着定制雪松木画箱、巴洛克金箔画框与拍卖档案。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Carved Baroque frame & thick impasto gold",
+        "es": "🔍 Pista: Marco barroco tallado y oro en impasto",
+        "zh": "🔍 门缝线索：亚麻防尘布下露出一角巴洛克雕花金框与厚涂亮金笔触"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1655 Amsterdam St. Luke Guild Red Wax Seal",
+        "es": "🏷️ Etiqueta: Sello Gremio San Lucas Ámsterdam 1655",
+        "zh": "🏷️ 遗留标签：1655 阿姆斯特丹画家公会背板火漆印"
+      },
+      "cost": 1520,
+      "baseAppraised": 2810,
+      "icon": "🖼️",
+      "mysterySafe": {
+        "name": {
+          "en": "17th-Century Dutch Marquetry Strongbox",
+          "es": "Cofre Holandés de Marquetería Siglo XVII",
+          "zh": "17世纪荷兰郁金香木镶嵌细工秘柜"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 840,
+        "loot": {
+          "id": "etching_plate",
+          "name": {
+            "en": "1648 Original Rembrandt Copper Etching Plate",
+            "es": "Placa de Cobre Grabada Original 1648",
+            "zh": "1648 大师亲刻铜版画原版母版"
+          },
+          "baseVal": 2300,
+          "desc": {
+            "en": "Hand-incised drypoint copper plate with artist's monogram.",
+            "es": "Placa de cobre grabada a punta seca con monograma.",
+            "zh": "保留大师亲手干刻线条与签名缩写，博物馆版画部梦寐以求的孤品。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Antique Gilt Frame Mouldings & Linen Rolls",
+          "es": "Molduras Doradas Antiguas y Rollos de Lino",
+          "zh": "古董纯金箔画框边料与比利时亚麻画布卷"
+        },
+        "desc": {
+          "en": "Sold to fine art framing studio.",
+          "es": "Vendido a taller de enmarcado de lujo.",
+          "zh": "纯金箔画框构件由顶级画廊装裱工坊高价回收。"
+        },
+        "val": 390,
+        "icon": "🎨"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_delft_charger",
+          "name": {
+            "en": "1670 Royal Delft Blue Tin-Glazed Charger",
+            "es": "Plato Real de Cerámica Azul de Delft 1670",
+            "zh": "1670 荷兰代尔夫特皇家蓝陶大挂盘"
+          },
+          "val": 440,
+          "icon": "🍽️",
+          "desc": {
+            "en": "Hand-painted Dutch windmill and VOC ship scene.",
+            "es": "Escena de molino y navío VOC pintada a mano.",
+            "zh": "手绘荷兰东印度公司帆船与风车，锡釉光泽温润。"
+          }
+        },
+        {
+          "id": "sec_lapis_pigment",
+          "name": {
+            "en": "Renaissance Ultramarine Lapis Pigment Apothecary Jar",
+            "es": "Tarro de Pigmento Ultramar de Lapislázuli",
+            "zh": "文艺复兴天然青金石群青颜料药剂瓶"
+          },
+          "val": 490,
+          "icon": "🧪",
+          "desc": {
+            "en": "Pure ground Afghan lapis lazuli worth more than gold.",
+            "es": "Lapislázuli afgano puro molido, más valioso que el oro.",
+            "zh": "比黄金更昂贵的纯天然研磨群青色粉，保存完好。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "1655 Artist Monogram & Baltic Oak Guild Brand",
+        "es": "Monograma del Artista y Marca de Roble 1655",
+        "zh": "1655 大师亲笔签名与波罗的海橡木公会烙印"
+      },
+      "stampPos": {
+        "x": 295,
+        "y": 350,
+        "w": 95,
+        "h": 45
+      },
+      "startBid": 1520
+    },
+    "water_lilies": {
+      "texture": "assets/resources/items/generated/impressionist_water_lilies_1899.jpg",
+      "category": "fineart",
+      "counterfeitChance": 0.28,
+      "fakeTitle": {
+        "en": "Factory Screen-Printed Canvas with Acrylic Gel",
+        "es": "Lienzo Serigrafiado con Gel Acrílico",
+        "zh": "现代流水线丝网印刷涂刷透明丙烯胶假画"
+      },
+      "fakeDesc": {
+        "en": "CMYK halftone dots visible under loupe; clear plastic gel faking brushstrokes.",
+        "es": "Puntos de impresión CMYK bajo lupa con gel plástico.",
+        "zh": "放大镜下可见彩色印刷网点，表面立体笔触实为廉价透明树脂胶伪造。"
+      },
+      "fakeVal": 50,
+      "titles": {
+        "en": "1899 Giverny Impressionist 'Water Lilies & Bridge'",
+        "es": "Lienzo Impresionista 'Nenúfares en Giverny' 1899",
+        "zh": "1899 印象派《吉维尼睡莲与木拱桥》真迹油画"
+      },
+      "origins": {
+        "en": "Era: 1899 · Giverny, Normandy, France",
+        "es": "Año: 1899 · Giverny, Normandía, Francia",
+        "zh": "年代：1899 · 产地：法国诺曼底吉维尼花园"
+      },
+      "lores": {
+        "en": "Painted en plein air beside the Japanese water garden at Giverny. Hidden in a Paris cellar during WWII and dulled by damp mold and coal smoke. Cleaning restores shimmering emerald reflections and pastel lotus blossoms.",
+        "es": "Pintado al aire libre en Giverny. Oculto en un sótano de París y apagado por el humo. Limpiar restaura los reflejos esmeralda y flores de loto.",
+        "zh": "诞生于吉维尼水上花园的印象派光影巅峰杰作。二战期间秘藏于巴黎蒙马特酒窖，表面蒙上灰暗霉斑与煤烟黄翳，精心清洗后重现流光溢彩的翠绿池水与粉紫睡莲。"
+      },
+      "lockerTags": {
+        "en": "Montmartre #612",
+        "es": "Montmartre #612",
+        "zh": "巴黎 · 612号"
+      },
+      "lockerTitles": {
+        "en": "Paris Montmartre Private Gallery Cellar (#612)",
+        "es": "Bodega de Galería Privada en Montmartre (#612)",
+        "zh": "巴黎蒙马特私人画廊秘密地窖 (#612)"
+      },
+      "lockerDescs": {
+        "en": "Brick-vaulted Parisian art dealer cellar stacked with Belle Époque canvases, pastel boxes, and auction catalogs.",
+        "es": "Bodega parisina con lienzos de la Belle Époque, cajas de pasteles y catálogos.",
+        "zh": "拱顶红砖砌成的巴黎老画商秘窖，散落着美好年代画架、胡桃木调色箱与原始收藏账册。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Luminous emerald & violet impasto strokes",
+        "es": "🔍 Pista: Pinceladas luminosas en verde esmeralda y violeta",
+        "zh": "🔍 门缝线索：画布一角透出斑斓跃动的翠绿与睡莲紫光影笔触"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: Galerie Durand-Ruel Paris 1900 Exhibition Label",
+        "es": "🏷️ Etiqueta: Exposición Galerie Durand-Ruel París 1900",
+        "zh": "🏷️ 遗留标签：1900 巴黎杜朗-吕厄画廊首展编号贴标"
+      },
+      "cost": 1420,
+      "baseAppraised": 2630,
+      "icon": "🌸",
+      "mysterySafe": {
+        "name": {
+          "en": "Belle Époque Brass-Inlaid Boulle Cabinet Box",
+          "es": "Cofre Francés Boulle con Incrustaciones de Latón",
+          "zh": "19世纪法国布尔工艺玳瑁镶铜首饰箱"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 810,
+        "loot": {
+          "id": "lalique_brooch",
+          "name": {
+            "en": "1900 René Lalique Dragonfly Plique-à-Jour Gold Brooch",
+            "es": "Broche Libélula de Oro y Esmalte Lalique 1900",
+            "zh": "1900 莱俪新艺术派透光珐琅蜻蜓黄金胸针"
+          },
+          "baseVal": 2150,
+          "desc": {
+            "en": "Stained-glass enamel wings set with cabochon moonstones and diamonds.",
+            "es": "Alas de esmalte translúcido con piedras lunares y diamantes.",
+            "zh": "蝉翼般透光珐琅镶嵌月光石与碎钻，巴黎世博会传奇珠宝设计。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Vintage French Walnut Easels & Silver Paint Tubes",
+          "es": "Caballetes de Nogal Francés y Tubos Antiguos",
+          "zh": "法国老胡桃木画架与锡管古典油画颜料批"
+        },
+        "desc": {
+          "en": "Sold to Beaux-Arts academy studio.",
+          "es": "Vendido a estudio de Bellas Artes.",
+          "zh": "由巴黎美术学院画材古董商整批收购。"
+        },
+        "val": 340,
+        "icon": "🖌️"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_rodin_sketch",
+          "name": {
+            "en": "Signed Charcoal & Watercolor Atelier Study",
+            "es": "Estudio en Carboncillo y Acuarela Firmado",
+            "zh": "19世纪巴黎雕塑大师亲签炭笔淡彩手稿"
+          },
+          "val": 460,
+          "icon": "📝",
+          "desc": {
+            "en": "On watermarked laid Arches paper with studio stamp.",
+            "es": "Sobre papel Arches con filigrana y sello de taller.",
+            "zh": "带有法国阿尔什手工水纹纸印记与画室红印。"
+          }
+        },
+        {
+          "id": "sec_gilt_clock",
+          "name": {
+            "en": "French Empire Ormolu Mantel Clock",
+            "es": "Reloj de Chimenea Francés en Bronce Dorado",
+            "zh": "法兰西帝国风格鎏金青铜壁炉座钟"
+          },
+          "val": 510,
+          "icon": "🕰️",
+          "desc": {
+            "en": "Silk-suspension pendulum chime rings crystal clear.",
+            "es": "Péndulo de suspensión de seda con sonería cristalina.",
+            "zh": "丝线悬摆机芯完好，整点报时钟声清越悠扬。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "1899 Giverny Red Impasto Signature & Durand-Ruel Stamp",
+        "es": "Firma Roja de Giverny 1899 y Sello Durand-Ruel",
+        "zh": "1899 大师朱红油彩亲笔签名与画廊火漆背章"
+      },
+      "stampPos": {
+        "x": 315,
+        "y": 365,
+        "w": 95,
+        "h": 45
+      },
+      "startBid": 1420
+    },
+    "benin_mask": {
+      "texture": "assets/resources/items/generated/benin_ivory_leopard_mask_1550.jpg",
+      "category": "tribal",
+      "counterfeitChance": 0.22,
+      "fakeTitle": {
+        "en": "Moulded Resin Tourist Carving with Shoe Polish",
+        "es": "Talla Turística de Resina con Betún",
+        "zh": "现代树脂倒模涂抹棕鞋油旅游纪念面具"
+      },
+      "fakeDesc": {
+        "en": "Hot needle test smells of burnt plastic resin; lacks Schreger ivory lines.",
+        "es": "Huele a resina plástica; carece de líneas Schreger de marfil.",
+        "zh": "毫无天然象牙交叉施雷格纹（网状纹），背面可见模具气泡与塑料合模线。"
+      },
+      "fakeVal": 45,
+      "titles": {
+        "en": "1550 Kingdom of Benin Royal Ivory Queen Mother Mask",
+        "es": "Máscara Real de Marfil Reina Madre de Benín 1550",
+        "zh": "1550 贝宁帝国皇太后象牙镶珊瑚祭祀面具"
+      },
+      "origins": {
+        "en": "Era: 1550 · Royal Court of Oba Esigie, Benin",
+        "es": "Año: 1550 · Corte Real del Oba Esigie, Benín",
+        "zh": "年代：1550 · 产地：西非贝宁帝国皇宫御作坊"
+      },
+      "lores": {
+        "en": "Carved by the royal Igbesanmwan guild for the Oba of Benin to honor Queen Mother Idia. Inlaid with Edo copper wire and Mediterranean red coral beads. Scrubbing removes red laterite clay and palm oil crust.",
+        "es": "Tallada por el gremio real para el Oba de Benín con incrustaciones de cobre y coral rojo. Limpiar elimina la arcilla roja y aceite de palma.",
+        "zh": "16世纪贝宁帝国奥巴国王为纪念伊迪亚皇太后特命皇家牙雕行会打造的圣物。冠部精雕葡式人像与泥鱼图腾，镶嵌红珊瑚珠与紫铜丝，洗尽红土与棕榈油垢后重现温润蜜蜡色牙质。"
+      },
+      "lockerTags": {
+        "en": "Explorer #703",
+        "es": "Explorador #703",
+        "zh": "探险 · 703号"
+      },
+      "lockerTitles": {
+        "en": "Victorian Explorer's West Africa Steamer Trunk (#703)",
+        "es": "Baúl de Vapor del Explorador Victoriano (#703)",
+        "zh": "维多利亚探险家西非远征轮船行李箱 (#703)"
+      },
+      "lockerDescs": {
+        "en": "Leather-strapped expedition trunk containing pith helmets, hand-drawn river maps, and royal brass weights.",
+        "es": "Baúl de expedición con cascos coloniales, mapas fluviales y pesas reales de latón.",
+        "zh": "牛皮捆扎的远洋邮轮重型行李箱，内有手绘尼日尔河航海日志、黄铜金秤与部落礼器。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Warm honey-patina ivory & coral crown",
+        "es": "🔍 Pista: Marfil con pátina miel y corona de coral",
+        "zh": "🔍 门缝线索：亚麻探险袋下露出一圈镶嵌红珊瑚珠的蜜色雕花冠冕"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1897 Royal Geographical Society Specimen Label",
+        "es": "🏷️ Etiqueta: Real Sociedad Geográfica Londres 1897",
+        "zh": "🏷️ 遗留标签：1897 伦敦皇家地理学会远征队藏品木牌"
+      },
+      "cost": 1320,
+      "baseAppraised": 2440,
+      "icon": "🎭",
+      "mysterySafe": {
+        "name": {
+          "en": "Ashanti Cast-Bronze Goldweight Strongbox (Kuduo)",
+          "es": "Cofre Ritual Ashanti de Bronce Fundido (Kuduo)",
+          "zh": "阿散蒂王室失蜡法精铸青铜藏金柜 (Kuduo)"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 760,
+        "loot": {
+          "id": "benin_leopard",
+          "name": {
+            "en": "16th-Century Benin Royal Court Brass Leopard Aquamanile",
+            "es": "Leopardo Real de Bronce de la Corte de Benín",
+            "zh": "16世纪贝宁王室失蜡铸铜镶点纹金钱豹礼器"
+          },
+          "baseVal": 2050,
+          "desc": {
+            "en": "Lost-wax cast royal totem with punched ring-dot spots.",
+            "es": "Tótem real fundido a la cera perdida con manchas grabadas.",
+            "zh": "皇权象征，全身手工錾刻繁复双圈梅花斑纹，铜质醇厚无比。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Victorian Brass Surveying Theodolite & Camp Gear",
+          "es": "Teodolito Victoriano de Latón y Equipo de Campamento",
+          "zh": "维多利亚纯铜大地经纬仪与探险铜灯批件"
+        },
+        "desc": {
+          "en": "Sold to antique scientific instrument dealer.",
+          "es": "Vendido a anticuario de instrumentos científicos.",
+          "zh": "古董铜质测绘仪器由科学史藏家打包收购。"
+        },
+        "val": 310,
+        "icon": "🧭"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_goldweights",
+          "name": {
+            "en": "Set of 12 Geometric Ashanti Brass Goldweights",
+            "es": "Juego de 12 Pesas de Oro Ashanti en Latón",
+            "zh": "一套十二枚西非沙金交易几何图腾铜砝码"
+          },
+          "val": 380,
+          "icon": "⚖️",
+          "desc": {
+            "en": "Intricate lost-wax miniatures used for weighing gold dust.",
+            "es": "Miniaturas a la cera perdida para pesar polvo de oro.",
+            "zh": "造型奇巧的失蜡法微雕铜砝码，附原装黄铜铲与天平。"
+          }
+        },
+        {
+          "id": "sec_explorer_journal",
+          "name": {
+            "en": "1885 Leather-Bound African Expedition Sketchbook",
+            "es": "Cuaderno de Bocetos de Expedición Africana 1885",
+            "zh": "1885 探险家羊皮装帧手绘博物志与地图册"
+          },
+          "val": 410,
+          "icon": "📓",
+          "desc": {
+            "en": "Filled with botanical watercolors and tribal artifact notes.",
+            "es": "Lleno de acuarelas botánicas y notas de artefactos.",
+            "zh": "内含数十幅精美热带水彩动植物插画与古国遗迹考据。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Royal Igbesanmwan Guild Iron-Inlaid Forehead Scarification",
+        "es": "Marca Real del Gremio Igbesanmwan con Hierro",
+        "zh": "皇室牙雕行会“伊格贝桑万”额间嵌铁王族印记"
+      },
+      "stampPos": {
+        "x": 225,
+        "y": 145,
+        "w": 70,
+        "h": 55
+      },
+      "startBid": 1320
+    },
+    "aztec_mask": {
+      "texture": "assets/resources/items/generated/aztec_turquoise_serpent_mask_1480.jpg",
+      "category": "tribal",
+      "counterfeitChance": 0.24,
+      "fakeTitle": {
+        "en": "Dyed Blue Howlite & Brass Tourist Mask",
+        "es": "Máscara Turística de Howlita Teñida y Latón",
+        "zh": "现代蓝染白松石与薄黄铜片拼贴旅游面具"
+      },
+      "fakeDesc": {
+        "en": "Acetone wipe turns blue from dyed stone; glued onto cheap plywood.",
+        "es": "El tinte azul destiñe con acetona; pegado con pegamento moderno.",
+        "zh": "擦拭即掉蓝色染剂，所谓绿松石实为廉价染色白松石，粘合剂为现代化学胶水。"
+      },
+      "fakeVal": 50,
+      "titles": {
+        "en": "1480 Aztec Turquoise & Gold Feathered Serpent Mask",
+        "es": "Máscara Ceremonial Azteca de Turquesa y Oro 1480",
+        "zh": "1480 阿兹特克绿松石黄金羽蛇神祭祀面具"
+      },
+      "origins": {
+        "en": "Era: 1480 · Tenochtitlan Templo Mayor, Mexico",
+        "es": "Año: 1480 · Templo Mayor de Tenochtitlán, México",
+        "zh": "年代：1480 · 产地：墨西哥特诺奇蒂特兰大神庙"
+      },
+      "lores": {
+        "en": "Mosaic ceremonial mask of Quetzalcoatl crafted on sacred cedarwood with thousands of hand-cut Cerrillos turquoise tesserae, spiny oyster shell, and hammered gold eyes. Covered in jungle bat guano and volcanic ash.",
+        "es": "Máscara mosaico de Quetzalcóatl en cedro con miles de teselas de turquesa, concha Spondylus y ojos de oro. Cubierta de ceniza volcánica.",
+        "zh": "阿兹特克帝国大祭司献祭羽蛇神魁札尔科亚特尔的至高圣物。在圣雪松木胎上以天然松脂严丝合缝镶嵌上千片高瓷蓝绿松石、红刺牡蛎壳与纯金眼圈，洗去火山灰与丛林泥垢后璀璨夺目。"
+      },
+      "lockerTags": {
+        "en": "Jungle #715",
+        "es": "Selva #715",
+        "zh": "雨林 · 715号"
+      },
+      "lockerTitles": {
+        "en": "Lost Jungle Archaeologist Basecamp Crate (#715)",
+        "es": "Caja de Campamento Arqueológico de la Selva (#715)",
+        "zh": "中美洲密林考古学家遗留基地木箱 (#715)"
+      },
+      "lockerDescs": {
+        "en": "Vines and moss cling to this waterproofed expedition crate packed with obsidian blades and temple rubbings.",
+        "es": "Lianas y musgo cubren esta caja con hojas de obsidiana y calcos de templos.",
+        "zh": "缠绕着干枯雨林藤蔓的防水探险箱，塞满了黑曜石祭刀、神庙石刻拓片与黄金饰片。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Brilliant sky-blue turquoise mosaic tiles",
+        "es": "🔍 Pista: Mosaico brillante de turquesa azul cielo",
+        "zh": "🔍 门缝线索：枯叶缝隙下闪烁着天蓝色高瓷绿松石与纯金蛇眼的光芒"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1924 Yucatan Archaeological Expedition Seal",
+        "es": "🏷️ Etiqueta: Expedición Arqueológica Yucatán 1924",
+        "zh": "🏷️ 遗留标签：1924 尤卡坦半岛神庙考古发掘封签"
+      },
+      "cost": 1450,
+      "baseAppraised": 2680,
+      "icon": "🐍",
+      "mysterySafe": {
+        "name": {
+          "en": "Carved Mayan Limestone & Gold Coffer",
+          "es": "Cofre Maya de Piedra Caliza y Oro Tallado",
+          "zh": "玛雅浮雕历法石刻镶金祭祀石匣"
+        },
+        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "flipVal": 830,
+        "loot": {
+          "id": "mixtec_pectoral",
+          "name": {
+            "en": "1450 Mixtec Lost-Wax Solid Gold Sun God Pectoral",
+            "es": "Pectoral Mixteca del Dios Sol en Oro Macizo 1450",
+            "zh": "1450 米斯特克太阳神纯金失蜡精铸胸饰"
+          },
+          "baseVal": 2250,
+          "desc": {
+            "en": "Filigree goldwork with dangling golden bells.",
+            "es": "Filigrana de oro puro con cascabeles colgantes.",
+            "zh": "黄金花丝工艺出神入化，下缀纯金响铃，印第安黄金文明瑰宝。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Volcanic Stone Metates & Brass Camp Lanterns",
+          "es": "Piedras Volcánicas Talladas y Linternas de Latón",
+          "zh": "神庙火山岩雕残件与考古队黄铜马灯"
+        },
+        "desc": {
+          "en": "Sold to museum ethnography supplier.",
+          "es": "Vendido a proveedor etnográfico.",
+          "zh": "考古营地装备与石雕残件打包变现。"
+        },
+        "val": 340,
+        "icon": "🪨"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_obsidian_mirror",
+          "name": {
+            "en": "Polished Aztec Tezcatlipoca Obsidian Scrying Mirror",
+            "es": "Espejo Adivinatorio Azteca de Obsidiana Pulida",
+            "zh": "阿兹特克烟雾镜神黑曜石占卜圆镜"
+          },
+          "val": 450,
+          "icon": "⚫",
+          "desc": {
+            "en": "Flawlessly ground volcanic glass set in gilded wood frame.",
+            "es": "Vidrio volcánico pulido a la perfección en marco dorado.",
+            "zh": "整块天然彩虹黑曜石精磨抛光如深渊明镜，光影幽邃。"
+          }
+        },
+        {
+          "id": "sec_jadeite_olmec",
+          "name": {
+            "en": "Olmec Blue-Green Jadeite Ritual Celt",
+            "es": "Hacha Ritual Olmeca de Jadeíta Azul-Verde",
+            "zh": "奥尔梅克冰种蓝绿翡翠祭祀圭板"
+          },
+          "val": 490,
+          "icon": "💎",
+          "desc": {
+            "en": "Translucent Guatemalan jadeite incised with jaguar glyphs.",
+            "es": "Jadeíta translúcida grabada con glifos de jaguar.",
+            "zh": "危地马拉冰种蓝水翡翠，表面阴刻美洲豹神图腾。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Tenochtitlan High Priest Gold & Copal Resin Seal",
+        "es": "Sello de Oro y Resina Copal de Tenochtitlán",
+        "zh": "大神庙祭司纯金羽蛇徽记与古柯珀树脂封印"
+      },
+      "stampPos": {
+        "x": 205,
+        "y": 175,
+        "w": 90,
+        "h": 55
+      },
+      "startBid": 1450
+    },
+    "tiki_totem": {
+      "texture": "assets/resources/items/generated/polynesian_tiki_navigators_staff_1770.jpg",
+      "category": "tribal",
+      "counterfeitChance": 0.2,
+      "fakeTitle": {
+        "en": "Soft Pinewood Tiki Bar Souvenir Carving",
+        "es": "Tótem de Pino Blando para Bar Tiki",
+        "zh": "现代软松木机床粗刻夏威夷酒吧装饰木雕"
+      },
+      "fakeDesc": {
+        "en": "Lightweight pine wood with rotary power-tool marks and plastic shell eyes.",
+        "es": "Madera de pino muy ligera con marcas de taladro eléctrico.",
+        "zh": "拿在手里轻飘飘如软木，眼部镶嵌的是廉价塑料亮片，背面有电动铣刀痕。"
+      },
+      "fakeVal": 35,
+      "titles": {
+        "en": "1770 Polynesian High Chief Ironwood & Abalone Tiki Staff",
+        "es": "Bastón Tótem Tiki de Palo Fierro y Abulón 1770",
+        "zh": "1770 波利尼西亚大酋长黑铁木镶螺钿图腾神像"
+      },
+      "origins": {
+        "en": "Era: 1770 · Marquesas & Society Islands, South Pacific",
+        "es": "Año: 1770 · Islas Marquesas, Pacífico Sur",
+        "zh": "年代：1770 · 产地：南太平洋马克萨斯群岛"
+      },
+      "lores": {
+        "en": "Carved using shark-tooth adzes from sinker Casuarina ironwood by a Polynesian master kahuna. Eyes blaze with iridescent Paua abalone shell and gilded whalebone rings. Scrubbing clears coral reef lime and coconut oil soot.",
+        "es": "Tallado con dientes de tiburón en madera de hierro. Ojos de abulón iridiscente y anillos de oro. Limpiar elimina la cal de coral.",
+        "zh": "大航海时代南太平洋最高酋长持掌的护法图腾。整块沉水级黑铁木以鲨鱼齿锛精雕繁复螺旋纹，双目镶嵌虹彩鲍鱼螺钿与金环，洗去珊瑚礁白垢后木质坚若玄铁、黝黑发光。"
+      },
+      "lockerTags": {
+        "en": "SouthSeas #728",
+        "es": "Pacífico #728",
+        "zh": "大洋 · 728号"
+      },
+      "lockerTitles": {
+        "en": "1779 South Seas Captain's Expedition Cabin (#728)",
+        "es": "Camarote del Capitán de los Mares del Sur 1779 (#728)",
+        "zh": "1779 南太平洋远洋船长特等舱木箱 (#728)"
+      },
+      "lockerDescs": {
+        "en": "Teakwood sea chest from an 18th-century Pacific voyage filled with star charts, tapa cloth, and pearl shells.",
+        "es": "Cofre de teca de un viaje por el Pacífico con cartas estelares y nácar.",
+        "zh": "18世纪太平洋探险帆船船长遗留的柚木海箱，内铺树皮布（Tapa）、星象海图与黑珍珠贝。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Iridescent abalone eye & dense ironwood",
+        "es": "🔍 Pista: Ojo de abulón iridiscente y madera de hierro",
+        "zh": "🔍 门缝线索：树皮布包裹下透出幽蓝绚丽的鲍鱼贝螺钿神眼与玄黑铁木纹"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1779 HMS Resolution Pacific Voyage Log",
+        "es": "🏷️ Etiqueta: Bitácora del Pacífico HMS Resolution 1779",
+        "zh": "🏷️ 遗留标签：1779 皇家海军“决心号”南太平洋科考铭牌"
+      },
+      "cost": 1180,
+      "baseAppraised": 2180,
+      "icon": "🗿",
+      "mysterySafe": {
+        "name": {
+          "en": "Maori Carved Wakahuia Treasure Feather Box",
+          "es": "Cofre del Tesoro Polinesio Tallado (Wakahuia)",
+          "zh": "毛利大酋长螺旋浮雕镶贝传家宝匣 (Wakahuia)"
+        },
+        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "flipVal": 740,
+        "loot": {
+          "id": "hei_tiki_pounamu",
+          "name": {
+            "en": "18th-Century Royal Pounamu Nephrite Jade Hei-Tiki",
+            "es": "Colgante Real Hei-Tiki de Jade Pounamu Siglo XVIII",
+            "zh": "18世纪大洋洲王室极品碧玉海蒂基神像挂件"
+          },
+          "baseVal": 1950,
+          "desc": {
+            "en": "Translucent New Zealand greenstone worn smooth by generations of chiefs.",
+            "es": "Piedra verde translúcida pulida por generaciones de jefes.",
+            "zh": "世代大酋长贴身佩带的天然新西兰碧玉，油润度极佳。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Mother-of-Pearl Shells & Handwoven Tapa Cloth",
+          "es": "Conchas de Nácar y Tela Tapa Polinesia",
+          "zh": "南太平洋巨型黑蝶贝母与古法手绘树皮布"
+        },
+        "desc": {
+          "en": "Sold to oceanic maritime museum.",
+          "es": "Vendido a museo marítimo oceánico.",
+          "zh": "由海洋民族志博物馆与贝雕工坊整批收购。"
+        },
+        "val": 290,
+        "icon": "🐚"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_star_compass",
+          "name": {
+            "en": "Polynesian Wayfinder Shell & Coconut Fibre Star Map",
+            "es": "Mapa Estelar Polinesio de Conchas y Fibra",
+            "zh": "波利尼西亚领航员贝壳编织星象海流图"
+          },
+          "val": 370,
+          "icon": "🌌",
+          "desc": {
+            "en": "Ancient oceanic navigation chart mapping ocean swells and stars.",
+            "es": "Antigua carta de navegación oceánica con conchas.",
+            "zh": "记录太平洋洋流波浪与星辰方位的绝密航海图。"
+          }
+        },
+        {
+          "id": "sec_black_pearl",
+          "name": {
+            "en": "Tahitian Peacock-Green Natural Black Pearl Shell",
+            "es": "Perla Negra Natural de Tahití en Concha",
+            "zh": "大溪地天然孔雀绿伴彩大黑珍珠连贝标本"
+          },
+          "val": 460,
+          "icon": "🦪",
+          "desc": {
+            "en": "Natural blister pearl with metallic peacock overtones.",
+            "es": "Perla natural con reflejos metálicos de pavo real.",
+            "zh": "天然共生于巨型黑蝶贝内壁，泛出迷人的孔雀绿金属晕彩。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Royal Tahitian Marae Sacred Spiral & Captain's Wax Seal",
+        "es": "Espiral Sagrada Real y Sello de Lacre del Capitán",
+        "zh": "大酋长祭坛神圣螺旋暗记与远征船长火漆印"
+      },
+      "stampPos": {
+        "x": 215,
+        "y": 260,
+        "w": 85,
+        "h": 55
+      },
+      "startBid": 1180
+    },
+    "scarab_amulet": {
+      "texture": "assets/resources/items/generated/pharaoh_gold_scarab_pectoral_1330bc.jpg",
+      "category": "ancient",
+      "counterfeitChance": 0.25,
+      "fakeTitle": {
+        "en": "Cairo Bazaar Electroplated Pewter Trinket",
+        "es": "Baratija de Peltre Electrochapado del Bazar",
+        "zh": "开罗集市现代铅锡合金电镀染色塑料纪念品"
+      },
+      "fakeDesc": {
+        "en": "Flaking gold electroplate over grey pewter and painted epoxy resin.",
+        "es": "Chapado de oro descascarillado sobre peltre gris y resina.",
+        "zh": "表层镀金一擦即露灰白铅锡底胎，青金石实为蓝色环氧树脂滴胶。"
+      },
+      "fakeVal": 50,
+      "titles": {
+        "en": "1330 BC Pharaoh Lapis & 24K Gold Winged Scarab Pectoral",
+        "es": "Pectoral Faraónico Escarabajo Alado de Oro y Lapislázuli 1330 a.C.",
+        "zh": "公元前1330年 古埃及法老青金石纯金圣甲虫胸饰"
+      },
+      "origins": {
+        "en": "Era: 1330 BC · 18th Dynasty, Valley of the Kings, Egypt",
+        "es": "Año: 1330 a.C. · Valle de los Reyes, Tebas, Egipto",
+        "zh": "年代：公元前1330年 · 产地：古埃及底比斯帝王谷"
+      },
+      "lores": {
+        "en": "Royal funerary pectoral of an 18th-Dynasty Pharaoh crafted in solid 24K Nubian gold cloisonné set with Badakhshan lapis lazuli, Sinai turquoise, and carnelian. Encased in hardened natron salt and tomb bitumen.",
+        "es": "Pectoral funerario real de la XVIII Dinastía en oro de 24k con lapislázuli, turquesa del Sinaí y cornalina. Cubierto de sal de natrón y betún.",
+        "zh": "古埃及第十八王朝法老护心随葬皇室胸饰。采用努比亚24K纯金镶嵌阿富汗青金石、西奈绿松石与红玉髓，象徴太阳神赫普里重生。洗去千年泡碱结晶与墓室沥青后金光璀璨。"
+      },
+      "lockerTags": {
+        "en": "Cairo #808",
+        "es": "El Cairo #808",
+        "zh": "帝王谷 · 808号"
+      },
+      "lockerTitles": {
+        "en": "Cairo Valley of the Kings Dig House Vault (#808)",
+        "es": "Bóveda de Excavación del Valle de los Reyes (#808)",
+        "zh": "开罗帝王谷1922考古发掘所地库 (#808)"
+      },
+      "lockerDescs": {
+        "en": "Sandstone-lined strongroom from a 1920s Egyptology expedition containing linen bandages, alabaster jars, and papyrus rolls.",
+        "es": "Cámara de una expedición egiptológica de 1920 con vasos de alabastro y papiros.",
+        "zh": "1920年代英国埃及考古爵士遗留的砂岩保密室，堆满雪花石膏罐、亚麻绷带木箱与莎草纸卷。"
+      },
+      "clueDoors": {
+        "en": "🔍 Doorway Clue: Gleaming 24K gold wings & deep lapis blue",
+        "es": "🔍 Pista: Alas de oro de 24k y azul lapislázuli profundo",
+        "zh": "🔍 门缝线索：亚麻裹布与黄沙下闪烁着24K纯金羽翼与深邃青金石光芒"
+      },
+      "clueTags": {
+        "en": "🏷️ Locker Tag: 1922 Luxor Department of Antiquities Wax Seal",
+        "es": "🏷️ Etiqueta: Sello de Antigüedades de Luxor 1922",
+        "zh": "🏷️ 遗留标签：1922 卢克索帝王谷考古发掘火漆铅封"
+      },
+      "cost": 1750,
+      "baseAppraised": 3240,
+      "icon": "🪲",
+      "mysterySafe": {
+        "name": {
+          "en": "Egyptian Alabaster & Gold Hieroglyph Canopic Shrine",
+          "es": "Cofre Canópico Egipcio de Alabastro y Oro",
+          "zh": "古埃及雪花石膏镶金圣书体卡诺匹斯秘匣"
+        },
+        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "flipVal": 960,
+        "loot": {
+          "id": "horus_eye_ring",
+          "name": {
+            "en": "Pharaoh's Solid Gold & Faience Udjat Eye Signet Ring",
+            "es": "Anillo de Sello Real del Ojo de Horus en Oro Macizo",
+            "zh": "法老纯金镶嵌绿釉荷鲁斯之眼王名圈印戒"
+          },
+          "baseVal": 2550,
+          "desc": {
+            "en": "Heavy swivel bezel ring engraved with royal throne name.",
+            "es": "Anillo real giratorio grabado con el nombre del trono.",
+            "zh": "纯金转轴戒面深刻法老王名框圣书体，品相完美无缺。"
+          }
+        }
+      },
+      "salvageJunk": {
+        "name": {
+          "en": "Excavation Brass Sieves & Carved Limestone Fragments",
+          "es": "Tamices de Latón y Fragmentos de Caliza Jeroglífica",
+          "zh": "考古纯铜分样筛与彩绘圣书体石灰岩残片"
+        },
+        "desc": {
+          "en": "Sold to Egyptology research collection.",
+          "es": "Vendido a colección de investigación egiptológica.",
+          "zh": "由古文明研究所与博物馆修复室高价收购。"
+        },
+        "val": 440,
+        "icon": "🏺"
+      },
+      "secondaryItems": [
+        {
+          "id": "sec_ushabti",
+          "name": {
+            "en": "Turquoise-Glazed Royal Faience Ushabti Figurine",
+            "es": "Figurilla Real Ushabti en Fayenza Turquesa",
+            "zh": "古埃及王室松石绿釉陶沙伯提侍从俑"
+          },
+          "val": 560,
+          "icon": "🧍",
+          "desc": {
+            "en": "Inscribed with Chapter 6 of the Book of the Dead.",
+            "es": "Inscrita con el Capítulo 6 del Libro de los Muertos.",
+            "zh": "通体宝蓝绿釉莹润，胸前阴刻《亡灵书》第六章咒文。"
+          }
+        },
+        {
+          "id": "sec_papyrus",
+          "name": {
+            "en": "Illuminated Book of the Dead Papyrus Scroll Fragment",
+            "es": "Fragmento de Papiro Iluminado del Libro de los Muertos",
+            "zh": "古埃及彩绘金箔《亡灵书》神庙莎草纸真迹卷"
+          },
+          "val": 620,
+          "icon": "📜",
+          "desc": {
+            "en": "Hand-painted Anubis weighing of the heart scene with gold leaf.",
+            "es": "Escena de Anubis pintada a mano con pan de oro.",
+            "zh": "矿物颜料与金箔手绘阿努比斯天平称心审判图，色彩千年不褪。"
+          }
+        }
+      ],
+      "stampName": {
+        "en": "Pharaoh Nebkheperure Royal Cartouche Hieroglyph Seal",
+        "es": "Cartucho Real Jeroglífico del Faraón en el Reverso",
+        "zh": "背部錾刻法老王名圈（Cartouche）太阳神圣书体金印"
+      },
+      "stampPos": {
+        "x": 215,
+        "y": 195,
+        "w": 90,
+        "h": 50
+      },
+      "startBid": 1750
+    }
+  },
+  "textureAliases": {
+    "watch": "assets/resources/items/generated/antique_pocket_watch_1888.jpg"
+  }
+}

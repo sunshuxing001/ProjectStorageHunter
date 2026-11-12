@@ -485,6 +485,59 @@ def run():
             basic_page.locator('#modal-bailout .btn-bailout-claim').click()
             assert basic_page.evaluate("playerCash === 720")
             assert not basic_page.locator('#modal-bailout.active').is_visible()
+
+            # Verify Data-Driven Content Catalog Decoupling & Boundary Guards (dynamic 21st relic, 8th district with >3 relics, missing field normalization, and save-data boundary fallback)
+            assert basic_page.evaluate("""(async () => {
+                if (getTotalRelicCount() !== 20 || getTotalDistrictCount() !== 7) return false;
+                // Register a 21st relic with minimal fields to test normalizeRelicDefinition boundary defaults
+                const norm = registerRelic('kyoto_katana', {
+                    category: 'oriental',
+                    cost: 420,
+                    titles: { en: '1600 Edo Shogun Katana', es: 'Katana Shogun Edo 1600', zh: '江户幕府名匠太刀' }
+                });
+                if (!norm || norm.baseAppraised <= 0 || !norm.salvageJunk || !norm.mysterySafe || norm.secondaryItems.length < 2) return false;
+
+                // Register an 8th district with 4 relics (>3 boundary test)
+                registerDistrict({
+                    id: 'kyoto_shogunate',
+                    badge: { en: '📍 KYOTO SHOGUNATE VAULT', es: '📍 BÓVEDA DE KIOTO', zh: '📍 京都幕府将军秘藏库' },
+                    desc: { en: 'Samurai estate strongboxes.', es: 'Cajas fuertes samurái.', zh: '京都旧幕府武家封存秘库。' },
+                    wingMeta: { ico: '⛩️', en: 'Shogunate', es: 'Shogunato', zh: '幕府武家厅' },
+                    relicKeys: ['kyoto_katana', 'ming_vase', 'jade_seal', 'bronze_ding']
+                });
+                if (getTotalRelicCount() !== 21 || getTotalDistrictCount() !== 8) return false;
+                if (document.getElementById('txt-vault-count').innerText !== '0/21') return false;
+                if (!document.getElementById('btn-rotate-wave').innerText.includes('21')) return false;
+
+                openMuseumModal();
+                const modalCount = document.querySelectorAll('#modal-museum .museum-item').length;
+                closeMuseumModal();
+                if (modalCount !== 21) return false;
+
+                const wingCount = document.querySelectorAll('#sanctuary-wings-bar .sanctuary-wing-chip').length;
+                if (wingCount !== 8) return false;
+
+                // Jump to the 8th district (index 7) and verify 3-slot warehouse boundary clamping
+                jumpToDistrictFromSanctuary(7);
+                if (currentWaveIdx !== 7 || activeWaveLockers.length !== 3 || !activeWaveLockers.includes('kyoto_katana')) return false;
+
+                // Test save-data boundary fallback when saved selectedUnitKey is removed or currentWaveIdx is out of bounds
+                await restoreProgress({
+                    version: 1,
+                    playerCash: 1888,
+                    playerRank: 3,
+                    selectedUnitKey: 'non_existent_legacy_relic',
+                    currentWaveIdx: 99,
+                    activeWaveLockers: ['bad_1', 'bad_2', 'bad_3']
+                }, false);
+                if (playerCash !== 1888 || currentWaveIdx !== 0 || activeWaveLockers.length !== 3 || !REPOSITORIES[selectedUnitKey]) return false;
+
+                // Cleanly unregister custom district and relic
+                unregisterDistrict('kyoto_shogunate');
+                unregisterRelic('kyoto_katana');
+                return getTotalRelicCount() === 20 && getTotalDistrictCount() === 7 && document.getElementById('txt-vault-count').innerText === '0/20';
+            })()""")
+            results.append('Data-driven content catalog decoupling & boundary protection verified (dynamic relic/district registration, >3 wave slicing, default field normalization, and save-data fallback)')
             basic.close()
             results.append('Production Basic Launch passes P0/P1/P2 upgrades: no-spoiler mystery cards, real bidding & leading pass guard, basic-mode bailout, 8x8 dirt grid, progressive unboxing, museum dividend & best-grade vault, ROI popup, and dud traps')
             assert not errors, errors
