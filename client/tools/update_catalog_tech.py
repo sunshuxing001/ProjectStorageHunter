@@ -165,9 +165,9 @@ new_relics = {
     },
     "fakeVal": 50,
     "titles": {
-      "en": "1971 Intel 4004 First Microprocessor & 2 Wafer",
-      "es": "Microprocesador Intel 4004 de 1971 y Oblea de 2",
-      "zh": "1971 英特尔 4004 首款微处理器与两寸原版硅晶圆"
+      "en": "1971 Silicon C4004 First Microprocessor & 2-Inch Wafer",
+      "es": "Microprocesador Cerámico C4004 de 1971 y Oblea de 2 Pulgadas",
+      "zh": "1971 硅谷初代 C4004 微处理器与两寸原版硅晶圆"
     },
     "origins": {
       "en": "Era: 1971 · Santa Clara, California",
@@ -277,7 +277,7 @@ new_relics = {
       }
     ],
     "stampName": {
-      "en": "Santa Clara Fab 1 Intel Inspection Gold Seal",
+      "en": "Santa Clara Fab-1 Ceramic Inspection Gold Seal",
       "es": "Sello Dorado de Inspeccion Fab 1 Santa Clara",
       "zh": "加州圣克拉拉晶圆一厂质检纯金暗标"
     },
@@ -306,9 +306,9 @@ new_relics = {
     },
     "fakeVal": 80,
     "titles": {
-      "en": "1976 Apple-1 Hand-Soldered Motherboard (#01-0042)",
-      "es": "Placa Base Apple-1 Soldada a Mano 1976 (#01-0042)",
-      "zh": "1976 苹果初代 Apple-1 手工焊制全功能母板 (珍罕序列号 #01-0042)"
+      "en": "1976 Garage-1 Hand-Soldered Personal Computer PCB (#01-0042)",
+      "es": "Placa Base Garage-1 Soldada a Mano 1976 (#01-0042)",
+      "zh": "1976 硅谷车库初代 Garage-1 手工焊制全功能母板 (珍罕序列号 #01-0042)"
     },
     "origins": {
       "en": "Era: 1976 · Los Altos Garage, California",
@@ -359,9 +359,9 @@ new_relics = {
       "loot": {
         "id": "apple1_cassette_basic",
         "name": {
-          "en": "1976 Apple-1 Original BASIC Cassette Tape Signed",
-          "es": "Cinta de Casete Original de BASIC Apple-1 de 1976",
-          "zh": "1976 苹果初代 BASIC 解释器原装编程音频磁带"
+          "en": "1976 Garage-1 Original BASIC Cassette Tape Signed",
+          "es": "Cinta de Casete Original de BASIC Garage-1 de 1976",
+          "zh": "1976 车库初代机 BASIC 解释器原装编程音频磁带"
         },
         "baseVal": 3600,
         "desc": {
@@ -418,9 +418,9 @@ new_relics = {
       }
     ],
     "stampName": {
-      "en": "Apple Computer Co. Palo Alto Inspection Stamp",
-      "es": "Sello de Inspeccion Apple Co. Palo Alto",
-      "zh": "苹果电脑公司帕罗奥多早期出厂手工火漆印"
+      "en": "1976 Palo Alto Garage Lab Inspection Stamp",
+      "es": "Sello de Inspección Laboratorio Palo Alto 1976",
+      "zh": "帕罗奥多车库实验室早期出厂手工火漆印"
     },
     "stampPos": {
       "x": 260,

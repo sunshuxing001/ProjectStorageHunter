@@ -41,7 +41,7 @@
       "desc": {
         "en": "Weathered maritime shipping containers holding naval gear, optics, and overseas cargo.",
         "es": "Contenedores marítimos con instrumental naval, óptica y carga de ultramar.",
-        "zh": "远洋货轮港口集装箱，封存多年前的深潜铜盔、西班牙镀金六分仪与战地徕卡相机。"
+        "zh": "远洋货轮港口集装箱，封存多年前的深潜铜盔、西班牙镀金六分仪与战地威兹勒旁轴相机。"
       },
       "accent": "#06b6d4",
       "bg": "radial-gradient(circle at 50% 20%, #0c4a6e 0%, #022c43 100%)",
@@ -652,8 +652,8 @@
       "category": "luxury",
       "counterfeitChance": 0,
       "titles": {
-        "en": "1915 Victrola Brass Horn Phonograph",
-        "es": "Fonógrafo Victrola de Bocina 1915",
+        "en": "1915 Grand Concert Brass Horn Phonograph",
+        "es": "Fonógrafo Imperial de Bocina de Latón 1915",
         "zh": "1915 维克多纯铜大喇叭留声机"
       },
       "origins": {
@@ -776,8 +776,8 @@
       },
       "startBid": 420,
       "fakeTitle": {
-        "en": "Modern Tourist Replica (1915 Victrola Brass Horn Phonograph)",
-        "es": "Réplica Turística Moderna (Fonógrafo Victrola de Bocina 1915)",
+        "en": "Modern Tourist Replica (1915 Grand Concert Brass Horn Phonograph)",
+        "es": "Réplica Turística Moderna (Fonógrafo Imperial de Bocina de Latón 1915)",
         "zh": "现代小作坊高仿工艺品（1915 维克多纯铜大喇叭留声机）"
       },
       "fakeDesc": {
@@ -792,9 +792,9 @@
       "category": "tech",
       "counterfeitChance": 0,
       "titles": {
-        "en": "1954 Leica M3 Chrome Rangefinder",
-        "es": "Cámara Leica M3 Cromada 1954",
-        "zh": "1954 徕卡 M3 银铬旁轴相机"
+        "en": "1954 Wetzlar M-III Chrome Rangefinder",
+        "es": "Cámara Telemétrica Wetzlar M-III Cromada 1954",
+        "zh": "1954 威兹勒 M-III 银铬旁轴相机"
       },
       "origins": {
         "en": "Era: 1954 · Origin: Wetzlar, Germany",
@@ -802,9 +802,9 @@
         "zh": "年代：1954 · 产地：德国威茨拉尔"
       },
       "lores": {
-        "en": "First-batch double-stroke Leica M3 with Summarit 50mm f/1.5 lens. Cleaning vulcanite leather and brass top-plate reveals optical perfection.",
-        "es": "Leica M3 de primer lote con lente Summarit 50mm. Limpiarla revela perfección óptica.",
-        "zh": "首批次双拨片过片徕卡 M3 配 50mm f/1.5 镜头，清理蒙皮与顶盖后尽显德系光学巅峰。"
+        "en": "First-batch double-stroke Wetzlar M-III with 50mm f/1.5 high-speed rangefinder lens. Cleaning vulcanite leather and brass top-plate reveals optical perfection.",
+        "es": "Wetzlar M-III de primer lote con lente luminoso 50mm f/1.5. Limpiarla revela perfección óptica.",
+        "zh": "首批次双拨片过片威兹勒 M-III 配 50mm f/1.5 大光圈镜头，清理蒙皮与顶盖后尽显德系光学巅峰。"
       },
       "lockerTags": {
         "en": "Rare #205",
@@ -916,9 +916,9 @@
       },
       "startBid": 540,
       "fakeTitle": {
-        "en": "Modern Tourist Replica (1954 Leica M3 Chrome Rangefinder)",
-        "es": "Réplica Turística Moderna (Cámara Leica M3 Cromada 1954)",
-        "zh": "现代小作坊高仿工艺品（1954 徕卡 M3 银铬旁轴相机）"
+        "en": "Modern Tourist Replica (1954 Wetzlar M-III Chrome Rangefinder)",
+        "es": "Réplica Turística Moderna (Cámara Telemétrica Wetzlar M-III Cromada 1954)",
+        "zh": "现代小作坊高仿工艺品（1954 威兹勒 M-III 银铬旁轴相机）"
       },
       "fakeDesc": {
         "en": "Mass-produced souvenir alloy with artificial chemical aging and zero historical value.",
@@ -1073,7 +1073,7 @@
       "counterfeitChance": 0,
       "titles": {
         "en": "1897 Imperial Romanov Guilloché Jeweled Egg",
-        "es": "Huevo Imperial Fabergé Romanov 1897",
+        "es": "Huevo Imperial Romanov de San Petersburgo 1897",
         "zh": "1897 沙皇罗曼诺夫皇室蓝珐琅彩蛋"
       },
       "origins": {
@@ -1107,9 +1107,9 @@
         "zh": "🔍 门缝线索：钴蓝珐琅与钻石火彩在暗处闪耀"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: House of Fabergé St. Petersburg Imperial Wax Seal",
-        "es": "🏷️ Etiqueta: Sello Imperial Fabergé San Petersburgo",
-        "zh": "🏷️ 遗留标签：圣彼得堡法贝热御用工坊双头鹰火漆"
+        "en": "🏷️ Locker Tag: St. Petersburg Imperial Court Jeweler Wax Seal",
+        "es": "🏷️ Etiqueta: Sello Imperial de Joyería Real San Petersburgo",
+        "zh": "🏷️ 遗留标签：圣彼得堡沙皇御用珠宝工坊双头鹰火漆"
       },
       "cost": 1150,
       "baseAppraised": 2130,
@@ -1184,9 +1184,9 @@
         }
       ],
       "stampName": {
-        "en": "1897 Carl Fabergé Imperial Double-Eagle Hallmark",
-        "es": "Sello Imperial Águila Bicéfala Fabergé 1897",
-        "zh": "1897 法贝热御用双头鹰皇室钢印"
+        "en": "1897 St. Petersburg Imperial Double-Eagle Hallmark",
+        "es": "Sello Imperial Águila Bicéfala San Petersburgo 1897",
+        "zh": "1897 圣彼得堡皇室御用双头鹰钢印"
       },
       "stampPos": {
         "x": 215,
@@ -1197,7 +1197,7 @@
       "startBid": 1150,
       "fakeTitle": {
         "en": "Modern Tourist Replica (1897 Imperial Romanov Guilloché Jeweled Egg)",
-        "es": "Réplica Turística Moderna (Huevo Imperial Fabergé Romanov 1897)",
+        "es": "Réplica Turística Moderna (Huevo Imperial Romanov de San Petersburgo 1897)",
         "zh": "现代小作坊高仿工艺品（1897 沙皇罗曼诺夫皇室蓝珐琅彩蛋）"
       },
       "fakeDesc": {
@@ -1223,8 +1223,8 @@
       },
       "fakeVal": 50,
       "titles": {
-        "en": "1978 Space Invaders Arcade Master PCB",
-        "es": "Placa Madre Arcade Space Invaders 1978",
+        "en": "1978 Star Invader Arcade Master PCB",
+        "es": "Placa Madre Arcade Star Invader 1978",
         "zh": "1978 太空侵略者首发绝版街机主板"
       },
       "origins": {
@@ -1233,8 +1233,8 @@
         "zh": "年代：1978 · 产地：日本京都"
       },
       "lores": {
-        "en": "Original first-run Taito arcade sound and CPU motherboard from the birth of video gaming. Caked in cigarette smoke residue and flux crust. Scrubbing reveals ceramic ICs and gold fingers.",
-        "es": "Placa madre arcade Taito original de 1978. Cubierta de humo y polvo. Limpiar revela chips cerámicos y contactos dorados.",
+        "en": "Original first-run Tokyo Coin-Op Works arcade sound and CPU motherboard from the birth of video gaming. Caked in cigarette smoke residue and flux crust. Scrubbing reveals ceramic ICs and gold fingers.",
+        "es": "Placa madre arcade original de Tokio de 1978. Cubierta de humo y polvo. Limpiar revela chips cerámicos y contactos dorados.",
         "zh": "电子游戏黄金纪元的元祖开山之作。沉淀了街机厅的烟渍、松香结晶与积灰。小心擦除后重现陶封芯片、红色拨码开关与灿烂金手指。"
       },
       "lockerTags": {
@@ -1258,9 +1258,9 @@
         "zh": "🔍 门缝线索：静电包装袋破口处露出整齐排布的陶瓷封装芯片"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1978 Taito Corporation Tokyo Air Freight",
-        "es": "🏷️ Etiqueta: Flete Aéreo Taito Corp Tokio 1978",
-        "zh": "🏷️ 遗留标签：1978 日本太东株式会社航空运单"
+        "en": "🏷️ Locker Tag: 1978 Tokyo Coin-Op Works Air Freight",
+        "es": "🏷️ Etiqueta: Flete Aéreo Tokyo Coin-Op Tokio 1978",
+        "zh": "🏷️ 遗留标签：1978 东京街机制作所航空运单"
       },
       "cost": 450,
       "baseAppraised": 830,
@@ -1276,9 +1276,9 @@
         "loot": {
           "id": "gold_tokens_roll",
           "name": {
-            "en": "1978 Taito First-Edition Brass Tokens (Roll)",
-            "es": "Rollo de Fichas de Latón Taito 1978",
-            "zh": "1978 太东原厂纯黄铜纪念代币整卷"
+            "en": "1978 Tokyo Arcade First-Edition Brass Tokens (Roll)",
+            "es": "Rollo de Fichas de Latón Arcade Tokio 1978",
+            "zh": "1978 东京初代街机厅纯黄铜纪念代币整卷"
           },
           "baseVal": 920,
           "desc": {
@@ -1306,8 +1306,8 @@
         {
           "id": "sec_marquee",
           "name": {
-            "en": "1978 Space Invaders Acrylic Marquee",
-            "es": "Rótulo Acrílico Space Invaders 1978",
+            "en": "1978 Star Invader Illuminated Acrylic Marquee",
+            "es": "Rótulo Acrílico Star Invader 1978",
             "zh": "1978 太空侵略者原版透光亚克力招牌"
           },
           "val": 135,
@@ -1335,9 +1335,9 @@
         }
       ],
       "stampName": {
-        "en": "Taito Corp Tokyo Inspection Seal",
-        "es": "Sello de Inspección Taito Tokio",
-        "zh": "太东东京株式会社质检原厂金标"
+        "en": "Tokyo Coin-Op Works Inspection Gold Seal",
+        "es": "Sello de Inspección Arcade Tokio",
+        "zh": "东京街机制作所原厂质检金标"
       },
       "stampPos": {
         "x": 330,
@@ -1678,9 +1678,9 @@
         "zh": "🔍 门缝线索：帆布堆下露出哑光黑色测速外圈"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: NASA MSC Houston Avionics Seal 1969",
-        "es": "🏷️ Etiqueta: Sello Aviónica NASA Houston 1969",
-        "zh": "🏷️ 遗留标签：1969 NASA 休斯敦航天中心封签"
+        "en": "🏷️ Locker Tag: 1969 Houston Lunar Mission Avionics Seal",
+        "es": "🏷️ Etiqueta: Sello de Aviónica Misión Lunar Houston 1969",
+        "zh": "🏷️ 遗留标签：1969 休斯敦登月控制中心航电封签"
       },
       "cost": 1650,
       "baseAppraised": 3050,
@@ -1755,9 +1755,9 @@
         }
       ],
       "stampName": {
-        "en": "NASA Manned Spacecraft Flight Stamp",
-        "es": "Sello de Vuelo de la NASA",
-        "zh": "NASA 载人航天认证金印"
+        "en": "1969 Manned Lunar Flight Qualification Stamp",
+        "es": "Sello de Certificación de Vuelo Lunar 1969",
+        "zh": "1969 载人登月飞行认证金印"
       },
       "stampPos": {
         "x": 235,
@@ -3185,9 +3185,9 @@
       },
       "fakeVal": 50,
       "titles": {
-        "en": "1971 Intel 4004 First Microprocessor & 2 Wafer",
-        "es": "Microprocesador Intel 4004 de 1971 y Oblea de 2",
-        "zh": "1971 英特尔 4004 首款微处理器与两寸原版硅晶圆"
+        "en": "1971 Silicon C4004 First Microprocessor & 2-Inch Wafer",
+        "es": "Microprocesador Cerámico C4004 de 1971 y Oblea de 2 Pulgadas",
+        "zh": "1971 硅谷初代 C4004 微处理器与两寸原版硅晶圆"
       },
       "origins": {
         "en": "Era: 1971 · Santa Clara, California",
@@ -3297,7 +3297,7 @@
         }
       ],
       "stampName": {
-        "en": "Santa Clara Fab 1 Intel Inspection Gold Seal",
+        "en": "Santa Clara Fab-1 Ceramic Inspection Gold Seal",
         "es": "Sello Dorado de Inspeccion Fab 1 Santa Clara",
         "zh": "加州圣克拉拉晶圆一厂质检纯金暗标"
       },
@@ -3326,9 +3326,9 @@
       },
       "fakeVal": 80,
       "titles": {
-        "en": "1976 Apple-1 Hand-Soldered Motherboard (#01-0042)",
-        "es": "Placa Base Apple-1 Soldada a Mano 1976 (#01-0042)",
-        "zh": "1976 苹果初代 Apple-1 手工焊制全功能母板 (珍罕序列号 #01-0042)"
+        "en": "1976 Garage-1 Hand-Soldered Personal Computer PCB (#01-0042)",
+        "es": "Placa Base Garage-1 Soldada a Mano 1976 (#01-0042)",
+        "zh": "1976 硅谷车库初代 Garage-1 手工焊制全功能母板 (珍罕序列号 #01-0042)"
       },
       "origins": {
         "en": "Era: 1976 · Los Altos Garage, California",
@@ -3379,9 +3379,9 @@
         "loot": {
           "id": "apple1_cassette_basic",
           "name": {
-            "en": "1976 Apple-1 Original BASIC Cassette Tape Signed",
-            "es": "Cinta de Casete Original de BASIC Apple-1 de 1976",
-            "zh": "1976 苹果初代 BASIC 解释器原装编程音频磁带"
+            "en": "1976 Garage-1 Original BASIC Cassette Tape Signed",
+            "es": "Cinta de Casete Original de BASIC Garage-1 de 1976",
+            "zh": "1976 车库初代机 BASIC 解释器原装编程音频磁带"
           },
           "baseVal": 3600,
           "desc": {
@@ -3438,9 +3438,9 @@
         }
       ],
       "stampName": {
-        "en": "Apple Computer Co. Palo Alto Inspection Stamp",
-        "es": "Sello de Inspeccion Apple Co. Palo Alto",
-        "zh": "苹果电脑公司帕罗奥多早期出厂手工火漆印"
+        "en": "1976 Palo Alto Garage Lab Inspection Stamp",
+        "es": "Sello de Inspección Laboratorio Palo Alto 1976",
+        "zh": "帕罗奥多车库实验室早期出厂手工火漆印"
       },
       "stampPos": {
         "x": 260,

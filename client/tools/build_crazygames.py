@@ -19,6 +19,12 @@ VALID_CATEGORIES = {
     'oriental', 'fineart', 'tribal', 'ancient'
 }
 FORBIDDEN_JARGON = ('双选主界面', '逻辑规则', '痛点', '兜底', '测试桩')
+FORBIDDEN_IP_TERMS = (
+    'Sotheby', 'Dan & Laura', 'Dan y Laura', '丹与劳拉',
+    "Dave 'The Mogul'", "Darrell 'The Gambler'", 'YUUUP',
+    'Apple-1', 'Apple Computer', 'Intel 4004', 'Leica M3', 'Summarit',
+    'Taito', 'Space Invaders', 'Victrola', 'Fabergé', 'NASA '
+)
 
 
 def _check_i18n_obj(obj: dict, label: str):
@@ -31,6 +37,9 @@ def _check_i18n_obj(obj: dict, label: str):
         for bad in FORBIDDEN_JARGON:
             if bad in val:
                 raise ValueError(f"{label}.{lang} contains forbidden developer jargon '{bad}'")
+        for ip_term in FORBIDDEN_IP_TERMS:
+            if ip_term in val:
+                raise ValueError(f"{label}.{lang} contains forbidden trademark/IP term '{ip_term}'")
 
 
 def validate_content_catalog(catalog: dict) -> dict:
@@ -158,7 +167,9 @@ def main():
     assert 'https://sdk.crazygames.com/crazygames-sdk-v3.js' in text
     assert 'showMockAdPlayer' not in text
     assert 'modal-multiplayer' not in text
-    assert 'Sotheby' not in text
+    for ip_term in FORBIDDEN_IP_TERMS:
+        assert ip_term not in text, f"Forbidden trademark/IP term remaining in source: {ip_term}"
+    assert text.count('crazyGames.happytime()') <= 4, f"Too many happytime() calls ({text.count('crazyGames.happytime()')})"
     assert 'assets/resources/' not in text, "Un-inlined local asset path remaining!"
     html = text.encode('utf-8')
     # The entry is self-contained except for the official SDK. No Cocos engine is needed.

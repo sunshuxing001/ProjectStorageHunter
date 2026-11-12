@@ -236,8 +236,8 @@ export class GameData {
             width: 340,
             height: 380,
             stampName: {
-                en: '1888 London Sotheby\'s Royal Seal',
-                es: 'Sello Real Sotheby\'s Londres 1888',
+                en: '1888 London Royal Guild Hallmark',
+                es: 'Sello Real del Gremio de Londres 1888',
                 zh: '1888 伦敦皇家纯金钢印'
             },
             stampRect: { x: 230, y: 190, w: 40, h: 30 }
@@ -378,9 +378,9 @@ export class GameData {
                 zh: '门缝线索：黄铜底座反光与天鹅绒内衬'
             },
             clueTag: {
-                en: 'Locker Tag: London Sotheby\'s archival wax stamp',
-                es: 'Etiqueta: Sello de archivo Sotheby\'s Londres',
-                zh: '遗留标签：伦敦苏富比历史留档印章'
+                en: 'Locker Tag: London Royal Guild archival wax stamp',
+                es: 'Etiqueta: Sello de archivo Real de Londres',
+                zh: '遗留标签：伦敦皇家古董行历史留档印章'
             },
             iconEmoji: '⏱️',
             salvageJunk: {

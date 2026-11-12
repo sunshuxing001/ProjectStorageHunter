@@ -4,11 +4,11 @@
   "categories": {
     "modern_gadgets_phones": [
       {
-        "id": "bulk_iphone4_used",
+        "id": "bulk_gen4_phones_used",
         "name": {
-          "en": "Box of 8x Used iPhone 4 Units (Cracked Screen / Parts)",
-          "es": "Caja de 8 iPhone 4 Usados (Pantalla Rota)",
-          "zh": "一箱战损碎屏二手 iPhone 4 手机 (8台实物)"
+          "en": "Box of 8x Used 2010 Glass-Back 4G Smartphones (Cracked / Parts)",
+          "es": "Caja de 8 Smartphones 4G 2010 Usados (Pantalla Rota)",
+          "zh": "一箱战损碎屏二手 2010 双面玻璃初代智能手机 (8台实物)"
         },
         "type": "bulk_batch",
         "itemCount": 8,
@@ -16,17 +16,17 @@
         "totalVal": 200,
         "condition": "used_scrap",
         "desc": {
-          "en": "A332 models with cracked glass and worn bezels. Evaluated at current parts recovery scrap value ($25/each).",
-          "es": "Modelos A332 con cristal roto para piezas ($25/ud).",
-          "zh": "早期A1332黑白混杂机型，边框磨损碎屏，按当今二手拆配件机估值（单台仅折合 $25）。"
+          "en": "Early steel-frame glass smartphones with cracked screens. Evaluated at current parts recovery scrap value ($25/each).",
+          "es": "Modelos de marco de acero con cristal roto para piezas ($25/ud).",
+          "zh": "早期不锈钢中框黑白混杂机型，边框磨损碎屏，按当今二手拆配件机估值（单台仅折合 $25）。"
         }
       },
       {
-        "id": "collector_iphone4_sealed",
+        "id": "collector_gen4_phone_sealed",
         "name": {
-          "en": "2010 Original Factory-Sealed iPhone 4 (16GB Black)",
-          "es": "iPhone 4 16GB Original Precintado de Fabrica 2010",
-          "zh": "2010 乔布斯发布会初代原装未拆封未激活 iPhone 4 (16GB 纯黑收藏级)"
+          "en": "2010 Factory-Sealed Flagship 4G Glass Smartphone (16GB Black)",
+          "es": "Smartphone Insignia 4G 16GB Precintado de Fabrica 2010",
+          "zh": "2010 发布会初代原装未拆封双面玻璃智能手机 (16GB 纯黑收藏级)"
         },
         "type": "rare_collector",
         "itemCount": 1,
@@ -34,17 +34,17 @@
         "totalVal": 850,
         "condition": "mint_sealed",
         "desc": {
-          "en": "Pristine factory cellophane seal with matching IMEI box. High-grade collector item in modern auctions.",
+          "en": "Pristine factory cellophane seal with matching serial box. High-grade collector item in modern auctions.",
           "es": "Precinto original intacto. Pieza de coleccionismo de alto valor.",
           "zh": "原厂塑封膜与双封条完好，四角无压痕，当代科技收藏界认可的经典绝版藏品。"
         }
       },
       {
-        "id": "bulk_ipod_classic",
+        "id": "bulk_clickwheel_players",
         "name": {
-          "en": "Crate of 5x 2007 iPod Classic 80GB (Click Wheel)",
-          "es": "Caja de 5x iPod Classic 80GB (2007)",
-          "zh": "一箱 2007 经典转盘 iPod Classic 80GB 播放器 (5台)"
+          "en": "Crate of 5x 2007 Click-Wheel 80GB Pocket Music Players",
+          "es": "Caja de 5x Reproductores Portatiles 80GB con Rueda (2007)",
+          "zh": "一箱 2007 经典机械转盘 80GB 随身音乐播放器 (5台)"
         },
         "type": "bulk_batch",
         "itemCount": 5,
@@ -58,11 +58,11 @@
         }
       },
       {
-        "id": "collector_nokia_3310_box",
+        "id": "collector_nordic_33_handset",
         "name": {
-          "en": "Year 2000 Nokia 3310 NOS in Original Blue Box",
-          "es": "Nokia 3310 Nuevo en Caja Original Ano 2000",
-          "zh": "2000年 诺基亚 3310 原盒全新未用库存机"
+          "en": "Year 2000 Nordic 3310-Era Indestructible Handset NOS in Box",
+          "es": "Telefono Movil Clasico Ano 2000 Nuevo en Caja Original",
+          "zh": "2000年 北欧经典直板防摔功能手机原盒全新未用库存机"
         },
         "type": "rare_collector",
         "itemCount": 1,
@@ -72,17 +72,17 @@
         "desc": {
           "en": "Indestructible mobile legend in untouched OEM packaging with original charger.",
           "es": "Leyenda movil indestructible en embalaje original.",
-          "zh": "传奇砸核桃神机，带原厂大号充电器与厚说明书，电池触点金亮未通电。"
+          "zh": "千禧年传奇超长待机防摔神机，带原厂变压器充电器与厚说明书，电池触点金亮未通电。"
         }
       }
     ],
     "modern_chips_storage": [
       {
-        "id": "bulk_seagate_500g_hdd",
+        "id": "bulk_sata_500g_hdd",
         "name": {
-          "en": "Lot of 20x Seagate 3.5\" 500GB SATA Hard Drives",
-          "es": "Lote de 20 Discos Duros Seagate 3.5\" 500GB",
-          "zh": "一整箱希捷 3.5寸 500GB 监控机械硬盘 (20块装)"
+          "en": "Lot of 20x Enterprise 3.5\" 500GB SATA Hard Drives",
+          "es": "Lote de 20 Discos Duros SATA 3.5\" 500GB",
+          "zh": "一整箱企业级 3.5寸 500GB 监控机械硬盘 (20块装)"
         },
         "type": "bulk_batch",
         "itemCount": 20,
@@ -132,11 +132,11 @@
         }
       },
       {
-        "id": "collector_quantum_fireball_hdd",
+        "id": "collector_fire_drive_hdd",
         "name": {
-          "en": "1996 Quantum Fireball 1.2GB IDE Hard Drive (Working)",
-          "es": "Disco Duro Quantum Fireball 1.2GB IDE 1996",
-          "zh": "1996 昆腾大火球 Quantum Fireball 1.2GB 古董 IDE 机械硬盘"
+          "en": "1996 Classic 1.2GB Stepper-Motor IDE Hard Drive (Working)",
+          "es": "Disco Duro Clasico 1.2GB IDE 1996",
+          "zh": "1996 经典 1.2GB 高速寻道古董 IDE 机械硬盘"
         },
         "type": "retro_hardware",
         "itemCount": 1,
@@ -170,11 +170,11 @@
         }
       },
       {
-        "id": "collector_voodoo2_sli",
+        "id": "collector_dual_3d_pci",
         "name": {
-          "en": "1998 3dfx Voodoo2 12MB PCI 3D Accelerator Card",
-          "es": "Tarjeta 3D 3dfx Voodoo2 12MB PCI 1998",
-          "zh": "1998 巫毒 3dfx Voodoo2 12MB 纯3D硬件加速卡 (SLI金手指完好)"
+          "en": "1998 Dual-Chip 12MB PCI Dedicated 3D Accelerator Card",
+          "es": "Tarjeta Aceleradora 3D Dedicada 12MB PCI 1998",
+          "zh": "1998 双纹理芯片 12MB 纯3D硬件加速卡 (级联金手指完好)"
         },
         "type": "rare_collector",
         "itemCount": 1,

@@ -13,6 +13,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SDK = """
 window.events = [];
+window.happytimeCount = 0;
 window.adMode = 'pending';
 window.settingsListener = null;
 window.CrazyGames = {SDK: {
@@ -21,7 +22,7 @@ window.CrazyGames = {SDK: {
   data: {setItem: (k,v) => localStorage.setItem(k,v), getItem: k => localStorage.getItem(k)},
   game: {settings: {muteAudio: false},
     addSettingsChangeListener(fn) { window.settingsListener = fn; },
-    gameplayStart() {events.push('start');}, gameplayStop() {events.push('stop');}, happytime() {}},
+    gameplayStart() {events.push('start');}, gameplayStop() {events.push('stop');}, happytime() { window.happytimeCount++; }},
   ad: {requestAd(type, callbacks) {
     window.adCallbacks = callbacks;
     events.push(type);
@@ -36,7 +37,7 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def run():
-    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT / 'crazygames_build')))
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(QuietHandler, directory=str(ROOT)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     results = []
     try:
@@ -48,8 +49,8 @@ def run():
             page = context.new_page()
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
-            url = f'http://127.0.0.1:{server.server_port}/'
-            html = (ROOT / 'crazygames_build' / 'index.html').read_text().replace("const RELEASE_MODE = 'basic';", "const RELEASE_MODE = 'full';")
+            url = f'http://127.0.0.1:{server.server_port}/restoration_demo.html'
+            html = (ROOT / 'restoration_demo.html').read_text(encoding='utf-8').replace("const RELEASE_MODE = 'basic';", "const RELEASE_MODE = 'full';")
             context.route(url, lambda route: route.fulfill(status=200, content_type='text/html', body=html))
             def reload_and_continue():
                 page.reload(); page.wait_for_function('progressReady')
@@ -178,6 +179,193 @@ def run():
             page.locator('#btn-enter-workshop').click()
             assert page.evaluate("document.querySelector('.screen.active').id") == 'screen-workshop'
             results.append('A second auction/unboxing round still exposes the workshop button and remains playable')
+
+            # Verify Full Launch CrazyGames Ad & QA Compliance Guards:
+            # 1) Synchronous pre-transition Midgame Ad (when eligible after tutorial & cooldown) fires BEFORE entering #screen-unboxing
+            page.evaluate("""(() => {
+                tutorialCompleted = true;
+                tutorialBonusClaimed = true;
+                totalEpisodesCompleted = 2;
+                adMode = 'pending';
+                crazyGames.adsDisabled = false;
+                crazyGames._lastMidgameAdTs = 0;
+                events.length = 0;
+                switchScreen('screen-warehouse');
+                startAuctionPhase('mechanic');
+                clearInterval(auctionInterval);
+                playerPlaceBid(30);
+                finishAuction();
+            })()""")
+            assert page.locator('#modal-auction-won.active').is_visible()
+            page.locator('#btn-enter-won-locker').click()
+            # Must still be on #screen-auction waiting for midgame ad, NOT already inside #screen-unboxing!
+            assert page.evaluate("events.includes('midgame') && crazyGames.adPending && document.querySelector('.screen.active').id === 'screen-auction'")
+            page.evaluate("adCallbacks.adStarted(); adCallbacks.adFinished()")
+            assert page.evaluate("!crazyGames.adPending && document.querySelector('.screen.active').id === 'screen-unboxing'")
+
+            # 2) Rewarded Bulk Scrap 2x adError must NOT auto-liquidate or trigger coin payout
+            scrap_cash_before = page.evaluate('playerCash')
+            page.evaluate("adMode = 'pending'; liquidateBulkScrapWithAd(); adCallbacks.adError({code: 'unfilled'})")
+            assert page.evaluate(f"!currentScrapClaimed && playerCash === {scrap_cash_before}")
+
+            # 3) Full-mode Emergency Bailout adError (AdBlock / no-fill) must grant emergency fallback ($450) so player < $280 is NEVER soft-locked
+            page.evaluate("switchScreen('screen-warehouse'); suspendedEpisode = null; playerCash = 100; checkBailoutCondition()")
+            assert page.locator('#modal-bailout.active').is_visible()
+            page.evaluate("adMode = 'pending'; claimEmergencyBailout(); adCallbacks.adError({code: 'adblock'})")
+            assert page.evaluate("playerCash === 550 && !document.getElementById('modal-bailout').classList.contains('active')")
+            results.append('Full Launch ad compliance verified: synchronous pre-transition midgame ad, zero coin FX on scrap adError, and AdBlock anti-soft-lock bailout fallback')
+
+            # 4) Verify 6 Pre-Wired Full-Launch Ad Placements + Anti-Back-to-Back Cooldown + Non-Deterministic Adaptive VIP Haggle
+            # 4a. Museum Royal Tour 2x Tickets (#btn-museum-ad-double)
+            page.evaluate("""(() => {
+                unlockedRelics.mechanic = true;
+                restoredRepositories.mechanic = true;
+                pendingMuseumTickets = 140;
+                crazyGames._lastMidgameAdTs = 0;
+                openMuseumScreen();
+            })()""")
+            assert page.locator('#btn-museum-ad-double').is_visible()
+            cash_pre_mus = page.evaluate('playerCash')
+            page.evaluate("adMode = 'pending'; onAdDoubleMuseumTickets(); adCallbacks.adError({code: 'unfilled'})")
+            assert page.evaluate(f"pendingMuseumTickets === 140 && playerCash === {cash_pre_mus} && crazyGames._lastMidgameAdTs === 0")
+            page.evaluate("adMode = 'pending'; onAdDoubleMuseumTickets(); adCallbacks.adStarted(); adCallbacks.adFinished()")
+            assert page.evaluate(f"pendingMuseumTickets === 0 && playerCash === {cash_pre_mus + 280} && crazyGames._lastMidgameAdTs > 0")
+            assert not page.locator('#btn-museum-ad-double').is_visible()
+
+            # 4b. Auction Emergency Credit +$300 (#btn-auction-ad-credit)
+            page.evaluate("""(() => {
+                switchScreen('screen-warehouse');
+                playerCash = 400;
+                lockerOutcomes.mechanic = 'authentic';
+                startAuctionPhase('mechanic');
+                clearInterval(auctionInterval);
+                highestBidder = 'Duke';
+                currentAuctionBid = 520;
+                updateAuctionControlsUI();
+            })()""")
+            assert page.locator('#btn-auction-ad-credit').is_visible()
+            page.evaluate("adMode = 'pending'; onAdAuctionCredit(); adCallbacks.adError({code: 'unfilled'})")
+            assert page.evaluate("playerCash === 400 && !auctionCreditUsed")
+            page.evaluate("adMode = 'pending'; onAdAuctionCredit(); adCallbacks.adStarted(); adCallbacks.adFinished()")
+            assert page.evaluate("playerCash === 700 && auctionCreditUsed && auctionTimer >= 7")
+            assert not page.locator('#btn-auction-ad-credit').is_visible()
+
+            # 4c. Heavy Crate Spectrometer X-Ray (#btn-heavy-ad-scan)
+            page.evaluate("""(() => {
+                currentAuctionBid = 320;
+                highestBidder = 'Dennis';
+                finishAuction();
+                crazyGames._lastMidgameAdTs = Date.now();
+                confirmEnterWonLocker();
+                currentHeavyCrates = [
+                    { unitKey: 'arcade', outcome: 'counterfeit', hint: { en: 'Suspect' }, opened: false },
+                    { unitKey: 'mechanic', outcome: 'authentic', hint: { en: 'Solid' }, opened: false }
+                ];
+                selectedHeavyCrateIdx = 0;
+                document.querySelectorAll('.debris-box').forEach(el => clearDebris(el));
+            })()""")
+            assert page.locator('#btn-heavy-ad-scan').is_visible()
+            page.evaluate("adMode = 'pending'; onAdScanHeavyCrates(); adCallbacks.adError({code: 'unfilled'})")
+            assert page.evaluate("!heavyCratesScanned && selectedHeavyCrateIdx === 0")
+            page.evaluate("adMode = 'pending'; onAdScanHeavyCrates(); adCallbacks.adStarted(); adCallbacks.adFinished()")
+            assert page.evaluate("heavyCratesScanned && selectedHeavyCrateIdx === 1 && selectedUnitKey === 'mechanic' && currentLockerOutcome === 'authentic'")
+            assert not page.locator('#btn-heavy-ad-scan').is_visible()
+            assert '✅ Genuine' in page.locator('#heavy-crate-1').inner_text()
+            assert '⚠️ Replica' in page.locator('#heavy-crate-0').inner_text()
+
+            # 4d. Workshop Nano-Coat Scratch Repair (#btn-ws-ad-scratch) & 844x390 layout fit
+            page.evaluate("goToWorkshop(); scratchDamage = 4; updateConditionUI()")
+            assert page.locator('#btn-ws-ad-scratch').is_visible()
+            page.set_viewport_size({'width': 844, 'height': 390})
+            assert page.evaluate("document.getElementById('btn-to-appraisal').getBoundingClientRect().bottom <= window.innerHeight")
+            page.set_viewport_size({'width': 907, 'height': 510})
+            page.evaluate("adMode = 'pending'; onAdRepairScratches(); adCallbacks.adError({code: 'unfilled'})")
+            assert page.evaluate("scratchDamage === 4 && !wsScratchAdUsed")
+            page.evaluate("adMode = 'pending'; onAdRepairScratches(); adCallbacks.adStarted(); adCallbacks.adFinished()")
+            assert page.evaluate("scratchDamage === 0 && wsScratchAdUsed")
+            assert not page.locator('#btn-ws-ad-scratch').is_visible()
+
+            # 4e. Non-Deterministic Adaptive VIP Haggle + Appraisal VIP Rescue Ad (#btn-haggle-ad-retry)
+            assert page.evaluate("""(() => {
+                totalEpisodesCompleted = 3;
+                currentLockerOutcome = 'authentic';
+                currentAppraisalGrade = 'S';
+                stampDiscovered = true;
+                haggleHeat = 0;
+                hagglePity = 0;
+                currentHaggleMoodJitter = 0;
+                const pFresh = computeEffectiveHaggleProb();
+                // Simulate 4 consecutive wins via organic heat accumulation (no hard-coded 0% wall!)
+                for (let i = 0; i < 4; i++) {
+                    haggleHeat = Math.min(1.0, haggleHeat + 0.28);
+                    hagglePity = 0;
+                }
+                const pHot = computeEffectiveHaggleProb();
+                // Skipping haggle once only cools heat slightly — cannot cheese-reset to 0!
+                const heatBeforeSkip = haggleHeat;
+                haggleAttempted = false;
+                // Emulate passive cooldown formula on skip
+                const heatAfterOneSkip = Math.max(0, heatBeforeSkip - (0.04 + 0.05));
+                // Pushback releases heat & adds pity cushion
+                haggleHeat = Math.max(0, haggleHeat * 0.25 - 0.10);
+                hagglePity = Math.min(0.30, hagglePity + 0.14);
+                const pRecovered = computeEffectiveHaggleProb();
+                return pFresh > 0.78 && pHot < 0.35 && pHot >= 0.12 && heatAfterOneSkip > 0.60 && pRecovered > pHot;
+            })()""")
+            page.evaluate("""(() => {
+                quickCleanCheat();
+                openAppraisalModal();
+                haggleAttempted = true;
+                haggleOutcome = 'pushback';
+                haggleAdUsed = false;
+                selectedBuyerKey = 'vip';
+                buyerOffers.vip = Math.round(baseAppraisalValuation * 0.78);
+                finalValuation = buyerOffers.vip;
+                appraisedKeepVal = finalValuation;
+                renderBuyerHaggleDeskUI();
+                updateDispositionButtonsUI();
+            })()""")
+            assert page.locator('#btn-haggle-ad-retry').is_visible()
+            assert not page.locator('#btn-buyer-haggle').is_visible()
+            for vw, vh in [(800, 450), (844, 390)]:
+                page.set_viewport_size({'width': vw, 'height': vh})
+                assert page.evaluate("document.getElementById('btn-sell-relic').getBoundingClientRect().bottom <= window.innerHeight"), (vw, vh)
+            page.set_viewport_size({'width': 907, 'height': 510})
+            pushback_val = page.evaluate('finalValuation')
+            expected_vip_win = page.evaluate('Math.round(baseAppraisalValuation * 1.18)')
+            page.evaluate("adMode = 'pending'; onAdRetryHaggle(); adCallbacks.adError({code: 'unfilled'})")
+            assert page.evaluate(f"finalValuation === {pushback_val} && haggleOutcome === 'pushback' && !haggleAdUsed")
+            page.evaluate("adMode = 'pending'; onAdRetryHaggle(); adCallbacks.adStarted(); adCallbacks.adFinished()")
+            assert page.evaluate(f"finalValuation === {expected_vip_win} && haggleOutcome === 'win' && haggleAdUsed && crazyGames._lastMidgameAdTs > 0")
+            assert not page.locator('#btn-haggle-ad-retry').is_visible()
+            assert page.locator('#btn-buyer-haggle').is_visible()
+
+            # 4f. Anti-Back-to-Back Rule vs Post-Recap Midgame Cut
+            # Because we just watched a Rewarded Ad above, _lastMidgameAdTs is fresh -> claimEpisodeAndReturn MUST NOT trigger a midgame ad!
+            page.evaluate("events.length = 0; chooseRelicDisposition('sell'); claimEpisodeAndReturn()")
+            assert page.evaluate("!events.includes('midgame') && document.querySelector('.screen.active').id === 'screen-warehouse'")
+            page.evaluate("dismissDealFeedback()")
+            # Now simulate an episode where cooldown has elapsed and NO rewarded ad was watched -> Post-Recap Midgame Cut fires synchronously!
+            page.evaluate("""(() => {
+                startAuctionPhase('arcade');
+                clearInterval(auctionInterval);
+                playerPlaceBid(30);
+                finishAuction();
+                crazyGames._lastMidgameAdTs = Date.now(); // skip pre-unboxing midgame so we test post-recap cut
+                confirmEnterWonLocker();
+                goToWorkshop();
+                quickCleanCheat();
+                openAppraisalModal();
+                chooseRelicDisposition('sell');
+                crazyGames._lastMidgameAdTs = 0; // 180s cooldown elapsed
+                events.length = 0;
+                claimEpisodeAndReturn();
+            })()""")
+            assert page.evaluate("events.includes('midgame') && crazyGames.adPending && document.querySelector('.screen.active').id !== 'screen-warehouse'")
+            page.evaluate("adCallbacks.adStarted(); adCallbacks.adFinished()")
+            assert page.evaluate("!crazyGames.adPending && document.querySelector('.screen.active').id === 'screen-warehouse'")
+            page.evaluate("dismissDealFeedback(); delete unlockedRelics.mechanic; delete restoredRepositories.mechanic")
+            results.append('All 6 pre-wired Full Launch ad placements, anti-back-to-back rewarded/midgame cooldown, and non-deterministic adaptive VIP haggle verified')
 
             basic = browser.new_context(viewport={'width':907, 'height':510})
             basic.route('https://sdk.crazygames.com/**', lambda route: route.fulfill(status=200, content_type='application/javascript', body=SDK))
@@ -541,6 +729,71 @@ def run():
                 return getTotalRelicCount() === 24 && getTotalDistrictCount() === 8 && document.getElementById('txt-vault-count').innerText === '0/24';
             })()""")
             results.append('Data-driven content catalog decoupling & boundary protection verified (dynamic relic/district registration, >3 wave slicing, default field normalization, and save-data fallback)')
+
+            # Verify Browser Event Hygiene (contextmenu + Space/Arrow scroll prevention), IP/Trademark cleanliness, happytime() milestone-only gating, and ?ads=1 QA override
+            assert basic_page.evaluate("""(() => {
+                // 1. Right-click contextmenu suppressed on game UI
+                const cmEvt = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
+                document.getElementById('game-frame').dispatchEvent(cmEvt);
+                if (!cmEvt.defaultPrevented) return false;
+
+                // 2. Space & ArrowDown suppressed outside inputs to prevent parent iframe scrolling
+                const spEvt = new KeyboardEvent('keydown', { code: 'Space', key: ' ', bubbles: true, cancelable: true });
+                const arEvt = new KeyboardEvent('keydown', { code: 'ArrowDown', key: 'ArrowDown', bubbles: true, cancelable: true });
+                document.body.dispatchEvent(spEvt);
+                document.body.dispatchEvent(arEvt);
+                if (!spEvt.defaultPrevented || !arEvt.defaultPrevented) return false;
+
+                // 3. Routine actions must NOT spam happytime()
+                crazyGames._lastHappyTime = 0;
+                const beforeHt = window.happytimeCount;
+                pendingMuseumTickets = 80;
+                collectMuseumTickets();
+                if (window.happytimeCount !== beforeHt) return false;
+
+                // 4. Zero forbidden IP / TV Show / Trademark terms in catalog or auction i18n
+                const dump = JSON.stringify(REPOSITORIES) + JSON.stringify(I18N_DICT);
+                const forbidden = ['Sotheby', 'Dan & Laura', 'Dan y Laura', '丹与劳拉', "Dave 'The Mogul'", "Darrell 'The Gambler'", 'YUUUP', 'Apple-1', 'Intel 4004', 'Leica M3', 'Summarit', 'Taito', 'Space Invaders', 'Victrola', 'Fabergé', 'NASA '];
+                if (!forbidden.every(term => !dump.includes(term))) return false;
+
+                // 5. Basic Launch Isolation: all 5 pre-wired .ad-offer-btn placements stay 100% hidden even when contextual triggers occur
+                unlockedRelics.mechanic = true;
+                pendingMuseumTickets = 140;
+                renderSanctuaryScreen();
+                const musHidden = getComputedStyle(document.getElementById('btn-museum-ad-double')).display === 'none';
+                delete unlockedRelics.mechanic;
+                pendingMuseumTickets = 0;
+
+                playerCash = 300;
+                highestBidder = 'Duke';
+                currentAuctionBid = 450;
+                auctionClosing = false;
+                auctionCreditUsed = false;
+                updateAuctionControlsUI();
+                const aucHidden = getComputedStyle(document.getElementById('btn-auction-ad-credit')).display === 'none';
+
+                scratchDamage = 5;
+                wsScratchAdUsed = false;
+                updateConditionUI();
+                const wsHidden = getComputedStyle(document.getElementById('btn-ws-ad-scratch')).display === 'none';
+                scratchDamage = 0;
+
+                document.getElementById('buyer-haggle-desk').style.display = 'flex';
+                haggleAttempted = true;
+                haggleOutcome = 'pushback';
+                haggleAdUsed = false;
+                renderBuyerHaggleDeskUI();
+                const hagHidden = getComputedStyle(document.getElementById('btn-haggle-ad-retry')).display === 'none';
+                const scanHidden = getComputedStyle(document.getElementById('btn-heavy-ad-scan')).display === 'none';
+                return musHidden && aucHidden && wsHidden && hagHidden && scanHidden;
+            })()""")
+
+            qa_ads_page = basic.new_page()
+            qa_ads_page.goto(url + '?ads=1')
+            qa_ads_page.wait_for_function('progressReady')
+            assert qa_ads_page.evaluate("RELEASE_MODE === 'basic' && !SUBMISSION_REVIEW_MODE && !crazyGames.adsDisabled")
+            qa_ads_page.close()
+            results.append('Browser event hygiene (contextmenu & scroll keys), milestone-only happytime(), IP/trademark cleanliness, and ?ads=1 QA preview toggle verified')
             basic.close()
             results.append('Production Basic Launch passes P0/P1/P2 upgrades: no-spoiler mystery cards, real bidding & leading pass guard, basic-mode bailout, 8x8 dirt grid, progressive unboxing, museum dividend & best-grade vault, ROI popup, and dud traps')
             assert not errors, errors

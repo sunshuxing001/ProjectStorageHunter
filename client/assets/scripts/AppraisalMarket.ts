@@ -30,6 +30,11 @@ export class AppraisalMarket {
     private _buyers: BuyerOffer[] = [];
     private _hasBargained: boolean = false;
     private _isSold: boolean = false;
+    private _moodJitter: number = (Math.random() - 0.5) * 0.16;
+
+    // Continuous adaptive buyer heat & pity (prevents predictable fixed-streak patterns)
+    private static _haggleHeat: number = 0;
+    private static _hagglePity: number = 0;
 
     // UI Nodes
     private _valuationLabel: Label | null = null;
@@ -311,14 +316,22 @@ export class AppraisalMarket {
         this._hasBargained = true;
 
         const buyer = this._buyers[this._selectedBuyerIdx];
-        const success = Math.random() < 0.65; // 65% success rate
+        const baseProb = 0.72;
+        const damped = baseProb * Math.exp(-1.55 * AppraisalMarket._haggleHeat);
+        const effectiveProb = Math.max(0.12, Math.min(0.88, damped + AppraisalMarket._hagglePity + this._moodJitter));
+        const success = Math.random() < effectiveProb;
 
         if (success) {
+            AppraisalMarket._haggleHeat = Math.min(1.0, AppraisalMarket._haggleHeat + 0.22 + Math.random() * 0.18);
+            AppraisalMarket._hagglePity = 0;
             buyer.multiplier *= 1.20; // +20% bump!
             buyer.quote = '“Alright, you drive a hard bargain! Deal.”';
             AudioManager.instance.playSparkleChime();
         } else {
-            buyer.quote = '“Take it or leave it, my friend. Not a penny more!”';
+            AppraisalMarket._haggleHeat = Math.max(0, AppraisalMarket._haggleHeat * (0.15 + Math.random() * 0.20) - 0.10);
+            AppraisalMarket._hagglePity = Math.min(0.30, AppraisalMarket._hagglePity + 0.11 + Math.random() * 0.07);
+            buyer.multiplier *= 0.80; // Pushback discount
+            buyer.quote = '“Hmm, looking closer under my loupe... Best I can do now is 20% less!”';
             AudioManager.instance.playClick();
         }
 
@@ -329,6 +342,9 @@ export class AppraisalMarket {
     private _sellItem(): void {
         if (this._isSold) return;
         this._isSold = true;
+        if (!this._hasBargained) {
+            AppraisalMarket._haggleHeat = Math.max(0, AppraisalMarket._haggleHeat - (0.04 + Math.random() * 0.05));
+        }
 
         const buyer = this._buyers[this._selectedBuyerIdx];
         const salePrice = Math.floor(this._finalValuation * buyer.multiplier);
@@ -359,6 +375,9 @@ export class AppraisalMarket {
     private _keepInShowroom(): void {
         if (this._isSold) return;
         this._isSold = true;
+        if (!this._hasBargained) {
+            AppraisalMarket._haggleHeat = Math.max(0, AppraisalMarket._haggleHeat - (0.04 + Math.random() * 0.05));
+        }
 
         AudioManager.instance.playSparkleChime();
         this._profile.trophies.push(this._item.id);

@@ -141,9 +141,9 @@ export class I18n {
             zh: '现场竞拍对决'
         },
         'auction.auctioneers': {
-            en: 'Dan & Laura (Auctioneers)',
-            es: 'Dan y Laura (Subastadores)',
-            zh: '丹与劳拉（金牌拍卖官夫妇）'
+            en: 'Hank & Clara (Auctioneers)',
+            es: 'Hank y Clara (Subastadores)',
+            zh: '汉克与克拉拉（金牌拍卖官搭档）'
         },
         'auction.speech_intro': {
             en: '“Door is rolling up! 30 seconds to look, keep behind the yellow line!”',
@@ -226,9 +226,9 @@ export class I18n {
             zh: '“这个仓库谁也别想抢，我势在必得！”'
         },
         'auction.dave_name': {
-            en: 'Dave \'The Mogul\'',
-            es: 'Dave \'El Magnate\'',
-            zh: 'Dave \'咆哮哥\''
+            en: 'Duke \'The Shark\'',
+            es: 'Duke \'El Tiburón\'',
+            zh: 'Duke \'大白鲨\''
         },
         'auction.dave_role': {
             en: 'Aggressive Flipper',
@@ -236,14 +236,14 @@ export class I18n {
             zh: '压迫型倒买手'
         },
         'auction.dave_speech': {
-            en: '“YUUUP! Mine!”',
-            es: '“¡SIII! ¡Es mío!”',
-            zh: '“YUUUP！叫到底，这是我的！”'
+            en: '“BOOM! Hands off, it\'s mine!”',
+            es: '“¡BOOM! ¡Fuera manos, es mío!”',
+            zh: '“BOOM！别抢，这仓归我了！”'
         },
         'auction.mary_name': {
-            en: 'Mary \'Antique Queen\'',
-            es: 'Mary \'Reina Antigua\'',
-            zh: 'Mary \'古董女王\''
+            en: 'Elena \'Curio Queen\'',
+            es: 'Elena \'Reina Anticuaria\'',
+            zh: 'Elena \'鉴宝女王\''
         },
         'auction.mary_role': {
             en: 'Vintage Specialist',
@@ -256,9 +256,9 @@ export class I18n {
             zh: '“看那老木质感，绝对有极品……”'
         },
         'auction.darrell_name': {
-            en: 'Darrell \'The Gambler\'',
-            es: 'Darrell \'El Jugador\'',
-            zh: 'Darrell \'老赌徒\''
+            en: 'Tex \'The Wildcard\'',
+            es: 'Tex \'El Apostador\'',
+            zh: 'Tex \'孤胆老牛仔\''
         },
         'auction.darrell_role': {
             en: 'Wildcard Veteran',
@@ -558,8 +558,8 @@ export class I18n {
             zh: '⚡ 一键精密抛光 (98%)'
         },
         'ws.btn_submit': {
-            en: '📜 Send to Sotheby\'s Appraisal ➔',
-            es: '📜 Enviar a Tasación Sotheby\'s ➔',
+            en: '📜 Send to Workshop Appraisal ➔',
+            es: '📜 Enviar a Tasación del Taller ➔',
             zh: '📜 送至典当行出具鉴定 ➔'
         },
 
@@ -567,14 +567,14 @@ export class I18n {
         // 7. APPRAISAL 典当行专家鉴定 (cert.*, grade.*)
         // ==========================================
         'cert.title': {
-            en: '🏆 SOTHEBY\'S APPRAISAL CERTIFICATE',
-            es: '🏆 CERTIFICADO OFICIAL DE TASACIÓN SOTHEBY\'S',
+            en: '🏆 WORKSHOP APPRAISAL CERTIFICATE',
+            es: '🏆 CERTIFICADO OFICIAL DE TASACIÓN DEL TALLER',
             zh: '🏆 典当行权威鉴定证书'
         },
         'cert.subtitle': {
             en: 'OFFICIAL CONDITION REPORT & BUYOUT APPRAISAL',
             es: 'INFORME OFICIAL DE CONDICIÓN Y VALORACIÓN',
-            zh: 'LONDON SOTHEBY\'S APPRAISAL CERTIFICATE'
+            zh: '官方古董修复成色与价值鉴定报告'
         },
         'cert.cleanliness': {
             en: 'Cleanliness:',
