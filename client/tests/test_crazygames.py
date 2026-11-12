@@ -253,11 +253,14 @@ def run():
             assert basic_page.evaluate("currentWaveIdx === 5 && ['benin_mask','aztec_mask','tiki_totem'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
             basic_page.locator('#btn-rotate-wave').click()
             basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
-            assert basic_page.evaluate("currentWaveIdx === 6 && ['scarab_amulet','apollo','faberge'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
+            assert basic_page.evaluate("currentWaveIdx === 6 && ['scarab_amulet','apollo','genesis_vault'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
+            basic_page.locator('#btn-rotate-wave').click()
+            basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
+            assert basic_page.evaluate("currentWaveIdx === 7 && ['intel_4004','apple_1','euv_wafer'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
             basic_page.locator('#btn-rotate-wave').click()
             assert basic_page.evaluate("currentWaveIdx === 0 && document.getElementById('title-unit-arcade') !== null && " + cards_fit_js)
             basic_page.locator('#btn-museum').click()
-            assert basic_page.locator('#modal-museum .museum-item').count() == 20
+            assert basic_page.locator('#modal-museum .museum-item').count() == 24
             basic_page.wait_for_function("Array.from(document.querySelectorAll('#modal-museum .museum-item img')).every(img => img.complete && img.naturalWidth > 0)")
             assert basic_page.evaluate("Array.from(document.querySelectorAll('#modal-museum .museum-item img')).every(img => img.complete && img.naturalWidth > 0)")
             basic_page.evaluate("document.getElementById('modal-museum').classList.remove('active')")
@@ -486,9 +489,9 @@ def run():
             assert basic_page.evaluate("playerCash === 720")
             assert not basic_page.locator('#modal-bailout.active').is_visible()
 
-            # Verify Data-Driven Content Catalog Decoupling & Boundary Guards (dynamic 21st relic, 8th district with >3 relics, missing field normalization, and save-data boundary fallback)
+            # Verify Data-Driven Content Catalog Decoupling & Boundary Guards (dynamic 25th relic, 9th district with >3 relics, missing field normalization, and save-data boundary fallback)
             assert basic_page.evaluate("""(async () => {
-                if (getTotalRelicCount() !== 20 || getTotalDistrictCount() !== 7) return false;
+                if (getTotalRelicCount() !== 24 || getTotalDistrictCount() !== 8) return false;
                 // Register a 21st relic with minimal fields to test normalizeRelicDefinition boundary defaults
                 const norm = registerRelic('kyoto_katana', {
                     category: 'oriental',
@@ -505,21 +508,21 @@ def run():
                     wingMeta: { ico: '⛩️', en: 'Shogunate', es: 'Shogunato', zh: '幕府武家厅' },
                     relicKeys: ['kyoto_katana', 'ming_vase', 'jade_seal', 'bronze_ding']
                 });
-                if (getTotalRelicCount() !== 21 || getTotalDistrictCount() !== 8) return false;
-                if (document.getElementById('txt-vault-count').innerText !== '0/21') return false;
-                if (!document.getElementById('btn-rotate-wave').innerText.includes('21')) return false;
+                if (getTotalRelicCount() !== 25 || getTotalDistrictCount() !== 9) return false;
+                if (document.getElementById('txt-vault-count').innerText !== '0/25') return false;
+                if (!document.getElementById('btn-rotate-wave').innerText.includes('25')) return false;
 
                 openMuseumModal();
                 const modalCount = document.querySelectorAll('#modal-museum .museum-item').length;
                 closeMuseumModal();
-                if (modalCount !== 21) return false;
+                if (modalCount !== 25) return false;
 
                 const wingCount = document.querySelectorAll('#sanctuary-wings-bar .sanctuary-wing-chip').length;
-                if (wingCount !== 8) return false;
+                if (wingCount !== 9) return false;
 
-                // Jump to the 8th district (index 7) and verify 3-slot warehouse boundary clamping
-                jumpToDistrictFromSanctuary(7);
-                if (currentWaveIdx !== 7 || activeWaveLockers.length !== 3 || !activeWaveLockers.includes('kyoto_katana')) return false;
+                // Jump to the 9th district (index 8) and verify 3-slot warehouse boundary clamping
+                jumpToDistrictFromSanctuary(8);
+                if (currentWaveIdx !== 8 || activeWaveLockers.length !== 3 || !activeWaveLockers.includes('kyoto_katana')) return false;
 
                 // Test save-data boundary fallback when saved selectedUnitKey is removed or currentWaveIdx is out of bounds
                 await restoreProgress({
@@ -535,7 +538,7 @@ def run():
                 // Cleanly unregister custom district and relic
                 unregisterDistrict('kyoto_shogunate');
                 unregisterRelic('kyoto_katana');
-                return getTotalRelicCount() === 20 && getTotalDistrictCount() === 7 && document.getElementById('txt-vault-count').innerText === '0/20';
+                return getTotalRelicCount() === 24 && getTotalDistrictCount() === 8 && document.getElementById('txt-vault-count').innerText === '0/24';
             })()""")
             results.append('Data-driven content catalog decoupling & boundary protection verified (dynamic relic/district registration, >3 wave slicing, default field normalization, and save-data fallback)')
             basic.close()
