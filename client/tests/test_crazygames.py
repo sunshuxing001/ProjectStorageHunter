@@ -520,7 +520,11 @@ def run():
                     setAppLanguage(lg);
                     const bRect = document.getElementById('relic-found-badge').getBoundingClientRect();
                     const cRect = document.getElementById('buried-container').getBoundingClientRect();
+                    const gRect = document.getElementById('heavy-crates-grid').getBoundingClientRect();
                     if (bRect.left < cRect.left - 1.5 || bRect.right > cRect.right + 1.5) return false;
+                    if (gRect.top < cRect.bottom - 1.5) return false;
+                    const thumbEl = document.querySelector('.heavy-crate-thumb');
+                    if (thumbEl && getComputedStyle(thumbEl).objectFit !== 'contain') return false;
                     const badgeStyle = getComputedStyle(document.getElementById('relic-found-badge'));
                     const titleEl = document.querySelector('.heavy-crate-title');
                     const titleStyle = titleEl ? getComputedStyle(titleEl) : null;
