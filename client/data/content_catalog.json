@@ -365,7 +365,18 @@
         "w": 90,
         "h": 40
       },
-      "startBid": 280
+      "startBid": 280,
+      "fakeFlaw": {
+        "en": "Hollow ABS seam & fake molded cassette gears",
+        "es": "Costura plástica hueca y engranajes falsos",
+        "zh": "廉价塑料合模线与实心假磁头齿轮"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 150,
+        "w": 95,
+        "h": 60
+      }
     },
     "mansion": {
       "texture": "assets/resources/items/generated/antique_pocket_watch_1888.jpg",
@@ -505,7 +516,18 @@
         "w": 60,
         "h": 60
       },
-      "startBid": 650
+      "startBid": 650,
+      "fakeFlaw": {
+        "en": "Snap-in SR626 battery slot & zinc plating",
+        "es": "Ranura de pila de cuarzo y baño de zinc",
+        "zh": "纽扣电池石英卡槽与锌合金起泡镀层"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 315,
+        "w": 85,
+        "h": 55
+      }
     },
     "collector": {
       "texture": "assets/resources/items/generated/crusader_helmet.jpg",
@@ -645,7 +667,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "MIG-welded mild steel seam & grinder marks",
+        "es": "Soldadura MIG moderna y marcas de radial",
+        "zh": "现代电焊鱼鳞焊缝与角磨机打磨痕"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 320,
+        "w": 90,
+        "h": 55
+      }
     },
     "gramophone": {
       "texture": "assets/resources/items/generated/victrola_gramophone.jpg",
@@ -785,7 +818,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "Spot-welded sheet tin horn & Phillips screws",
+        "es": "Bocina de hojalata soldada y tornillo cruz",
+        "zh": "薄铁皮点焊喇叭接缝与现代十字螺丝"
+      },
+      "flawPos": {
+        "x": 125,
+        "y": 135,
+        "w": 95,
+        "h": 65
+      }
     },
     "leica": {
       "texture": "assets/resources/items/generated/leica_m3_camera.jpg",
@@ -925,7 +969,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "Glued faux-leather vinyl & plastic viewfinder",
+        "es": "Vinilo sintético pegado y visor de plástico",
+        "zh": "胶粘人造革蒙皮与塑料假取景窗"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 265,
+        "w": 90,
+        "h": 60
+      }
     },
     "diving": {
       "texture": "assets/resources/items/generated/mark_v_diving_helmet.jpg",
@@ -1065,7 +1120,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "Thin spun aluminum dome & fake cast bolts",
+        "es": "Domo fino de aluminio y pernos decorativos",
+        "zh": "轻飘薄铝旋压盔顶与一体假螺母"
+      },
+      "flawPos": {
+        "x": 120,
+        "y": 145,
+        "w": 95,
+        "h": 65
+      }
     },
     "faberge": {
       "texture": "assets/resources/items/generated/faberge_imperial_egg.jpg",
@@ -1205,7 +1271,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "Foil-backed glass rhinestones & epoxy enamel",
+        "es": "Cristales pegados con resina y esmalte epoxi",
+        "zh": "胶粘水钻玻璃底托与环氧滴胶假珐琅"
+      },
+      "flawPos": {
+        "x": 135,
+        "y": 255,
+        "w": 90,
+        "h": 60
+      }
     },
     "arcade": {
       "texture": "assets/resources/items/generated/arcade_motherboard_1978.jpg",
@@ -1345,7 +1422,18 @@
         "w": 90,
         "h": 40
       },
-      "startBid": 450
+      "startBid": 450,
+      "fakeFlaw": {
+        "en": "2018 generic emulator PCB & lead-free solder",
+        "es": "Placa emuladora de 2018 y soldadura moderna",
+        "zh": "2018现代模拟器贴片板与无铅新焊点"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 155,
+        "w": 100,
+        "h": 60
+      }
     },
     "sextant": {
       "texture": "assets/resources/items/generated/spanish_gilded_sextant_1720.jpg",
@@ -1485,7 +1573,18 @@
         "w": 90,
         "h": 45
       },
-      "startBid": 820
+      "startBid": 820,
+      "fakeFlaw": {
+        "en": "Laser-etched vernier scale & acrylic lens",
+        "es": "Escala grabada por láser y lente acrílico",
+        "zh": "激光浅刻假游标与塑料胶粘镜片"
+      },
+      "flawPos": {
+        "x": 125,
+        "y": 145,
+        "w": 90,
+        "h": 60
+      }
     },
     "sabre": {
       "texture": "assets/resources/items/generated/napoleon_cavalry_sabre_1805.jpg",
@@ -1625,7 +1724,18 @@
         "w": 90,
         "h": 45
       },
-      "startBid": 1350
+      "startBid": 1350,
+      "fakeFlaw": {
+        "en": "Threaded hex nut tang & pot-metal casting",
+        "es": "Espiga con tuerca hexagonal y calamina",
+        "zh": "现代六角螺母柄尾与锌合金翻砂刀胚"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 315,
+        "w": 95,
+        "h": 55
+      }
     },
     "apollo": {
       "texture": "assets/resources/items/generated/apollo_chronograph_1969.jpg",
@@ -1765,7 +1875,18 @@
         "w": 90,
         "h": 45
       },
-      "startBid": 1650
+      "startBid": 1650,
+      "fakeFlaw": {
+        "en": "Painted non-working subdials & tin snap back",
+        "es": "Subesferas pintadas fijas y tapa de hojalata",
+        "zh": "印刷死假小表盘与马口铁压盖机芯"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 295,
+        "w": 90,
+        "h": 55
+      }
     },
     "ming_vase": {
       "texture": "assets/resources/items/generated/ming_blue_dragon_meiping_1415.jpg",
@@ -1905,7 +2026,18 @@
         "w": 85,
         "h": 45
       },
-      "startBid": 1280
+      "startBid": 1280,
+      "fakeFlaw": {
+        "en": "Slip-cast vertical mold seam & decal glaze",
+        "es": "Costura de molde industrial y calca azul",
+        "zh": "现代注浆合模线与丝网贴花化学钴釉"
+      },
+      "flawPos": {
+        "x": 130,
+        "y": 285,
+        "w": 90,
+        "h": 65
+      }
     },
     "jade_seal": {
       "texture": "assets/resources/items/generated/yuanmingyuan_jade_seal_1790.jpg",
@@ -2045,7 +2177,18 @@
         "w": 110,
         "h": 65
       },
-      "startBid": 1550
+      "startBid": 1550,
+      "fakeFlaw": {
+        "en": "Swirling glass air bubbles & diamond burr cut",
+        "es": "Burbujas de vidrio teñido y fresa mecánica",
+        "zh": "染色玻璃搅动气泡与高速金刚砂钻痕"
+      },
+      "flawPos": {
+        "x": 135,
+        "y": 125,
+        "w": 95,
+        "h": 60
+      }
     },
     "bronze_ding": {
       "texture": "assets/resources/items/generated/shang_bronze_taotie_ding_1100bc.jpg",
@@ -2185,7 +2328,18 @@
         "w": 95,
         "h": 55
       },
-      "startBid": 1480
+      "startBid": 1480,
+      "fakeFlaw": {
+        "en": "Acid-etched brass pits & green lacquer crust",
+        "es": "Picaduras de ácido fresco y pintura verde",
+        "zh": "刺鼻强酸咬蚀新铜坑与绿油漆假锈"
+      },
+      "flawPos": {
+        "x": 105,
+        "y": 330,
+        "w": 90,
+        "h": 55
+      }
     },
     "rembrandt": {
       "texture": "assets/resources/items/generated/dutch_golden_age_portrait_1655.jpg",
@@ -2325,7 +2479,18 @@
         "w": 95,
         "h": 45
       },
-      "startBid": 1520
+      "startBid": 1520,
+      "fakeFlaw": {
+        "en": "Oven-baked crackle & modern titanium white",
+        "es": "Craquelado de horno y blanco de titanio",
+        "zh": "烤箱急烘假龟裂纹与现代钛白底漆"
+      },
+      "flawPos": {
+        "x": 120,
+        "y": 140,
+        "w": 95,
+        "h": 65
+      }
     },
     "water_lilies": {
       "texture": "assets/resources/items/generated/impressionist_water_lilies_1899.jpg",
@@ -2465,7 +2630,18 @@
         "w": 95,
         "h": 45
       },
-      "startBid": 1420
+      "startBid": 1420,
+      "fakeFlaw": {
+        "en": "CMYK inkjet halftone dots & clear acrylic gel",
+        "es": "Puntos de impresión CMYK y gel acrílico",
+        "zh": "四色喷墨印刷网点与透明胶假笔触"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 150,
+        "w": 100,
+        "h": 65
+      }
     },
     "benin_mask": {
       "texture": "assets/resources/items/generated/benin_ivory_leopard_mask_1550.jpg",
@@ -2605,7 +2781,18 @@
         "w": 70,
         "h": 55
       },
-      "startBid": 1320
+      "startBid": 1320,
+      "fakeFlaw": {
+        "en": "Poured polyresin air pits & shoe-polish stain",
+        "es": "Poros de resina plástica y tinte de betún",
+        "zh": "倒模树脂气泡孔与棕鞋油涂抹包浆"
+      },
+      "flawPos": {
+        "x": 125,
+        "y": 290,
+        "w": 90,
+        "h": 60
+      }
     },
     "aztec_mask": {
       "texture": "assets/resources/items/generated/aztec_turquoise_serpent_mask_1480.jpg",
@@ -2745,7 +2932,18 @@
         "w": 90,
         "h": 55
       },
-      "startBid": 1450
+      "startBid": 1450,
+      "fakeFlaw": {
+        "en": "Bleeding blue dye on howlite & hot-glue backing",
+        "es": "Howlita teñida que destiñe y silicona caliente",
+        "zh": "褪色蓝染白松石与现代热熔胶底胎"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 310,
+        "w": 90,
+        "h": 60
+      }
     },
     "tiki_totem": {
       "texture": "assets/resources/items/generated/polynesian_tiki_navigators_staff_1770.jpg",
@@ -2885,7 +3083,18 @@
         "w": 85,
         "h": 55
       },
-      "startBid": 1180
+      "startBid": 1180,
+      "fakeFlaw": {
+        "en": "High-speed rotary burr grooves & plastic foil",
+        "es": "Marcas de fresa eléctrica y lámina plástica",
+        "zh": "高速电动铣刀痕与塑料幻彩假贝片"
+      },
+      "flawPos": {
+        "x": 125,
+        "y": 120,
+        "w": 90,
+        "h": 60
+      }
     },
     "scarab_amulet": {
       "texture": "assets/resources/items/generated/pharaoh_gold_scarab_pectoral_1330bc.jpg",
@@ -3025,7 +3234,18 @@
         "w": 90,
         "h": 50
       },
-      "startBid": 1750
+      "startBid": 1750,
+      "fakeFlaw": {
+        "en": "Flaking gold plate over pewter & epoxy inlay",
+        "es": "Chapado descascarillado sobre peltre y epoxi",
+        "zh": "起皮电镀薄金露铅锡底与环氧树脂块"
+      },
+      "flawPos": {
+        "x": 105,
+        "y": 310,
+        "w": 95,
+        "h": 55
+      }
     },
     "genesis_vault": {
       "texture": "assets/resources/items/generated/genesis_cold_storage_vault.jpg",
@@ -3166,7 +3386,18 @@
         "w": 95,
         "h": 45
       },
-      "startBid": 1780
+      "startBid": 1780,
+      "fakeFlaw": {
+        "en": "Bulging cheap capacitors & gutted USB2 bridge",
+        "es": "Condensadores hinchados y puente USB barato",
+        "zh": "鼓包劣质电解电容与家用USB空壳桥板"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 140,
+        "w": 95,
+        "h": 60
+      }
     },
     "intel_4004": {
       "texture": "assets/resources/items/generated/intel_4004_wafer_1971.jpg",
@@ -3307,7 +3538,18 @@
         "w": 90,
         "h": 45
       },
-      "startBid": 1650
+      "startBid": 1650,
+      "fakeFlaw": {
+        "en": "Laser-remarked SOP chip glued on blank alumina",
+        "es": "Chip moderno remarcado por láser sobre alúmina",
+        "zh": "激光改标现代贴片芯胶粘空白白瓷片"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 135,
+        "w": 95,
+        "h": 60
+      }
     },
     "apple_1": {
       "texture": "assets/resources/items/generated/apple_1_prototype_1976.jpg",
@@ -3448,7 +3690,18 @@
         "w": 95,
         "h": 45
       },
-      "startBid": 1950
+      "startBid": 1950,
+      "fakeFlaw": {
+        "en": "Tea-stained modern FR4 & reflow solder joints",
+        "es": "Fibra FR4 teñida con té y soldadura por reflujo",
+        "zh": "茶水染色现代玻纤板与回流焊机贴焊点"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 135,
+        "w": 100,
+        "h": 60
+      }
     },
     "euv_wafer": {
       "texture": "assets/resources/items/generated/euv_3nm_ai_wafer.jpg",
@@ -3589,7 +3842,18 @@
         "w": 95,
         "h": 50
       },
-      "startBid": 2200
+      "startBid": 2200,
+      "fakeFlaw": {
+        "en": "Unpatterned float glass & rainbow vinyl film",
+        "es": "Vidrio común sin litografía y vinilo arcoíris",
+        "zh": "无光刻电路普通玻璃与七彩全息贴膜"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 130,
+        "w": 95,
+        "h": 60
+      }
     }
   },
   "textureAliases": {

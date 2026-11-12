@@ -48,7 +48,8 @@ def run():
             context.route('https://sdk.crazygames.com/**', lambda route: route.fulfill(status=200, content_type='application/javascript', body=SDK))
             page = context.new_page()
             errors = []
-            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.on('pageerror', lambda error: errors.append(f'pageerror: {error}'))
+            page.on('console', lambda msg: errors.append(f'console.error: {msg.text}') if msg.type == 'error' and 'favicon' not in msg.text.lower() else None)
             url = f'http://127.0.0.1:{server.server_port}/restoration_demo.html'
             html = (ROOT / 'restoration_demo.html').read_text(encoding='utf-8').replace("const RELEASE_MODE = 'basic';", "const RELEASE_MODE = 'full';")
             context.route(url, lambda route: route.fulfill(status=200, content_type='text/html', body=html))
@@ -369,8 +370,12 @@ def run():
 
             basic = browser.new_context(viewport={'width':907, 'height':510})
             basic.route('https://sdk.crazygames.com/**', lambda route: route.fulfill(status=200, content_type='application/javascript', body=SDK))
-            basic_page = basic.new_page(); basic_page.goto(url); basic_page.wait_for_function('progressReady')
+            basic_page = basic.new_page()
+            basic_page.on('pageerror', lambda error: errors.append(f'basic pageerror: {error}'))
+            basic_page.on('console', lambda msg: errors.append(f'basic console.error: {msg.text}') if msg.type == 'error' and 'favicon' not in msg.text.lower() else None)
+            basic_page.goto(url); basic_page.wait_for_function('progressReady')
             assert basic_page.evaluate("RELEASE_MODE === 'basic' && crazyGames.adsDisabled")
+            assert not basic_page.evaluate("document.body.classList.contains('veteran-compact')")
             # Verify Post-Loading Dual-Choice Hub (#screen-sanctuary) gives player 2 choices:
             # 1. Join Auction (#card-choice-auction / #btn-sanctuary-auction)
             # 2. Enter Museum & Collect Tickets (#card-choice-museum / #btn-sanctuary-vault)
@@ -809,6 +814,196 @@ def run():
             assert qa_ads_page.evaluate("RELEASE_MODE === 'basic' && !SUBMISSION_REVIEW_MODE && !crazyGames.adsDisabled")
             qa_ads_page.close()
             results.append('Browser event hygiene (contextmenu & scroll keys), milestone-only happytime(), IP/trademark cleanliness, and ?ads=1 QA preview toggle verified')
+
+            # Check 19: CrazyGames Review & Retention Pillars:
+            # 1) 24-Relic Catalog Hotspot Schema (trilingual fakeFlaw + in-bounds flawPos distinct from stampPos)
+            catalog_disk = json.loads((ROOT / 'data' / 'content_catalog.json').read_text(encoding='utf-8'))
+            assert len(catalog_disk.get('relics', {})) == 24
+            for r_key, r_obj in catalog_disk['relics'].items():
+                ff = r_obj.get('fakeFlaw')
+                fp = r_obj.get('flawPos')
+                sp = r_obj.get('stampPos')
+                assert isinstance(ff, dict) and all(isinstance(ff.get(lg), str) and ff[lg].strip() for lg in ('en', 'es', 'zh')), r_key
+                assert isinstance(fp, dict) and 50 <= fp.get('x', 0) <= 400 and 50 <= fp.get('y', 0) <= 400 and 30 <= fp.get('w', 0) <= 150 and 25 <= fp.get('h', 0) <= 120, r_key
+                assert isinstance(sp, dict) and (fp['x'], fp['y']) != (sp.get('x'), sp.get('y')), r_key
+
+            assert basic_page.evaluate("""(() => {
+                const keys = Object.keys(REPOSITORIES);
+                if (keys.length !== 24) return false;
+                const validRelic = (r) => {
+                    if (!r || !r.fakeFlaw || !r.flawPos || !r.stampPos) return false;
+                    if (!['en', 'es', 'zh'].every(lg => typeof r.fakeFlaw[lg] === 'string' && r.fakeFlaw[lg].trim().length > 0)) return false;
+                    const fp = r.flawPos;
+                    const sp = r.stampPos;
+                    const inBounds = fp.x >= 50 && fp.x <= 400 && fp.y >= 50 && fp.y <= 400 && fp.w >= 30 && fp.w <= 150 && fp.h >= 25 && fp.h <= 120;
+                    const distinct = (fp.x !== sp.x || fp.y !== sp.y);
+                    return inBounds && distinct;
+                };
+                if (!keys.every(k => validRelic(REPOSITORIES[k]))) return false;
+                if (typeof CONTENT_CATALOG !== 'undefined' && CONTENT_CATALOG.relics && CONTENT_CATALOG.relics.mechanic && CONTENT_CATALOG.relics.mechanic.fakeFlaw) {
+                    const cKeys = Object.keys(CONTENT_CATALOG.relics);
+                    if (cKeys.length !== 24 || !cKeys.every(k => validRelic(CONTENT_CATALOG.relics[k]))) return false;
+                }
+                return true;
+            })()""")
+
+            # 2) Veteran De-texting (body.veteran-compact) & Shutter FX pointer-events hygiene
+            assert basic_page.evaluate("""(() => {
+                const shutter = document.getElementById('warehouse-shutter-fx');
+                if (!shutter || getComputedStyle(shutter).pointerEvents !== 'none') return false;
+                playShutterTransition();
+                if (getComputedStyle(shutter).pointerEvents !== 'none') return false;
+
+                tutorialCompleted = false;
+                totalEpisodesCompleted = 0;
+                syncVeteranCompactMode();
+                const offDuringTutorial = !document.body.classList.contains('veteran-compact');
+
+                tutorialCompleted = true;
+                tutorialBonusClaimed = true;
+                totalEpisodesCompleted = 2;
+                syncVeteranCompactMode();
+                const onWhenVeteran = document.body.classList.contains('veteran-compact');
+                return offDuringTutorial && onWhenVeteran;
+            })()""")
+
+            # 3a) Workshop Scrub-to-Authenticate on an AUTHENTIC relic
+            basic_page.evaluate("""(() => {
+                Object.keys(unlockedRelics).forEach(k => delete unlockedRelics[k]);
+                pendingMuseumTickets = 0;
+                playerCash = 2500;
+                document.getElementById('modal-bailout')?.classList.remove('active');
+                lockerOutcomes.mechanic = 'authentic';
+                switchScreen('screen-warehouse');
+                startAuctionPhase('mechanic');
+                clearInterval(auctionInterval);
+                playerPlaceBid(30);
+                finishAuction();
+                confirmEnterWonLocker();
+                document.querySelectorAll('.debris-box').forEach(el => clearDebris(el));
+                selectedUnitKey = 'mechanic';
+                currentLockerOutcome = 'authentic';
+                goToWorkshop();
+            })()""")
+            assert basic_page.evaluate("!window.workshopClueRevealed && !currentItemIsFake")
+            assert basic_page.locator('#ws-hotspot-callout').is_hidden()
+            assert basic_page.locator('#btn-scrap-fake-early').is_hidden()
+            basic_page.evaluate("""(() => {
+                const sp = REPOSITORIES.mechanic.stampPos;
+                selectTool('sponge');
+                for (let i = 0; i < 8; i++) scrubAt(sp.x + sp.w * 0.5, sp.y + sp.h * 0.5);
+            })()""")
+            assert basic_page.evaluate("window.workshopClueRevealed === true")
+            assert basic_page.locator('#ws-hotspot-callout.is-authentic').is_visible()
+            assert basic_page.evaluate("getComputedStyle(document.getElementById('ws-hotspot-callout')).pointerEvents === 'none'")
+            assert basic_page.evaluate("document.getElementById('ws-hotspot-badge').innerText.includes(REPOSITORIES.mechanic.stampName.en)")
+            assert basic_page.locator('#btn-scrap-fake-early').is_hidden()
+
+            # 3b) Workshop Scrub-to-Authenticate on a COUNTERFEIT relic + Early Stop-Loss (scrapCounterfeitEarly) & reload/claim accounting
+            basic_page.evaluate("""(() => {
+                tutorialCompleted = true;
+                tutorialBonusClaimed = true;
+                totalEpisodesCompleted = 2;
+                syncVeteranCompactMode();
+                Object.keys(unlockedRelics).forEach(k => delete unlockedRelics[k]);
+                pendingMuseumTickets = 0;
+                playerCash = 2500;
+                document.getElementById('modal-bailout')?.classList.remove('active');
+                lockerOutcomes.arcade = 'counterfeit';
+                switchScreen('screen-warehouse');
+                startAuctionPhase('arcade');
+                clearInterval(auctionInterval);
+                playerPlaceBid(30);
+                finishAuction();
+                confirmEnterWonLocker();
+                document.querySelectorAll('.debris-box').forEach(el => clearDebris(el));
+                selectedUnitKey = 'arcade';
+                currentLockerOutcome = 'counterfeit';
+                goToWorkshop();
+            })()""")
+            assert basic_page.evaluate("currentItemIsFake === true && window.workshopClueRevealed === false")
+            assert basic_page.locator('#ws-hotspot-callout').is_hidden()
+            assert basic_page.locator('#btn-scrap-fake-early').is_hidden()
+            basic_page.evaluate("""(() => {
+                const fp = REPOSITORIES.arcade.flawPos;
+                selectTool('sponge');
+                for (let i = 0; i < 8; i++) scrubAt(fp.x + fp.w * 0.5, fp.y + fp.h * 0.5);
+            })()""")
+            assert basic_page.evaluate("window.workshopClueRevealed === true")
+            assert basic_page.locator('#ws-hotspot-callout.is-fake').is_visible()
+            assert basic_page.evaluate("getComputedStyle(document.getElementById('ws-hotspot-callout')).pointerEvents === 'none'")
+            assert basic_page.evaluate("document.getElementById('ws-hotspot-badge').innerText.includes(REPOSITORIES.arcade.fakeFlaw.en)")
+            assert basic_page.evaluate("document.getElementById('ws-auth-status-pill').innerText.includes(REPOSITORIES.arcade.fakeFlaw.en)")
+            assert basic_page.locator('#btn-scrap-fake-early').is_visible()
+            expected_fake_val = basic_page.evaluate('REPOSITORIES.arcade.fakeVal')
+            cash_pre_scrap = basic_page.evaluate('playerCash')
+            assert f'+${expected_fake_val}' in basic_page.locator('#btn-scrap-fake-early').inner_text()
+            basic_page.evaluate('scrapCounterfeitEarly()')
+            assert basic_page.locator('#modal-tv-recap.active').is_visible()
+            assert basic_page.evaluate(f"finalValuation === {expected_fake_val} && playerCash === {cash_pre_scrap} && getMuseumDividend() === 0")
+            # Reload mid-recap and verify exact fakeVal persists without duplicate or premature payout
+            basic_page.reload(); basic_page.wait_for_function('progressReady')
+            if basic_page.locator('#btn-resume').is_visible():
+                basic_page.locator('#btn-resume').click()
+                basic_page.wait_for_function('progressReady')
+            assert basic_page.locator('#modal-tv-recap.active').is_visible()
+            assert basic_page.evaluate(f"finalValuation === {expected_fake_val} && playerCash === {cash_pre_scrap}")
+            basic_page.evaluate('claimEpisodeAndReturn(); claimEpisodeAndReturn(); saveProgress()')
+            assert basic_page.evaluate(f"playerCash === {cash_pre_scrap + expected_fake_val}")
+            basic_page.reload(); basic_page.wait_for_function('progressReady')
+            assert basic_page.evaluate(f"playerCash === {cash_pre_scrap + expected_fake_val}")
+            basic_page.evaluate("if (typeof dismissDealFeedback === 'function') dismissDealFeedback()")
+
+            # 4) BGM Toggle (#btn-bgm-toggle & #btn-groove-toggle) + CrazyGames Platform & Ad Audio Mute Compliance
+            assert basic_page.locator('#btn-bgm-toggle').is_visible()
+            assert basic_page.locator('#btn-groove-toggle').is_visible()
+            basic_page.evaluate("audio.init(); audio.setUserMuted(false); settingsListener({muteAudio: false}); audio.setGrooveEnabled(true)")
+            assert basic_page.evaluate("audio.bgmEnabled === true && audio.canPlayBgm() === true && audio.bgmTimer !== null && audio.bgmGain.gain.value <= 0.035")
+            basic_page.locator('#btn-groove-toggle').click()
+            assert basic_page.evaluate("audio.bgmEnabled === false && !audio.canPlayBgm() && audio.bgmTimer === null && audio.bgmGain.gain.value === 0 && localStorage.getItem('sh_groove_enabled') === '0'")
+            basic_page.locator('#btn-groove-toggle').click()
+            assert basic_page.evaluate("audio.bgmEnabled === true && audio.canPlayBgm() && audio.bgmTimer !== null && localStorage.getItem('sh_groove_enabled') === '1'")
+            basic_page.evaluate("settingsListener({muteAudio: true})")
+            assert basic_page.evaluate("audio.platformMuted && audio.isMuted && !audio.canPlayBgm() && audio.bgmTimer === null && audio.masterGain.gain.value === 0 && audio.bgmGain.gain.value === 0")
+            basic_page.evaluate("settingsListener({muteAudio: false})")
+            assert basic_page.evaluate("!audio.platformMuted && !audio.isMuted && audio.canPlayBgm() && audio.bgmTimer !== null")
+
+            # Also verify active ad strictly silences BGM on Full-mode page and restores cleanly on completion
+            page.evaluate("audio.init(); audio.setUserMuted(false); settingsListener({muteAudio: false}); audio.setGrooveEnabled(true); adMode = 'pending'; crazyGames.adsDisabled = false")
+            assert page.evaluate("audio.bgmEnabled && audio.canPlayBgm() && audio.bgmTimer !== null")
+            page.evaluate("void crazyGames.requestRewardedAd({adFinished: () => {}})")
+            assert page.evaluate("crazyGames.adPending && !audio.canPlayBgm() && audio.bgmTimer === null")
+            page.evaluate("adCallbacks.adStarted()")
+            assert page.evaluate("audio.adMuted && audio.isMuted && !audio.canPlayBgm() && audio.bgmTimer === null && audio.masterGain.gain.value === 0")
+            page.evaluate("adCallbacks.adFinished()")
+            assert page.evaluate("!crazyGames.adPending && !audio.adMuted && !audio.isMuted && audio.canPlayBgm() && audio.bgmTimer !== null")
+
+            # 5) Mobile & Desktop Viewport Zero-Overflow across warehouse, unboxing, and workshop
+            for scr_setup in [
+                "playerCash = 2500; document.getElementById('modal-bailout')?.classList.remove('active'); switchScreen('screen-warehouse'); renderWarehouseWave();",
+                "playerCash = 2500; document.getElementById('modal-bailout')?.classList.remove('active'); lockerOutcomes.mechanic='authentic'; startAuctionPhase('mechanic'); clearInterval(auctionInterval); playerPlaceBid(30); finishAuction(); confirmEnterWonLocker(); document.querySelectorAll('.debris-box').forEach(el => clearDebris(el));",
+                "selectedUnitKey='mechanic'; currentLockerOutcome='authentic'; goToWorkshop();"
+            ]:
+                basic_page.evaluate(scr_setup)
+                for vw, vh in [(800, 450), (844, 390), (907, 510), (390, 844), (1920, 1080)]:
+                    basic_page.set_viewport_size({'width': vw, 'height': vh})
+                    assert basic_page.evaluate("""(() => {
+                        const docOk = document.documentElement.scrollWidth <= window.innerWidth;
+                        const activeScr = document.querySelector('.screen.active');
+                        const controls = activeScr ? Array.from(activeScr.querySelectorAll('.btn-enter-unit, .btn-safe-opt, .btn-sec-claim, .heavy-crate-card, #btn-enter-workshop, #btn-to-appraisal, #workbench-box')).filter(el => el.offsetParent !== null) : [];
+                        const boundsOk = controls.length > 0 && controls.every(el => {
+                            const r = el.getBoundingClientRect();
+                            return r.left >= -0.5 && r.right <= window.innerWidth + 0.5 && r.width > 0 && r.height > 0;
+                        });
+                        const bgmRect = document.getElementById('btn-bgm-toggle').getBoundingClientRect();
+                        const grvRect = document.getElementById('btn-groove-toggle').getBoundingClientRect();
+                        const hudOk = bgmRect.left >= 0 && bgmRect.right <= window.innerWidth && grvRect.left >= 0 && grvRect.right <= window.innerWidth;
+                        const shutterOk = getComputedStyle(document.getElementById('warehouse-shutter-fx')).pointerEvents === 'none';
+                        return docOk && boundsOk && hudOk && shutterOk;
+                    })()"""), (scr_setup, vw, vh)
+            basic_page.set_viewport_size({'width': 907, 'height': 510})
+            results.append('CrazyGames 4-pillar quality upgrades verified: 24-relic hotspot schema, scrub-to-authenticate & counterfeit early stop-loss, veteran-compact & shutter pointer hygiene, groove BGM/platform/ad mute compliance, and 5-viewport zero-overflow')
+
             basic.close()
             results.append('Production Basic Launch passes P0/P1/P2 upgrades: no-spoiler mystery cards, real bidding & leading pass guard, basic-mode bailout, 8x8 dirt grid, progressive unboxing, museum dividend & best-grade vault, ROI popup, and dud traps')
             assert not errors, errors

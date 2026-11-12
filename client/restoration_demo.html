@@ -5788,6 +5788,7 @@
             .lang-select,
             #btn-museum,
             #btn-home,
+            #btn-groove-toggle,
             #btn-bgm-toggle,
             .lang-btn {
                 padding: 2px 6px !important;
@@ -6130,12 +6131,13 @@
 
             .sec-mini-row {
                 padding: 2px 5px;
-                font-size: 9px;
+                font-size: 10px;
             }
 
             .btn-sec-claim {
-                padding: 2px 6px;
-                font-size: 9px;
+                padding: 3px 7px;
+                font-size: 10px;
+                min-height: 24px;
             }
 
             .unboxing-stage:not(.multi-crates-active),
@@ -6206,7 +6208,7 @@
             }
 
             .heavy-crate-title {
-                font-size: 9.5px;
+                font-size: 10px;
             }
 
             .heavy-crate-odds {
@@ -6427,6 +6429,7 @@
                 margin-top: 2px;
             }
 
+            #btn-scrap-fake-early,
             #btn-power-buffer,
             #btn-to-appraisal {
                 padding: 4px 8px;
@@ -6934,7 +6937,7 @@
             }
 
             .workbench-mat {
-                width: min(296px, 84vw, 36dvh);
+                width: min(256px, 78vw, 31dvh);
             }
 
             .ws-sidebar-right {
@@ -6975,7 +6978,7 @@
             }
 
             .tools-box .tool-name {
-                font-size: 9.5px;
+                font-size: 10.5px;
                 line-height: 1.15;
             }
 
@@ -6983,10 +6986,25 @@
                 display: none;
             }
 
+            .btn-ws-action {
+                gap: 4px;
+            }
+
+            .ws-auth-status-pill {
+                margin-top: 4px;
+                padding: 4px 8px;
+                font-size: 10.5px;
+            }
+
+            #btn-scrap-fake-early,
             #btn-power-buffer,
             #btn-to-appraisal {
-                padding: 7px 10px;
+                padding: 6px 10px;
                 font-size: 11.5px;
+                min-height: 33px;
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
             }
 
             .auction-won-card {
@@ -7107,7 +7125,9 @@
             line-height: 1.25;
             font-size: 11.5px;
             font-weight: 800;
-            word-break: break-word;
+            word-break: normal;
+            overflow-wrap: normal;
+            hyphens: none;
         }
 
         .btn-safe-opt .opt-sub {
@@ -7117,7 +7137,17 @@
             line-height: 1.22;
             font-size: 9.5px;
             opacity: 0.88;
-            word-break: break-word;
+            word-break: normal;
+            overflow-wrap: normal;
+            hyphens: none;
+        }
+
+        .lang-switch,
+        .lang-switch .lang-btn,
+        #hud-top .lang-btn,
+        .hud-stats .lang-btn {
+            white-space: nowrap !important;
+            flex-shrink: 0 !important;
         }
 
         .tool-card > div:last-child,
@@ -7302,14 +7332,391 @@
 
             .btn-safe-opt {
                 padding: 5px 6px;
+                min-height: 36px;
             }
 
             .btn-safe-opt .opt-title {
-                font-size: 10px;
+                font-size: 10.5px;
+                word-break: normal;
+                overflow-wrap: normal;
+                hyphens: none;
             }
 
             .btn-safe-opt .opt-sub {
+                font-size: 9px;
+                word-break: normal;
+                overflow-wrap: normal;
+                hyphens: none;
+            }
+
+            .btn-sec-claim {
+                min-height: 28px;
+                padding: 4px 9px;
+                font-size: 10.5px;
+            }
+
+            .heavy-crate-card {
+                min-height: 84px;
+            }
+
+            .heavy-crate-card .crate-idx-tag {
+                padding: 1px 4px;
+                font-size: 9px;
+                flex-shrink: 0;
+            }
+
+            .heavy-crate-card .crate-select-pill {
+                padding: 1px 5px;
                 font-size: 8.5px;
+                max-width: calc(100% - 26px);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .heavy-crate-title {
+                font-size: 10.5px;
+            }
+
+            #screen-warehouse .warehouse-header p,
+            #screen-warehouse .district-desc,
+            #screen-unboxing #txt-haul-subtitle,
+            #screen-unboxing #bulk-scrap-desc,
+            #screen-unboxing #safe-desc,
+            #screen-workshop .item-lore {
+                display: none !important;
+            }
+        }
+
+        @media (max-height: 460px) {
+            #screen-warehouse .warehouse-header p,
+            #screen-warehouse .district-desc,
+            #screen-unboxing #txt-haul-subtitle,
+            #screen-unboxing #bulk-scrap-desc,
+            #screen-unboxing #safe-desc,
+            #screen-workshop .item-lore {
+                display: none !important;
+            }
+
+            .btn-safe-opt .opt-title {
+                font-size: 10px !important;
+                word-break: normal;
+                overflow-wrap: normal;
+                hyphens: none;
+            }
+
+            .heavy-crate-card .crate-idx-tag {
+                padding: 1px 4px;
+                font-size: 9px;
+                flex-shrink: 0;
+            }
+
+            .heavy-crate-card .crate-select-pill {
+                padding: 1px 5px;
+                font-size: 8.5px;
+                max-width: calc(100% - 26px);
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+        }
+
+        /* ========================================================
+           PILLAR 1: WORKSHOP CLUE HOTSPOT CALLOUT & EARLY STOP-LOSS
+           ======================================================== */
+        .ws-auth-status-pill {
+            margin-top: 8px;
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1.32;
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            color: #cbd5e1;
+            white-space: normal;
+            transition: all 0.22s ease;
+        }
+
+        @media (max-width: 600px) {
+            .ws-auth-status-pill {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        .ws-auth-status-pill.is-authentic {
+            background: linear-gradient(90deg, rgba(120, 53, 15, 0.55), rgba(217, 119, 6, 0.32));
+            border-color: #facc15;
+            color: #fef08a;
+            box-shadow: 0 0 12px rgba(250, 204, 21, 0.25);
+        }
+
+        .ws-auth-status-pill.is-fake {
+            background: linear-gradient(90deg, rgba(127, 29, 29, 0.65), rgba(180, 83, 9, 0.38));
+            border-color: #f87171;
+            color: #fecaca;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.28);
+        }
+
+        #ws-hotspot-callout {
+            position: absolute;
+            inset: 0;
+            pointer-events: none !important;
+            z-index: 16;
+            overflow: hidden;
+            border-radius: 22px;
+        }
+
+        .ws-hotspot-reticle {
+            position: absolute;
+            pointer-events: none !important;
+            border-radius: 14px;
+            box-sizing: border-box;
+            animation: wsReticlePop 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards, wsReticlePulse 1.8s ease-in-out infinite 0.34s;
+        }
+
+        .ws-hotspot-reticle::after {
+            position: absolute;
+            top: -11px;
+            right: -11px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+        }
+
+        #ws-hotspot-callout.is-authentic .ws-hotspot-reticle {
+            border: 2.5px solid #fde047;
+            background: radial-gradient(circle, rgba(254, 240, 138, 0.22) 0%, rgba(245, 158, 11, 0.05) 72%, transparent 100%);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.32), 0 0 22px rgba(250, 204, 21, 0.85), inset 0 0 12px rgba(254, 240, 138, 0.42);
+        }
+
+        #ws-hotspot-callout.is-authentic .ws-hotspot-reticle::after {
+            content: '🔍';
+            background: #ca8a04;
+            border: 1.5px solid #fef08a;
+        }
+
+        #ws-hotspot-callout.is-fake .ws-hotspot-reticle {
+            border: 2.5px dashed #fbbf24;
+            background: radial-gradient(circle, rgba(239, 68, 68, 0.24) 0%, rgba(180, 83, 9, 0.08) 72%, transparent 100%);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.38), 0 0 22px rgba(239, 68, 68, 0.85), inset 0 0 12px rgba(248, 113, 113, 0.38);
+        }
+
+        #ws-hotspot-callout.is-fake .ws-hotspot-reticle::after {
+            content: '⚠️';
+            background: #991b1b;
+            border: 1.5px solid #fca5a5;
+        }
+
+        .ws-hotspot-badge {
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            pointer-events: none !important;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            line-height: 1.25;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.72);
+            animation: wsReticlePop 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .ws-hotspot-badge.dock-top {
+            bottom: auto;
+            top: 10px;
+        }
+
+        #ws-hotspot-callout.is-authentic .ws-hotspot-badge {
+            background: linear-gradient(90deg, rgba(69, 26, 3, 0.94), rgba(120, 53, 15, 0.94));
+            border: 1.5px solid #facc15;
+            color: #fef08a;
+        }
+
+        #ws-hotspot-callout.is-fake .ws-hotspot-badge {
+            background: linear-gradient(90deg, rgba(127, 29, 29, 0.95), rgba(146, 64, 14, 0.95));
+            border: 1.5px solid #f87171;
+            color: #fef2f2;
+        }
+
+        @keyframes wsReticlePop {
+            0% { transform: scale(0.84); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes wsReticlePulse {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.18); }
+        }
+
+        .btn-scrap-fake-early {
+            width: 100%;
+            background: linear-gradient(135deg, #dc2626 0%, #b45309 100%);
+            color: #fff;
+            border: 1.5px solid #fca5a5;
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.25;
+            text-align: center;
+            padding: 8px 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(220, 38, 38, 0.38);
+            white-space: normal;
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+
+        .btn-scrap-fake-early:hover {
+            filter: brightness(1.1);
+            transform: translateY(-1px);
+        }
+
+        /* ========================================================
+           PILLAR 2: VETERAN DE-TEXTING, STEEL SHUTTER & TACTILE JUICE
+           ======================================================== */
+        body.veteran-compact #screen-warehouse .warehouse-header p,
+        body.veteran-compact #screen-warehouse .district-desc,
+        body.veteran-compact #screen-warehouse .unit-desc,
+        body.veteran-compact #screen-unboxing #txt-haul-subtitle,
+        body.veteran-compact #screen-unboxing #bulk-scrap-desc,
+        body.veteran-compact #screen-unboxing #safe-desc,
+        body.veteran-compact #screen-unboxing #haul-crown-col-hint {
+            display: none !important;
+        }
+
+        body.veteran-compact #heavy-crates-rule-tip {
+            padding: 3px 10px !important;
+            margin: 2px auto 4px !important;
+            font-size: 11px !important;
+            font-weight: 800 !important;
+            line-height: 1.3 !important;
+            border-radius: 999px !important;
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            max-height: 24px !important;
+            text-align: center !important;
+            background: rgba(245, 158, 11, 0.14) !important;
+            border: 1px solid rgba(251, 191, 36, 0.42) !important;
+            color: #fde68a !important;
+        }
+
+        #warehouse-shutter-fx {
+            position: fixed;
+            inset: 0;
+            pointer-events: none !important;
+            z-index: 8500;
+            opacity: 0;
+            transform: translateY(-104%);
+            will-change: transform, opacity;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        #warehouse-shutter-fx * {
+            pointer-events: none !important;
+        }
+
+        #warehouse-shutter-fx .shutter-fx-slats {
+            flex: 1;
+            background:
+                repeating-linear-gradient(
+                    180deg,
+                    #334155 0px,
+                    #475569 7px,
+                    #1e293b 15px,
+                    #0f172a 19px,
+                    #334155 22px
+                );
+            box-shadow: inset 0 -22px 36px rgba(0, 0, 0, 0.72);
+        }
+
+        #warehouse-shutter-fx .shutter-fx-bottom-bar {
+            height: 16px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #f59e0b 0px,
+                #f59e0b 14px,
+                #111827 14px,
+                #111827 28px
+            );
+            border-top: 2px solid #fde68a;
+            border-bottom: 2px solid #0f172a;
+            box-shadow: 0 10px 28px rgba(251, 191, 36, 0.45), 0 4px 14px rgba(0, 0, 0, 0.85);
+        }
+
+        #warehouse-shutter-fx.rolling {
+            animation: shutterRollUpFX 380ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes shutterRollUpFX {
+            0% {
+                opacity: 0.96;
+                transform: translateY(0%);
+            }
+            78% {
+                opacity: 0.94;
+                transform: translateY(-88%);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-104%);
+            }
+        }
+
+        .impact-micro-shake {
+            animation: impactMicroJolt 160ms ease-out;
+        }
+
+        @keyframes impactMicroJolt {
+            0% { transform: translate3d(0, 0, 0); }
+            25% { transform: translate3d(-2.5px, 1.8px, 0); }
+            55% { transform: translate3d(2.5px, -1.8px, 0); }
+            80% { transform: translate3d(-1.4px, 1px, 0); }
+            100% { transform: translate3d(0, 0, 0); }
+        }
+
+        #hud-cash-pill.cash-gain-pulse {
+            box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.6), 0 0 16px rgba(250, 204, 21, 0.55);
+            border-color: #34d399 !important;
+            transition: box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+
+        #hud-cash-pill.cash-gain-pulse #hud-cash-val {
+            color: #6ee7b7;
+            text-shadow: 0 0 10px rgba(52, 211, 153, 0.65);
+        }
+
+        #btn-groove-toggle.bgm-off,
+        #btn-bgm-toggle.sound-off {
+            opacity: 0.62;
+            background: rgba(15, 23, 42, 0.65) !important;
+            color: #94a3b8 !important;
+            border-color: rgba(148, 163, 184, 0.25) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #warehouse-shutter-fx,
+            #warehouse-shutter-fx.rolling {
+                display: none !important;
+                animation: none !important;
+            }
+            .impact-micro-shake {
+                animation: none !important;
             }
         }
     </style>
@@ -7345,6 +7752,10 @@
     <div id="ad-wait" hidden role="status" aria-live="polite">Loading video…</div>
     <div id="game-notice" hidden role="status" aria-live="polite"></div>
     <div id="fx-overlay-layer" aria-hidden="true"></div>
+    <div id="warehouse-shutter-fx" aria-hidden="true">
+        <div class="shutter-fx-slats"></div>
+        <div class="shutter-fx-bottom-bar"></div>
+    </div>
     <div id="tutorial-spotlight-ring" aria-hidden="true">
         <span class="tutorial-spotlight-tag" id="tutorial-spotlight-tag">👆 Step 1/12</span>
         <div class="tutorial-hand-pointer" id="tutorial-hand-pointer">
@@ -7431,10 +7842,13 @@
                     <span class="val-level" id="hud-rank-val">Lv.2 Skilled Restorer</span>
                     <span class="hud-perk-pill" id="hud-perk-pill" title="Active Rank Perk">⚡ Scrub +15%</span>
                 </div>
-                <!-- Master Sound Toggle & Language Switcher -->
-                <button id="btn-bgm-toggle" class="lang-btn active" onclick="toggleBgm()" title="Sound On/Off"
+                <!-- Master Sound Toggle, Ambient BGM Toggle & Language Switcher -->
+                <button id="btn-bgm-toggle" class="lang-btn active" onclick="toggleBgm()" title="Master Sound On/Off"
                     aria-label="Toggle Game Sound"
                     style="border:1px solid rgba(255,255,255,0.18); padding:4px 8px;">🔊</button>
+                <button id="btn-groove-toggle" class="lang-btn active" onclick="toggleGrooveBgm()" title="Ambient Music On/Off"
+                    aria-label="Toggle Ambient Groove"
+                    style="border:1px solid rgba(255,255,255,0.18); padding:4px 8px;">🎵</button>
                 <div class="lang-switch">
                     <button class="lang-btn active" data-lang="en" onclick="setAppLanguage('en')">EN</button>
                     <button class="lang-btn" data-lang="es" onclick="setAppLanguage('es')">ES</button>
@@ -8132,6 +8546,7 @@
                                     and dirt.
                                     Scrubbing reveals brushed chrome finish.
                                 </div>
+                                <div class="ws-auth-status-pill" id="ws-auth-status-pill">🔎 Scrub surface to inspect hallmark</div>
                             </div>
 
                             <div class="section-label" data-i18n="ws.metrics_title">RESTORATION CONDITION</div>
@@ -8193,6 +8608,11 @@
                                 <canvas id="canvas-rust" width="500" height="500"></canvas>
                                 <canvas id="canvas-mud" width="500" height="500"></canvas>
                                 <canvas id="canvas-spark" width="500" height="500"></canvas>
+                                <div class="ws-hotspot-callout" id="ws-hotspot-callout" style="display:none;"
+                                    aria-live="polite">
+                                    <div class="ws-hotspot-reticle" id="ws-hotspot-reticle"></div>
+                                    <div class="ws-hotspot-badge" id="ws-hotspot-badge"></div>
+                                </div>
                                 <div class="onboarding-overlay" id="ws-onboarding-guide">
                                     <div class="onboarding-hand-ring">
                                         <svg viewBox="0 0 36 36" width="42" height="42" aria-hidden="true">
@@ -8308,6 +8728,8 @@
                             </div>
 
                             <div class="btn-ws-action">
+                                <button type="button" class="btn-big btn-scrap-fake-early" id="btn-scrap-fake-early"
+                                    style="display:none;" onclick="scrapCounterfeitEarly()">🗑️ Confirmed Fake · Scrap Early (+$45) ➔</button>
                                 <button class="btn-big btn-quick-auto" id="btn-power-buffer" onclick="usePowerBuffer()"
                                     data-i18n="ws.btn_quick">⚡ Power Buffer Detail ($120)</button>
                                 <button class="btn-big btn-submit-appraise" id="btn-to-appraisal"
@@ -8743,9 +9165,13 @@
                     function setAppLanguage(lang) {
                         currentLang = lang;
                         if (typeof syncDynamicCountI18n === 'function') syncDynamicCountI18n();
-                        document.querySelectorAll('.lang-btn').forEach(btn => {
+                        document.querySelectorAll('.lang-switch .lang-btn').forEach(btn => {
                             btn.classList.toggle('active', btn.dataset.lang === lang);
                         });
+                        if (typeof syncVeteranCompactMode === 'function') syncVeteranCompactMode();
+                        if (typeof audio !== 'undefined' && audio && typeof audio.syncHudButtons === 'function') {
+                            audio.syncHudButtons();
+                        }
 
                         // 1. Update all data-i18n nodes
                         document.querySelectorAll('[data-i18n]').forEach(el => {
@@ -8796,7 +9222,10 @@
                         '.cert-relic-name',
                         '.cert-relic-origin',
                         '.buyer-name-sm',
-                        '#btn-enter-workshop'
+                        '#btn-enter-workshop',
+                        '#ws-auth-status-pill',
+                        '#ws-hotspot-badge',
+                        '#btn-scrap-fake-early'
                     ].join(', ');
 
                     const OVERFLOW_SCROLL_Y_SELECTOR = [
@@ -8980,6 +9409,7 @@
                                 this.sdk.game.loadingStart?.();
                                 const applySettings = (settings) => {
                                     this.platformMuted = !!settings?.muteAudio;
+                                    audio.setPlatformMuted(this.platformMuted);
                                     audio.setMuted(this.platformMuted || this.adPlaying || document.hidden);
                                 };
                                 applySettings(this.sdk.game.settings);
@@ -9069,6 +9499,7 @@
                             this.adPending = true;
                             this.gameplayStop();
                             audio.stopScrub();
+                            audio.stopBgmLoop();
                             isPointerDown = false;
                             setGameLocked(true);
                             document.getElementById('ad-wait').hidden = false;
@@ -9081,6 +9512,7 @@
                                     this.adPlaying = false;
                                     setGameLocked(false);
                                     document.getElementById('ad-wait').hidden = true;
+                                    audio.setAdMuted(false);
                                     audio.setMuted(this.platformMuted || document.hidden);
                                     if (error) {
                                         if (error.code === 'adsDisabled') { this.adsDisabled = true; this.refreshAdButtons(); }
@@ -9103,6 +9535,7 @@
                                         adStarted: () => {
                                             if (settled) return;
                                             this.adPlaying = true;
+                                            audio.setAdMuted(true);
                                             audio.setMuted(true);
                                             document.getElementById('ad-wait').hidden = true;
                                             callbacks.adStarted?.();
@@ -9132,13 +9565,28 @@
                             this.masterGain = null;
                             this.bgmGain = null;
                             this.bgmFilter = null;
+                            this.bgmMaxGain = 0.032;
                             this.externalMuted = false;
+                            this.platformMuted = false;
+                            this.adMuted = false;
                             this.userMuted = false;
                             this.isMuted = false;
-                            this.bgmEnabled = true;
+                            this.grooveEnabled = true;
+                            try {
+                                const savedGroove = localStorage.getItem('sh_groove_enabled');
+                                if (savedGroove === '0' || savedGroove === 'false') {
+                                    this.grooveEnabled = false;
+                                }
+                            } catch (_) { }
+                            this.bgmEnabled = this.grooveEnabled;
                             this.bgmMood = 'chill';
                             this.bgmTimer = null;
                             this.bgmStep = 0;
+                        }
+
+                        canPlayBgm() {
+                            const adPend = !!(typeof crazyGames !== 'undefined' && crazyGames && crazyGames.adPending);
+                            return !!(this.ctx && !this.isMuted && !this.platformMuted && !this.adMuted && !adPend && this.bgmEnabled && !document.hidden);
                         }
 
                         init() {
@@ -9148,15 +9596,16 @@
                                 return;
                             }
                             const AudioContext = window.AudioContext || window.webkitAudioContext;
+                            if (!AudioContext) return;
                             this.ctx = new AudioContext();
 
                             this.masterGain = this.ctx.createGain();
                             this.masterGain.gain.value = this.isMuted ? 0 : 1.0;
                             this.masterGain.connect(this.ctx.destination);
 
-                            // Warm BGM bus routed strictly through masterGain for CrazyGames mute compliance
+                            // Warm BGM bus routed strictly through masterGain and capped <= 0.032
                             this.bgmGain = this.ctx.createGain();
-                            this.bgmGain.gain.value = this.bgmEnabled ? 0.24 : 0;
+                            this.bgmGain.gain.value = (!this.isMuted && this.bgmEnabled) ? this.bgmMaxGain : 0;
                             this.bgmFilter = this.ctx.createBiquadFilter();
                             this.bgmFilter.type = 'lowpass';
                             this.bgmFilter.frequency.value = 1150;
@@ -9189,25 +9638,61 @@
                             this.gainNode.connect(this.masterGain);
                             this.noiseSource.start();
 
-                            if (this.bgmEnabled) {
+                            if (this.canPlayBgm()) {
                                 this.startBgmLoop();
+                            }
+                            this.syncHudButtons();
+                        }
+
+                        syncHudButtons() {
+                            const lang = typeof currentLang === 'string' ? currentLang : 'en';
+                            const masterBtn = document.getElementById('btn-bgm-toggle');
+                            if (masterBtn) {
+                                masterBtn.classList.toggle('active', !this.userMuted);
+                                masterBtn.classList.toggle('sound-off', !!this.userMuted);
+                                masterBtn.innerText = this.userMuted ? '🔇' : '🔊';
+                                masterBtn.title = lang === 'zh'
+                                    ? (this.userMuted ? '总音效：已静音' : '总音效：开启')
+                                    : lang === 'es'
+                                        ? (this.userMuted ? 'Sonido General: Silenciado' : 'Sonido General: Activo')
+                                        : (this.userMuted ? 'Master Sound: Muted' : 'Master Sound: On');
+                            }
+                            const grooveBtn = document.getElementById('btn-groove-toggle');
+                            if (grooveBtn) {
+                                grooveBtn.classList.toggle('active', !!(this.bgmEnabled && !this.userMuted));
+                                grooveBtn.classList.toggle('bgm-off', !this.bgmEnabled);
+                                grooveBtn.innerText = this.bgmEnabled ? '🎵' : '🎵✕';
+                                grooveBtn.title = lang === 'zh'
+                                    ? (this.bgmEnabled ? '氛围音乐：开启' : '氛围音乐：关闭')
+                                    : lang === 'es'
+                                        ? (this.bgmEnabled ? 'Música Ambiental: Activa' : 'Música Ambiental: Apagada')
+                                        : (this.bgmEnabled ? 'Ambient Groove: On' : 'Ambient Groove: Off');
                             }
                         }
 
                         applyMuteState() {
-                            this.isMuted = this.externalMuted || this.userMuted;
+                            this.isMuted = !!(this.externalMuted || this.platformMuted || this.adMuted || this.userMuted);
                             if (this.masterGain && this.ctx) {
                                 const target = this.isMuted ? 0 : 1.0;
                                 this.masterGain.gain.cancelScheduledValues?.(this.ctx.currentTime);
                                 this.masterGain.gain.value = target;
-                                this.masterGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.03);
+                                this.masterGain.gain.setValueAtTime?.(target, this.ctx.currentTime);
+                            }
+                            if (this.bgmGain && this.ctx) {
+                                const bgmTarget = this.canPlayBgm() ? this.bgmMaxGain : 0;
+                                this.bgmGain.gain.cancelScheduledValues?.(this.ctx.currentTime);
+                                this.bgmGain.gain.value = bgmTarget;
+                                this.bgmGain.gain.setTargetAtTime?.(bgmTarget, this.ctx.currentTime, 0.03);
                             }
                             if (this.isMuted) {
                                 this.stopScrub();
+                            }
+                            if (!this.canPlayBgm()) {
                                 this.stopBgmLoop();
-                            } else if (this.bgmEnabled && this.ctx) {
+                            } else {
                                 this.startBgmLoop();
                             }
+                            this.syncHudButtons();
                         }
 
                         setMuted(muted) {
@@ -9215,37 +9700,50 @@
                             this.applyMuteState();
                         }
 
+                        setPlatformMuted(flag) {
+                            this.platformMuted = !!flag;
+                            this.applyMuteState();
+                        }
+
+                        setAdMuted(flag) {
+                            this.adMuted = !!flag;
+                            this.applyMuteState();
+                        }
+
                         setUserMuted(muted) {
                             this.userMuted = !!muted;
-                            this.bgmEnabled = !this.userMuted;
                             if (!this.userMuted && !this.ctx) this.init();
-                            if (this.bgmGain && this.ctx) {
-                                this.bgmGain.gain.setTargetAtTime(this.bgmEnabled ? 0.24 : 0, this.ctx.currentTime, 0.05);
+                            this.applyMuteState();
+                        }
+
+                        setGrooveEnabled(enabled) {
+                            this.grooveEnabled = !!enabled;
+                            this.bgmEnabled = this.grooveEnabled;
+                            try {
+                                localStorage.setItem('sh_groove_enabled', this.grooveEnabled ? '1' : '0');
+                            } catch (_) { }
+                            if (this.grooveEnabled && !this.isMuted && !this.ctx) {
+                                this.init();
                             }
                             this.applyMuteState();
-                            const btn = document.getElementById('btn-bgm-toggle');
-                            if (btn) {
-                                btn.classList.toggle('active', !this.userMuted);
-                                btn.innerText = this.userMuted ? '🔇' : '🔊';
-                            }
                         }
 
                         setBgmEnabled(enabled) {
-                            this.setUserMuted(!enabled);
+                            this.setGrooveEnabled(enabled);
                         }
 
                         setBgmMood(mood) {
                             if (this.bgmMood === mood) return;
                             this.bgmMood = mood;
                             this.bgmStep = 0;
-                            if (this.bgmEnabled && this.ctx) {
+                            if (this.canPlayBgm()) {
                                 this.startBgmLoop();
                             }
                         }
 
                         startBgmLoop() {
                             this.stopBgmLoop();
-                            if (!this.bgmEnabled) return;
+                            if (!this.canPlayBgm()) return;
                             const stepMs = this.bgmMood === 'auction' ? 260 : 400; // 115 BPM 8th vs 75 BPM 8th
                             this.bgmTimer = setInterval(() => this.tickBgmStep(), stepMs);
                         }
@@ -9257,8 +9755,8 @@
                             }
                         }
 
-                        playRhodesVoice(freq, dur, vol = 0.08) {
-                            if (!this.ctx || !this.bgmFilter) return;
+                        playRhodesVoice(freq, dur, vol = 0.36) {
+                            if (!this.canPlayBgm() || !this.bgmFilter) return;
                             const now = this.ctx.currentTime;
                             const osc = this.ctx.createOscillator();
                             const tine = this.ctx.createOscillator();
@@ -9267,7 +9765,6 @@
 
                             osc.type = 'sine';
                             osc.frequency.setValueAtTime(freq, now);
-                            // Slight warm chorus detune
                             osc.detune.setValueAtTime((Math.random() - 0.5) * 7, now);
 
                             tine.type = 'triangle';
@@ -9290,8 +9787,8 @@
                             tine.stop(now + dur + 0.05);
                         }
 
-                        playBassVoice(freq, dur, vol = 0.16) {
-                            if (!this.ctx || !this.bgmGain) return;
+                        playBassVoice(freq, dur, vol = 0.58) {
+                            if (!this.canPlayBgm() || !this.bgmGain) return;
                             const now = this.ctx.currentTime;
                             const osc = this.ctx.createOscillator();
                             const lp = this.ctx.createBiquadFilter();
@@ -9313,8 +9810,8 @@
                             osc.stop(now + dur + 0.04);
                         }
 
-                        playBrushPerc(vol = 0.028) {
-                            if (!this.ctx || !this.noiseBuffer || !this.bgmGain) return;
+                        playBrushPerc(vol = 0.14) {
+                            if (!this.canPlayBgm() || !this.noiseBuffer || !this.bgmGain) return;
                             const now = this.ctx.currentTime;
                             const src = this.ctx.createBufferSource();
                             src.buffer = this.noiseBuffer;
@@ -9332,57 +9829,59 @@
                         }
 
                         tickBgmStep() {
-                            if (!this.bgmEnabled || this.isMuted || document.hidden || !this.ctx || this.ctx.state !== 'running') return;
+                            if (!this.canPlayBgm() || this.ctx.state !== 'running') return;
                             const step = this.bgmStep % 32; // 4 bars of 8 eighth-notes
                             const bar = Math.floor(step / 8);
                             const beatInBar = step % 8;
 
                             if (this.bgmMood === 'auction') {
-                                // Upbeat playful jazz-noir walking bass + staccato Rhodes stabs
                                 const auctionBars = [
-                                    { bass: [65.41, 77.78, 98.00, 116.54], chord: [155.56, 196.00, 233.08, 293.66] }, // Cm9
-                                    { bass: [87.31, 110.00, 130.81, 155.56], chord: [155.56, 220.00, 261.63, 392.00] }, // F13
-                                    { bass: [58.27, 73.42, 87.31, 110.00], chord: [146.83, 174.61, 220.00, 261.63] },  // Bbmaj7
-                                    { bass: [49.00, 61.74, 73.42, 87.31], chord: [174.61, 246.94, 293.66, 415.30] }    // G7b9
+                                    { bass: [65.41, 77.78, 98.00, 116.54], chord: [155.56, 196.00, 233.08, 293.66] },
+                                    { bass: [87.31, 110.00, 130.81, 155.56], chord: [155.56, 220.00, 261.63, 392.00] },
+                                    { bass: [58.27, 73.42, 87.31, 110.00], chord: [146.83, 174.61, 220.00, 261.63] },
+                                    { bass: [49.00, 61.74, 73.42, 87.31], chord: [174.61, 246.94, 293.66, 415.30] }
                                 ];
                                 const cur = auctionBars[bar];
                                 if (beatInBar % 2 === 0) {
-                                    this.playBassVoice(cur.bass[beatInBar / 2], 0.36, 0.19);
+                                    this.playBassVoice(cur.bass[beatInBar / 2], 0.36, 0.62);
                                 }
                                 if (beatInBar === 0 || beatInBar === 3 || beatInBar === 6) {
                                     const dur = beatInBar === 3 ? 0.32 : 0.24;
                                     cur.chord.forEach((f, idx) => {
-                                        setTimeout(() => this.playRhodesVoice(f, dur, 0.055), idx * 14);
+                                        setTimeout(() => {
+                                            if (this.canPlayBgm() && this.ctx.state === 'running') this.playRhodesVoice(f, dur, 0.28);
+                                        }, idx * 14);
                                     });
                                 }
                                 if (beatInBar % 2 === 1) {
-                                    this.playBrushPerc(0.035);
+                                    this.playBrushPerc(0.16);
                                 }
                             } else {
-                                // Warm Lo-Fi Jazz II-V-I-vi Antique Shop progression (75 BPM)
                                 const chillBars = [
-                                    { bass: 73.42, chord: [174.61, 220.00, 261.63, 329.63], melody: [440.00, 523.25, 659.25] }, // Dm9
-                                    { bass: 98.00, chord: [174.61, 246.94, 329.63, 440.00], melody: [587.33, 493.88, 392.00] }, // G13
-                                    { bass: 65.41, chord: [164.81, 196.00, 246.94, 293.66], melody: [392.00, 493.88, 659.25] }, // Cmaj9
-                                    { bass: 55.00, chord: [196.00, 277.18, 349.23, 493.88], melody: [554.37, 440.00, 329.63] }  // A7alt
+                                    { bass: 73.42, chord: [174.61, 220.00, 261.63, 329.63], melody: [440.00, 523.25, 659.25] },
+                                    { bass: 98.00, chord: [174.61, 246.94, 329.63, 440.00], melody: [587.33, 493.88, 392.00] },
+                                    { bass: 65.41, chord: [164.81, 196.00, 246.94, 293.66], melody: [392.00, 493.88, 659.25] },
+                                    { bass: 55.00, chord: [196.00, 277.18, 349.23, 493.88], melody: [554.37, 440.00, 329.63] }
                                 ];
                                 const cur = chillBars[bar];
                                 if (beatInBar === 0) {
-                                    this.playBassVoice(cur.bass, 1.4, 0.16);
+                                    this.playBassVoice(cur.bass, 1.4, 0.56);
                                     cur.chord.forEach((f, idx) => {
-                                        setTimeout(() => this.playRhodesVoice(f, 2.5, 0.055), idx * 38);
+                                        setTimeout(() => {
+                                            if (this.canPlayBgm() && this.ctx.state === 'running') this.playRhodesVoice(f, 2.5, 0.28);
+                                        }, idx * 38);
                                     });
                                 }
                                 if (beatInBar === 4) {
-                                    this.playBassVoice(cur.bass * 1.5, 0.85, 0.10);
+                                    this.playBassVoice(cur.bass * 1.5, 0.85, 0.36);
                                 }
                                 if (beatInBar === 2 || beatInBar === 6) {
-                                    this.playBrushPerc(0.018);
+                                    this.playBrushPerc(0.11);
                                 }
                                 if (beatInBar === 3 || beatInBar === 5 || beatInBar === 7) {
                                     if (Math.random() < 0.65) {
                                         const mNote = cur.melody[Math.floor(Math.random() * cur.melody.length)];
-                                        this.playRhodesVoice(mNote, 0.9, 0.042);
+                                        this.playRhodesVoice(mNote, 0.9, 0.22);
                                     }
                                 }
                             }
@@ -9392,6 +9891,7 @@
                         startScrub(tool, speed = 1.0) {
                             if (this.isMuted) return;
                             if (!this.ctx) this.init();
+                            if (!this.ctx) return;
                             if (this.ctx.state === 'suspended') this.ctx.resume();
 
                             const freqBase = {
@@ -9425,6 +9925,7 @@
                         playTone(freq, dur, type = 'sine', vol = 0.1) {
                             if (this.isMuted) return;
                             if (!this.ctx) this.init();
+                            if (!this.ctx) return;
                             const osc = this.ctx.createOscillator();
                             const g = this.ctx.createGain();
                             osc.type = type;
@@ -9435,6 +9936,86 @@
                             g.connect(this.masterGain || this.ctx.destination);
                             osc.start();
                             osc.stop(this.ctx.currentTime + dur);
+                        }
+
+                        playNoiseBurst(dur = 0.14, freqStart = 600, freqEnd = 1200, q = 2.0, vol = 0.18) {
+                            if (this.isMuted) return;
+                            if (!this.ctx) this.init();
+                            if (!this.ctx || !this.noiseBuffer) return;
+                            const now = this.ctx.currentTime;
+                            const src = this.ctx.createBufferSource();
+                            src.buffer = this.noiseBuffer;
+                            const bp = this.ctx.createBiquadFilter();
+                            bp.type = 'bandpass';
+                            bp.frequency.setValueAtTime(freqStart, now);
+                            bp.frequency.exponentialRampToValueAtTime(Math.max(40, freqEnd), now + dur);
+                            bp.Q.setValueAtTime(q, now);
+                            const g = this.ctx.createGain();
+                            g.gain.setValueAtTime(vol, now);
+                            g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+                            src.connect(bp);
+                            bp.connect(g);
+                            g.connect(this.masterGain || this.ctx.destination);
+                            src.start(now, Math.random() * 0.8, dur + 0.02);
+                        }
+
+                        playShutterRoll() {
+                            if (this.isMuted) return;
+                            if (!this.ctx) this.init();
+                            if (!this.ctx) return;
+                            this.playNoiseBurst(0.28, 190, 680, 1.8, 0.22);
+                            [0, 55, 110, 165, 220].forEach((ms, idx) => {
+                                setTimeout(() => {
+                                    if (!this.isMuted) this.playTone(105 + idx * 18, 0.055, 'triangle', 0.14);
+                                }, ms);
+                            });
+                        }
+
+                        playCrateCrack() {
+                            if (this.isMuted) return;
+                            if (!this.ctx) this.init();
+                            if (!this.ctx) return;
+                            this.playNoiseBurst(0.09, 1800, 620, 1.4, 0.24);
+                            this.playTone(260, 0.11, 'triangle', 0.26);
+                            setTimeout(() => {
+                                if (!this.isMuted) {
+                                    this.playNoiseBurst(0.07, 2400, 900, 2.2, 0.18);
+                                    this.playTone(135, 0.14, 'square', 0.16);
+                                }
+                            }, 52);
+                        }
+
+                        playGavelStrike() {
+                            if (this.isMuted) return;
+                            if (!this.ctx) this.init();
+                            if (!this.ctx) return;
+                            this.playNoiseBurst(0.06, 950, 280, 1.5, 0.22);
+                            this.playTone(155, 0.18, 'triangle', 0.38);
+                            this.playTone(690, 0.08, 'square', 0.18);
+                            setTimeout(() => {
+                                if (!this.isMuted) {
+                                    this.playTone(88, 0.24, 'sine', 0.34);
+                                    this.playTone(1318.51, 0.22, 'sine', 0.09);
+                                }
+                            }, 95);
+                        }
+
+                        playHotspotReveal(isFake) {
+                            if (this.isMuted) return;
+                            if (!this.ctx) this.init();
+                            if (!this.ctx) return;
+                            if (isFake) {
+                                this.playTone(466.16, 0.14, 'sawtooth', 0.16);
+                                setTimeout(() => {
+                                    if (!this.isMuted) this.playTone(311.13, 0.26, 'triangle', 0.22);
+                                }, 105);
+                            } else {
+                                [783.99, 1046.50, 1567.98].forEach((f, idx) => {
+                                    setTimeout(() => {
+                                        if (!this.isMuted) this.playTone(f, 0.32, 'triangle', 0.16);
+                                    }, idx * 68);
+                                });
+                            }
                         }
 
                         playGavel() {
@@ -9470,14 +10051,21 @@
                     }
 
                     const audio = new ASMRSoundEngine();
+                    window.audio = audio;
 
                     function toggleBgm() {
                         audio.setUserMuted(!audio.userMuted);
                     }
+                    window.toggleBgm = toggleBgm;
+
+                    function toggleGrooveBgm() {
+                        audio.setGrooveEnabled(!audio.bgmEnabled);
+                    }
+                    window.toggleGrooveBgm = toggleGrooveBgm;
 
                     ['pointerdown', 'keydown'].forEach(evt => {
                         document.addEventListener(evt, (e) => {
-                            if (e.target && e.target.closest && e.target.closest('#btn-bgm-toggle')) return;
+                            if (e.target && e.target.closest && e.target.closest('#btn-bgm-toggle, #btn-groove-toggle')) return;
                             if (!audio.ctx && !audio.isMuted) audio.init();
                             else if (audio.ctx && audio.ctx.state === 'suspended' && !audio.isMuted) audio.ctx.resume().catch(() => { });
                         }, { passive: true });
@@ -9854,7 +10442,18 @@
         "w": 90,
         "h": 40
       },
-      "startBid": 280
+      "startBid": 280,
+      "fakeFlaw": {
+        "en": "Hollow ABS seam & fake molded cassette gears",
+        "es": "Costura plástica hueca y engranajes falsos",
+        "zh": "廉价塑料合模线与实心假磁头齿轮"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 150,
+        "w": 95,
+        "h": 60
+      }
     },
     "mansion": {
       "texture": "assets/resources/items/generated/antique_pocket_watch_1888.jpg",
@@ -9994,7 +10593,18 @@
         "w": 60,
         "h": 60
       },
-      "startBid": 650
+      "startBid": 650,
+      "fakeFlaw": {
+        "en": "Snap-in SR626 battery slot & zinc plating",
+        "es": "Ranura de pila de cuarzo y baño de zinc",
+        "zh": "纽扣电池石英卡槽与锌合金起泡镀层"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 315,
+        "w": 85,
+        "h": 55
+      }
     },
     "collector": {
       "texture": "assets/resources/items/generated/crusader_helmet.jpg",
@@ -10134,7 +10744,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "MIG-welded mild steel seam & grinder marks",
+        "es": "Soldadura MIG moderna y marcas de radial",
+        "zh": "现代电焊鱼鳞焊缝与角磨机打磨痕"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 320,
+        "w": 90,
+        "h": 55
+      }
     },
     "gramophone": {
       "texture": "assets/resources/items/generated/victrola_gramophone.jpg",
@@ -10274,7 +10895,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "Spot-welded sheet tin horn & Phillips screws",
+        "es": "Bocina de hojalata soldada y tornillo cruz",
+        "zh": "薄铁皮点焊喇叭接缝与现代十字螺丝"
+      },
+      "flawPos": {
+        "x": 125,
+        "y": 135,
+        "w": 95,
+        "h": 65
+      }
     },
     "leica": {
       "texture": "assets/resources/items/generated/leica_m3_camera.jpg",
@@ -10414,7 +11046,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "Glued faux-leather vinyl & plastic viewfinder",
+        "es": "Vinilo sintético pegado y visor de plástico",
+        "zh": "胶粘人造革蒙皮与塑料假取景窗"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 265,
+        "w": 90,
+        "h": 60
+      }
     },
     "diving": {
       "texture": "assets/resources/items/generated/mark_v_diving_helmet.jpg",
@@ -10554,7 +11197,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "Thin spun aluminum dome & fake cast bolts",
+        "es": "Domo fino de aluminio y pernos decorativos",
+        "zh": "轻飘薄铝旋压盔顶与一体假螺母"
+      },
+      "flawPos": {
+        "x": 120,
+        "y": 145,
+        "w": 95,
+        "h": 65
+      }
     },
     "faberge": {
       "texture": "assets/resources/items/generated/faberge_imperial_egg.jpg",
@@ -10694,7 +11348,18 @@
         "es": "Aleación de recuerdo producida en serie con envejecimiento químico artificial.",
         "zh": "现代流水线合金翻模加药水做旧，无任何历史收藏价值。"
       },
-      "fakeVal": 50
+      "fakeVal": 50,
+      "fakeFlaw": {
+        "en": "Foil-backed glass rhinestones & epoxy enamel",
+        "es": "Cristales pegados con resina y esmalte epoxi",
+        "zh": "胶粘水钻玻璃底托与环氧滴胶假珐琅"
+      },
+      "flawPos": {
+        "x": 135,
+        "y": 255,
+        "w": 90,
+        "h": 60
+      }
     },
     "arcade": {
       "texture": "assets/resources/items/generated/arcade_motherboard_1978.jpg",
@@ -10834,7 +11499,18 @@
         "w": 90,
         "h": 40
       },
-      "startBid": 450
+      "startBid": 450,
+      "fakeFlaw": {
+        "en": "2018 generic emulator PCB & lead-free solder",
+        "es": "Placa emuladora de 2018 y soldadura moderna",
+        "zh": "2018现代模拟器贴片板与无铅新焊点"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 155,
+        "w": 100,
+        "h": 60
+      }
     },
     "sextant": {
       "texture": "assets/resources/items/generated/spanish_gilded_sextant_1720.jpg",
@@ -10974,7 +11650,18 @@
         "w": 90,
         "h": 45
       },
-      "startBid": 820
+      "startBid": 820,
+      "fakeFlaw": {
+        "en": "Laser-etched vernier scale & acrylic lens",
+        "es": "Escala grabada por láser y lente acrílico",
+        "zh": "激光浅刻假游标与塑料胶粘镜片"
+      },
+      "flawPos": {
+        "x": 125,
+        "y": 145,
+        "w": 90,
+        "h": 60
+      }
     },
     "sabre": {
       "texture": "assets/resources/items/generated/napoleon_cavalry_sabre_1805.jpg",
@@ -11114,7 +11801,18 @@
         "w": 90,
         "h": 45
       },
-      "startBid": 1350
+      "startBid": 1350,
+      "fakeFlaw": {
+        "en": "Threaded hex nut tang & pot-metal casting",
+        "es": "Espiga con tuerca hexagonal y calamina",
+        "zh": "现代六角螺母柄尾与锌合金翻砂刀胚"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 315,
+        "w": 95,
+        "h": 55
+      }
     },
     "apollo": {
       "texture": "assets/resources/items/generated/apollo_chronograph_1969.jpg",
@@ -11254,7 +11952,18 @@
         "w": 90,
         "h": 45
       },
-      "startBid": 1650
+      "startBid": 1650,
+      "fakeFlaw": {
+        "en": "Painted non-working subdials & tin snap back",
+        "es": "Subesferas pintadas fijas y tapa de hojalata",
+        "zh": "印刷死假小表盘与马口铁压盖机芯"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 295,
+        "w": 90,
+        "h": 55
+      }
     },
     "ming_vase": {
       "texture": "assets/resources/items/generated/ming_blue_dragon_meiping_1415.jpg",
@@ -11394,7 +12103,18 @@
         "w": 85,
         "h": 45
       },
-      "startBid": 1280
+      "startBid": 1280,
+      "fakeFlaw": {
+        "en": "Slip-cast vertical mold seam & decal glaze",
+        "es": "Costura de molde industrial y calca azul",
+        "zh": "现代注浆合模线与丝网贴花化学钴釉"
+      },
+      "flawPos": {
+        "x": 130,
+        "y": 285,
+        "w": 90,
+        "h": 65
+      }
     },
     "jade_seal": {
       "texture": "assets/resources/items/generated/yuanmingyuan_jade_seal_1790.jpg",
@@ -11534,7 +12254,18 @@
         "w": 110,
         "h": 65
       },
-      "startBid": 1550
+      "startBid": 1550,
+      "fakeFlaw": {
+        "en": "Swirling glass air bubbles & diamond burr cut",
+        "es": "Burbujas de vidrio teñido y fresa mecánica",
+        "zh": "染色玻璃搅动气泡与高速金刚砂钻痕"
+      },
+      "flawPos": {
+        "x": 135,
+        "y": 125,
+        "w": 95,
+        "h": 60
+      }
     },
     "bronze_ding": {
       "texture": "assets/resources/items/generated/shang_bronze_taotie_ding_1100bc.jpg",
@@ -11674,7 +12405,18 @@
         "w": 95,
         "h": 55
       },
-      "startBid": 1480
+      "startBid": 1480,
+      "fakeFlaw": {
+        "en": "Acid-etched brass pits & green lacquer crust",
+        "es": "Picaduras de ácido fresco y pintura verde",
+        "zh": "刺鼻强酸咬蚀新铜坑与绿油漆假锈"
+      },
+      "flawPos": {
+        "x": 105,
+        "y": 330,
+        "w": 90,
+        "h": 55
+      }
     },
     "rembrandt": {
       "texture": "assets/resources/items/generated/dutch_golden_age_portrait_1655.jpg",
@@ -11814,7 +12556,18 @@
         "w": 95,
         "h": 45
       },
-      "startBid": 1520
+      "startBid": 1520,
+      "fakeFlaw": {
+        "en": "Oven-baked crackle & modern titanium white",
+        "es": "Craquelado de horno y blanco de titanio",
+        "zh": "烤箱急烘假龟裂纹与现代钛白底漆"
+      },
+      "flawPos": {
+        "x": 120,
+        "y": 140,
+        "w": 95,
+        "h": 65
+      }
     },
     "water_lilies": {
       "texture": "assets/resources/items/generated/impressionist_water_lilies_1899.jpg",
@@ -11954,7 +12707,18 @@
         "w": 95,
         "h": 45
       },
-      "startBid": 1420
+      "startBid": 1420,
+      "fakeFlaw": {
+        "en": "CMYK inkjet halftone dots & clear acrylic gel",
+        "es": "Puntos de impresión CMYK y gel acrílico",
+        "zh": "四色喷墨印刷网点与透明胶假笔触"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 150,
+        "w": 100,
+        "h": 65
+      }
     },
     "benin_mask": {
       "texture": "assets/resources/items/generated/benin_ivory_leopard_mask_1550.jpg",
@@ -12094,7 +12858,18 @@
         "w": 70,
         "h": 55
       },
-      "startBid": 1320
+      "startBid": 1320,
+      "fakeFlaw": {
+        "en": "Poured polyresin air pits & shoe-polish stain",
+        "es": "Poros de resina plástica y tinte de betún",
+        "zh": "倒模树脂气泡孔与棕鞋油涂抹包浆"
+      },
+      "flawPos": {
+        "x": 125,
+        "y": 290,
+        "w": 90,
+        "h": 60
+      }
     },
     "aztec_mask": {
       "texture": "assets/resources/items/generated/aztec_turquoise_serpent_mask_1480.jpg",
@@ -12234,7 +13009,18 @@
         "w": 90,
         "h": 55
       },
-      "startBid": 1450
+      "startBid": 1450,
+      "fakeFlaw": {
+        "en": "Bleeding blue dye on howlite & hot-glue backing",
+        "es": "Howlita teñida que destiñe y silicona caliente",
+        "zh": "褪色蓝染白松石与现代热熔胶底胎"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 310,
+        "w": 90,
+        "h": 60
+      }
     },
     "tiki_totem": {
       "texture": "assets/resources/items/generated/polynesian_tiki_navigators_staff_1770.jpg",
@@ -12374,7 +13160,18 @@
         "w": 85,
         "h": 55
       },
-      "startBid": 1180
+      "startBid": 1180,
+      "fakeFlaw": {
+        "en": "High-speed rotary burr grooves & plastic foil",
+        "es": "Marcas de fresa eléctrica y lámina plástica",
+        "zh": "高速电动铣刀痕与塑料幻彩假贝片"
+      },
+      "flawPos": {
+        "x": 125,
+        "y": 120,
+        "w": 90,
+        "h": 60
+      }
     },
     "scarab_amulet": {
       "texture": "assets/resources/items/generated/pharaoh_gold_scarab_pectoral_1330bc.jpg",
@@ -12514,7 +13311,18 @@
         "w": 90,
         "h": 50
       },
-      "startBid": 1750
+      "startBid": 1750,
+      "fakeFlaw": {
+        "en": "Flaking gold plate over pewter & epoxy inlay",
+        "es": "Chapado descascarillado sobre peltre y epoxi",
+        "zh": "起皮电镀薄金露铅锡底与环氧树脂块"
+      },
+      "flawPos": {
+        "x": 105,
+        "y": 310,
+        "w": 95,
+        "h": 55
+      }
     },
     "genesis_vault": {
       "texture": "assets/resources/items/generated/genesis_cold_storage_vault.jpg",
@@ -12655,7 +13463,18 @@
         "w": 95,
         "h": 45
       },
-      "startBid": 1780
+      "startBid": 1780,
+      "fakeFlaw": {
+        "en": "Bulging cheap capacitors & gutted USB2 bridge",
+        "es": "Condensadores hinchados y puente USB barato",
+        "zh": "鼓包劣质电解电容与家用USB空壳桥板"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 140,
+        "w": 95,
+        "h": 60
+      }
     },
     "intel_4004": {
       "texture": "assets/resources/items/generated/intel_4004_wafer_1971.jpg",
@@ -12796,7 +13615,18 @@
         "w": 90,
         "h": 45
       },
-      "startBid": 1650
+      "startBid": 1650,
+      "fakeFlaw": {
+        "en": "Laser-remarked SOP chip glued on blank alumina",
+        "es": "Chip moderno remarcado por láser sobre alúmina",
+        "zh": "激光改标现代贴片芯胶粘空白白瓷片"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 135,
+        "w": 95,
+        "h": 60
+      }
     },
     "apple_1": {
       "texture": "assets/resources/items/generated/apple_1_prototype_1976.jpg",
@@ -12937,7 +13767,18 @@
         "w": 95,
         "h": 45
       },
-      "startBid": 1950
+      "startBid": 1950,
+      "fakeFlaw": {
+        "en": "Tea-stained modern FR4 & reflow solder joints",
+        "es": "Fibra FR4 teñida con té y soldadura por reflujo",
+        "zh": "茶水染色现代玻纤板与回流焊机贴焊点"
+      },
+      "flawPos": {
+        "x": 110,
+        "y": 135,
+        "w": 100,
+        "h": 60
+      }
     },
     "euv_wafer": {
       "texture": "assets/resources/items/generated/euv_3nm_ai_wafer.jpg",
@@ -13078,7 +13919,18 @@
         "w": 95,
         "h": 50
       },
-      "startBid": 2200
+      "startBid": 2200,
+      "fakeFlaw": {
+        "en": "Unpatterned float glass & rainbow vinyl film",
+        "es": "Vidrio común sin litografía y vinilo arcoíris",
+        "zh": "无光刻电路普通玻璃与七彩全息贴膜"
+      },
+      "flawPos": {
+        "x": 115,
+        "y": 130,
+        "w": 95,
+        "h": 60
+      }
     }
   },
   "textureAliases": {
@@ -13197,11 +14049,35 @@
                         r.stampName = ensureI18nObj(r.stampName, "Authentic Maker Hallmark Seal", "Sello de Autenticidad del Maestro", "原厂匠人防伪暗刻金印");
                         const sp = r.stampPos || {};
                         r.stampPos = {
-                            x: clampNum(sp.x, 55, 380, 220),
-                            y: clampNum(sp.y, 55, 380, 200),
-                            w: clampNum(sp.w, 35, 140, 85),
-                            h: clampNum(sp.h, 30, 110, 50)
+                            x: clampNum(sp.x, 50, 400, 220),
+                            y: clampNum(sp.y, 50, 400, 200),
+                            w: clampNum(sp.w, 30, 150, 85),
+                            h: clampNum(sp.h, 25, 120, 50)
                         };
+                        const categoryFlawFallbacks = {
+                            tech: { en: "2019 generic SMD PCB & hollow ABS seam", es: "Placa SMD genérica y costura plástica hueca", zh: "现代贴片电路板与廉价塑料合模线" },
+                            maritime: { en: "Electroplated zinc casting & fake acid patina", es: "Fundición de zinc chapada y pátina ácida falsa", zh: "电镀锌合金翻砂与化学药水假绿锈" },
+                            militaria: { en: "Laser-etched serial & modern Phillips screw", es: "Serie grabada con láser y tornillo moderno", zh: "现代激光浅刻编号与十字螺丝" },
+                            luxury: { en: "Foil-backed glass paste & stamped alloy clasp", es: "Vidrio con lámina y cierre de aleación estampado", zh: "垫锡箔玻璃水钻与冲压廉价合金扣" },
+                            space: { en: "3D-printed resin seam & decorative sticker", es: "Costura de resina 3D y etiqueta decorativa", zh: "光固化树脂层纹与装饰贴纸铭牌" },
+                            oriental: { en: "Slip-cast mold seam & acid-etched glaze pits", es: "Costura de molde colado y picaduras ácidas", zh: "现代注浆合模线与强酸咬蚀假包浆" },
+                            fineart: { en: "Inkjet halftone dots on synthetic poly canvas", es: "Puntos de inyección sobre lienzo sintético", zh: "化纤画布微喷网点与丙烯做旧裂纹" },
+                            tribal: { en: "High-speed rotary burr marks & shoe-polish stain", es: "Marcas de fresa rotativa y betún artificial", zh: "高速电动磨头刀痕与鞋油染色包浆" },
+                            ancient: { en: "Resin micro-bubbles & modern wire-wheel scratches", es: "Microburbujas de resina y rayas de cepillo", zh: "合成树脂微气泡与电动钢丝轮擦痕" }
+                        };
+                        const fbFlaw = categoryFlawFallbacks[r.category] || categoryFlawFallbacks.tech;
+                        r.fakeFlaw = ensureI18nObj(r.fakeFlaw, fbFlaw.en, fbFlaw.es, fbFlaw.zh);
+                        const fp = r.flawPos || {};
+                        r.flawPos = {
+                            x: clampNum(fp.x, 50, 400, 120),
+                            y: clampNum(fp.y, 50, 400, 180),
+                            w: clampNum(fp.w, 30, 150, 92),
+                            h: clampNum(fp.h, 25, 120, 60)
+                        };
+                        if (r.flawPos.x === r.stampPos.x && r.flawPos.y === r.stampPos.y) {
+                            r.flawPos.x = r.stampPos.x > 210 ? 115 : 290;
+                            r.flawPos.y = r.stampPos.y > 210 ? 135 : 275;
+                        }
                         r.texture = r.texture || RELIC_TEXTURE_MAP[key] || "assets/resources/items/generated/retro_boombox_1984.jpg";
                         return r;
                     }
@@ -13543,6 +14419,7 @@
                     let scratchDamage = 0;
                     let stampDiscovered = false;
                     let hasShownStampNotice = false;
+                    let workshopClueRevealed = false;
                     let debrisClearedCount = 0;
                     let finalValuation = 0;
                     let lastGrade = 'D';
@@ -13729,6 +14606,8 @@
                         }
                         progressReady = true;
                         setGameLocked(false);
+                        audio.syncHudButtons();
+                        syncVeteranCompactMode();
                         updateHud();
                         updateVaultCountUI();
                         updateNavigation();
@@ -14235,9 +15114,116 @@
                         renderWarehouseWave();
                         switchScreen('screen-warehouse');
                     }
+                    let _displayedHudCash = null;
+                    let _cashTickerRaf = null;
+                    let _cashPulseTimer = null;
+                    let _shutterResetTimer = null;
+
+                    function formatHeavyCratesRuleTip(cnt) {
+                        const isVet = document.body.classList.contains('veteran-compact');
+                        if (isVet) {
+                            return ({
+                                en: `⚖️ ${cnt} Sealed Crates · Pick 1 for Workshop`,
+                                es: `⚖️ ${cnt} Cofres Sellados · Elige 1 para el Taller`,
+                                zh: `⚖️ 共 ${cnt} 口木箱 · 限选 1 口送入工坊`
+                            })[currentLang] || `⚖️ ${cnt} Crates · Pick 1 for Workshop`;
+                        }
+                        return ({
+                            en: `⚖️ <strong>Pick-1 Rule:</strong> ${cnt} sealed crates unearthed (Genuine, Replica & Empty mix). Inspect patina clues — <strong>only 1 crate can be sent to your Workshop</strong>; others stay sealed.`,
+                            es: `⚖️ <strong>Regla de Selección:</strong> ${cnt} cofres hallados (Auténtico, Réplica y Vacío). Revisa la pátina — <strong>solo puedes enviar 1 cofre al Taller</strong>; los demás quedan sellados.`,
+                            zh: `⚖️ <strong>选一送检规则：</strong>底层挖出 ${cnt} 口封闭木箱（真品 / 高仿 / 空箱混杂）。细察封蜡包浆线索，<strong>仅限挑选 1 口送入工坊打磨鉴定</strong>，其余木箱留仓封存。`
+                        })[currentLang];
+                    }
+
+                    function syncVeteranCompactMode() {
+                        const isVet = !!(typeof tutorialCompleted !== 'undefined' && tutorialCompleted && totalEpisodesCompleted >= 1);
+                        document.body.classList.toggle('veteran-compact', isVet);
+                        const ruleTip = document.getElementById('heavy-crates-rule-tip');
+                        if (ruleTip && ruleTip.style.display !== 'none' && Array.isArray(currentHeavyCrates) && currentHeavyCrates.length >= 2) {
+                            ruleTip.innerHTML = formatHeavyCratesRuleTip(currentHeavyCrates.length);
+                        }
+                        if (typeof workshopClueRevealed !== 'undefined' && workshopClueRevealed && typeof syncWorkshopClueUI === 'function') {
+                            syncWorkshopClueUI();
+                        }
+                    }
+                    window.syncVeteranCompactMode = syncVeteranCompactMode;
+
+                    function playShutterTransition() {
+                        audio.playShutterRoll();
+                        if (window.deterministicTestMode) return;
+                        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                        const shutter = document.getElementById('warehouse-shutter-fx');
+                        if (!shutter) return;
+                        if (_shutterResetTimer) clearTimeout(_shutterResetTimer);
+                        shutter.classList.remove('rolling');
+                        void shutter.offsetWidth;
+                        shutter.classList.add('rolling');
+                        _shutterResetTimer = setTimeout(() => {
+                            shutter.classList.remove('rolling');
+                            _shutterResetTimer = null;
+                        }, 410);
+                    }
+                    window.playShutterTransition = playShutterTransition;
+
+                    function triggerImpactShake(el) {
+                        if (!el || window.deterministicTestMode) return;
+                        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                        el.classList.remove('impact-micro-shake');
+                        void el.offsetWidth;
+                        el.classList.add('impact-micro-shake');
+                        setTimeout(() => {
+                            el.classList.remove('impact-micro-shake');
+                        }, 190);
+                    }
+                    window.triggerImpactShake = triggerImpactShake;
+
                     function updateHud() {
                         scheduleSave();
-                        document.getElementById('hud-cash-val').innerText = `$${playerCash.toLocaleString()}`;
+                        const cashEl = document.getElementById('hud-cash-val');
+                        const cashPill = document.getElementById('hud-cash-pill');
+                        const targetCash = playerCash;
+                        const reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+                        if (cashEl) {
+                            if (window.deterministicTestMode || reducedMotion || _displayedHudCash === null || _displayedHudCash === targetCash) {
+                                if (_cashTickerRaf) {
+                                    cancelAnimationFrame(_cashTickerRaf);
+                                    _cashTickerRaf = null;
+                                }
+                                _displayedHudCash = targetCash;
+                                cashEl.innerText = `$${targetCash.toLocaleString()}`;
+                            } else {
+                                const startCash = _displayedHudCash;
+                                if (targetCash > startCash && cashPill) {
+                                    cashPill.classList.add('cash-gain-pulse');
+                                    if (_cashPulseTimer) clearTimeout(_cashPulseTimer);
+                                    _cashPulseTimer = setTimeout(() => cashPill.classList.remove('cash-gain-pulse'), 320);
+                                }
+                                if (_cashTickerRaf) cancelAnimationFrame(_cashTickerRaf);
+                                const t0 = performance.now();
+                                const dur = 220;
+                                const stepTicker = (now) => {
+                                    if (window.deterministicTestMode) {
+                                        _displayedHudCash = playerCash;
+                                        cashEl.innerText = `$${playerCash.toLocaleString()}`;
+                                        _cashTickerRaf = null;
+                                        return;
+                                    }
+                                    const p = Math.min(1, (now - t0) / dur);
+                                    const eased = 1 - Math.pow(1 - p, 3);
+                                    const cur = Math.round(startCash + (targetCash - startCash) * eased);
+                                    _displayedHudCash = cur;
+                                    cashEl.innerText = `$${cur.toLocaleString()}`;
+                                    if (p < 1) {
+                                        _cashTickerRaf = requestAnimationFrame(stepTicker);
+                                    } else {
+                                        _displayedHudCash = targetCash;
+                                        cashEl.innerText = `$${targetCash.toLocaleString()}`;
+                                        _cashTickerRaf = null;
+                                    }
+                                };
+                                _cashTickerRaf = requestAnimationFrame(stepTicker);
+                            }
+                        }
                         const ranks = {
                             en: ['Lv.1 Novice Picker', 'Lv.2 Skilled Restorer', 'Lv.3 Antique Master', 'Lv.4 Storage Tycoon'],
                             es: ['Niv.1 Buscador Novato', 'Niv.2 Restaurador Hábil', 'Niv.3 Maestro Anticuario', 'Niv.4 Magnate'],
@@ -14517,6 +15503,7 @@
                             suspendedEpisode = null;
                             updateNavigation();
                         }
+                        document.getElementById('modal-bailout')?.classList.remove('active');
                         audio.init();
                         auctionClosing = false;
                         auctionCreditUsed = false;
@@ -14553,6 +15540,7 @@
                         let openingTriggered = false;
 
                         switchScreen('screen-auction');
+                        playShutterTransition();
 
                         // Apply thematic auction backdrop & venue label matching locker tier
                         const themeWaveIdx = Math.max(0, WAREHOUSE_WAVES.findIndex(w => w.includes(unitKey)));
@@ -14908,7 +15896,7 @@
                             return;
                         }
                         highestBidder = 'settled';
-                        audio.playGavel();
+                        audio.playGavelStrike();
                         triggerScreenShake();
                         currentLockerCost = currentAuctionBid;
                         playerCash = Math.max(0, playerCash - currentLockerCost);
@@ -15242,11 +16230,7 @@
                             ruleTip.style.display = showMultiRule ? 'block' : 'none';
                             if (showMultiRule) {
                                 const cnt = currentHeavyCrates.length;
-                                ruleTip.innerHTML = ({
-                                    en: `⚖️ <strong>Pick-1 Rule:</strong> ${cnt} sealed crates unearthed (Genuine, Replica & Empty mix). Inspect patina clues — <strong>only 1 crate can be sent to your Workshop</strong>; others stay sealed.`,
-                                    es: `⚖️ <strong>Regla de Selección:</strong> ${cnt} cofres hallados (Auténtico, Réplica y Vacío). Revisa la pátina — <strong>solo puedes enviar 1 cofre al Taller</strong>; los demás quedan sellados.`,
-                                    zh: `⚖️ <strong>选一送检规则：</strong>底层挖出 ${cnt} 口封闭木箱（真品 / 高仿 / 空箱混杂）。细察封蜡包浆线索，<strong>仅限挑选 1 口送入工坊打磨鉴定</strong>，其余木箱留仓封存。`
-                                })[currentLang] || ruleTip.innerHTML;
+                                ruleTip.innerHTML = formatHeavyCratesRuleTip(cnt) || ruleTip.innerHTML;
                             }
                         }
                         if (colHint) {
@@ -15360,7 +16344,9 @@
                         crate.opened = true;
                         if (crate.outcome === 'empty_junk') {
                             if (!silent) {
+                                audio.playCrateCrack();
                                 audio.playScratchWarning();
+                                triggerImpactShake(document.getElementById(`heavy-crate-${idx}`) || document.getElementById('heavy-crates-grid'));
                                 notice(
                                     `🕸️ Heavy Crate #${idx + 1} is completely empty (only rotten packing straw, $0)! Pick another crate!`,
                                     `🕸️ ¡El cofre pesado #${idx + 1} está vacío ($0)! ¡Elige otro cofre!`,
@@ -15401,7 +16387,7 @@
                                     : `🔧 Send #${idx + 1} 【${rTitle}】 to Workshop (1 Only) ➔`;
                         }
                         if (!silent) {
-                            audio.playTone(580, 0.12, 'sine', 0.2);
+                            audio.playCrateCrack();
                             const rTitle = repo.titles[currentLang] || repo.titles.en;
                             notice(
                                 `🎲 Selected Crate #${idx + 1}: Suspected 【${rTitle}】! Polish in workshop to reveal if it's Genuine or Fake!`,
@@ -15410,6 +16396,9 @@
                             );
                         }
                         renderHeavyCratesGrid();
+                        if (!silent) {
+                            triggerImpactShake(document.getElementById(`heavy-crate-${idx}`) || document.getElementById('heavy-crates-grid'));
+                        }
                         scheduleSave();
                         return true;
                     }
@@ -15661,11 +16650,12 @@
                         if (wasModalOpen && crazyGames.canRequestMidgameAd()) {
                             crazyGames._lastMidgameAdTs = Date.now();
                             crazyGames.requestMidgameAd({
-                                adFinished: () => enterUnboxingPhase(false),
-                                adError: () => enterUnboxingPhase(false)
+                                adFinished: () => { playShutterTransition(); enterUnboxingPhase(false); },
+                                adError: () => { playShutterTransition(); enterUnboxingPhase(false); }
                             });
                             return;
                         }
+                        playShutterTransition();
                         enterUnboxingPhase(false);
                     }
 
@@ -15894,8 +16884,11 @@
                         const safe = repo?.mysterySafe;
                         if (!safe) return;
 
+                        const safeCardEl = document.getElementById('safe-qte-panel')?.closest('.haul-col') || document.getElementById('screen-unboxing');
+                        audio.playCrateCrack();
+                        triggerImpactShake(safeCardEl);
                         if (hitPos >= 41 && hitPos <= 59) {
-                            audio.playGavel();
+                            audio.playGavelStrike();
                             triggerScreenShake();
                             executeSafeReveal(true, safe, true);
                         } else if ((hitPos >= 24 && hitPos < 41) || (hitPos > 59 && hitPos <= 76)) {
@@ -16742,8 +17735,7 @@
                         document.getElementById('ws-item-lore').innerText = repo.lores[currentLang];
                         updateToolRackForCategory(repo.category || 'tech');
                         activeTool = 'sponge';
-                        // Fair skill-based appraisal: never punish 100% restoration with random fake roll
-                        currentItemIsFake = false;
+                        currentItemIsFake = (currentLockerOutcome === 'counterfeit');
                         wsScratchAdUsed = false;
 
                         lastGrade = 'D';
@@ -16756,9 +17748,11 @@
                         scratchDamage = 0;
                         stampDiscovered = false;
                         hasShownStampNotice = false;
+                        workshopClueRevealed = false;
 
                         document.getElementById('discovery-banner-tag').style.display = 'none';
                         document.getElementById('damage-warning-tag').style.display = 'none';
+                        syncWorkshopClueUI();
 
                         const guide = document.getElementById('ws-onboarding-guide');
                         if (guide) {
@@ -16879,8 +17873,39 @@
 
                     function drawStampSeal(key) {
                         ctxStamp.clearRect(0, 0, 500, 500);
-                        if (currentLockerOutcome !== 'authentic') return;
                         const repo = REPOSITORIES[key];
+                        if (!repo) return;
+                        if (currentItemIsFake || currentLockerOutcome === 'counterfeit') {
+                            const fp = repo.flawPos || { x: 120, y: 180, w: 92, h: 60 };
+                            ctxStamp.save();
+                            const fx = fp.x, fy = fp.y, fw = fp.w, fh = fp.h;
+                            ctxStamp.fillStyle = 'rgba(127, 29, 29, 0.34)';
+                            ctxStamp.strokeStyle = 'rgba(251, 191, 36, 0.85)';
+                            ctxStamp.lineWidth = 2;
+                            ctxStamp.setLineDash([5, 4]);
+                            ctxStamp.beginPath();
+                            ctxStamp.roundRect ? ctxStamp.roundRect(fx, fy, fw, fh, 8) : ctxStamp.rect(fx, fy, fw, fh);
+                            ctxStamp.fill();
+                            ctxStamp.stroke();
+                            ctxStamp.setLineDash([]);
+                            // Jagged synthetic mold seam / modern burr line inside flaw hotspot
+                            ctxStamp.strokeStyle = '#fca5a5';
+                            ctxStamp.lineWidth = 2.2;
+                            ctxStamp.beginPath();
+                            ctxStamp.moveTo(fx + 8, fy + fh * 0.52);
+                            ctxStamp.lineTo(fx + fw * 0.34, fy + fh * 0.38);
+                            ctxStamp.lineTo(fx + fw * 0.66, fy + fh * 0.64);
+                            ctxStamp.lineTo(fx + fw - 8, fy + fh * 0.46);
+                            ctxStamp.stroke();
+                            ctxStamp.fillStyle = '#fef2f2';
+                            ctxStamp.font = '800 9px sans-serif';
+                            ctxStamp.textAlign = 'center';
+                            ctxStamp.textBaseline = 'middle';
+                            ctxStamp.fillText('FAKE SEAM', fx + fw / 2, fy + fh - 10);
+                            ctxStamp.restore();
+                            return;
+                        }
+                        if (currentLockerOutcome !== 'authentic') return;
                         const sp = repo.stampPos;
 
                         ctxStamp.save();
@@ -17427,6 +18452,10 @@
                     }
 
                     function scrubAt(x, y) {
+                        if (!hasSeenOnboarding) {
+                            hasSeenOnboarding = true;
+                            document.getElementById('ws-onboarding-guide')?.classList.add('hidden');
+                        }
                         const toolKey = (activeTool === 'laser') ? 'ultrasonic' : (activeTool === 'whetstone') ? 'wirebrush' : activeTool;
                         const radiusMultiplier = workshopToolTier >= 3 ? 1.4 : workshopToolTier === 2 ? 1.2 : 1.0;
                         const speedMultiplier = (workshopToolTier >= 3 ? 1.5 : workshopToolTier === 2 ? 1.25 : 1.0) * getRankScrubBonus();
@@ -17532,6 +18561,7 @@
 
                         updateSealRadar(x, y, toolKey);
                         checkSealDiscovery(x, y);
+                        checkWorkshopHotspotClue(false);
                         updateConditionUI();
                     }
 
@@ -17735,6 +18765,163 @@
                         }
                     }
 
+                    function syncWorkshopClueUI() {
+                        const repo = REPOSITORIES[selectedUnitKey];
+                        const pillEl = document.getElementById('ws-auth-status-pill');
+                        const calloutEl = document.getElementById('ws-hotspot-callout');
+                        const reticleEl = document.getElementById('ws-hotspot-reticle');
+                        const badgeEl = document.getElementById('ws-hotspot-badge');
+                        const scrapBtn = document.getElementById('btn-scrap-fake-early');
+                        if (!repo) return;
+
+                        if (!workshopClueRevealed) {
+                            if (pillEl) {
+                                pillEl.className = 'ws-auth-status-pill';
+                                pillEl.innerText = ({
+                                    en: '🔎 Scrub surface to inspect hallmark / material seams',
+                                    es: '🔎 Limpia la superficie para inspeccionar sellos o uniones',
+                                    zh: '🔎 擦拭表面泥垢，查验原厂底款或材质破绽'
+                                })[currentLang] || '🔎 Scrub surface to inspect hallmark';
+                            }
+                            if (calloutEl) {
+                                calloutEl.style.display = 'none';
+                                calloutEl.className = 'ws-hotspot-callout';
+                            }
+                            if (scrapBtn) {
+                                scrapBtn.style.display = 'none';
+                            }
+                            return;
+                        }
+
+                        hasSeenOnboarding = true;
+                        document.getElementById('ws-onboarding-guide')?.classList.add('hidden');
+
+                        const spot = currentItemIsFake
+                            ? (repo.flawPos || { x: 120, y: 180, w: 92, h: 60 })
+                            : (repo.stampPos || { x: 220, y: 200, w: 85, h: 50 });
+
+                        if (calloutEl && reticleEl && badgeEl) {
+                            const rw = Math.max(44, Math.min(164, (spot.w || 85) + 12));
+                            const rh = Math.max(38, Math.min(132, (spot.h || 50) + 12));
+                            const rx = Math.max(16, Math.min(500 - rw - 20, (spot.x || 180) - 6));
+                            const ry = Math.max(20, Math.min(500 - rh - 16, (spot.y || 180) - 6));
+                            reticleEl.style.left = `${(rx / 500) * 100}%`;
+                            reticleEl.style.top = `${(ry / 500) * 100}%`;
+                            reticleEl.style.width = `${(rw / 500) * 100}%`;
+                            reticleEl.style.height = `${(rh / 500) * 100}%`;
+
+                            badgeEl.classList.toggle('dock-top', (ry + rh) > 370);
+                            if (currentItemIsFake) {
+                                const flawText = repo.fakeFlaw?.[currentLang] || repo.fakeFlaw?.en || 'Synthetic mold seam';
+                                calloutEl.className = 'ws-hotspot-callout is-fake';
+                                badgeEl.innerText = `⚠️ ${flawText}`;
+                            } else {
+                                const stampText = repo.stampName?.[currentLang] || repo.stampName?.en || 'Authentic Maker Hallmark';
+                                calloutEl.className = 'ws-hotspot-callout is-authentic';
+                                badgeEl.innerText = `🔍 ${stampText}`;
+                            }
+                            calloutEl.style.display = 'block';
+                        }
+
+                        if (pillEl) {
+                            if (currentItemIsFake) {
+                                const flawText = repo.fakeFlaw?.[currentLang] || repo.fakeFlaw?.en || 'Synthetic mold seam';
+                                pillEl.className = 'ws-auth-status-pill is-fake';
+                                pillEl.innerText = ({
+                                    en: `⚠️ Fake Flaw: ${flawText}`,
+                                    es: `⚠️ Fallo de Réplica: ${flawText}`,
+                                    zh: `⚠️ 发现赝品破绽：${flawText}`
+                                })[currentLang];
+                            } else {
+                                const stampText = repo.stampName?.[currentLang] || repo.stampName?.en || 'Authentic Maker Hallmark';
+                                pillEl.className = 'ws-auth-status-pill is-authentic';
+                                pillEl.innerText = ({
+                                    en: `🔍 Hallmark Verified: ${stampText}`,
+                                    es: `🔍 Sello Auténtico: ${stampText}`,
+                                    zh: `🔍 验明真品底款：${stampText}`
+                                })[currentLang];
+                            }
+                        }
+
+                        if (scrapBtn) {
+                            const showScrapEarly = !!(workshopClueRevealed && currentItemIsFake && (tutorialCompleted || totalEpisodesCompleted >= 1));
+                            scrapBtn.style.display = showScrapEarly ? 'block' : 'none';
+                            if (showScrapEarly) {
+                                const scrapVal = repo.fakeVal || 45;
+                                scrapBtn.innerText = ({
+                                    en: `🗑️ Confirmed Fake · Scrap Early (+$${scrapVal}) ➔`,
+                                    es: `🗑️ Réplica Confirmada · Liquidar Ya (+$${scrapVal}) ➔`,
+                                    zh: `🗑️ 已确认为赝品 · 提前当废品止损 (+$${scrapVal}) ➔`
+                                })[currentLang];
+                            }
+                        }
+                    }
+
+                    function checkWorkshopHotspotClue(forceReveal = false) {
+                        if (workshopClueRevealed) {
+                            syncWorkshopClueUI();
+                            return;
+                        }
+                        const repo = REPOSITORIES[selectedUnitKey];
+                        if (!repo) return;
+                        const spot = currentItemIsFake
+                            ? (repo.flawPos || { x: 120, y: 180, w: 92, h: 60 })
+                            : (repo.stampPos || { x: 220, y: 200, w: 85, h: 50 });
+
+                        const cellSize = 430 / DIRT_GRID_SIZE;
+                        let totalOverlap = 0;
+                        let clearedOverlap = 0;
+                        for (let gy = 0; gy < DIRT_GRID_SIZE; gy++) {
+                            const y0 = 35 + gy * cellSize;
+                            const y1 = y0 + cellSize;
+                            if (y1 <= spot.y || y0 >= spot.y + spot.h) continue;
+                            for (let gx = 0; gx < DIRT_GRID_SIZE; gx++) {
+                                const x0 = 35 + gx * cellSize;
+                                const x1 = x0 + cellSize;
+                                if (x1 <= spot.x || x0 >= spot.x + spot.w) continue;
+                                totalOverlap++;
+                                if (mudGrid[gy * DIRT_GRID_SIZE + gx] < 0.45) {
+                                    clearedOverlap++;
+                                }
+                            }
+                        }
+                        if (totalOverlap === 0) {
+                            const gx = Math.min(DIRT_GRID_SIZE - 1, Math.max(0, Math.floor((spot.x + spot.w * 0.5 - 35) / cellSize)));
+                            const gy = Math.min(DIRT_GRID_SIZE - 1, Math.max(0, Math.floor((spot.y + spot.h * 0.5 - 35) / cellSize)));
+                            totalOverlap = 1;
+                            if (mudGrid[gy * DIRT_GRID_SIZE + gx] < 0.45) clearedOverlap = 1;
+                        }
+
+                        const spotClearedEnough = (clearedOverlap / totalOverlap) >= 0.5;
+                        const overallClearedEnough = (1 - mudRemaining) >= 0.55;
+                        if (forceReveal || spotClearedEnough || overallClearedEnough) {
+                            workshopClueRevealed = true;
+                            drawStampSeal(selectedUnitKey);
+                            audio.playHotspotReveal(currentItemIsFake);
+                            syncWorkshopClueUI();
+                            scheduleSave();
+                        }
+                    }
+
+                    function scrapCounterfeitEarly() {
+                        if (crazyGames.adPending) return;
+                        const activeScreen = document.querySelector('.screen.active')?.id;
+                        if (activeScreen !== 'screen-workshop') return;
+                        const repo = REPOSITORIES[selectedUnitKey];
+                        if (!repo) return;
+                        isPointerDown = false;
+                        audio.stopScrub();
+                        audio.playCrateCrack();
+                        finalValuation = repo.fakeVal || 45;
+                        appraisedKeepVal = finalValuation;
+                        rewardDoubled = false;
+                        relicDisposition = 'sell';
+                        lastAppraisedGrade = 'FAKE';
+                        openTvRecapModal('sell');
+                        saveProgress();
+                    }
+                    window.scrapCounterfeitEarly = scrapCounterfeitEarly;
+
                     function quickCleanCheat() {
                         if (crazyGames.adPending) return;
                         hasSeenOnboarding = true;
@@ -17749,12 +18936,13 @@
                         lusterAchieved = 0.96;
                         ctxMud.clearRect(0, 0, 500, 500);
                         ctxRust.clearRect(0, 0, 500, 500);
-                        if (currentLockerOutcome === 'authentic') {
+                        if (currentLockerOutcome === 'authentic' && !currentItemIsFake) {
                             audio.playDiscoveryChime();
                             checkSealDiscovery(REPOSITORIES[selectedUnitKey].stampPos.x + 10, REPOSITORIES[selectedUnitKey].stampPos.y + 10, true);
                         } else {
                             audio.playScratchWarning();
                         }
+                        checkWorkshopHotspotClue(true);
                         updateConditionUI();
                     }
 
@@ -17828,6 +19016,7 @@
                         recomputeGridMetrics();
                         ctxMud.clearRect(0, 0, 500, 500);
                         ctxRust.clearRect(0, 0, 500, 500);
+                        checkWorkshopHotspotClue(true);
                         audio.playDiscoveryChime();
                         updateConditionUI();
                         scheduleSave();
@@ -18272,9 +19461,10 @@
                             relicDisposition = dispositionOverride;
                         }
                         clearTransientFX();
-                        scheduleSave();
+                        document.getElementById('modal-bailout')?.classList.remove('active');
                         document.getElementById('modal-appraisal').classList.remove('active');
                         document.getElementById('modal-tv-recap').classList.add('active');
+                        scheduleSave();
 
                         const repo = REPOSITORIES[selectedUnitKey];
                         const scrapVal = currentScrapClaimed ? getActiveScrapVal() : 0;
@@ -18401,13 +19591,16 @@
                         relicDisposition = 'sell';
                         currentMuseumDividend = 0;
                         rewardDoubled = false;
+                        syncVeteranCompactMode();
                         refreshCandidateLockers(selectedUnitKey);
                         updateHud();
 
                         document.getElementById('modal-tv-recap').classList.remove('active');
+                        saveProgress();
                         const finishReturn = () => {
                             switchScreen('screen-warehouse');
                             crazyGames.gameplayStop();
+                            saveProgress();
                             showDealFeedbackPopup(netProfit, roiPct);
                         };
                         // Natural episode-complete break: only fires when Full Launch ads are enabled,
@@ -18913,6 +20106,9 @@
                         secondaryItemsClaimed[i] = true;
                         box.claimed = true;
                         const val = getActiveSecondaryVal(i);
+                        if (!silent) {
+                            audio.playCrateCrack();
+                        }
                         if (box.outcome === 'authentic') {
                             if (!silent) audio.playCoin();
                         } else if (box.outcome === 'counterfeit') {
@@ -18924,6 +20120,9 @@
                         playerCash += val;
                         if (val > 0 && !silent) spawnMoneyFX(val, document.getElementById(`btn-sec-claim-${i}`));
                         renderMysteryBoxesUI();
+                        if (!silent) {
+                            triggerImpactShake(document.getElementById('sec-finds-container') || document.querySelector('#screen-unboxing .haul-col'));
+                        }
                         updateHud();
                         const earnedEl = document.getElementById('haul-cash-earned');
                         if (earnedEl) earnedEl.innerText = `+$${episodeEarnings}`;
@@ -18972,7 +20171,10 @@
                         document.querySelectorAll('.tool-card').forEach(c => {
                             c.classList.toggle('active', c.dataset.tool === prevTool);
                         });
-                        currentItemIsFake = (currentLockerOutcome === 'counterfeit');
+                        if (currentLockerOutcome === 'counterfeit') {
+                            currentItemIsFake = true;
+                        }
+                        syncWorkshopClueUI();
                         updateConditionUI();
                     }
 
@@ -19044,6 +20246,7 @@
                     function skipFirstFortuneTutorial(e) {
                         if (e) e.stopPropagation();
                         tutorialDismissed = true;
+                        syncVeteranCompactMode();
                         syncTutorialUI();
                         if (typeof renderSanctuaryScreen === 'function') renderSanctuaryScreen();
                         scheduleSave();
@@ -19062,8 +20265,10 @@
                         tutorialDismissed = false;
                         tutorialMinimized = false;
                         tutorialCompletedFirstHaul = false;
+                        syncVeteranCompactMode();
                         audio.playTone(660, 0.1, 'sine', 0.18);
                         if (typeof renderSanctuaryScreen === 'function') renderSanctuaryScreen();
+                        syncVeteranCompactMode();
                         syncTutorialUI();
                         scheduleSave();
                     }
@@ -19102,6 +20307,7 @@
                         }
 
                         if (typeof renderSanctuaryScreen === 'function') renderSanctuaryScreen();
+                        syncVeteranCompactMode();
                         syncTutorialUI();
                         scheduleSave();
                     }
@@ -19835,9 +21041,15 @@
                         if (typeof syncTutorialUI === 'function') syncTutorialUI();
                     }
                     function saveProgress() {
+                        clearTimeout(saveTimer);
                         if (!progressReady) return;
                         const screen = document.querySelector('.screen.active')?.id;
-                        const activeModalId = document.querySelector('.modal-mask.active')?.id || null;
+                        const activeModalId = (
+                            document.getElementById('modal-tv-recap')?.classList.contains('active') ? 'modal-tv-recap' :
+                            document.getElementById('modal-appraisal')?.classList.contains('active') ? 'modal-appraisal' :
+                            document.getElementById('modal-auction-won')?.classList.contains('active') ? 'modal-auction-won' :
+                            (document.querySelector('.modal-mask.active')?.id || null)
+                        );
                         const wonModalOpen = activeModalId === 'modal-auction-won';
                         const isLobbyOrMenu = screen === 'screen-auction' || screen === 'screen-sanctuary' || screen === 'screen-museum';
                         const effectiveScreen = wonModalOpen ? 'screen-unboxing' : (isLobbyOrMenu ? 'screen-warehouse' : screen);
@@ -19854,7 +21066,7 @@
                             debris: [...document.querySelectorAll('.debris-box')].map(el => !!el.dataset.cleared),
                             activeTool, mudRemaining, rustRemaining, lusterAchieved, scratchDamage,
                             mudGrid: Array.from(mudGrid), rustGrid: Array.from(rustGrid), polishGrid: Array.from(polishGrid),
-                            stampDiscovered, hasShownStampNotice, finalValuation, currentMuseumDividend, rewardDoubled,
+                            stampDiscovered, hasShownStampNotice, workshopClueRevealed, finalValuation, currentMuseumDividend, rewardDoubled,
                             resume: (screen === 'screen-warehouse' || screen === 'screen-sanctuary' || screen === 'screen-museum') ? suspendedEpisode : null,
                             modal: wonModalOpen ? null : activeModalId
                         };
@@ -19985,11 +21197,13 @@
                         }
                         updateToolUpgradeUI();
                         if (['en', 'es', 'zh'].includes(data.currentLang)) setAppLanguage(data.currentLang);
+                        syncVeteranCompactMode();
                         if (!resume) {
                             suspendedEpisode = ['screen-unboxing', 'screen-workshop'].includes(data.screen) ? data : data.resume || null;
                             playerCash = data.playerCash;
                             playerRank = Math.min(4, Math.max(1, data.playerRank || 1));
                             switchScreen('screen-warehouse');
+                            syncVeteranCompactMode();
                             syncTutorialUI();
                             return;
                         }
@@ -20043,6 +21257,9 @@
                                 if (Array.isArray(data.polishGrid) && data.polishGrid.length === DIRT_GRID_CELLS) polishGrid.set(data.polishGrid);
                                 else polishGrid.fill(lusterAchieved);
                                 selectTool(data.activeTool || 'sponge');
+                                if (typeof data.workshopClueRevealed === 'boolean') {
+                                    workshopClueRevealed = data.workshopClueRevealed;
+                                }
                                 await Promise.all([[data.mud, ctxMud], [data.rust, ctxRust]].map(([src, ctx]) => new Promise(resolve => {
                                     if (!src) { resolve(); return; }
                                     const image = new Image();
@@ -20050,6 +21267,7 @@
                                     image.onerror = resolve;
                                     image.src = src;
                                 })));
+                                syncWorkshopClueUI();
                                 updateConditionUI();
                                 if (data.modal) {
                                     openAppraisalModal();
@@ -20096,8 +21314,11 @@
                             const effectiveAssetVal = relicDisposition === 'museum' ? appraisedKeepVal : finalValuation;
                             document.getElementById('recap-profit-val').innerText = `$${episodeEarnings + effectiveAssetVal + currentMuseumDividend - currentLockerCost}`;
                         }
+                        syncVeteranCompactMode();
                         syncTutorialUI();
                     }
+                    const loadProgress = restoreProgress;
+                    window.loadProgress = restoreProgress;
 
                     function renderWarehouseGrid() {
                         return renderWarehouseWave();
@@ -20122,6 +21343,11 @@
                         sealDiscovered: {
                             get: () => stampDiscovered,
                             set: (v) => { stampDiscovered = !!v; },
+                            configurable: true
+                        },
+                        workshopClueRevealed: {
+                            get: () => workshopClueRevealed,
+                            set: (v) => { workshopClueRevealed = !!v; },
                             configurable: true
                         },
                         restoredRepositories: {
