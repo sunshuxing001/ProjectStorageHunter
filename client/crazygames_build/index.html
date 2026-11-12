@@ -3196,28 +3196,28 @@
 
         .tutorial-hand-pointer {
             position: absolute;
-            left: 56%;
-            top: 58%;
-            width: 44px;
-            height: 44px;
+            left: calc(50% - 19px);
+            top: calc(50% - 6px);
+            width: 46px;
+            height: 46px;
             pointer-events: none;
             z-index: 5;
-            transform-origin: 18px 6px;
-            filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.82)) drop-shadow(0 0 10px rgba(251, 191, 36, 0.55));
+            transform-origin: 19px 6px;
+            filter: drop-shadow(0 5px 10px rgba(3, 7, 18, 0.9)) drop-shadow(0 0 12px rgba(245, 158, 11, 0.6));
             animation: tutHandTap 1.05s cubic-bezier(0.22, 1, 0.36, 1) infinite;
         }
 
         #tutorial-spotlight-ring.hand-top .tutorial-hand-pointer {
-            top: 18%;
+            top: calc(35% - 6px);
         }
 
         #tutorial-spotlight-ring.hand-left .tutorial-hand-pointer {
-            left: 32%;
+            left: calc(40% - 19px);
         }
 
         #tutorial-spotlight-ring.is-swipe .tutorial-hand-pointer {
-            left: calc(50% - 22px);
-            top: calc(52% - 14px);
+            left: calc(50% - 19px);
+            top: calc(52% - 6px);
             animation: tutHandSwipe 1.65s ease-in-out infinite;
         }
 
@@ -3225,27 +3225,29 @@
             width: 100%;
             height: 100%;
             display: block;
-            transform: rotate(-18deg);
+            transform-origin: 19px 6px;
+            transform: rotate(-22deg);
         }
 
         .tutorial-tap-ripple {
             position: absolute;
-            left: 8px;
-            top: -5px;
-            width: 22px;
-            height: 22px;
+            left: 7px;
+            top: -6px;
+            width: 24px;
+            height: 24px;
             border-radius: 50%;
-            border: 2.5px solid #fde68a;
-            background: rgba(251, 191, 36, 0.28);
+            border: 2px solid #fde68a;
+            box-shadow: 0 0 10px rgba(251, 191, 36, 0.8), inset 0 0 6px rgba(251, 191, 36, 0.45);
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.38) 0%, rgba(245, 158, 11, 0.05) 70%);
             pointer-events: none;
             animation: tutTapRipple 1.05s ease-out infinite;
         }
 
         #tutorial-spotlight-ring.is-swipe .tutorial-tap-ripple {
-            width: 26px;
-            height: 26px;
-            left: 6px;
-            top: -7px;
+            width: 28px;
+            height: 28px;
+            left: 5px;
+            top: -8px;
             border-style: dashed;
             animation: tutSwipeRipple 1.65s ease-in-out infinite;
         }
@@ -3254,15 +3256,15 @@
 
             0%,
             100% {
-                transform: translate3d(11px, 13px, 0) scale(1.06);
+                transform: translate3d(9px, 11px, 0) scale(1.05);
             }
 
             42% {
-                transform: translate3d(0px, 0px, 0) scale(0.88);
+                transform: translate3d(0px, 0px, 0) scale(0.9);
             }
 
             58% {
-                transform: translate3d(2px, 2px, 0) scale(0.92);
+                transform: translate3d(1.5px, 2px, 0) scale(0.93);
             }
         }
 
@@ -6678,10 +6680,29 @@
         <span class="tutorial-spotlight-tag" id="tutorial-spotlight-tag">👆 Step 1/12</span>
         <div class="tutorial-hand-pointer" id="tutorial-hand-pointer">
             <span class="tutorial-tap-ripple"></span>
-            <svg class="tutorial-hand-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M26 8C26 5.23858 28.2386 3 31 3C33.7614 3 36 5.23858 36 8V25.5L46.8 27.6C50.4 28.3 53 31.5 53 35.2V44C53 52.8366 45.8366 60 37 60H26.5C21.8 60 17.4 57.6 14.9 53.6L7.6 42C6.1 39.6 6.8 36.4 9.2 34.9C11.5 33.5 14.5 34.1 16.1 36.3L21 43V26H26V8Z" fill="#FEF3C7" stroke="#090D16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M26 8C26 5.23858 28.2386 3 31 3C33.7614 3 36 5.23858 36 8V28H26V8Z" fill="#FFFFFF" stroke="#090D16" stroke-width="3.5" />
-                <circle cx="31" cy="8" r="2.2" fill="#F59E0B" />
+            <svg class="tutorial-hand-svg" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="tutHandGoldGrad" x1="15" y1="4" x2="34" y2="42" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFFBEB" />
+                        <stop offset="45%" stop-color="#FDE68A" />
+                        <stop offset="100%" stop-color="#F59E0B" />
+                    </linearGradient>
+                    <linearGradient id="tutCuffGrad" x1="16" y1="36" x2="36" y2="45" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#1E293B" />
+                        <stop offset="100%" stop-color="#090D16" />
+                    </linearGradient>
+                </defs>
+                <!-- Glowing target dot at fingertip (19, 6) -->
+                <circle cx="19" cy="6" r="3.2" fill="#FBBF24" opacity="0.85" />
+                <!-- Continuous sculpted hand silhouette -->
+                <path d="M15.2 7.8C15.2 5.6 16.9 3.9 19.1 3.9C21.3 3.9 23 5.6 23 7.8V18.8C23.8 18 25 17.5 26.3 17.5C28.3 17.5 29.9 18.9 30.2 20.8C31 20.1 32.1 19.7 33.2 19.7C35.2 19.7 36.8 21.2 37 23.1C37.7 22.7 38.5 22.5 39.3 22.5C41.3 22.5 42.9 24.1 42.9 26.2V31.2C42.9 36.4 39.4 40.6 34.4 41.7L19.6 41.7C16.2 41.7 13.1 39.8 11.4 36.8L6.8 28.8C5.7 27 6.3 24.7 8.1 23.7C9.8 22.8 11.9 23.3 13 24.9L15.2 28.2V7.8Z" fill="url(#tutHandGoldGrad)" stroke="#090D16" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Knuckle & finger separation contours -->
+                <path d="M23 18.8V24.5M30.2 20.8V25.5M37 23.1V27.2" stroke="#92400E" stroke-width="1.6" stroke-linecap="round" opacity="0.65" />
+                <!-- Fingertip specular nail highlight -->
+                <path d="M16.9 7.6C16.9 6.3 17.9 5.3 19.1 5.3C20.3 5.3 21.3 6.3 21.3 7.6V9.6C21.3 10.1 20.9 10.5 20.4 10.5H17.8C17.3 10.5 16.9 10.1 16.9 9.6V7.6Z" fill="#FFFFFF" opacity="0.88" />
+                <!-- Collector's tailored slate-and-brass cuff -->
+                <path d="M15.8 39.2H36.6C37.7 39.2 38.6 40.1 38.6 41.2V43.8C38.6 44.9 37.7 45.8 36.6 45.8H15.8C14.7 45.8 13.8 44.9 13.8 43.8V41.2C13.8 40.1 14.7 39.2 15.8 39.2Z" fill="url(#tutCuffGrad)" stroke="#FBBF24" stroke-width="1.7" />
+                <circle cx="34.2" cy="42.5" r="1.4" fill="#FBBF24" />
             </svg>
         </div>
     </div>
@@ -15049,40 +15070,62 @@
                 if (debrisClearedCount < 2) {
                     return {
                         step: 6,
-                        targetSelector: '#debris-container',
+                        targetSelector: '.debris-box:not(.cleared)',
                         allowedSelector: unboxingAllowed,
-                        tag: pick({ en: '📦 Step 6/12 · Clear Clutter', es: '📦 Paso 6/12 · Quitar Escombros', zh: '📦 第 6/12 步 · 搬开障碍挖盲盒' }),
+                        tag: pick({ en: `📦 Step 6/12 · Clear Box (${debrisClearedCount}/2)`, es: `📦 Paso 6/12 · Quitar Caja (${debrisClearedCount}/2)`, zh: `📦 第 6/12 步 · 点开小箱子 (${debrisClearedCount}/2)` }),
                         msg: pick({
-                            en: 'Tap the clutter obstacles in the center to toss them aside and uncover buried Mystery Crates!',
-                            es: 'Toca los obstáculos del centro para apartarlos y descubrir las Cajas Ciegas ocultas.',
-                            zh: '点击中央的【障碍杂物】将它们搬开——底下埋着封存小盲盒、重型保险箱与镇仓大货！'
+                            en: 'Tap this clutter box to toss it aside and uncover buried Mystery Crates!',
+                            es: 'Toca esta caja de escombros para apartarla y descubrir las Cajas Ciegas ocultas.',
+                            zh: '点击小手指向的【障碍小箱子】将它搬开——连开 2 个即可挖出底下的封存小盲盒！'
                         })
                     };
                 }
-                const hasOpenedAnyMystery = Array.isArray(secondaryItemsClaimed) && secondaryItemsClaimed.some(Boolean);
-                if (!hasOpenedAnyMystery && Array.isArray(currentMysteryBoxes) && currentMysteryBoxes.length > 0) {
+                const totalMystery = Array.isArray(currentMysteryBoxes) ? currentMysteryBoxes.length : 0;
+                const splitMysteryIdx = Math.max(1, Math.ceil(totalMystery / 2));
+                const visibleMysteryLimit = debrisClearedCount >= 4 ? totalMystery : (debrisClearedCount >= 2 ? splitMysteryIdx : 0);
+                let nextMysteryIdx = -1;
+                for (let mIdx = 0; mIdx < visibleMysteryLimit; mIdx++) {
+                    if (!secondaryItemsClaimed?.[mIdx] && !currentMysteryBoxes?.[mIdx]?.claimed) {
+                        nextMysteryIdx = mIdx;
+                        break;
+                    }
+                }
+                if (nextMysteryIdx >= 0) {
                     return {
                         step: 6,
-                        targetSelector: '#btn-sec-claim-0',
+                        targetSelector: `#btn-sec-claim-${nextMysteryIdx}`,
                         allowedSelector: unboxingAllowed,
-                        tag: pick({ en: '🎲 Step 6/12 · Pry Mystery Crate', es: '🎲 Paso 6/12 · Abrir Caja Ciega', zh: '🎲 第 6/12 步 · 开启封存小盲盒' }),
+                        tag: pick({ en: `🎲 Step 6/12 · Open Mystery Crate #${nextMysteryIdx + 1}`, es: `🎲 Paso 6/12 · Abrir Caja Ciega #${nextMysteryIdx + 1}`, zh: `🎲 第 6/12 步 · 开启小盲盒 #${nextMysteryIdx + 1}` }),
                         msg: pick({
-                            en: 'Sealed Mystery Crates uncovered on the left! They mix genuine finds, fakes & empty boxes—click [Pry Open]!',
-                            es: '¡Cajas Ciegas descubiertas a la izquierda! Mezclan piezas reales, falsas y vacías. ¡Pulsa [Abrir]!',
-                            zh: '挖出左侧【封存小盲盒】了！小盲盒混杂着真品、高仿与空盒，快点击【开盲盒】试试手气变现！'
+                            en: `Mystery Crate #${nextMysteryIdx + 1} uncovered on the left! Click [Pry Open] to see if it holds genuine treasure, a fake, or an empty box!`,
+                            es: `¡Caja Ciega #${nextMysteryIdx + 1} descubierta a la izquierda! Pulsa [Abrir] para ver qué esconde.`,
+                            zh: `挖出左侧【封存小盲盒 #${nextMysteryIdx + 1}】了！混杂着真品、高仿与空盒，快点击【开盲盒】当场开奖变现！`
+                        })
+                    };
+                }
+                if (debrisClearedCount < 4) {
+                    return {
+                        step: 6,
+                        targetSelector: '.debris-box:not(.cleared)',
+                        allowedSelector: unboxingAllowed,
+                        tag: pick({ en: `📦 Step 6/12 · Clear Box (${debrisClearedCount}/4)`, es: `📦 Paso 6/12 · Quitar Caja (${debrisClearedCount}/4)`, zh: `📦 第 6/12 步 · 继续搬小箱子 (${debrisClearedCount}/4)` }),
+                        msg: pick({
+                            en: 'Keep tapping the next small box in the center to uncover the deeper corner Mystery Crate!',
+                            es: 'Sigue tocando la siguiente caja en el centro para descubrir otra Caja Ciega en el fondo.',
+                            zh: '继续点击小手指向的【下一个小箱子】（满 4 个），把角落暗格里的封存小盲盒也挖出来！'
                         })
                     };
                 }
                 if (debrisClearedCount < 5) {
                     return {
                         step: 6,
-                        targetSelector: '#debris-container',
+                        targetSelector: '.debris-box:not(.cleared)',
                         allowedSelector: unboxingAllowed,
-                        tag: pick({ en: '📦 Step 6/12 · Dig Out Heavy Safe', es: '📦 Paso 6/12 · Desenterrar Caja Fuerte', zh: '📦 第 6/12 步 · 挖出深处保险箱' }),
+                        tag: pick({ en: '📦 Step 6/12 · Dig Out Heavy Safe', es: '📦 Paso 6/12 · Desenterrar Caja Fuerte', zh: '📦 第 6/12 步 · 搬开第5个箱子挖保险箱' }),
                         msg: pick({
-                            en: 'Nice! Keep tapping center clutter until 5 obstacles are cleared to pull out the Heavy Safe!',
-                            es: '¡Bien! Sigue quitando escombros en el centro hasta despejar 5 y sacar la Caja Fuerte Pesada.',
-                            zh: '手气不错！继续点击清理中央杂物（满 5 件），把藏在角落的【重型保险箱】拖出来！'
+                            en: 'Nice! Tap this 5th obstacle box in the center to pull out the Heavy Safe hidden behind it!',
+                            es: '¡Bien! Toca este 5.º obstáculo para sacar la Caja Fuerte Pesada.',
+                            zh: '手气不错！再点击搬开这第 5 个小箱子，把压在后方的【重型防盗保险箱】拖出来！'
                         })
                     };
                 }
@@ -15115,13 +15158,13 @@
                 if (debrisClearedCount < totalDebris) {
                     return {
                         step: 8,
-                        targetSelector: '#debris-container',
+                        targetSelector: '.debris-box:not(.cleared)',
                         allowedSelector: unboxingAllowed,
-                        tag: pick({ en: '📦 Step 8/12 · Reveal Heavy Crates', es: '📦 Paso 8/12 · Revelar Cofres', zh: '📦 第 8/12 步 · 揭晓重型镇仓木箱' }),
+                        tag: pick({ en: '📦 Step 8/12 · Clear Last Box', es: '📦 Paso 8/12 · Última Caja', zh: '📦 第 8/12 步 · 搬开最后一个小箱子' }),
                         msg: pick({
-                            en: 'Safe cracked! Tap the last obstacle in the center to uncover the Heavy Vault Crates!',
-                            es: '¡Caja fuerte abierta! Quita el último obstáculo central para revelar los Cofres Pesados.',
-                            zh: '保险箱大丰收！点击搬开中央最后一块障碍物，揭晓压箱底的【重型镇仓木箱】！'
+                            en: 'Safe cracked! Tap this last obstacle box in the center to uncover the Heavy Vault Crates!',
+                            es: '¡Caja fuerte abierta! Quita esta última caja central para revelar los Cofres Pesados.',
+                            zh: '保险箱大丰收！点击搬开这【最后一个小箱子】，揭晓压箱底的【重型镇仓木箱】！'
                         })
                     };
                 }
@@ -15416,6 +15459,8 @@
                 if (progressReady && isFirstFortuneTutorialActive()) {
                     setTimeout(syncTutorialUI, 0);
                     requestAnimationFrame(syncTutorialUI);
+                    setTimeout(syncTutorialUI, 180);
+                    setTimeout(syncTutorialUI, 380);
                 }
             };
             document.addEventListener('click', triggerSync, true);

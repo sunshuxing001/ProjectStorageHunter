@@ -304,6 +304,8 @@ def run():
             })()""")
             # Verify progressive excavation concealment & Crowbar Timing QTE
             assert basic_page.locator('#safe-slot-wrap.is-concealed').count() == 1
+            basic_page.locator('#btn-scrap-claim').click()
+            assert basic_page.evaluate("computeTutorialStep()?.targetSelector === '.debris-box:not(.cleared)' && document.getElementById('tutorial-spotlight-ring').getBoundingClientRect().width < 240")
             basic_page.evaluate("const bs = document.querySelectorAll('.debris-box'); for(let i=0;i<5;i++) clearDebris(bs[i]);")
             assert basic_page.locator('#safe-slot-wrap.is-concealed').count() == 0
             cash_before_safe = basic_page.evaluate('playerCash')
