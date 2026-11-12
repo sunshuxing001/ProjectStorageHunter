@@ -275,14 +275,14 @@ export class I18n {
         // 4. HAUL 开箱清点与多元变现 (haul.*)
         // ==========================================
         'haul.title': {
-            en: 'LOCKER HAUL: UNPACKING & APPRAISAL',
-            es: 'BOTÍN DEL DEPÓSITO: DESEMPAQUE Y TASACIÓN',
-            zh: '开箱清点：现场战利品与压轴大奖'
+            en: 'LOCKER HAUL: GAMBLE CRATES & PICK 1 CROWN RELIC',
+            es: 'BOTÍN DEL DEPÓSITO: COFRES Y ELIGE 1 GRAN RELIQUIA',
+            zh: '开箱清点：盲盒博弈与压轴重宝（木箱选 1 件送工坊）'
         },
         'haul.subtitle': {
-            en: 'Locker won! Liquidate scrap, collect secondary finds, and unearth the vault Crown Relic!',
-            es: '¡Depósito ganado! Liquida chatarra, cobra secundarios y desentierra el gran tesoro.',
-            zh: '仓库拍下！清运废品回血，卖掉随身二手好货，挖出深层压轴重宝！'
+            en: 'Locker won! Liquidate scrap, open secondary blind boxes, and pick 1 heavy crate to restore in the workshop!',
+            es: '¡Depósito ganado! Liquida chatarra, abre cajas secundarias y elige 1 cofre pesado para restaurar en el taller.',
+            zh: '仓库拍下！现场清运废品、现开二手盲盒与保险箱；底层重箱真假空混杂，挑出最看好的 1 口送入工坊！'
         },
         'haul.cost_spent': {
             en: 'Locker Winning Cost:',
@@ -395,19 +395,19 @@ export class I18n {
             zh: '已现金收下 (+${val}) ✅'
         },
         'haul.crown_title': {
-            en: '👑 THE CROWN JACKPOT RELIC',
-            es: '👑 EL GRAN TESORO PRINCIPAL',
-            zh: '👑 隐藏在最深处的传世压轴重宝'
+            en: '👑 THE CROWN RELIC DILEMMA (PICK 1 TO RESTORE)',
+            es: '👑 DILEMA DE LA GRAN RELIQUIA (ELIGE 1 PARA RESTAURAR)',
+            zh: '👑 底层重型木箱群（真假空混杂 · 选 1 件送检打磨）'
         },
         'haul.crown_desc': {
-            en: 'Buried under thick mud and heavy rust. Send to ASMR restoration workshop!',
-            es: 'Enterrado bajo lodo espeso y óxido profundo. ¡Llévalo al taller ASMR!',
-            zh: '锁在最深处，被软泥与百年黑锈厚厚包裹。运回工坊精细修复！'
+            en: 'Buried under thick clutter. Compare patina clues, pick the best 1 heavy crate to send to ASMR restoration workshop!',
+            es: 'Bajo escombros. Compara pistas de pátina y elige el mejor cofre para llevar al taller ASMR.',
+            zh: '深埋在最底下。仔细比对包浆与重量线索，从多口木箱中挑出最具价值的 1 件送入工坊翻新！'
         },
         'haul.crown_hint': {
-            en: 'Toss away remaining obstacles to uncover the treasure!',
-            es: '¡Retira los obstáculos restantes para descubrir el tesoro!',
-            zh: '搬开覆盖在上面的剩余杂物，揭晓终极宝物！'
+            en: 'Toss away remaining obstacles to uncover heavy crates, then pick 1 to restore!',
+            es: '¡Retira los obstáculos para descubrir los cofres y elige 1 para restaurar!',
+            zh: '移开覆盖杂物揭晓 2~4 口重宝木箱！仔细甄别后选定 1 件运回工坊！'
         },
         'haul.debris_remaining': {
             en: '👆 Tap debris items to toss them aside (Remaining: {n})',

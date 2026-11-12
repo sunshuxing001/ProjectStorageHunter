@@ -5834,6 +5834,10 @@
                 font-size: 11px;
             }
 
+            #heavy-crates-rule-tip {
+                display: none !important;
+            }
+
             .excavation-center-box>div:nth-child(2) {
                 display: none;
             }
@@ -7345,9 +7349,9 @@
 
                             <!-- Col 2: Buried Crown Relic Excavation -->
                             <div class="excavation-center-box">
-                                <div class="col-card-title" data-i18n="haul.crown_title">👑 THE CROWN JACKPOT RELIC
+                                <div class="col-card-title" id="haul-crown-col-title" data-i18n="haul.crown_title">👑 THE CROWN JACKPOT RELIC
                                 </div>
-                                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;"
+                                <div style="font-size:12px; color:var(--text-sub); margin-top:2px;" id="haul-crown-col-hint"
                                     data-i18n="haul.crown_hint">Toss
                                     away remaining obstacles to uncover the treasure!</div>
 
@@ -7417,6 +7421,10 @@
                                     👆 Tap debris items to toss them aside (Remaining: <span id="debris-count"
                                         style="color:var(--gold); font-weight:800;">6</span>)
                                 </p>
+
+                                <div class="heavy-crates-rule-tip" id="heavy-crates-rule-tip" style="display:none; margin-top:10px; padding:8px 12px; background:rgba(30,41,59,0.85); border:1px dashed #f59e0b; border-radius:8px; font-size:12px; line-height:1.5; color:#fde68a;">
+                                    ⚖️ <strong>压轴重宝【选一送检】规则：</strong>本仓底层挖出多口封闭木箱，真品、高仿与空箱混杂！请观察木箱上的包浆磨损线索，<strong>只能挑选其中最有把握的 1 口木箱送入工坊</strong>打磨翻新与鉴定，其他木箱将就地封存。
+                                </div>
 
                                 <button type="button" class="ad-offer-btn btn-heavy-ad-scan" id="btn-heavy-ad-scan"
                                     style="display:none;" onclick="onAdScanHeavyCrates()">
@@ -14460,10 +14468,38 @@
                         const grid = document.getElementById('heavy-crates-grid');
                         const stage = document.getElementById('unboxing-stage-box');
                         const scanBtn = document.getElementById('btn-heavy-ad-scan');
+                        const ruleTip = document.getElementById('heavy-crates-rule-tip');
+                        const colTitle = document.getElementById('haul-crown-col-title');
+                        const colHint = document.getElementById('haul-crown-col-hint');
                         if (!grid) return;
                         const allDebrisCleared = Array.isArray(currentHeavyCrates)
                             && currentHeavyCrates.length > 0
                             && debrisClearedCount >= document.querySelectorAll('.debris-box').length;
+                        if (ruleTip) {
+                            const showRule = allDebrisCleared && initialLockerOutcome !== 'empty_junk' && currentHeavyCrates.length >= 2;
+                            ruleTip.style.display = showRule ? 'block' : 'none';
+                            if (showRule) {
+                                ruleTip.innerHTML = ({
+                                    en: '⚖️ <strong>Vault Rule · Pick 1 to Restore:</strong> Multiple heavy crates unearthed! Mixed with Genuine, Replica, and Empty duds. Inspect patina & weight clues carefully — <strong>you can only pick 1 crate to restore and appraise in your workshop</strong> (others are left sealed).',
+                                    es: '⚖️ <strong>Regla del Depósito · Elige 1 para Restaurar:</strong> ¡Varios cofres descubiertos! Mezcla de Auténtico, Réplica y Vacío. Revisa las pistas de pátina — <strong>solo puedes elegir 1 cofre para llevar al taller</strong> (los demás quedan sellados).',
+                                    zh: '⚖️ <strong>压轴重宝【选一送检】规则：</strong>底层挖出多口封闭木箱，真品、高仿与空箱混杂！请观察木箱上的包浆磨损线索，<strong>只能挑选其中最有把握的 1 口木箱送入工坊</strong>打磨翻新与鉴定，其他木箱将就地封存。'
+                                })[currentLang] || ruleTip.innerHTML;
+                            }
+                        }
+                        if (colTitle && allDebrisCleared && initialLockerOutcome !== 'empty_junk' && currentHeavyCrates.length >= 2) {
+                            colTitle.innerText = ({
+                                en: `👑 HEAVY CRATES DILEMMA (${currentHeavyCrates.length} CRATES · PICK 1 TO RESTORE)`,
+                                es: `👑 DILEMA DE COFRES (${currentHeavyCrates.length} COFRES · ELIGE 1 PARA RESTAURAR)`,
+                                zh: `👑 底层重型木箱群（共 ${currentHeavyCrates.length} 口 · 真假空混杂 · 选 1 件送检）`
+                            })[currentLang];
+                        }
+                        if (colHint && allDebrisCleared && initialLockerOutcome !== 'empty_junk' && currentHeavyCrates.length >= 2) {
+                            colHint.innerText = ({
+                                en: '🔎 Compare patina & odds. Tap any crate to select, then click the button below to restore it.',
+                                es: '🔎 Compara pátina y probabilidad. Toca un cofre para seleccionarlo y luego llévalo al taller.',
+                                zh: '🔎 对比包浆与估值概率。点击任意木箱可改选，确认后点击下方金钮送入工坊。'
+                            })[currentLang];
+                        }
                         if (scanBtn) {
                             const showScan = !(crazyGames.adsDisabled || SUBMISSION_REVIEW_MODE)
                                 && allDebrisCleared
@@ -14532,8 +14568,8 @@
                                     ? `真品 ~$${repo.baseAppraised.toLocaleString()} / 赝品 ~$${repo.fakeVal || 90}`
                                     : `Real ~$${repo.baseAppraised.toLocaleString()} / Fake ~$${repo.fakeVal || 90}`);
                             const selLabel = isSel
-                                ? (currentLang === 'zh' ? '✅ 已选送检' : currentLang === 'es' ? '✅ ELEGIDO' : '✅ SELECTED')
-                                : (currentLang === 'zh' ? '👆 点击改选' : currentLang === 'es' ? '👆 ELEGIR' : '👆 TAP PICK');
+                                ? (currentLang === 'zh' ? '✅ 已选定(限送1件)' : currentLang === 'es' ? '✅ ELEGIDO (1 Solo)' : '✅ SELECTED (1 Only)')
+                                : (currentLang === 'zh' ? '👆 点击改选此箱' : currentLang === 'es' ? '👆 ELEGIR ESTE' : '👆 TAP PICK THIS');
                             return `
                 <div class="heavy-crate-card ${isSel ? 'selected' : ''}" id="heavy-crate-${idx}" onclick="selectHeavyCrate(${idx})">
                     <img class="heavy-crate-thumb" src="${RELIC_TEXTURE_MAP[c.unitKey] || RELIC_TEXTURE_MAP.mechanic}" alt="${titleText}">
@@ -14591,10 +14627,10 @@
                         if (enterBtn && initialLockerOutcome !== 'empty_junk') {
                             const rTitle = repo.titles[currentLang] || repo.titles.en;
                             enterBtn.innerText = currentLang === 'zh'
-                                ? `🔧 将选中【${rTitle}】送入工坊打磨验真伪 ➔`
+                                ? `🔧 选定此件【${rTitle}】送入工坊打磨验真伪（限选1件） ➔`
                                 : currentLang === 'es'
-                                    ? `🔧 Llevar 【${rTitle}】 al Taller ➔`
-                                    : `🔧 Send 【${rTitle}】 to Restoration Bench ➔`;
+                                    ? `🔧 Llevar 【${rTitle}】 al Taller (Elige 1) ➔`
+                                    : `🔧 Send 【${rTitle}】 to Restoration Bench (Pick 1) ➔`;
                         }
                         if (!silent) {
                             audio.playTone(580, 0.12, 'sine', 0.2);

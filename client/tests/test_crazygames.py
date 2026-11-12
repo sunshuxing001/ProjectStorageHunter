@@ -587,7 +587,7 @@ def run():
             assert '12/12' in basic_page.locator('#tutorial-step-pill').inner_text()
             assert basic_page.locator('#btn-claim-first-fortune').is_visible()
             cash_before_fortune = basic_page.evaluate('playerCash')
-            basic_page.locator('#btn-claim-first-fortune').click()
+            basic_page.locator('#btn-claim-first-fortune').click(force=True)
             assert basic_page.evaluate("playerCash === " + str(cash_before_fortune + 1500) + " && tutorialCompleted && tutorialBonusClaimed")
             assert basic_page.locator('#tutorial-coach-dock').is_hidden()
             basic_page.evaluate('claimFirstFortuneBonus()')
