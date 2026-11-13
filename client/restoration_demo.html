@@ -33,6 +33,7 @@
 
         html,
         body {
+            overflow: hidden;
             touch-action: manipulation;
             overscroll-behavior: none;
             -webkit-touch-callout: none;
@@ -1983,6 +1984,205 @@
             text-decoration: underline;
         }
 
+        /* First Fortune Graduation Modal */
+        .tutorial-complete-card {
+            width: min(470px, 92vw);
+            background: linear-gradient(155deg, rgba(15, 23, 42, 0.98), rgba(30, 41, 59, 0.98));
+            border: 2px solid var(--gold);
+            color: #f8fafc;
+            border-radius: 18px;
+            padding: 22px 24px 18px;
+            text-align: center;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.85), 0 0 36px rgba(245, 158, 11, 0.25);
+            animation: popIn 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .tutorial-complete-avatar-wrap {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 6px;
+        }
+
+        .tutorial-complete-avatar-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2.5px solid var(--gold);
+            box-shadow: 0 0 18px rgba(245, 158, 11, 0.38);
+        }
+
+        .tutorial-complete-grad-dot {
+            position: absolute;
+            right: -4px;
+            bottom: -4px;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            display: grid;
+            place-items: center;
+            font-size: 14px;
+            border: 2px solid #0f172a;
+        }
+
+        .tutorial-complete-badge {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            color: #fde68a;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .tutorial-complete-title {
+            font-size: 20px;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 8px 0;
+        }
+
+        .tutorial-complete-bonus {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 10px;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.48);
+            color: #34d399;
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .tutorial-complete-msg {
+            color: #cbd5e1;
+            font-size: 13px;
+            line-height: 1.55;
+            margin: 0 0 12px;
+        }
+
+        .tutorial-complete-tips {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin: 0 0 16px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #e2e8f0;
+        }
+
+        .tutorial-complete-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-tutorial-complete-hunt {
+            flex: 1.3;
+            min-width: 170px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #0b0e14;
+            border: none;
+            padding: 12px 14px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.15s ease, filter 0.15s ease;
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+        }
+
+        .btn-tutorial-complete-hunt:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-tutorial-complete-go {
+            flex: 1;
+            min-width: 130px;
+            background: rgba(148, 163, 184, 0.14);
+            color: #f8fafc;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            padding: 12px 14px;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+
+        .btn-tutorial-complete-go:hover {
+            background: rgba(148, 163, 184, 0.24);
+            transform: translateY(-1px);
+        }
+
+        .tutorial-complete-tip {
+            margin-top: 10px;
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+
+        @media (max-height: 440px) {
+            .tutorial-complete-card {
+                padding: 8px 14px !important;
+            }
+            .tutorial-complete-avatar-wrap {
+                width: 36px !important;
+                height: 36px !important;
+                margin-bottom: 2px !important;
+            }
+            .tutorial-complete-grad-dot {
+                width: 18px !important;
+                height: 18px !important;
+                font-size: 10px !important;
+            }
+            .tutorial-complete-badge {
+                margin-top: 2px !important;
+                padding: 2px 10px !important;
+                font-size: 10px !important;
+            }
+            .tutorial-complete-title {
+                font-size: 15px !important;
+                margin: 3px 0 !important;
+            }
+            .tutorial-complete-bonus {
+                padding: 2px 8px !important;
+                font-size: 10.5px !important;
+                margin-bottom: 4px !important;
+            }
+            .tutorial-complete-msg {
+                font-size: 11px !important;
+                line-height: 1.3 !important;
+                margin-bottom: 6px !important;
+            }
+            .tutorial-complete-tips {
+                padding: 5px 8px !important;
+                margin-bottom: 8px !important;
+                gap: 2px !important;
+                font-size: 10.5px !important;
+                line-height: 1.25 !important;
+            }
+            .btn-tutorial-complete-hunt,
+            .btn-tutorial-complete-go {
+                padding: 7px 10px !important;
+                font-size: 12px !important;
+            }
+            .tutorial-complete-tip {
+                margin-top: 6px !important;
+                font-size: 10px !important;
+            }
+        }
+
         /* Appraisal and settlement dialogs */
         .modal-mask {
             position: absolute;
@@ -2305,6 +2505,7 @@
 
         html,
         body {
+            overflow: hidden;
             touch-action: manipulation;
             overscroll-behavior: none;
             -webkit-touch-callout: none;
@@ -3316,6 +3517,27 @@
             border-color: #34d399;
             box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.6), 0 0 26px rgba(16, 185, 129, 0.95);
             animation: none;
+        }
+
+        #tutorial-spotlight-ring.ring-emerald {
+            border-color: #34d399;
+            box-shadow: 0 0 0 9999px rgba(3, 7, 18, 0.78), 0 0 0 4px rgba(52, 211, 153, 0.55), 0 0 28px rgba(16, 185, 129, 0.9);
+            animation: tutRingPulseEmerald 1.6s ease-in-out infinite;
+        }
+
+        #tutorial-spotlight-ring.ring-emerald .tutorial-spotlight-tag {
+            background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(5, 150, 105, 0.5);
+        }
+
+        @keyframes tutRingPulseEmerald {
+            0%, 100% {
+                box-shadow: 0 0 0 9999px rgba(3, 7, 18, 0.78), 0 0 0 3px rgba(52, 211, 153, 0.4), 0 0 18px rgba(16, 185, 129, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 9999px rgba(3, 7, 18, 0.78), 0 0 0 6px rgba(52, 211, 153, 0.65), 0 0 32px rgba(16, 185, 129, 0.95);
+            }
         }
 
         .tutorial-hand-pointer {
@@ -6544,6 +6766,54 @@
                 gap: 5px;
             }
 
+            /* Tutorial Graduation Modal (#modal-tutorial-complete) */
+            .tutorial-complete-card {
+                padding: 12px 16px 10px;
+                max-height: 94vh;
+            }
+
+            .tutorial-complete-avatar-wrap {
+                width: 44px;
+                height: 44px;
+                margin-bottom: 2px;
+            }
+
+            .tutorial-complete-grad-dot {
+                width: 20px;
+                height: 20px;
+                font-size: 11px;
+            }
+
+            .tutorial-complete-title {
+                font-size: 16px;
+                margin: 4px 0;
+            }
+
+            .tutorial-complete-bonus {
+                padding: 3px 10px;
+                font-size: 11px;
+                margin-bottom: 6px;
+            }
+
+            .tutorial-complete-msg {
+                font-size: 11.5px;
+                line-height: 1.4;
+                margin-bottom: 8px;
+            }
+
+            .tutorial-complete-tips {
+                padding: 6px 10px;
+                margin-bottom: 10px;
+                gap: 3px;
+                font-size: 11px;
+            }
+
+            .btn-tutorial-complete-hunt,
+            .btn-tutorial-complete-go {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
             .recap-header {
                 margin-bottom: 2px;
                 padding-bottom: 2px;
@@ -9138,6 +9408,34 @@
                     </div>
                 </div>
 
+                <!-- MODAL 4: FIRST FORTUNE TUTORIAL GRADUATION MODAL -->
+                <div class="modal-mask" id="modal-tutorial-complete" role="dialog" aria-modal="true"
+                    aria-labelledby="tutorial-complete-title"
+                    onclick="if(event.target===this) closeTutorialCompleteModal(false)">
+                    <div class="tutorial-complete-card">
+                        <div class="tutorial-complete-avatar-wrap">
+                            <img src="assets/resources/items/generated/char_auctioneer_dan.jpg" alt="Mentor Dan">
+                            <span class="tutorial-complete-grad-dot">🎓</span>
+                        </div>
+                        <div class="tutorial-complete-badge" id="tutorial-complete-badge">FIRST FORTUNE GRADUATE · FREE PLAY UNLOCKED</div>
+                        <h2 class="tutorial-complete-title" id="tutorial-complete-title">Congratulations — You're Ready to Hunt!</h2>
+                        <div class="tutorial-complete-bonus" id="tutorial-complete-bonus">🏆 +$1,500 First Fortune Bonus Awarded</div>
+                        <p class="tutorial-complete-msg" id="tutorial-complete-msg">Dan here — you picked that up fast! You now know the full loop from scouting lockers to running your Private Museum. The training wheels are off, so have fun exploring and hunting your own way!</p>
+                        <div class="tutorial-complete-tips">
+                            <div id="tutorial-complete-tip-1">🔦 Peek through shutter gaps &amp; doorway tags to dodge dud lockers.</div>
+                            <div id="tutorial-complete-tip-2">✨ Scan for hidden Maker's Seals &amp; buff cleanly for Grade-S (1.28x).</div>
+                            <div id="tutorial-complete-tip-3">🏛️ Keep real relics on display for ticket income (sell anytime if you need cash).</div>
+                        </div>
+                        <div class="tutorial-complete-actions">
+                            <button type="button" class="btn-tutorial-complete-hunt" id="btn-tutorial-complete-hunt"
+                                onclick="closeTutorialCompleteModal(true)">🔨 Go to Storage Auctions</button>
+                            <button type="button" class="btn-tutorial-complete-go" id="btn-tutorial-complete-go"
+                                onclick="closeTutorialCompleteModal(false)">👍 Stay Here</button>
+                        </div>
+                        <div class="tutorial-complete-tip" id="tutorial-complete-tip">💡 Need a refresher anytime? Tap [🎓 Guide] in the Lobby.</div>
+                    </div>
+                </div>
+
                 <!-- FLOATING POST-SALE ROI FEEDBACK POPUP -->
                 <div class="deal-feedback-popup" id="deal-feedback-popup" role="dialog" aria-live="polite">
                     <div id="deal-feedback-emoji" style="font-size:44px;">🏆</div>
@@ -9334,6 +9632,9 @@
                         updateHud();
                         if (typeof renderSanctuaryScreen === 'function') renderSanctuaryScreen();
                         if (typeof syncTutorialUI === 'function') syncTutorialUI();
+                        if (typeof renderTutorialCompleteModal === 'function' && document.getElementById('modal-tutorial-complete')?.classList.contains('active')) {
+                            renderTutorialCompleteModal();
+                        }
                         if (document.getElementById('screen-auction')?.classList.contains('active')) {
                             const themeWaveIdx = Math.max(0, WAREHOUSE_WAVES.findIndex(w => w.includes(selectedUnitKey)));
                             const theme = WAREHOUSE_THEMES[themeWaveIdx] || WAREHOUSE_THEMES[0];
@@ -20189,7 +20490,12 @@
                     }
 
                     document.addEventListener('keydown', e => {
-                        if (e.key === 'Escape' && document.getElementById('modal-museum')?.classList.contains('active')) {
+                        if (e.key !== 'Escape') return;
+                        if (document.getElementById('modal-tutorial-complete')?.classList.contains('active')) {
+                            closeTutorialCompleteModal(false);
+                            return;
+                        }
+                        if (document.getElementById('modal-museum')?.classList.contains('active')) {
                             closeMuseumModal();
                         }
                     });
@@ -20636,6 +20942,12 @@
                         syncVeteranCompactMode();
                         syncTutorialUI();
                         if (typeof renderSanctuaryScreen === 'function') renderSanctuaryScreen();
+                        audio.playTone(587, 0.09, 'sine', 0.14);
+                        notice(
+                            '🎓 Guide tucked away — you are in free play! Tap [🎓 Guide] in the Lobby anytime for a refresher.',
+                            '🎓 ¡Guía guardada! Ya juegas por libre: pulsa [🎓 Guía] en el Salón cuando quieras repasarla.',
+                            '🎓 新手引导已收起，现在可以自由发挥啦！随时可在大厅点【🎓 引导教程】回来重温。'
+                        );
                         scheduleSave();
                     }
 
@@ -20660,6 +20972,99 @@
                         scheduleSave();
                     }
 
+                    let tutorialCompleteModalFirstClaim = true;
+
+                    function renderTutorialCompleteModal() {
+                        const L = currentLang || 'en';
+                        const pick = (dict) => dict[L] || dict.en;
+                        const totalRelics = typeof getTotalRelicCount === 'function' ? getTotalRelicCount() : 24;
+                        const totalWaves = Math.max(1, Array.isArray(WAREHOUSE_WAVES) ? WAREHOUSE_WAVES.length : 8);
+                        const bonusText = tutorialCompleteModalFirstClaim
+                            ? pick({
+                                en: `🏆 +$${FIRST_FORTUNE_BONUS.toLocaleString()} First Fortune Bonus Added`,
+                                es: `🏆 +$${FIRST_FORTUNE_BONUS.toLocaleString()} Bono Primera Fortuna Añadido`,
+                                zh: `🏆 已发放第一桶金毕业奖金 +$${FIRST_FORTUNE_BONUS.toLocaleString()}`
+                            })
+                            : pick({
+                                en: '✨ Full Walkthrough Refresher Complete',
+                                es: '✨ Repaso Completo Finalizado',
+                                zh: '✨ 全流程核心玩法温习完成'
+                            });
+
+                        const setTxt = (id, dict) => {
+                            const el = document.getElementById(id);
+                            if (el) el.innerText = typeof dict === 'string' ? dict : pick(dict);
+                        };
+                        setTxt('tutorial-complete-badge', {
+                            en: 'FIRST FORTUNE GRADUATE · FREE PLAY UNLOCKED',
+                            es: 'GRADUADO DEL GREMIO · JUEGO LIBRE ACTIVADO',
+                            zh: '新手毕业 · 自由模式已开启'
+                        });
+                        setTxt('tutorial-complete-title', {
+                            en: "Congratulations — You're Ready to Hunt!",
+                            es: '¡Felicidades, Ya Dominas el Juego!',
+                            zh: '恭喜你完全熟悉了游戏！'
+                        });
+                        setTxt('tutorial-complete-bonus', bonusText);
+                        setTxt('tutorial-complete-msg', {
+                            en: `Dan here — you picked that up fast! You now know the whole loop from scouting lockers to running your Private Museum. Training wheels are off: explore all ${totalWaves} global districts, discover ${totalRelics} relics, and play your way!`,
+                            es: `¡Bien hecho! Ya dominas todo el ciclo, desde espiar depósitos con la linterna hasta gestionar tu Museo Privado. ¡Ya no hay restricciones: explora los ${totalWaves} distritos, reúne las ${totalRelics} reliquias y juega a tu estilo!`,
+                            zh: `我是老丹——你上手太快了！从手电照门缝出价、开盲盒撬保险箱，到工坊四步寻印修复、VIP 谈判及私人博物馆收门票，你已经全部熟悉。现在新手限制全面解除，去自由发挥，纵横 ${totalWaves} 大仓区、集齐 ${totalRelics} 件传世秘宝吧！`
+                        });
+                        setTxt('tutorial-complete-tip-1', {
+                            en: '🔦 Peek through shutter gaps & doorway tags to dodge empty trap lockers.',
+                            es: '🔦 Usa la linterna y lee las etiquetas de la puerta para evitar trampas vacías.',
+                            zh: '🔦 拍前多用探照灯照门缝、看门牌线索，轻松避开空仓陷阱。'
+                        });
+                        setTxt('tutorial-complete-tip-2', {
+                            en: "✨ Scan for hidden Maker's Seals & buff cleanly for Grade-S (1.28x) value.",
+                            es: '✨ Busca el sello oculto con el escáner y pule con cuidado para alcanzar Grado S.',
+                            zh: '✨ 工坊记得扫描找隐藏钢印，细心抛光拿 S 级可享 1.28 倍顶级身价。'
+                        });
+                        setTxt('tutorial-complete-tip-3', {
+                            en: '🏛️ Display real relics for passive ticket income (sell anytime if you need cash).',
+                            es: '🏛️ Expón piezas reales para cobrar entradas cada ronda (puedes venderlas cuando quieras).',
+                            zh: '🏛️ 真品放进私人博物馆每轮躺赚门票，手头紧时还能随时撤展卖掉换钱。'
+                        });
+                        setTxt('btn-tutorial-complete-hunt', {
+                            en: '🔨 Go to Storage Auctions',
+                            es: '🔨 Ir a las Subastas',
+                            zh: '🔨 前往盲仓自由寻宝'
+                        });
+                        setTxt('btn-tutorial-complete-go', {
+                            en: '👍 Stay Here',
+                            es: '👍 Quedarme Aquí',
+                            zh: '👍 先留在本页看看'
+                        });
+                        setTxt('tutorial-complete-tip', {
+                            en: '💡 Want a refresher later? Tap [🎓 Guide] in the Lobby anytime.',
+                            es: '💡 ¿Quieres repasarla luego? Pulsa [🎓 Guía] en el Salón cuando quieras.',
+                            zh: '💡 以后想重温随时可以回大厅点击【🎓 引导教程】'
+                        });
+                    }
+
+                    function openTutorialCompleteModal(firstClaim = true) {
+                        clearTimeout(notice.timer);
+                        const nEl = document.getElementById('game-notice');
+                        if (nEl) nEl.hidden = true;
+                        tutorialCompleteModalFirstClaim = !!firstClaim;
+                        renderTutorialCompleteModal();
+                        const modal = document.getElementById('modal-tutorial-complete');
+                        if (modal) modal.classList.add('active');
+                        syncGameplay();
+                    }
+
+                    function closeTutorialCompleteModal(goToWarehouse = false) {
+                        const modal = document.getElementById('modal-tutorial-complete');
+                        if (modal) modal.classList.remove('active');
+                        audio.playTone(620, 0.08, 'sine', 0.14);
+                        if (goToWarehouse && typeof enterWarehouseFromSanctuary === 'function') {
+                            enterWarehouseFromSanctuary();
+                            return;
+                        }
+                        syncGameplay();
+                    }
+
                     function claimFirstFortuneBonus(e) {
                         if (e) e.stopPropagation();
                         if (crazyGames.adPending) return;
@@ -20667,6 +21072,7 @@
                         tutorialCompleted = true;
                         tutorialDismissed = false;
                         tutorialMinimized = false;
+                        const shouldShowModal = !alreadyClaimed || !!e;
 
                         if (!alreadyClaimed) {
                             tutorialBonusClaimed = true;
@@ -20677,23 +21083,23 @@
                             crazyGames.happytime();
                             spawnMoneyFX(FIRST_FORTUNE_BONUS, e?.currentTarget || document.getElementById('hud-cash-pill'));
                             updateHud();
-                            notice(
-                                `🏆 Congratulations! You earned your First Fortune Grant (+$${FIRST_FORTUNE_BONUS.toLocaleString()}) and mastered every system!`,
-                                `🏆 ¡Felicidades! ¡Recibiste tu Premio Primera Fortuna (+$${FIRST_FORTUNE_BONUS.toLocaleString()}) y dominaste todo el club!`,
-                                `🏆 恭喜结业！成功领取寻宝公会【第一桶金创业礼金 +$${FIRST_FORTUNE_BONUS.toLocaleString()}】，开启传奇古董大亨之路！`
-                            );
                         } else {
                             audio.playDiscoveryChime();
-                            notice(
-                                '🎓 First Fortune Walkthrough completed! Happy treasure hunting!',
-                                '🎓 ¡Guía completada! ¡Buena caza de tesoros!',
-                                '🎓 新手引导重温完成！祝您眼力如炬、场场捡漏！'
-                            );
+                            if (!shouldShowModal) {
+                                notice(
+                                    '🎓 First Fortune Walkthrough completed! Happy treasure hunting!',
+                                    '🎓 ¡Guía completada! ¡Buena caza de tesoros!',
+                                    '🎓 新手引导重温完成！祝您眼力如炬、场场捡漏！'
+                                );
+                            }
                         }
 
                         if (typeof renderSanctuaryScreen === 'function') renderSanctuaryScreen();
                         syncVeteranCompactMode();
                         syncTutorialUI();
+                        if (shouldShowModal) {
+                            openTutorialCompleteModal(!alreadyClaimed);
+                        }
                         scheduleSave();
                     }
 
@@ -21232,11 +21638,30 @@
                         let rect = null;
 
                         if (info && info.targetSelector) {
-                            targetEl = document.querySelector(info.targetSelector);
-                            if (targetEl) {
-                                const r = targetEl.getBoundingClientRect();
-                                if (r.width > 4 && r.height > 4 && r.bottom > 2 && r.top < window.innerHeight - 2) {
-                                    rect = r;
+                            if (info.targetSelector === '#btn-bid-low') {
+                                const lowEl = document.getElementById('btn-bid-low');
+                                const highEl = document.getElementById('btn-bid-high');
+                                if (lowEl && highEl && lowEl.offsetParent !== null && highEl.offsetParent !== null) {
+                                    const rLow = lowEl.getBoundingClientRect();
+                                    const rHigh = highEl.getBoundingClientRect();
+                                    targetEl = lowEl;
+                                    rect = {
+                                        left: Math.min(rLow.left, rHigh.left),
+                                        top: Math.min(rLow.top, rHigh.top),
+                                        right: Math.max(rLow.right, rHigh.right),
+                                        bottom: Math.max(rLow.bottom, rHigh.bottom),
+                                        width: Math.max(rLow.right, rHigh.right) - Math.min(rLow.left, rHigh.left),
+                                        height: Math.max(rLow.bottom, rHigh.bottom) - Math.min(rLow.top, rHigh.top)
+                                    };
+                                }
+                            }
+                            if (!rect) {
+                                targetEl = document.querySelector(info.targetSelector);
+                                if (targetEl) {
+                                    const r = targetEl.getBoundingClientRect();
+                                    if (r.width > 4 && r.height > 4 && r.bottom > 2 && r.top < window.innerHeight - 2) {
+                                        rect = r;
+                                    }
                                 }
                             }
                         }
@@ -21248,6 +21673,7 @@
                             const right = Math.min(window.innerWidth - 2, Math.round(rect.right + pad));
                             const bottom = Math.min(window.innerHeight - 2, Math.round(rect.bottom + pad));
                             const isSwipe = info.gesture === 'swipe' || info.targetSelector === '#auction-viewport' || info.targetSelector === '#workbench-box';
+                            const isEmeraldTarget = info.targetSelector === '#btn-bid-low' || info.targetSelector === '#btn-collect-museum-tickets';
                             ring.style.left = `${left}px`;
                             ring.style.top = `${top}px`;
                             ring.style.width = `${Math.max(12, right - left)}px`;
@@ -21255,12 +21681,13 @@
                             ring.classList.toggle('tag-below', top < 30);
                             ring.classList.toggle('is-swipe', isSwipe);
                             ring.classList.toggle('is-claim-bonus', !!info.showClaimBonus);
+                            ring.classList.toggle('ring-emerald', isEmeraldTarget);
                             ring.classList.toggle('hand-top', !isSwipe && bottom > window.innerHeight - 48);
                             ring.classList.toggle('hand-left', !isSwipe && right > window.innerWidth - 52);
                             if (tagEl) tagEl.innerText = info.tag || '';
                             ring.classList.add('active');
                         } else {
-                            ring.classList.remove('active', 'is-swipe', 'is-claim-bonus', 'hand-top', 'hand-left');
+                            ring.classList.remove('active', 'is-swipe', 'is-claim-bonus', 'ring-emerald', 'hand-top', 'hand-left');
                         }
 
                         if (screenId === 'screen-museum') {
@@ -21369,7 +21796,7 @@
                             void card.offsetWidth;
                             card.classList.add('nudge');
                         }
-                        audio.playScratchWarning();
+                        audio.playTone(520, 0.06, 'sine', 0.08);
                     }
 
                     function isTutorialActionPermitted(e) {

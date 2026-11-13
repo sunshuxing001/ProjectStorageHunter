@@ -612,8 +612,21 @@ def run():
             basic_page.locator('#btn-claim-first-fortune').click(force=True)
             assert basic_page.evaluate("playerCash === " + str(cash_before_fortune + 1500) + " && tutorialCompleted && tutorialBonusClaimed")
             assert basic_page.locator('#tutorial-coach-dock').is_hidden()
+            assert basic_page.locator('#modal-tutorial-complete.active').is_visible()
+            assert basic_page.locator('#btn-tutorial-complete-hunt').is_visible()
+            assert basic_page.locator('#btn-tutorial-complete-go').is_visible()
+            assert 'Congratulations' in basic_page.locator('#tutorial-complete-title').inner_text()
+            assert basic_page.evaluate("""(() => {
+                const card = document.querySelector('#modal-tutorial-complete .tutorial-complete-card');
+                if (!card) return false;
+                const r = card.getBoundingClientRect();
+                return r.width > 200 && r.bottom <= window.innerHeight + 2 && card.scrollHeight <= card.clientHeight + 4;
+            })()""")
+            basic_page.locator('#btn-tutorial-complete-go').click()
+            assert not basic_page.locator('#modal-tutorial-complete.active').is_visible()
             basic_page.evaluate('claimFirstFortuneBonus()')
             assert basic_page.evaluate("playerCash === " + str(cash_before_fortune + 1500))
+            assert not basic_page.locator('#modal-tutorial-complete.active').is_visible()
             results.append('First Fortune 12-step end-to-end onboarding tutorial chains every game feature and awards +$1,500 graduation grant once without duplicate payout')
             # Liquidate relic
             cash_before_liq = basic_page.evaluate('playerCash')
