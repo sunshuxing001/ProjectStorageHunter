@@ -8872,7 +8872,7 @@
                                 <button type="button" class="btn-big btn-scrap-fake-early" id="btn-scrap-fake-early"
                                     style="display:none;" onclick="scrapCounterfeitEarly()">🗑️ Confirmed Fake · Scrap Early (+$45) ➔</button>
                                 <button class="btn-big btn-quick-auto" id="btn-power-buffer" onclick="usePowerBuffer()"
-                                    data-i18n="ws.btn_quick">⚡ Power Buffer Detail ($120)</button>
+                                    data-i18n="ws.btn_quick">✨ Mirror Buff Finish (Clean 75%+ First)</button>
                                 <button class="btn-big btn-submit-appraise" id="btn-to-appraisal"
                                     onclick="openAppraisalModal()" data-i18n="ws.btn_submit">
                                     📜 Send to Workshop Appraisal ➔
@@ -21171,15 +21171,22 @@
                             }
                             if (lusterPct < 85) {
                                 const canAffordBuffer = playerCash >= 80 || (mudPct >= 90 && rustPct >= 90) || playerRank >= 3;
+                                const sealHint = !stampDiscovered;
                                 return {
                                     step: 9,
                                     targetSelector: canAffordBuffer ? '#btn-power-buffer' : '.tool-card[data-tool="polish"]',
                                     allowedSelector: workshopAllowed,
-                                    tag: pick({ en: '✨ Step 9/12 · Mirror Buff & Seal', es: '✨ Paso 9/12 · Pulido Espejo y Sello', zh: '✨ 第 9/12 步 · 镜面精抛寻防伪金印' }),
+                                    tag: pick({ en: '✨ Step 9/12 · Mirror Buff & Seal', es: '✨ Paso 9/12 · Pulido Espejo y Sello', zh: '✨ 第 9/12 步 · 镜面精抛收尾' }),
                                     msg: pick({
-                                        en: '75%+ clean! Step 3: click [⚡ Power Buffer Detail] (or buff with Diamond Paste) to reveal the hidden Maker’s Seal (+55%) & hit Grade S!',
-                                        es: '¡Más del 75% limpio! Pulsa [⚡ Pulido Eléctrico] (o Pasta de Diamante) para revelar el Sello Original (+55%) y lograr Grado S.',
-                                        zh: '已清理满 75%！第三步：点击右下角【⚡ 电动抛光精修】（或换钻石抛光膏手搓），一键擦出镜面光泽与隐藏【原厂防伪金印 (+55%)】直冲 S 级！'
+                                        en: sealHint
+                                            ? '75%+ clean! Click [✨ Mirror Buff Finish] (or buff with Diamond Paste) for mirror shine, and scrub the glowing seal spot for +55% Grade S!'
+                                            : '75%+ clean & seal verified! Click [✨ Mirror Buff Finish] (or buff with Diamond Paste) to hit mirror shine & Grade S!',
+                                        es: sealHint
+                                            ? '¡Más del 75% limpio! Pulsa [✨ Pulido Espejo] (o Pasta de Diamante) para el brillo final y frota el punto brillante del sello (+55%).'
+                                            : '¡Más del 75% limpio y sello verificado! Pulsa [✨ Pulido Espejo] (o Pasta de Diamante) para alcanzar Grado S.',
+                                        zh: sealHint
+                                            ? '已清理满 75%！点击右下角【✨ 终极镜面精抛】（或用钻石抛光膏手搓）完成镜面光泽，并顺手擦过发光信号区揭开防伪金印 (+55%)！'
+                                            : '已清理满 75% 且防伪金印已核验！点击右下角【✨ 终极镜面精抛】（或用钻石抛光膏手搓）一键达成完美 S 级光泽！'
                                     })
                                 };
                             }
