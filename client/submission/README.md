@@ -2,7 +2,7 @@
 
 ## Upload files
 
-- Game: `../storage_hunter_crazygames_v1.1.0-basic.zip`
+- Game: `../crazygames_build/index.html` (the portal rejects archives; the ZIP `../storage_hunter_crazygames_v1.1.0-basic.zip` is a backup)
 - Landscape cover (1920x1080): `cover_landscape_1920x1080.png`
 - 16:9 Thumbnail cover (800x450): `cover_800x450.png`
 - Portrait cover (800x1200): `cover_portrait_800x1200.png`

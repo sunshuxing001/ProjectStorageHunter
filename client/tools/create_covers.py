@@ -3,13 +3,11 @@ with a before/after restoration split effect and crisp title typography.
 """
 import math
 import random
-import shutil
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'submission'
-BUILD = ROOT / 'crazygames_build'
 ASSETS = ROOT / 'assets' / 'resources' / 'items' / 'generated'
 FONT = '/System/Library/Fonts/Supplemental/Arial Black.ttf'
 
@@ -187,9 +185,7 @@ def make(width: int, height: int, filename: str):
 
     out_img = im.convert('RGB').resize((width, height), Image.Resampling.LANCZOS)
     OUT.mkdir(exist_ok=True)
-    BUILD.mkdir(exist_ok=True)
     out_img.save(OUT / filename, quality=95)
-    shutil.copy2(OUT / filename, BUILD / filename)
 
 
 if __name__ == '__main__':
