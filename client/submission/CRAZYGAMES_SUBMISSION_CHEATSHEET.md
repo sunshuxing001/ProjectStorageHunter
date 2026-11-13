@@ -119,3 +119,4 @@ Sweep your flashlight through the shutter gap to spot hidden clues, outbid rival
 勾选以下两项后点击 **Submit**：
 - ☑️ `I agree to the Terms & Conditions of the Developer Portal, and acknowledge they apply to my submission.`
 - ☑️ `My game is appropriate for players aged 12+ and meets the criteria for the PEGI 12 rating.`
+
