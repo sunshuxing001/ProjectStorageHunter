@@ -16,6 +16,9 @@ python3 client/tools/build_crazygames.py
 python3 client/tests/test_crazygames.py
 ```
 
+> [!NOTE]
+> `client/crazygames_build/`、`client/storage_hunter_crazygames_*.zip` 和 `client/submission/build-manifest.json` 是打包产物，已加入 `.gitignore`，不提交到 git。每次提审前先运行上面的打包命令在本地生成。
+
 ### 交付物路径清单
 | 用途 | 路径 | 规格要求 |
 | :--- | :--- | :--- |

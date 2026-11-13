@@ -20,3 +20,8 @@ Thumbs.db
 # Python cache
 __pycache__/
 *.py[cod]
+
+# Build outputs (regenerate with: python3 client/tools/build_crazygames.py)
+client/crazygames_build/
+client/storage_hunter_crazygames_*.zip
+client/submission/build-manifest.json
