@@ -21638,30 +21638,11 @@
                         let rect = null;
 
                         if (info && info.targetSelector) {
-                            if (info.targetSelector === '#btn-bid-low') {
-                                const lowEl = document.getElementById('btn-bid-low');
-                                const highEl = document.getElementById('btn-bid-high');
-                                if (lowEl && highEl && lowEl.offsetParent !== null && highEl.offsetParent !== null) {
-                                    const rLow = lowEl.getBoundingClientRect();
-                                    const rHigh = highEl.getBoundingClientRect();
-                                    targetEl = lowEl;
-                                    rect = {
-                                        left: Math.min(rLow.left, rHigh.left),
-                                        top: Math.min(rLow.top, rHigh.top),
-                                        right: Math.max(rLow.right, rHigh.right),
-                                        bottom: Math.max(rLow.bottom, rHigh.bottom),
-                                        width: Math.max(rLow.right, rHigh.right) - Math.min(rLow.left, rHigh.left),
-                                        height: Math.max(rLow.bottom, rHigh.bottom) - Math.min(rLow.top, rHigh.top)
-                                    };
-                                }
-                            }
-                            if (!rect) {
-                                targetEl = document.querySelector(info.targetSelector);
-                                if (targetEl) {
-                                    const r = targetEl.getBoundingClientRect();
-                                    if (r.width > 4 && r.height > 4 && r.bottom > 2 && r.top < window.innerHeight - 2) {
-                                        rect = r;
-                                    }
+                            targetEl = document.querySelector(info.targetSelector);
+                            if (targetEl) {
+                                const r = targetEl.getBoundingClientRect();
+                                if (r.width > 4 && r.height > 4 && r.bottom > 2 && r.top < window.innerHeight - 2) {
+                                    rect = r;
                                 }
                             }
                         }
@@ -21683,7 +21664,7 @@
                             ring.classList.toggle('is-claim-bonus', !!info.showClaimBonus);
                             ring.classList.toggle('ring-emerald', isEmeraldTarget);
                             ring.classList.toggle('hand-top', !isSwipe && bottom > window.innerHeight - 48);
-                            ring.classList.toggle('hand-left', !isSwipe && (info.targetSelector === '#btn-bid-low' || right > window.innerWidth - 52));
+                            ring.classList.toggle('hand-left', !isSwipe && right > window.innerWidth - 52);
                             if (tagEl) tagEl.innerText = info.tag || '';
                             ring.classList.add('active');
                         } else {
