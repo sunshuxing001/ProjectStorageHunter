@@ -31,6 +31,13 @@
             padding: 0;
         }
 
+        html,
+        body {
+            touch-action: manipulation;
+            overscroll-behavior: none;
+            -webkit-touch-callout: none;
+        }
+
         body {
             background: radial-gradient(circle at 50% 30%, #1a2234 0%, #080a0f 100%);
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -78,6 +85,36 @@
             font-weight: 800;
             color: var(--gold-light);
             letter-spacing: 0.5px;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .logo-group span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        #btn-home,
+        #btn-sanctuary-nav,
+        #btn-museum {
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        #btn-bgm-toggle,
+        #btn-groove-toggle {
+            min-width: 36px;
+            width: 36px;
+            min-height: 36px;
+            height: 36px;
+            padding: 0 !important;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .platform-badge {
@@ -445,6 +482,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-width: 100%;
             background: rgba(17, 24, 39, 0.85);
             padding: 12px 20px;
             border-radius: 12px;
@@ -455,6 +495,8 @@
             display: flex;
             align-items: center;
             gap: 14px;
+            min-width: 0;
+            flex: 1 1 200px;
         }
 
         .auctioneer-avatar {
@@ -2261,6 +2303,13 @@
             }
         }
 
+        html,
+        body {
+            touch-action: manipulation;
+            overscroll-behavior: none;
+            -webkit-touch-callout: none;
+        }
+
         body {
             min-height: 0;
             height: 100dvh;
@@ -2830,7 +2879,8 @@
 
         .hub-container {
             width: 100%;
-            max-width: 1140px;
+            max-width: min(1140px, 100%);
+            min-width: 0;
             margin: auto;
             display: flex;
             flex-direction: column;
@@ -2893,6 +2943,8 @@
         }
 
         .hub-choice-card {
+            min-width: 0;
+            max-width: 100%;
             background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.98) 100%);
             border: 2px solid rgba(245, 158, 11, 0.45);
             border-radius: 16px;
@@ -3691,6 +3743,9 @@
         }
 
         .sanctuary-pedestal {
+            min-width: 0;
+            max-width: 100%;
+            overflow: hidden;
             background: linear-gradient(180deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.96) 100%);
             border: 1.5px solid rgba(245, 158, 11, 0.48);
             border-radius: 13px;
@@ -3917,6 +3972,10 @@
             grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
             gap: 9px;
             pointer-events: auto;
+        }
+
+        .heavy-crates-grid.grid-2x2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
         }
 
         .unboxing-stage.multi-crates-active {
@@ -4585,13 +4644,27 @@
             }
         }
 
+        @media (max-width: 640px) {
+            .hub-dual-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media (max-width: 600px) {
             .units-grid {
                 grid-template-columns: 1fr;
             }
 
             .sanctuary-pedestals-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: minmax(0, 1fr);
+            }
+
+            #screen-unboxing.debris-cleared .excavation-center-box {
+                order: -1;
+            }
+
+            #screen-unboxing.debris-cleared .bulk-scrap-box {
+                padding: 6px;
             }
 
             .haul-three-columns {
@@ -5765,13 +5838,13 @@
             }
         }
 
-        /* Ultracompact Height Breakpoint for 800x450 & 844x390 */
-        @media (max-height: 460px) and (min-width: 601px) {
+        /* Compact Height Breakpoint for 907x510, 800x450 & 844x390 */
+        @media (max-height: 560px) and (min-width: 601px) {
 
             #top-nav,
             .top-nav {
-                height: 36px;
-                min-height: 36px;
+                height: 40px;
+                min-height: 40px;
                 padding: 2px 10px;
                 gap: 6px;
                 flex-wrap: nowrap;
@@ -5783,19 +5856,41 @@
                 max-width: 210px;
             }
 
-            .hud-pill,
-            .btn-museum-nav,
-            .lang-select,
-            #btn-museum,
-            #btn-home,
-            #btn-groove-toggle,
-            #btn-bgm-toggle,
-            .lang-btn {
+            .hud-pill:not([hidden]),
+            .btn-museum-nav:not([hidden]),
+            .lang-select:not([hidden]),
+            #btn-museum:not([hidden]),
+            #btn-home:not([hidden]),
+            #btn-sanctuary-nav:not([hidden]),
+            .lang-btn:not(#btn-bgm-toggle):not(#btn-groove-toggle):not([hidden]) {
                 padding: 2px 6px !important;
                 font-size: 10px !important;
                 height: 24px;
                 display: inline-flex;
                 align-items: center;
+            }
+
+            #museum-screen-sub,
+            #screen-museum .sanctuary-cta-row {
+                display: none !important;
+            }
+
+            #screen-museum .museum-screen-top {
+                padding: 4px 10px;
+                gap: 6px;
+            }
+
+            #screen-museum .sanctuary-wings-bar {
+                padding: 2px 6px;
+            }
+
+            #screen-museum .pedestal-glass-case {
+                height: 62px;
+            }
+
+            #screen-museum .sanctuary-pedestal img {
+                width: 52px;
+                height: 52px;
             }
 
             #screen-warehouse {
@@ -6583,7 +6678,7 @@
             }
         }
 
-        @media (max-height: 620px) and (min-height: 461px) and (min-width: 601px) {
+        @media (max-height: 620px) and (min-height: 561px) and (min-width: 601px) {
             .auction-won-card {
                 padding: 12px 18px;
                 gap: 8px;
@@ -6629,6 +6724,9 @@
         @media (max-height: 680px) and (min-width: 700px) {
             .certificate-card {
                 width: min(820px, 95vw);
+                max-height: 94vh;
+                overflow-y: auto;
+                box-sizing: border-box;
                 display: grid;
                 grid-template-columns: 0.94fr 1.06fr;
                 gap: 8px 16px;
@@ -6649,6 +6747,34 @@
             .cert-col-left,
             .cert-col-right {
                 gap: 7px;
+                min-width: 0;
+            }
+
+            .buyer-cards-row {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .buyer-haggle-bar {
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .buyer-quote-text {
+                min-width: 0;
+            }
+
+            .cert-disposition-group {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .btn-keep-museum,
+            .btn-to-recap {
+                min-width: 0;
+                word-break: break-word;
+                overflow-wrap: anywhere;
+                padding: 7px 8px;
+                font-size: 11px;
+                line-height: 1.2;
             }
 
             .cert-relic-showcase {
@@ -6813,6 +6939,21 @@
                 height: 146px !important;
                 min-height: 146px !important;
                 flex-shrink: 0;
+            }
+
+            .flashlight-hint-pill {
+                top: 8px;
+                bottom: auto;
+                right: 8px;
+                font-size: 10px;
+                padding: 2px 8px;
+            }
+
+            .flashlight-clue-tag {
+                bottom: 8px;
+                left: 8px;
+                right: 8px;
+                max-width: calc(100% - 16px);
             }
 
             .auction-relic-silhouette {
@@ -7388,7 +7529,7 @@
             }
         }
 
-        @media (max-height: 460px) {
+        @media (max-height: 560px) {
             #screen-warehouse .warehouse-header p,
             #screen-warehouse .district-desc,
             #screen-unboxing #txt-haul-subtitle,
@@ -7830,7 +7971,7 @@
                 <button id="btn-museum" class="lang-btn"
                     style="background:rgba(245,158,11,0.18); color:var(--gold-light); border:1px solid rgba(245,158,11,0.4);"
                     onclick="openMuseumModal()">🏛️ <span data-i18n="nav.vault">Relic Vault</span> (<span
-                        id="txt-vault-count">0/20</span>)</button>
+                        id="txt-vault-count">0/24</span>)</button>
             </div>
             <div class="hud-stats">
                 <div class="hud-pill" id="hud-cash-pill">
@@ -7839,8 +7980,8 @@
                 </div>
                 <div class="hud-pill">
                     <span data-i18n="hud.rank">Rank:</span>
-                    <span class="val-level" id="hud-rank-val">Lv.2 Skilled Restorer</span>
-                    <span class="hud-perk-pill" id="hud-perk-pill" title="Active Rank Perk">⚡ Scrub +15%</span>
+                    <span class="val-level" id="hud-rank-val">Lv.1 Novice Picker</span>
+                    <span class="hud-perk-pill" id="hud-perk-pill" title="Active Rank Perk">Base Rates</span>
                 </div>
                 <!-- Master Sound Toggle, Ambient BGM Toggle & Language Switcher -->
                 <button id="btn-bgm-toggle" class="lang-btn active" onclick="toggleBgm()" title="Master Sound On/Off"
@@ -7863,13 +8004,13 @@
                 <div class="sanctuary-top-bar">
                     <div class="sanctuary-title-block">
                         <h2 id="sanctuary-main-title">🏛️ STORAGE HUNTER</h2>
-                        <p id="sanctuary-main-sub">Bid on abandoned storage lockers across 7 global districts, or visit
+                        <p id="sanctuary-main-sub">Bid on abandoned storage lockers across 8 global districts, or visit
                             your Private Museum to collect exhibition ticket dividends.</p>
                     </div>
                     <div class="sanctuary-stats-bar">
-                        <span class="sanctuary-stat-pill" id="sanctuary-stat-relics">🏛️ Enshrined: 0/20</span>
+                        <span class="sanctuary-stat-pill" id="sanctuary-stat-relics">🏛️ Enshrined: 0/24</span>
                         <span class="sanctuary-stat-pill" id="sanctuary-stat-dividend">🎫 Box Office: +$0</span>
-                        <span class="sanctuary-stat-pill" id="sanctuary-stat-sets">🌐 Continental Sets: 0/7</span>
+                        <span class="sanctuary-stat-pill" id="sanctuary-stat-sets">🌐 Continental Sets: 0/8</span>
                         <button type="button" class="sanctuary-stat-pill sanctuary-tutorial-pill"
                             id="btn-sanctuary-tutorial" onclick="restartFirstFortuneTutorial(event)">🎓 First Fortune
                             Guide</button>
@@ -7881,7 +8022,7 @@
                     <div class="hub-choice-card auction-card" id="card-choice-auction"
                         onclick="enterWarehouseFromSanctuary()">
                         <div class="hub-card-visual">
-                            <span class="hub-visual-badge" id="hub-auction-badge">🔴 LIVE AUCTION · 7 DISTRICTS</span>
+                            <span class="hub-visual-badge" id="hub-auction-badge">🔴 LIVE AUCTION · 8 DISTRICTS</span>
                             <img class="hub-banner-bg"
                                 src="assets/resources/items/generated/storage_locker_interior_scene.jpg"
                                 alt="Storage Locker Auction">
@@ -7912,7 +8053,7 @@
                             appraisal, collect exhibition ticket revenue at the Box Office, or liquidate items for cash!
                         </p>
                         <div class="hub-card-pills">
-                            <span class="hub-mini-pill" id="hub-museum-pill-1">🏛️ Enshrined: 0/20 Relics</span>
+                            <span class="hub-mini-pill" id="hub-museum-pill-1">🏛️ Enshrined: 0/24 Relics</span>
                             <span class="hub-mini-pill" id="hub-museum-pill-2">🎫 Ticket Rate: +$0 / round</span>
                         </div>
                         <button type="button" class="btn-sanctuary-vault" id="btn-sanctuary-vault"
@@ -7954,7 +8095,7 @@
                     </button>
                     <button type="button" class="btn-pedestal-inspect" id="btn-museum-full-catalog"
                         onclick="openMuseumModal()">
-                        📖 All 20 Relics Catalog
+                        📖 All 24 Relics Catalog
                     </button>
                 </div>
             </div>
@@ -7995,7 +8136,7 @@
                 <button class="lang-btn"
                     style="background:rgba(59,130,246,0.2); border:1px solid var(--blue); color:#93c5fd; padding:6px 12px; font-size:12px;"
                     onclick="rotateWarehouseWave()" id="btn-rotate-wave">🔄 <span data-i18n="wh.rotate_wave">Next
-                        District (20 Relics)</span></button>
+                        District (24 Relics)</span></button>
             </div>
 
             <div class="warehouse-district-banner" id="wh-district-banner">
@@ -9032,7 +9173,7 @@
                         // --- 2. Warehouse Screen ---
                         'wh.title': { en: 'Choose an Abandoned Storage Locker', es: 'Elige un Depósito Abandonado', zh: '选择今日拍卖的遗留仓库' },
                         'wh.subtitle': { en: 'Inspect subtle clues, win the locker, and restore forgotten treasures.', es: 'Inspecciona pistas, gana la subasta y restaura tesoros olvidados.', zh: '仔细观察线索，低价拍下并开出蒙尘多年的传世孤品' },
-                        'wh.rotate_wave': { en: 'Next District (20 Relics)', es: 'Siguiente Distrito (20 Reliquias)', zh: '切换寻宝分区 (全球20重宝)' },
+                        'wh.rotate_wave': { en: 'Next District (24 Relics)', es: 'Siguiente Distrito (24 Reliquias)', zh: '切换寻宝分区 (全球24重宝)' },
                         'wh.rotate_wave': { en: 'Next District (24 Relics)', es: 'Siguiente Distrito (24 Reliquias)', zh: '切换寻宝分区 (全球24重宝)' },
                         'wh.theme_suburban': { en: '📍 SUBURBAN LOCKER YARD (USA)', es: '📍 PATIO DE TRASTEROS SUBURBANO', zh: '📍 布鲁克林工业铁皮仓 (欧美复古)' },
                         'wh.theme_suburban_desc': { en: 'Industrial storage units filled with vintage electronics, retro arcades, and mechanical relics.', es: 'Trasteros industriales con electrónica retro, recreativas y reliquias mecánicas.', zh: '封存数十年的老街机厅与工程师车库，多藏有复古电器、绝版街机主板与留声机。' },
@@ -9090,9 +9231,9 @@
                         'haul.safe_desc': { en: '🎲 Gambling Box: May hold genuine treasure, a fake replica, or be empty! Crack it or sell blind!', es: '🎲 Apuesta Ciega: ¡Puede contener tesoro real, réplica falsa o estar vacía! ¡Ábrela o véndela ciega!', zh: '🎲 盲盒博弈：箱内可能藏有传世秘宝、高仿假货或空柜！可冒险撬开或直接原封卖盲盒！' },
                         'haul.opt_crowbar': { en: '🔨 Crowbar (Free)', es: '🔨 Palanca (Gratis)', zh: '🔨 撬棍技巧拆锁 (免费)' },
                         'haul.opt_crowbar_sub': { en: '🎯 Timing Bar Mini-Game', es: '🎯 Minijuego de Precisión', zh: '🎯 看准绿区精准撬锁' },
-                        'haul.opt_locksmith': { en: '🔑 Locksmith (-$250)', es: '🔑 Cerrajero (-$250)', zh: '🔑 雇专业开锁匠 (-$250)' },
-                        'haul.opt_locksmith_sub': { en: '100% Mint condition', es: '100% Estado Impecable', zh: '100% 全品相无损开启' },
-                        'haul.opt_safe_pass': { en: '🔬 Ultrasonic Pick (-$420)', es: '🔬 Ganzúa Ultrasónica (-$420)', zh: '🔬 超声波无损开锁 (-$420)' },
+                        'haul.opt_locksmith': { en: '🔑 Locksmith (-$120)', es: '🔑 Cerrajero (-$120)', zh: '🔑 雇专业开锁匠 (-$120)' },
+                        'haul.opt_locksmith_sub': { en: 'Guaranteed Non-Empty', es: 'Sin Vacío Garantizado', zh: '保底非空 · 无损开锁' },
+                        'haul.opt_safe_pass': { en: '🔬 Ultrasonic Pick (-$220)', es: '🔬 Ganzúa Ultrasónica (-$220)', zh: '🔬 超声波无损开锁 (-$220)' },
                         'haul.opt_safe_pass_sub': { en: '100% Mint + $180 Cert Bonus', es: '100% Impecable + Bono $180', zh: '100% 全品相 + $180 认证溢价' },
                         'haul.opt_safe_ad': { en: '🎬 Watch Ad: Pro Master', es: '🎬 Ver Anuncio: Cerrajero', zh: '🎬 免花钱看广告开锁' },
                         'haul.opt_safe_sub': { en: 'FREE · 100% Mint', es: 'GRATIS · 100% Impecable', zh: '免费 · 100% 保全原装全品相' },
@@ -9193,6 +9334,22 @@
                         updateHud();
                         if (typeof renderSanctuaryScreen === 'function') renderSanctuaryScreen();
                         if (typeof syncTutorialUI === 'function') syncTutorialUI();
+                        if (document.getElementById('screen-auction')?.classList.contains('active')) {
+                            const themeWaveIdx = Math.max(0, WAREHOUSE_WAVES.findIndex(w => w.includes(selectedUnitKey)));
+                            const theme = WAREHOUSE_THEMES[themeWaveIdx] || WAREHOUSE_THEMES[0];
+                            const venuePill = document.getElementById('auction-venue-pill');
+                            if (venuePill && theme && I18N_DICT[theme.badgeKey]) {
+                                venuePill.innerText = I18N_DICT[theme.badgeKey][lang] || I18N_DICT[theme.badgeKey].en;
+                            }
+                            const speechEl = document.getElementById('txt-auctioneer-speech');
+                            if (speechEl && highestBidder === 'None' && I18N_DICT['auction.speech_intro']) {
+                                speechEl.innerText = I18N_DICT['auction.speech_intro'][lang] || I18N_DICT['auction.speech_intro'].en;
+                            }
+                            if (typeof updateAuctionControlsUI === 'function') updateAuctionControlsUI();
+                        }
+                        if (document.getElementById('safe-loot-box')?.style.display !== 'none' && Array.isArray(window._lastSafeRevealArgs) && typeof showSafeLootRevealed === 'function') {
+                            showSafeLootRevealed(...window._lastSafeRevealArgs);
+                        }
                         if (document.getElementById('modal-museum')?.classList.contains('active')) {
                             openMuseumModal();
                         }
@@ -9300,16 +9457,19 @@
                                             if (el.scrollLeft !== 0) el.scrollLeft = 0;
                                             return;
                                         }
+                                        const isActiveScroll = el.matches(':hover, :focus-within') || !!el.closest('.selected, .unit-card:hover, .heavy-crate-card.selected, .sanctuary-pedestal:hover');
+                                        if (!isActiveScroll) {
+                                            if (el.scrollLeft !== 0) el.scrollLeft = 0;
+                                            _overflowScrollMap.delete(el);
+                                            _syncScrollEdgeAttr(el, 0, maxScroll);
+                                            return;
+                                        }
                                         if (!el.hasAttribute('data-overflow-scroll')) {
                                             el.setAttribute('data-overflow-scroll', 'x');
                                         }
-                                        if (el.matches(':hover')) {
-                                            _syncScrollEdgeAttr(el, el.scrollLeft || 0, maxScroll);
-                                            return;
-                                        }
                                         let st = _overflowScrollMap.get(el);
                                         if (!st) {
-                                            st = { pos: el.scrollLeft || 0, dir: 1, pauseUntil: now + 1350 };
+                                            st = { pos: el.scrollLeft || 0, dir: 1, pauseUntil: now + 450 };
                                             _overflowScrollMap.set(el, st);
                                         }
                                         if (now < st.pauseUntil) {
@@ -9336,13 +9496,18 @@
                                             if (el.scrollTop !== 0) el.scrollTop = 0;
                                             return;
                                         }
+                                        const isActiveY = el.matches(':hover, :focus-within') || !!el.closest('.selected, .unit-card:hover, .heavy-crate-card.selected, .sanctuary-pedestal:hover');
+                                        if (!isActiveY) {
+                                            if (el.scrollTop !== 0) el.scrollTop = 0;
+                                            _overflowScrollMap.delete(el);
+                                            return;
+                                        }
                                         if (!el.hasAttribute('data-overflow-scroll')) {
                                             el.setAttribute('data-overflow-scroll', 'y');
                                         }
-                                        if (el.matches(':hover')) return;
                                         let st = _overflowScrollMap.get(el);
                                         if (!st) {
-                                            st = { pos: el.scrollTop || 0, dir: 1, pauseUntil: now + 1600 };
+                                            st = { pos: el.scrollTop || 0, dir: 1, pauseUntil: now + 600 };
                                             _overflowScrollMap.set(el, st);
                                         }
                                         if (now < st.pauseUntil) return;
@@ -9444,7 +9609,7 @@
                             const optSafeSub = document.querySelector('.btn-safe-ad .opt-sub');
                             if (optSafeAd) {
                                 if (hideAds) {
-                                    optSafeAd.innerText = currentLang === 'es' ? '🔬 Ganzúa Ultrasónica (-$420)' : currentLang === 'zh' ? '🔬 超声波无损开锁 (-$420)' : '🔬 Ultrasonic Pick (-$420)';
+                                    optSafeAd.innerText = currentLang === 'es' ? '🔬 Ganzúa Ultrasónica (-$220)' : currentLang === 'zh' ? '🔬 超声波无损开锁 (-$220)' : '🔬 Ultrasonic Pick (-$220)';
                                     if (optSafeSub) optSafeSub.innerText = currentLang === 'es' ? '100% Impecable + Bono $180' : currentLang === 'zh' ? '100% 全品相 + $180 认证溢价' : '100% Mint + $180 Cert Bonus';
                                 } else {
                                     optSafeAd.innerText = currentLang === 'es' ? '🎬 Anuncio: Cerrajero' : currentLang === 'zh' ? '🎬 免花钱看广告开锁' : '🎬 Watch Ad: Pro Master';
@@ -9830,7 +9995,7 @@
 
                         tickBgmStep() {
                             if (!this.canPlayBgm() || this.ctx.state !== 'running') return;
-                            const step = this.bgmStep % 32; // 4 bars of 8 eighth-notes
+                            const step = this.bgmStep % 64; // 8 bars of 8 eighth-notes
                             const bar = Math.floor(step / 8);
                             const beatInBar = step % 8;
 
@@ -9839,7 +10004,11 @@
                                     { bass: [65.41, 77.78, 98.00, 116.54], chord: [155.56, 196.00, 233.08, 293.66] },
                                     { bass: [87.31, 110.00, 130.81, 155.56], chord: [155.56, 220.00, 261.63, 392.00] },
                                     { bass: [58.27, 73.42, 87.31, 110.00], chord: [146.83, 174.61, 220.00, 261.63] },
-                                    { bass: [49.00, 61.74, 73.42, 87.31], chord: [174.61, 246.94, 293.66, 415.30] }
+                                    { bass: [49.00, 61.74, 73.42, 87.31], chord: [174.61, 246.94, 293.66, 415.30] },
+                                    { bass: [65.41, 77.78, 98.00, 130.81], chord: [155.56, 196.00, 233.08, 311.13] },
+                                    { bass: [73.42, 92.50, 110.00, 146.83], chord: [164.81, 220.00, 261.63, 329.63] },
+                                    { bass: [58.27, 73.42, 98.00, 116.54], chord: [146.83, 196.00, 233.08, 293.66] },
+                                    { bass: [49.00, 65.41, 77.78, 98.00], chord: [174.61, 233.08, 293.66, 392.00] }
                                 ];
                                 const cur = auctionBars[bar];
                                 if (beatInBar % 2 === 0) {
@@ -9861,7 +10030,11 @@
                                     { bass: 73.42, chord: [174.61, 220.00, 261.63, 329.63], melody: [440.00, 523.25, 659.25] },
                                     { bass: 98.00, chord: [174.61, 246.94, 329.63, 440.00], melody: [587.33, 493.88, 392.00] },
                                     { bass: 65.41, chord: [164.81, 196.00, 246.94, 293.66], melody: [392.00, 493.88, 659.25] },
-                                    { bass: 55.00, chord: [196.00, 277.18, 349.23, 493.88], melody: [554.37, 440.00, 329.63] }
+                                    { bass: 55.00, chord: [196.00, 277.18, 349.23, 493.88], melody: [554.37, 440.00, 329.63] },
+                                    { bass: 73.42, chord: [174.61, 220.00, 293.66, 349.23], melody: [440.00, 587.33, 659.25] },
+                                    { bass: 82.41, chord: [164.81, 246.94, 329.63, 392.00], melody: [493.88, 587.33, 440.00] },
+                                    { bass: 65.41, chord: [164.81, 220.00, 261.63, 329.63], melody: [392.00, 523.25, 659.25] },
+                                    { bass: 55.00, chord: [196.00, 246.94, 329.63, 440.00], melody: [523.25, 440.00, 329.63] }
                                 ];
                                 const cur = chillBars[bar];
                                 if (beatInBar === 0) {
@@ -9903,7 +10076,7 @@
 
                             const targetGain = {
                                 sponge: 0.16,
-                                wirebrush: 0.28,
+                                wirebrush: 0.15,
                                 ultrasonic: 0.22,
                                 polish: 0.18
                             }[tool] || 0.15;
@@ -10035,7 +10208,7 @@
                         playScratchWarning() {
                             if (this.isMuted) return;
                             if (!this.ctx) this.init();
-                            this.playTone(3200, 0.12, 'sawtooth', 0.25);
+                            this.playTone(1200, 0.12, 'triangle', 0.08);
                         }
 
                         playDiscoveryChime() {
@@ -14302,38 +14475,146 @@
                         const repo = REPOSITORIES[key];
                         if (!repo) return 280;
                         const baseBid = Number.isFinite(repo.startBid) ? repo.startBid : repo.cost;
-                        if (playerCash >= 380 && baseBid > Math.floor(playerCash * 0.72)) {
+                        const isDistrict0 = Array.isArray(WAREHOUSE_WAVES[0]) && WAREHOUSE_WAVES[0].includes(key);
+                        if (isDistrict0 && playerCash >= 380 && baseBid > Math.floor(playerCash * 0.72)) {
                             return Math.max(380, Math.floor((playerCash * 0.68) / 10) * 10);
                         }
                         return baseBid;
                     }
 
+                    const DISTRICT_UNLOCK_RULES = [
+                        { rank: 1, museum: 0 },
+                        { rank: 2, museum: 1 },
+                        { rank: 2, museum: 2 },
+                        { rank: 3, museum: 3 },
+                        { rank: 4, museum: 5 },
+                        { rank: 5, museum: 7 },
+                        { rank: 6, museum: 9 },
+                        { rank: 7, museum: 12 }
+                    ];
+
+                    function getUnlockedMuseumCount() {
+                        return Object.keys(REPOSITORIES).filter(k => !!(unlockedRelics[k] || restoredRepositories[k])).length;
+                    }
+
+                    function isDistrictUnlocked(waveIdx) {
+                        if (waveIdx <= 0) return true;
+                        const rule = DISTRICT_UNLOCK_RULES[waveIdx] || { rank: Math.min(8, waveIdx + 1), museum: waveIdx * 2 };
+                        return playerRank >= rule.rank || getUnlockedMuseumCount() >= rule.museum;
+                    }
+
+                    function getDistrictLockText(waveIdx) {
+                        const rule = DISTRICT_UNLOCK_RULES[waveIdx] || { rank: Math.min(8, waveIdx + 1), museum: waveIdx * 2 };
+                        if (currentLang === 'es') return `🔒 Bloqueado · Requiere Rango Lv.${rule.rank} o ${rule.museum} en Museo`;
+                        if (currentLang === 'zh') return `🔒 未解锁 · 需声望 Lv.${rule.rank} 或 博物馆藏品 ${rule.museum} 件`;
+                        return `🔒 Locked · Need Rank Lv.${rule.rank} or ${rule.museum} Museum Relics`;
+                    }
+
                     const TRAP_CLUES = {
                         empty_junk: {
-                            door: {
-                                en: "🔍 Doorway Clue: Torn packing tape & hollow cardboard stack",
-                                es: "🔍 Pista: Cinta de embalaje rota y cajas huecas apiladas",
-                                zh: "🔍 门缝线索：封箱胶带被拆过，纸箱塌陷似为空箱"
-                            },
-                            tag: {
-                                en: "🏷️ Locker Tag: ⚠️ Landlord note: Previous tenant cleared out?",
-                                es: "🏷️ Etiqueta: ⚠️ Nota del dueño: ¿Vaciado por inquilino?",
-                                zh: "🏷️ 遗留标签：⚠️ 物业备注“疑为前租客清退杂物仓”"
-                            }
+                            door: [
+                                {
+                                    en: "🔍 Doorway Clue: Torn packing tape & hollow cardboard stack",
+                                    es: "🔍 Pista: Cinta de embalaje rota y cajas huecas apiladas",
+                                    zh: "🔍 门缝线索：封箱胶带被拆过，纸箱塌陷似为空箱"
+                                },
+                                {
+                                    en: "🔍 Doorway Clue: Dusty footprints & swept-out concrete floor",
+                                    es: "🔍 Pista: Huellas polvorientas y suelo recién barrido",
+                                    zh: "🔍 门缝线索：地面有拖扫痕迹，角落只剩散落泡沫"
+                                },
+                                {
+                                    en: "🔍 Doorway Clue: Collapsed moving cartons & snapped zip-ties",
+                                    es: "🔍 Pista: Cajas de mudanza aplastadas y bridas cortadas",
+                                    zh: "🔍 门缝线索：搬家纸箱瘪塌，扎带已被剪断丢在门口"
+                                },
+                                {
+                                    en: "🔍 Doorway Clue: Cobwebbed empty shelves & loose bubble wrap",
+                                    es: "🔍 Pista: Estantes vacíos con telarañas y plástico de burbujas",
+                                    zh: "🔍 门缝线索：货架空荡结满蛛网，只剩防震气泡膜"
+                                }
+                            ],
+                            tag: [
+                                {
+                                    en: "🏷️ Locker Tag: ⚠️ Landlord note: Previous tenant cleared out?",
+                                    es: "🏷️ Etiqueta: ⚠️ Nota del dueño: ¿Vaciado por inquilino?",
+                                    zh: "🏷️ 遗留标签：⚠️ 物业备注“疑为前租客清退杂物仓”"
+                                },
+                                {
+                                    en: "🏷️ Locker Tag: ⚠️ Notice: 'Returned boxes — contents removed'",
+                                    es: "🏷️ Etiqueta: ⚠️ Aviso: 'Cajas devueltas — sin contenido'",
+                                    zh: "🏷️ 遗留标签：⚠️ 货单标注“退回空包装箱，内件已取走”"
+                                },
+                                {
+                                    en: "🏷️ Locker Tag: ⚠️ Eviction memo: 'Only scrap & cartons left'",
+                                    es: "🏷️ Etiqueta: ⚠️ Memo: 'Solo quedan cartones y chatarra'",
+                                    zh: "🏷️ 遗留标签：⚠️ 清场记录“仅余废纸箱与零星杂物”"
+                                },
+                                {
+                                    en: "🏷️ Locker Tag: ⚠️ Unpaid storage: 'Tenant moved valuables prior'",
+                                    es: "🏷️ Etiqueta: ⚠️ Impago: 'Inquilino retiró objetos de valor'",
+                                    zh: "🏷️ 遗留标签：⚠️ 欠费备忘“租客违约前曾连夜搬空”"
+                                }
+                            ]
                         },
                         counterfeit: {
-                            door: {
-                                en: "🔍 Doorway Clue: Suspicious glossy plastic sheen, lightweight crate",
-                                es: "🔍 Pista: Brillo plástico sospechoso y caja muy ligera",
-                                zh: "🔍 门缝线索：反光手感似轻质塑料，木箱分量明显偏轻"
-                            },
-                            tag: {
-                                en: "🏷️ Locker Tag: ⚠️ Unmarked bulk import lot (No factory serial)",
-                                es: "🏷️ Etiqueta: ⚠️ Lote importado sin sello ni número de serie",
-                                zh: "🏷️ 遗留标签：⚠️ 无编号散装杂货箱（缺原厂出厂批号）"
-                            }
+                            door: [
+                                {
+                                    en: "🔍 Doorway Clue: Suspicious glossy plastic sheen, lightweight crate",
+                                    es: "🔍 Pista: Brillo plástico sospechoso y caja muy ligera",
+                                    zh: "🔍 门缝线索：反光手感似轻质塑料，木箱分量明显偏轻"
+                                },
+                                {
+                                    en: "🔍 Doorway Clue: Fresh chemical varnish smell & uniform laser-cut wood",
+                                    es: "🔍 Pista: Olor a barniz químico nuevo y madera cortada a láser",
+                                    zh: "🔍 门缝线索：飘出刺鼻现代化学清漆味，木板激光切割齐整"
+                                },
+                                {
+                                    en: "🔍 Doorway Clue: Artificial distressing & bright chrome screws",
+                                    es: "🔍 Pista: Envejecido artificial y tornillos cromados brillantes",
+                                    zh: "🔍 门缝线索：做旧痕迹生硬，箱角露出崭新镀铬螺丝"
+                                },
+                                {
+                                    en: "🔍 Doorway Clue: Styrofoam crumbs leaking from 'antique' crate",
+                                    es: "🔍 Pista: Restos de poliestireno saliendo de caja 'antigua'",
+                                    zh: "🔍 门缝线索：“古董”木箱缝隙竟掉出白色现代泡沫碎屑"
+                                }
+                            ],
+                            tag: [
+                                {
+                                    en: "🏷️ Locker Tag: ⚠️ Unmarked bulk import lot (No factory serial)",
+                                    es: "🏷️ Etiqueta: ⚠️ Lote importado sin sello ni número de serie",
+                                    zh: "🏷️ 遗留标签：⚠️ 无编号散装杂货箱（缺原厂出厂批号）"
+                                },
+                                {
+                                    en: "🏷️ Locker Tag: ⚠️ Movie prop rental return — 'Replica Display'",
+                                    es: "🏷️ Etiqueta: ⚠️ Alquiler de utilería — 'Réplica de exhibición'",
+                                    zh: "🏷️ 遗留标签：⚠️ 影视道具公司退货单——“高仿陈列品”"
+                                },
+                                {
+                                    en: "🏷️ Locker Tag: ⚠️ Souvenir wholesale invoice — 'Modern Reproduction'",
+                                    es: "🏷️ Etiqueta: ⚠️ Factura mayorista — 'Reproducción moderna'",
+                                    zh: "🏷️ 遗留标签：⚠️ 旅游纪念品批发单——“现代工艺仿制品”"
+                                },
+                                {
+                                    en: "🏷️ Locker Tag: ⚠️ Flea market batch — 'Unverified novelty props'",
+                                    es: "🏷️ Etiqueta: ⚠️ Lote mercadillo — 'Artículos de novedad sin sello'",
+                                    zh: "🏷️ 遗留标签：⚠️ 地摊批发货单——“无防伪钢印仿古摆件”"
+                                }
+                            ]
                         }
                     };
+
+                    function getTrapClue(outcome, kind, unitKey) {
+                        const group = TRAP_CLUES[outcome];
+                        if (!group || !group[kind]) return null;
+                        const arr = Array.isArray(group[kind]) ? group[kind] : [group[kind]];
+                        let hash = 0;
+                        const s = String(unitKey || '');
+                        for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash + s.charCodeAt(i)) | 0;
+                        const entry = arr[Math.abs(hash) % arr.length];
+                        return entry[currentLang] || entry.en;
+                    }
 
                     function ensureWaveOutcomes(waveKeys, forceReroll = false) {
                         if (!forceReroll && waveKeys.every(k => lockerOutcomes[k])) return;
@@ -14385,7 +14666,7 @@
                     // 4. Game State Machine & Controller
                     // ========================================================
                     let playerCash = 1250;
-                    let playerRank = 2;
+                    let playerRank = 1;
                     let selectedUnitKey = 'mechanic';
                     let currentLockerCost = 280;
                     // Bluffing & Mind Game State
@@ -14400,7 +14681,27 @@
                     let highestBidder = 'Dennis';
                     let auctionTimer = 15;
                     let auctionInterval = null;
+                    let buyoutTimer = null;
+                    let passTimer = null;
                     let auctionClosing = false;
+
+                    function updatePlayerRankByCash() {
+                        const thresholds = [
+                            [50000, 8],
+                            [38000, 7],
+                            [25000, 6],
+                            [15000, 5],
+                            [8500, 4],
+                            [4500, 3],
+                            [2000, 2]
+                        ];
+                        for (const [cashReq, rk] of thresholds) {
+                            if (playerCash >= cashReq) {
+                                playerRank = Math.max(playerRank, rk);
+                                break;
+                            }
+                        }
+                    }
 
                     // Workshop State & 8x8 Spatial Dirt Grid
                     const DIRT_GRID_SIZE = 8;
@@ -14630,7 +14931,7 @@
                     }
 
                     function getLocksmithCost() {
-                        return playerRank >= 3 ? 150 : 250;
+                        return playerRank >= 3 ? 100 : 120;
                     }
 
                     function getRankScrubBonus() {
@@ -14651,8 +14952,13 @@
 
                     function getRelicTicketDividend(key) {
                         if (!(unlockedRelics[key] || restoredRepositories[key])) return 0;
+                        const repo = REPOSITORIES[key];
                         const rec = relicRecords[key];
-                        return (rec && rec.grade === 'S') ? 140 : 80;
+                        const val = rec?.bestVal || repo?.baseAppraised || 800;
+                        const isGradeS = rec && rec.grade === 'S';
+                        const pct = isGradeS ? 0.08 : 0.06;
+                        const minFloor = isGradeS ? 140 : 80;
+                        return Math.max(minFloor, Math.round((val * pct) / 10) * 10);
                     }
 
                     function getMuseumDividend() {
@@ -14669,7 +14975,9 @@
                         if (!unlockedRelics[key] && !restoredRepositories[key]) return 0;
                         const repo = REPOSITORIES[key];
                         const rec = relicRecords[key];
-                        const saleVal = rec?.bestVal || repo?.baseAppraised || 800;
+                        const grossVal = rec?.bestVal || repo?.baseAppraised || 800;
+                        const consignmentFee = Math.round(grossVal * 0.20);
+                        const saleVal = Math.max(50, grossVal - consignmentFee);
                         delete unlockedRelics[key];
                         delete restoredRepositories[key];
                         delete relicRecords[key];
@@ -14683,9 +14991,9 @@
                         }
                         const title = repo ? (repo.titles[currentLang] || repo.titles.en) : key;
                         notice(
-                            `💰 Sold museum treasure 【${title}】 for +$${saleVal.toLocaleString()}! (Ticket dividend removed)`,
-                            `💰 ¡Tesoro del museo 【${title}】 vendido por +$${saleVal.toLocaleString()}!`,
-                            `💰 已从博物馆撤展变现【${title}】，入账 +$${saleVal.toLocaleString()}！（不再产生该件门票分红）`
+                            `💰 Liquidated 【${title}】 for +$${saleVal.toLocaleString()} (after 20% consignment fee -$${consignmentFee.toLocaleString()})!`,
+                            `💰 ¡Liquidado 【${title}】 por +$${saleVal.toLocaleString()} (tras 20% comisión -$${consignmentFee.toLocaleString()})!`,
+                            `💰 已撤展变现【${title}】，实得 +$${saleVal.toLocaleString()}（已扣 20% 寄售手续费 -$${consignmentFee.toLocaleString()}）！`
                         );
                         scheduleSave();
                         return saleVal;
@@ -14775,6 +15083,8 @@
                             suspendedEpisode = saveProgress();
                         }
                         clearInterval(auctionInterval);
+                        clearTimeout(buyoutTimer);
+                        clearTimeout(passTimer);
                         cancelCrowbarQTE();
                         auctionClosing = true;
                         isPointerDown = false;
@@ -15098,6 +15408,8 @@
                             suspendedEpisode = saveProgress();
                         }
                         clearInterval(auctionInterval);
+                        clearTimeout(buyoutTimer);
+                        clearTimeout(passTimer);
                         cancelCrowbarQTE();
                         auctionClosing = true;
                         isPointerDown = false;
@@ -15225,19 +15537,38 @@
                             }
                         }
                         const ranks = {
-                            en: ['Lv.1 Novice Picker', 'Lv.2 Skilled Restorer', 'Lv.3 Antique Master', 'Lv.4 Storage Tycoon'],
-                            es: ['Niv.1 Buscador Novato', 'Niv.2 Restaurador Hábil', 'Niv.3 Maestro Anticuario', 'Niv.4 Magnate'],
-                            zh: ['Lv.1 淘金见习生', 'Lv.2 巧手翻新师', 'Lv.3 资深鉴宝匠人', 'Lv.4 传奇古董大亨']
+                            en: [
+                                'Lv.1 Novice Picker', 'Lv.2 Skilled Restorer', 'Lv.3 Antique Master', 'Lv.4 Storage Tycoon',
+                                'Lv.5 Guild Baron', 'Lv.6 Grand Curator', 'Lv.7 Global Collector', 'Lv.8 Mythic Magnate'
+                            ],
+                            es: [
+                                'Niv.1 Buscador Novato', 'Niv.2 Restaurador Hábil', 'Niv.3 Maestro Anticuario', 'Niv.4 Magnate',
+                                'Niv.5 Barón del Gremio', 'Niv.6 Gran Curador', 'Niv.7 Coleccionista Global', 'Niv.8 Magnate Mítico'
+                            ],
+                            zh: [
+                                'Lv.1 淘金见习生', 'Lv.2 巧手翻新师', 'Lv.3 资深鉴宝匠人', 'Lv.4 传奇古董大亨',
+                                'Lv.5 公会男爵', 'Lv.6 首席策展人', 'Lv.7 环球收藏家', 'Lv.8 神话级巨擘'
+                            ]
                         };
-                        document.getElementById('hud-rank-val').innerText = ranks[currentLang][playerRank - 1] || ranks.en[1];
+                        const rankIdx = Math.max(0, Math.min(7, (playerRank || 1) - 1));
+                        document.getElementById('hud-rank-val').innerText = ranks[currentLang][rankIdx] || ranks.en[0];
                         const perkEl = document.getElementById('hud-perk-pill');
                         if (perkEl) {
                             const perks = {
-                                en: ['Base Rates', '⚡ Scrub +15%', '🔑 Locksmith $150 · Free Buff', '👑 +15% Value · Master Perk'],
-                                es: ['Tarifa Base', '⚡ Limpieza +15%', '🔑 Cerrajero $150 · Pulido Gratis', '👑 +15% Valor · Bono Maestro'],
-                                zh: ['基础权限', '⚡ 擦拭效率 +15%', '🔑 锁匠$150·免费精抛', '👑 鉴宝估值 +15%']
+                                en: [
+                                    'Base Rates', '⚡ Scrub +15%', '🔑 Locksmith $100 · Free Buff', '👑 +15% Value · Master Perk',
+                                    '🏛️ District 5+ Access', '🌟 Elite Curator Prestige', '💎 High-Roller Vaults', '🏆 Apex Guild Legend'
+                                ],
+                                es: [
+                                    'Tarifa Base', '⚡ Limpieza +15%', '🔑 Cerrajero $100 · Pulido Gratis', '👑 +15% Valor · Bono Maestro',
+                                    '🏛️ Acceso Distrito 5+', '🌟 Prestigio de Curador', '💎 Bóvedas Élite', '🏆 Leyenda del Gremio'
+                                ],
+                                zh: [
+                                    '基础权限', '⚡ 擦拭效率 +15%', '🔑 锁匠$100·免费精抛', '👑 鉴宝估值 +15%',
+                                    '🏛️ 解锁高阶赛区', '🌟 殿堂级策展声望', '💎 豪客秘宝权限', '🏆 至尊公会传奇'
+                                ]
                             };
-                            perkEl.innerText = (perks[currentLang] || perks.en)[playerRank - 1] || perks.en[1];
+                            perkEl.innerText = (perks[currentLang] || perks.en)[rankIdx] || perks.en[0];
                         }
                         updateVaultCountUI();
                         updateToolUpgradeUI();
@@ -15347,9 +15678,8 @@
                         }
                         const clueEl = document.getElementById('auction-flashlight-clue');
                         if (clueEl) {
-                            clueEl.innerText = TRAP_CLUES[currentLockerOutcome]
-                                ? TRAP_CLUES[currentLockerOutcome].door[currentLang]
-                                : repo.clueDoors[currentLang];
+                            clueEl.innerText = getTrapClue(currentLockerOutcome, 'door', selectedUnitKey)
+                                || repo.clueDoors[currentLang];
                         }
                     }
 
@@ -15493,6 +15823,12 @@
                     function startAuctionPhase(unitKey) {
                         dismissDealFeedback();
                         if (crazyGames.adPending) return;
+                        const waveIdxForUnit = Math.max(0, WAREHOUSE_WAVES.findIndex(w => w.includes(unitKey)));
+                        if (!isDistrictUnlocked(waveIdxForUnit)) {
+                            audio.playScratchWarning();
+                            notice(getDistrictLockText(waveIdxForUnit), getDistrictLockText(waveIdxForUnit), getDistrictLockText(waveIdxForUnit));
+                            return;
+                        }
                         const effectiveStartBid = getEffectiveStartBid(unitKey);
                         if (playerCash < effectiveStartBid) {
                             notice('Not enough cash for this locker.', 'No tienes suficiente efectivo.', '现金不足，请选择价格更低的仓库。');
@@ -15517,21 +15853,28 @@
                         aiBidRounds = 0;
                         isDaveBluffing = (currentLockerOutcome === 'empty_junk');
                         if (currentLockerOutcome === 'empty_junk') {
+                            const emptyBluff = Math.random() < 0.18;
                             botMaxBids = {
-                                dave: Math.round(effectiveStartBid * 1.12 / 10) * 10,
+                                dave: Math.round(effectiveStartBid * (emptyBluff ? 1.24 : 1.12) / 10) * 10,
                                 mary: 0,
-                                darrell: Math.round(effectiveStartBid * 1.05 / 10) * 10
+                                darrell: Math.round(effectiveStartBid * (emptyBluff ? 1.15 : 1.05) / 10) * 10
                             };
                         } else if (currentLockerOutcome === 'counterfeit') {
                             botMaxBids = {
-                                mary: effectiveStartBid,
+                                mary: Math.random() < 0.16 ? Math.round(effectiveStartBid * 1.18 / 10) * 10 : effectiveStartBid,
                                 darrell: Math.round(effectiveStartBid * (1.50 + Math.random() * 0.20) / 10) * 10,
                                 dave: Math.round(effectiveStartBid * (1.70 + Math.random() * 0.25) / 10) * 10
                             };
                         } else {
+                            const falseFoldMary = Math.random() < 0.18;
+                            const falseFoldDarrell = !falseFoldMary && Math.random() < 0.18;
                             botMaxBids = {
-                                mary: Math.round(effectiveStartBid * (1.35 + Math.random() * 0.15) / 10) * 10,
-                                darrell: Math.round(effectiveStartBid * (1.55 + Math.random() * 0.20) / 10) * 10,
+                                mary: falseFoldMary
+                                    ? Math.round(effectiveStartBid * 1.08 / 10) * 10
+                                    : Math.round(effectiveStartBid * (1.35 + Math.random() * 0.15) / 10) * 10,
+                                darrell: falseFoldDarrell
+                                    ? Math.round(effectiveStartBid * 1.12 / 10) * 10
+                                    : Math.round(effectiveStartBid * (1.55 + Math.random() * 0.20) / 10) * 10,
                                 dave: Math.round(effectiveStartBid * (1.70 + Math.random() * 0.25) / 10) * 10
                             };
                         }
@@ -15607,7 +15950,7 @@
                         updateAuctionTimerDisplay();
 
                         auctionInterval = setInterval(() => {
-                            if (crazyGames.adPending || document.hidden) return;
+                            if (crazyGames.adPending || document.hidden || document.querySelector('.modal-mask.active')) return;
                             auctionTimer--;
                             updateAuctionTimerDisplay();
                             const baseStep = Math.max(30, Math.round(effectiveStartBid * 0.08 / 10) * 10);
@@ -15825,13 +16168,14 @@
 
                     function playerBuyout() {
                         if (crazyGames.adPending || auctionClosing || highestBidder === 'settled') return;
-                        if (Math.floor(currentAuctionBid * 1.25) > playerCash) {
+                        const buyoutTarget = Math.floor(currentAuctionBid * 1.95);
+                        if (buyoutTarget > playerCash) {
                             notice('Not enough cash to buy out.', 'Efectivo insuficiente.', '现金不足，无法一口价买断。'); return;
                         }
                         auctionClosing = true;
                         audio.playGavel();
                         triggerScreenShake();
-                        currentAuctionBid = Math.floor(currentAuctionBid * 1.25);
+                        currentAuctionBid = buyoutTarget;
                         highestBidder = 'Dennis';
                         if (auctionInterval) clearInterval(auctionInterval);
                         document.querySelectorAll('.bidder-card').forEach(c => c.classList.remove('leading'));
@@ -15846,7 +16190,8 @@
                             zh: `“嘭！$${currentAuctionBid} 一口价买断！落槌成交，属于 DENNIS！”`
                         };
                         document.getElementById('txt-auctioneer-speech').innerText = buyoutShout[currentLang] || buyoutShout.en;
-                        setTimeout(finishAuction, 1200);
+                        clearTimeout(buyoutTimer);
+                        buyoutTimer = setTimeout(finishAuction, 1200);
                     }
 
                     function playerPass() {
@@ -15866,7 +16211,8 @@
                         document.getElementById('speech-bidder-player').innerText = currentLang === 'es' ? '“¡Me retiro!”' : currentLang === 'zh' ? '“这单不值，我弃拍！”' : '“I\'m out! Not worth the risk.”';
                         if (auctionInterval) clearInterval(auctionInterval);
 
-                        setTimeout(() => {
+                        clearTimeout(passTimer);
+                        passTimer = setTimeout(() => {
                             refreshCandidateLockers(selectedUnitKey);
                             const passMsg = currentLang === 'es' ? 'Has pasado la subasta. ¡Nuevos depósitos disponibles!' : currentLang === 'zh' ? '已放弃本轮竞拍，已为您刷新一批新候选仓库！' : 'Auction passed! Fresh candidate lockers arrived!';
                             notice(passMsg, passMsg, passMsg);
@@ -15875,6 +16221,8 @@
                     }
 
                     function finishAuction() {
+                        clearTimeout(buyoutTimer);
+                        clearTimeout(passTimer);
                         if (highestBidder === 'settled') return;
                         if (highestBidder !== 'Dennis' || currentAuctionBid > playerCash) {
                             const winningRival = highestBidder;
@@ -16268,11 +16616,15 @@
                         }
                         if (!allDebrisCleared || initialLockerOutcome === 'empty_junk') {
                             grid.style.display = 'none';
+                            grid.classList.remove('grid-2x2');
                             if (stage) stage.classList.remove('multi-crates-active');
+                            document.getElementById('screen-unboxing')?.classList.toggle('debris-cleared', !!allDebrisCleared);
                             return;
                         }
                         grid.style.display = 'grid';
+                        grid.classList.toggle('grid-2x2', currentHeavyCrates.length >= 3);
                         if (stage) stage.classList.add('multi-crates-active');
+                        document.getElementById('screen-unboxing')?.classList.add('debris-cleared');
 
                         grid.style.pointerEvents = 'auto';
                         grid.innerHTML = currentHeavyCrates.map((c, idx) => {
@@ -16308,11 +16660,13 @@
                                         : `🎲 Suspected: ${titleText}`);
                             const oddsText = heavyCratesScanned
                                 ? (isReal
-                                    ? (currentLang === 'zh' ? `🔬 光谱验真 ~$${repo.baseAppraised.toLocaleString()}` : `🔬 Verified ~$${repo.baseAppraised.toLocaleString()}`)
-                                    : (currentLang === 'zh' ? `🔬 现代仿品 ~$${repo.fakeVal || 90}` : `🔬 Counterfeit ~$${repo.fakeVal || 90}`))
+                                    ? (currentLang === 'zh' ? `🔬 光谱验真 ~$${repo.baseAppraised.toLocaleString()}` : currentLang === 'es' ? `🔬 Verificado ~$${repo.baseAppraised.toLocaleString()}` : `🔬 Verified ~$${repo.baseAppraised.toLocaleString()}`)
+                                    : (currentLang === 'zh' ? `🔬 现代仿品 ~$${repo.fakeVal || 90}` : currentLang === 'es' ? `🔬 Falsificación ~$${repo.fakeVal || 90}` : `🔬 Counterfeit ~$${repo.fakeVal || 90}`))
                                 : (currentLang === 'zh'
                                     ? `真品 ~$${repo.baseAppraised.toLocaleString()} · 赝品 ~$${repo.fakeVal || 90}`
-                                    : `Real ~$${repo.baseAppraised.toLocaleString()} · Fake ~$${repo.fakeVal || 90}`);
+                                    : currentLang === 'es'
+                                        ? `Real ~$${repo.baseAppraised.toLocaleString()} · Falso ~$${repo.fakeVal || 90}`
+                                        : `Real ~$${repo.baseAppraised.toLocaleString()} · Fake ~$${repo.fakeVal || 90}`);
                             const selLabel = isSel
                                 ? (currentLang === 'zh' ? '✅ 已选定' : currentLang === 'es' ? '✅ ELEGIDO' : '✅ SELECTED')
                                 : (currentLang === 'zh' ? '点击改选' : currentLang === 'es' ? 'ELEGIR' : 'SELECT');
@@ -17014,16 +17368,16 @@
                             updateHud();
                             audio.playTone(520, 0.25, 'sine', 0.25);
                             currentSafeClaimed = true;
-                            executeSafeReveal(true, safe, false, 0);
+                            executeSafeReveal(true, safe, false, 0, null, true, false);
                             scheduleSave();
                             return;
                         }
 
                         if (method === 'ad') {
                             if (crazyGames.adsDisabled) {
-                                const ultrasonicCost = 420;
+                                const ultrasonicCost = 220;
                                 if (playerCash < ultrasonicCost) {
-                                    notice('Need $420 for Ultrasonic Pick! Try Locksmith or Crowbar.', '¡Necesitas $420 para Ganzúa Ultrasónica!', '现金不足 $420！可选择普通锁匠或免费撬棍。');
+                                    notice('Need $220 for Ultrasonic Pick! Try Locksmith or Crowbar.', '¡Necesitas $220 para Ganzúa Ultrasónica!', '现金不足 $220！可选择普通锁匠或免费撬棍。');
                                     return;
                                 }
                                 playerCash -= ultrasonicCost;
@@ -17034,7 +17388,7 @@
                                 notice('🔬 Ultrasonic Pick unlocked safe! (100% Mint + $180 Cert Bonus)',
                                     '🔬 ¡Ganzúa Ultrasónica abrió la caja! (100% Impecable + Bono $180)',
                                     '🔬 超声波无损开锁成功！（保全 100% 全品相 + $180 认证溢价）');
-                                executeSafeReveal(true, safe, false, 180);
+                                executeSafeReveal(true, safe, false, 180, null, true, true);
                                 scheduleSave();
                                 return;
                             }
@@ -17066,7 +17420,7 @@
                         }
                     }
 
-                    function executeSafeReveal(isMint, safe, isCritBonus = false, certBonus = 0, forcedOutcome = null) {
+                    function executeSafeReveal(isMint, safe, isCritBonus = false, certBonus = 0, forcedOutcome = null, guaranteeNonEmpty = false, guaranteeGenuine = false) {
                         if (currentLockerOutcome === 'empty_junk' && !forcedOutcome) {
                             audio.playScratchWarning();
                             lastSafeOutcome = 'empty';
@@ -17087,9 +17441,12 @@
                         if (!safeGamblingRoll) {
                             const r = Math.random();
                             if (currentLockerOutcome === 'counterfeit') {
-                                safeGamblingRoll = r < 0.72 ? 'fake' : 'empty_scrap';
-                            } else if (totalEpisodesCompleted === 0 && currentLockerOutcome === 'authentic') {
+                                safeGamblingRoll = guaranteeNonEmpty ? 'fake' : (r < 0.72 ? 'fake' : 'empty_scrap');
+                            } else if (guaranteeGenuine || (totalEpisodesCompleted === 0 && currentLockerOutcome === 'authentic')) {
                                 safeGamblingRoll = 'genuine';
+                            } else if (guaranteeNonEmpty) {
+                                // Locksmith guarantees non-empty & boosts genuine odds to 75% on authentic lockers
+                                safeGamblingRoll = r < 0.75 ? 'genuine' : 'fake';
                             } else {
                                 // 50% Genuine Safe Loot, 28% Counterfeit Safe Replica, 22% Empty Looted Safe
                                 safeGamblingRoll = r < 0.50 ? 'genuine' : (r < 0.78 ? 'fake' : 'empty_scrap');
@@ -17158,6 +17515,7 @@
                     }
 
                     function showSafeLootRevealed(type, payout, nameObj, valNum, descObj) {
+                        window._lastSafeRevealArgs = [type, payout, nameObj, valNum, descObj];
                         document.getElementById('safe-actions-box').style.display = 'none';
                         document.getElementById('safe-status-badge').className = 'safe-badge-locked unlocked';
                         document.getElementById('safe-status-badge').innerText = currentLang === 'es' ? '🔓 ABIERTO' : currentLang === 'zh' ? '🔓 已开启' : '🔓 UNLOCKED';
@@ -18080,6 +18438,15 @@
                     let wsFxRafId = null;
 
                     function selectTool(tool) {
+                        if (tool === 'ultrasonic' && workshopToolTier < 2) {
+                            audio.playScratchWarning();
+                            notice(
+                                '🔒 Ultrasonic Pulse Gun unlocks at Toolbox Lv.2 ($500 upgrade)! Use Sponge + Wire Brush first.',
+                                '🔒 ¡La Pistola Ultrasónica se desbloquea en Caja Nivel 2 ($500)!',
+                                '🔒 超声波脉冲枪需将【工具箱升级至 Lv.2 ($500)】后解锁！请先用海绵与钢丝刷！'
+                            );
+                            return;
+                        }
                         activeTool = tool;
                         document.querySelectorAll('.tool-card').forEach(c => {
                             c.classList.toggle('active', c.dataset.tool === tool);
@@ -18972,6 +19339,21 @@
 
                     function updateToolUpgradeUI() {
                         const btn = document.getElementById('btn-upgrade-tools');
+                        const ultraCards = document.querySelectorAll('.tool-card[data-tool="ultrasonic"]');
+                        const ultraLocked = workshopToolTier < 2;
+                        ultraCards.forEach(c => {
+                            c.classList.toggle('locked', ultraLocked);
+                            c.style.opacity = ultraLocked ? '0.58' : '';
+                            const desc = c.querySelector('.tool-target');
+                            if (desc) {
+                                desc.innerText = ultraLocked
+                                    ? ({ en: '🔒 Unlocks at Toolbox Lv.2 ($500)', es: '🔒 Desbloquea en Nivel 2 ($500)', zh: '🔒 工具箱 Lv.2 ($500) 解锁' })[currentLang]
+                                    : (I18N_DICT['ws.tool_ultra_desc']?.[currentLang] || 'Blasts both mud & rust safely');
+                            }
+                        });
+                        if (activeTool === 'ultrasonic' && ultraLocked) {
+                            selectTool('sponge');
+                        }
                         if (!btn) return;
                         if (workshopToolTier === 1) {
                             btn.disabled = false;
@@ -19008,7 +19390,6 @@
                             updateHud();
                         }
                         polishGrid.fill(0.96);
-                        checkSealDiscovery();
                         for (let i = 0; i < DIRT_GRID_CELLS; i++) {
                             mudGrid[i] = Math.min(mudGrid[i], 0.03);
                             rustGrid[i] = Math.min(rustGrid[i], 0.03);
@@ -19572,7 +19953,7 @@
                         const netProfit = (episodeEarnings + effectiveAssetVal + currentMuseumDividend) - currentLockerCost;
                         const roiPct = currentLockerCost > 0 ? Math.round((netProfit / currentLockerCost) * 100) : 0;
 
-                        const payoutCash = finalValuation + currentMuseumDividend;
+                        const payoutCash = finalValuation;
                         if (getMuseumDividend() > 0) {
                             pendingMuseumTickets += getMuseumDividend();
                         }
@@ -19583,9 +19964,7 @@
                             tutorialCompletedFirstHaul = true;
                         }
                         totalEpisodesCompleted++;
-                        if (playerCash >= 7000) playerRank = 4;
-                        else if (playerCash >= 3500) playerRank = Math.max(playerRank, 3);
-                        else if (playerCash >= 2000) playerRank = Math.max(playerRank, 2);
+                        updatePlayerRankByCash();
                         finalValuation = 0;
                         appraisedKeepVal = 0;
                         relicDisposition = 'sell';
@@ -19847,11 +20226,13 @@
                         const banner = document.getElementById('wh-district-banner');
                         const badgeEl = document.getElementById('wh-district-badge');
                         const themeDescEl = document.getElementById('wh-district-desc');
+                        const districtUnlocked = isDistrictUnlocked(currentWaveIdx);
                         if (banner && theme) banner.style.borderLeftColor = theme.accent;
                         if (badgeEl && theme) {
                             const badgeDict = I18N_DICT[theme.badgeKey] || theme.badge || {};
-                            badgeEl.innerText = badgeDict[currentLang] || badgeDict.en || theme.id;
-                            badgeEl.style.color = theme.accent;
+                            const baseBadge = badgeDict[currentLang] || badgeDict.en || theme.id;
+                            badgeEl.innerText = districtUnlocked ? baseBadge : `${baseBadge} · ${getDistrictLockText(currentWaveIdx)}`;
+                            badgeEl.style.color = districtUnlocked ? theme.accent : '#f87171';
                         }
                         if (themeDescEl && theme) {
                             const descDict = I18N_DICT[theme.descKey] || theme.desc || {};
@@ -19938,11 +20319,11 @@
                             const clues = card.querySelectorAll('.clue-item');
                             if (clues[0]) {
                                 clues[0].id = `clue-door-${key}`;
-                                clues[0].innerText = TRAP_CLUES[outcome] ? TRAP_CLUES[outcome].door[currentLang] : repo.clueDoors[currentLang];
+                                clues[0].innerText = getTrapClue(outcome, 'door', key) || repo.clueDoors[currentLang];
                             }
                             if (clues[1]) {
                                 clues[1].id = `clue-tag-${key}`;
-                                clues[1].innerText = TRAP_CLUES[outcome] ? TRAP_CLUES[outcome].tag[currentLang] : repo.clueTags[currentLang];
+                                clues[1].innerText = getTrapClue(outcome, 'tag', key) || repo.clueTags[currentLang];
                             }
                             const effectiveCost = getEffectiveStartBid(key);
                             const costEl = card.querySelector('.cost-val');
@@ -19955,6 +20336,12 @@
                             if (enterBtn) {
                                 enterBtn.id = `enter-unit-${key}`;
                                 enterBtn.setAttribute('onclick', `event.stopPropagation(); startAuctionPhase('${key}')`);
+                                enterBtn.disabled = !districtUnlocked;
+                                if (!districtUnlocked) {
+                                    enterBtn.innerText = ({ en: '🔒 District Locked', es: '🔒 Distrito Bloqueado', zh: '🔒 赛区未解锁' })[currentLang];
+                                } else {
+                                    enterBtn.innerText = I18N_DICT['wh.btn_enter']?.[currentLang] || 'Enter Auction ➔';
+                                }
                             }
                             const xrayBtn = card.querySelector('.btn-xray:not(.btn-coin-scan)');
                             if (xrayBtn) {
@@ -20284,9 +20671,7 @@
                         if (!alreadyClaimed) {
                             tutorialBonusClaimed = true;
                             playerCash += FIRST_FORTUNE_BONUS;
-                            if (playerCash >= 7000) playerRank = 4;
-                            else if (playerCash >= 3500) playerRank = Math.max(playerRank, 3);
-                            else if (playerCash >= 2000) playerRank = Math.max(playerRank, 2);
+                            updatePlayerRankByCash();
                             audio.playDiscoveryChime();
                             audio.playCoin();
                             crazyGames.happytime();
@@ -20563,7 +20948,7 @@
                                 return {
                                     step: 3,
                                     targetSelector: '#auction-viewport',
-                                    allowedSelector: '#auction-viewport, #auction-viewport *, #btn-bid-low, #btn-bid-low *, #btn-bid-high, #btn-bid-high *, #btn-buyout, #btn-buyout *',
+                                    allowedSelector: '#auction-viewport, #auction-viewport *, #btn-bid-low, #btn-bid-low *, #btn-bid-high, #btn-bid-high *, #btn-bid-buyout, #btn-bid-buyout *',
                                     tag: pick({ en: '🔦 Step 3/12 · Sweep Flashlight', es: '🔦 Paso 3/12 · Mover Linterna', zh: '🔦 第 3/12 步 · 探照手电筒透视' }),
                                     msg: pick({
                                         en: 'Shutter is open! Move or drag your Flashlight across the dark locker to illuminate the hidden silhouette & clues!',
@@ -20575,7 +20960,7 @@
                             return {
                                 step: 4,
                                 targetSelector: '#btn-bid-low',
-                                allowedSelector: '#btn-bid-low, #btn-bid-low *, #btn-bid-high, #btn-bid-high *, #btn-buyout, #btn-buyout *',
+                                allowedSelector: '#btn-bid-low, #btn-bid-low *, #btn-bid-high, #btn-bid-high *, #btn-bid-buyout, #btn-bid-buyout *',
                                 tag: pick({ en: '🔨 Step 4/12 · Outbid Rivals', es: '🔨 Paso 4/12 · Superar Ofertas', zh: '🔨 第 4/12 步 · 举牌压制对手' }),
                                 msg: pick({
                                     en: 'Watch rival tells—Elena folds early on fakes! This locker is solid gold: click [Bid +$30] or [Instant Buyout] to win it!',
@@ -21048,7 +21433,7 @@
                             document.getElementById('modal-tv-recap')?.classList.contains('active') ? 'modal-tv-recap' :
                             document.getElementById('modal-appraisal')?.classList.contains('active') ? 'modal-appraisal' :
                             document.getElementById('modal-auction-won')?.classList.contains('active') ? 'modal-auction-won' :
-                            (document.querySelector('.modal-mask.active')?.id || null)
+                            null
                         );
                         const wonModalOpen = activeModalId === 'modal-auction-won';
                         const isLobbyOrMenu = screen === 'screen-auction' || screen === 'screen-sanctuary' || screen === 'screen-museum';
@@ -21071,7 +21456,15 @@
                             modal: wonModalOpen ? null : activeModalId
                         };
                         if (screen === 'screen-workshop') {
-                            data.mud = cMud.toDataURL(); data.rust = cRust.toDataURL();
+                            const tmpMask = document.createElement('canvas');
+                            tmpMask.width = 250;
+                            tmpMask.height = 250;
+                            const tmpCtx = tmpMask.getContext('2d');
+                            tmpCtx.drawImage(cMud, 0, 0, 250, 250);
+                            data.mud = tmpMask.toDataURL('image/png');
+                            tmpCtx.clearRect(0, 0, 250, 250);
+                            tmpCtx.drawImage(cRust, 0, 0, 250, 250);
+                            data.rust = tmpMask.toDataURL('image/png');
                         }
                         crazyGames.saveData(SAVE_KEY, JSON.stringify(data));
                         return data;
@@ -21091,6 +21484,8 @@
                         const wonModalOpen = document.getElementById('modal-auction-won')?.classList.contains('active');
                         if (screen === 'screen-unboxing' || screen === 'screen-workshop' || wonModalOpen) suspendedEpisode = saveProgress();
                         clearInterval(auctionInterval);
+                        clearTimeout(buyoutTimer);
+                        clearTimeout(passTimer);
                         cancelCrowbarQTE();
                         auctionClosing = true;
                         isPointerDown = false;
@@ -21201,7 +21596,7 @@
                         if (!resume) {
                             suspendedEpisode = ['screen-unboxing', 'screen-workshop'].includes(data.screen) ? data : data.resume || null;
                             playerCash = data.playerCash;
-                            playerRank = Math.min(4, Math.max(1, data.playerRank || 1));
+                            playerRank = Math.min(8, Math.max(1, data.playerRank || 1));
                             switchScreen('screen-warehouse');
                             syncVeteranCompactMode();
                             syncTutorialUI();
@@ -21263,13 +21658,13 @@
                                 await Promise.all([[data.mud, ctxMud], [data.rust, ctxRust]].map(([src, ctx]) => new Promise(resolve => {
                                     if (!src) { resolve(); return; }
                                     const image = new Image();
-                                    image.onload = () => { ctx.clearRect(0, 0, 500, 500); ctx.drawImage(image, 0, 0); resolve(); };
+                                    image.onload = () => { ctx.clearRect(0, 0, 500, 500); ctx.drawImage(image, 0, 0, 500, 500); resolve(); };
                                     image.onerror = resolve;
                                     image.src = src;
                                 })));
                                 syncWorkshopClueUI();
                                 updateConditionUI();
-                                if (data.modal) {
+                                if (data.modal === 'modal-appraisal' || data.modal === 'modal-tv-recap') {
                                     openAppraisalModal();
                                     if (typeof data.haggleAttempted === 'boolean') haggleAttempted = data.haggleAttempted;
                                     if (data.haggleOutcome !== undefined) haggleOutcome = data.haggleOutcome;
@@ -21292,7 +21687,7 @@
                             }
                         }
                         playerCash = data.playerCash;
-                        playerRank = Math.min(4, Math.max(1, data.playerRank || 1));
+                        playerRank = Math.min(8, Math.max(1, data.playerRank || 1));
                         episodeEarnings = data.episodeEarnings || 0;
                         finalValuation = data.finalValuation || 0;
                         currentMuseumDividend = Number.isFinite(data.currentMuseumDividend) ? data.currentMuseumDividend : getMuseumDividend();
@@ -21383,9 +21778,34 @@
                     window.getWaveLockersForIndex = getWaveLockersForIndex;
 
                     document.addEventListener('visibilitychange', () => {
-                        if (document.hidden) { isPointerDown = false; audio.stopScrub(); saveProgress(); }
+                        if (document.hidden) {
+                            isPointerDown = false;
+                            audio.stopScrub();
+                            audio.stopBgmLoop();
+                            if (audio.ctx && audio.ctx.state === 'running') {
+                                audio.ctx.suspend().catch(() => { });
+                            }
+                            saveProgress();
+                        } else if (!crazyGames.platformMuted && !crazyGames.adPlaying) {
+                            if (audio.ctx && audio.ctx.state === 'suspended') {
+                                audio.ctx.resume().catch(() => { });
+                            }
+                        }
                         audio.setMuted(crazyGames.platformMuted || crazyGames.adPlaying || document.hidden);
                         syncGameplay();
+                    });
+                    window.addEventListener('blur', () => {
+                        isPointerDown = false;
+                        audio.stopScrub();
+                        audio.stopBgmLoop();
+                    });
+                    window.addEventListener('focus', () => {
+                        if (!document.hidden && !crazyGames.platformMuted && !crazyGames.adPlaying) {
+                            if (audio.ctx && audio.ctx.state === 'suspended') {
+                                audio.ctx.resume().catch(() => { });
+                            }
+                            if (audio.canPlayBgm()) audio.startBgmLoop();
+                        }
                     });
                     window.addEventListener('pagehide', saveProgress);
                     document.addEventListener('pointerup', () => {

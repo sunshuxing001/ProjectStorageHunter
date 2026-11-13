@@ -428,30 +428,32 @@ def run():
                 basic_page.set_viewport_size({'width': vw, 'height': vh})
                 assert basic_page.evaluate("(() => { const w = document.getElementById('screen-warehouse'); return w.scrollWidth <= w.clientWidth; })()"), (vw, vh)
             basic_page.set_viewport_size({'width': 907, 'height': 510})
-            # Verify Warehouse 7-district rotation, Turn 1 affordability across all 7 districts, & 20-relic Museum Vault
-            cards_fit_js = "Array.from(document.querySelectorAll('#screen-warehouse .unit-card')).every(c => { const r = c.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth && r.top >= 0 && r.bottom <= window.innerHeight; }) && Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0) && typeof getEffectiveStartBid === 'function' && activeWaveLockers.every(k => getEffectiveStartBid(k) <= playerCash) && Array.from(document.querySelectorAll('#screen-warehouse .cost-val')).every(el => parseInt(el.innerText.replace(/[^0-9]/g, ''), 10) <= playerCash)"
-            assert basic_page.evaluate(cards_fit_js)
+            # Verify Warehouse 8-district rotation, Turn 1 affordability in District 0, District 1-7 gating, & 24-relic Museum Vault
+            cards_fit_js = "Array.from(document.querySelectorAll('#screen-warehouse .unit-card')).every(c => { const r = c.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth && r.top >= 0 && r.bottom <= window.innerHeight; }) && Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0) && typeof getEffectiveStartBid === 'function'"
+            district0_affordable_js = "isDistrictUnlocked(0) && activeWaveLockers.every(k => getEffectiveStartBid(k) <= playerCash) && Array.from(document.querySelectorAll('#screen-warehouse .cost-val')).every(el => parseInt(el.innerText.replace(/[^0-9]/g, ''), 10) <= playerCash)"
+            district_gated_js = "!isDistrictUnlocked(currentWaveIdx) && Array.from(document.querySelectorAll('#screen-warehouse .btn-enter-unit')).every(b => b.disabled)"
+            assert basic_page.evaluate(cards_fit_js + " && " + district0_affordable_js)
             basic_page.locator('#btn-rotate-wave').click()
-            assert basic_page.evaluate("currentWaveIdx === 1 && document.getElementById('title-unit-sextant') !== null && " + cards_fit_js)
+            assert basic_page.evaluate("currentWaveIdx === 1 && document.getElementById('title-unit-sextant') !== null && " + cards_fit_js + " && " + district_gated_js)
             basic_page.locator('#btn-rotate-wave').click()
-            assert basic_page.evaluate("currentWaveIdx === 2 && document.getElementById('title-unit-sabre') !== null && " + cards_fit_js)
-            basic_page.locator('#btn-rotate-wave').click()
-            basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
-            assert basic_page.evaluate("currentWaveIdx === 3 && ['ming_vase','jade_seal','bronze_ding'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
-            basic_page.locator('#btn-rotate-wave').click()
-            basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
-            assert basic_page.evaluate("currentWaveIdx === 4 && ['rembrandt','water_lilies','faberge'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
+            assert basic_page.evaluate("currentWaveIdx === 2 && document.getElementById('title-unit-sabre') !== null && " + cards_fit_js + " && " + district_gated_js)
             basic_page.locator('#btn-rotate-wave').click()
             basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
-            assert basic_page.evaluate("currentWaveIdx === 5 && ['benin_mask','aztec_mask','tiki_totem'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
+            assert basic_page.evaluate("currentWaveIdx === 3 && ['ming_vase','jade_seal','bronze_ding'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js + " && " + district_gated_js)
             basic_page.locator('#btn-rotate-wave').click()
             basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
-            assert basic_page.evaluate("currentWaveIdx === 6 && ['scarab_amulet','apollo','genesis_vault'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
+            assert basic_page.evaluate("currentWaveIdx === 4 && ['rembrandt','water_lilies','faberge'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js + " && " + district_gated_js)
             basic_page.locator('#btn-rotate-wave').click()
             basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
-            assert basic_page.evaluate("currentWaveIdx === 7 && ['intel_4004','apple_1','euv_wafer'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js)
+            assert basic_page.evaluate("currentWaveIdx === 5 && ['benin_mask','aztec_mask','tiki_totem'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js + " && " + district_gated_js)
             basic_page.locator('#btn-rotate-wave').click()
-            assert basic_page.evaluate("currentWaveIdx === 0 && document.getElementById('title-unit-arcade') !== null && " + cards_fit_js)
+            basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
+            assert basic_page.evaluate("currentWaveIdx === 6 && ['scarab_amulet','apollo','genesis_vault'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js + " && " + district_gated_js)
+            basic_page.locator('#btn-rotate-wave').click()
+            basic_page.wait_for_function("Array.from(document.querySelectorAll('#screen-warehouse .unit-visual-banner img')).every(img => img.complete && img.naturalWidth > 0)")
+            assert basic_page.evaluate("currentWaveIdx === 7 && ['intel_4004','apple_1','euv_wafer'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js + " && " + district_gated_js)
+            basic_page.locator('#btn-rotate-wave').click()
+            assert basic_page.evaluate("currentWaveIdx === 0 && document.getElementById('title-unit-arcade') !== null && " + cards_fit_js + " && " + district0_affordable_js)
             basic_page.locator('#btn-museum').click()
             assert basic_page.locator('#modal-museum .museum-item').count() == 24
             basic_page.wait_for_function("Array.from(document.querySelectorAll('#modal-museum .museum-item img')).every(img => img.complete && img.naturalWidth > 0)")
@@ -460,7 +462,7 @@ def run():
 
             # Verify mystery obscurity before scan, realistic auction opening, illustrated scene & flashlight cone, and bailout in Basic Mode
             assert basic_page.locator('#unit-card-0.mystery-obscured').count() == 1
-            basic_page.evaluate("startAuctionPhase('collector');clearInterval(auctionInterval)")
+            basic_page.evaluate("playerRank = 2; startAuctionPhase('collector');clearInterval(auctionInterval)")
             assert basic_page.evaluate("highestBidder === 'None'")
             basic_page.set_viewport_size({'width': 844, 'height': 390})
             assert basic_page.evaluate("document.getElementById('auction-viewport').getBoundingClientRect().height >= 95")
@@ -558,9 +560,9 @@ def run():
             assert basic_page.evaluate("mudRemaining < 1.0")
             basic_page.evaluate("selectTool('wirebrush');scrubAt(250,250);selectTool('ultrasonic');scrubAt(250,250)")
             assert basic_page.evaluate("rustRemaining < 1.0")
-            # Verify usePowerBuffer() discovers Maker's Seal and Continental Set bonus works
+            # Verify usePowerBuffer() polishes luster without auto-gifting Maker's Seal, and Continental Set bonus works
             basic_page.evaluate("mudGrid.fill(0.08); rustGrid.fill(0.08); recomputeGridMetrics(); stampDiscovered = false; usePowerBuffer()")
-            assert basic_page.evaluate("Boolean(stampDiscovered || window.sealDiscovered) === true && lusterAchieved >= 0.95")
+            assert basic_page.evaluate("stampDiscovered === false && lusterAchieved >= 0.95")
             assert basic_page.evaluate("""(() => {
                 const prev = Object.assign({}, unlockedRelics);
                 WAREHOUSE_WAVES[3].forEach(k => { unlockedRelics[k] = true; });
@@ -1006,6 +1008,112 @@ def run():
 
             basic.close()
             results.append('Production Basic Launch passes P0/P1/P2 upgrades: no-spoiler mystery cards, real bidding & leading pass guard, basic-mode bailout, 8x8 dirt grid, progressive unboxing, museum dividend & best-grade vault, ROI popup, and dud traps')
+
+            # Check 20: P0/P1/P2 Sprint Fixes (FTUE Step 4 buyout, 390x844 Hub/Museum/Auction, 907x510 multi-line Workshop, 800x450 es Appraisal, #modal-museum suspend/resume, auction pause & buyoutTimer cancel, <320KB save, no auto-seal, single dividend payout, 20% liquidation fee, es oddsText)
+            p20_ctx = browser.new_context(viewport={'width': 907, 'height': 510})
+            p20_ctx.route('https://sdk.crazygames.com/**', lambda route: route.fulfill(status=200, content_type='application/javascript', body=SDK))
+            p20 = p20_ctx.new_page()
+            p20.on('pageerror', lambda error: errors.append(f'p20 pageerror: {error}'))
+            p20.on('console', lambda msg: errors.append(f'p20 console.error: {msg.text}') if msg.type == 'error' and 'favicon' not in msg.text.lower() else None)
+            p20.goto(url); p20.wait_for_function('progressReady')
+
+            # 1) Fresh start: playerRank === 1, FTUE Step 1 -> Step 4 #btn-bid-buyout succeeds & Instant Buyout >= 1.95x
+            assert p20.evaluate("playerRank === 1 && playerCash === 1250")
+            p20.locator('#btn-sanctuary-auction').click()
+            p20.locator('#enter-unit-mechanic').click()
+            av = p20.locator('#auction-viewport').bounding_box()
+            p20.mouse.move(av['x'] + av['width'] * 0.5, av['y'] + av['height'] * 0.5)
+            assert p20.evaluate("computeTutorialStep()?.step === 4")
+            pre_buyout_bid = p20.evaluate("currentAuctionBid")
+            p20.locator('#btn-bid-buyout').click()
+            assert p20.evaluate(f"currentAuctionBid === Math.floor({pre_buyout_bid} * 1.95) && highestBidder === 'Dennis' && auctionClosing === true")
+
+            # 2) #btn-home cancels pending buyoutTimer; #modal-museum pauses auctionTimer
+            p20.locator('#btn-home').click()
+            p20.wait_for_timeout(1350)
+            assert p20.evaluate("document.querySelector('.screen.active').id === 'screen-warehouse' && !document.getElementById('modal-auction-won').classList.contains('active')")
+            p20.evaluate("suspendedEpisode = null; startAuctionPhase('mechanic'); auctionTimer = 8; openMuseumModal()")
+            p20.wait_for_timeout(1200)
+            assert p20.evaluate("auctionTimer === 8")
+            p20.evaluate("clearInterval(auctionInterval); closeMuseumModal(); switchScreen('screen-sanctuary')")
+
+            # 3) 390x844 Mobile Portrait: Hub .hub-dual-cards stacked vertically, Museum pedestals & Auction timer inside viewport
+            p20.set_viewport_size({'width': 390, 'height': 844})
+            assert p20.evaluate("""(() => {
+                const a = document.getElementById('card-choice-auction').getBoundingClientRect();
+                const m = document.getElementById('card-choice-museum').getBoundingClientRect();
+                return m.top >= a.bottom - 1 && document.documentElement.scrollWidth <= window.innerWidth;
+            })()""")
+            p20.evaluate("openMuseumScreen()")
+            assert p20.evaluate("""(() => {
+                const peds = Array.from(document.querySelectorAll('#sanctuary-pedestals-grid .sanctuary-pedestal'));
+                return peds.length > 0 && peds.every(p => { const r = p.getBoundingClientRect(); return r.left >= -0.5 && r.right <= 390.5; }) && document.documentElement.scrollWidth <= window.innerWidth;
+            })()""")
+            p20.evaluate("startAuctionPhase('mechanic'); clearInterval(auctionInterval)")
+            assert p20.evaluate("""(() => {
+                const t = document.querySelector('#screen-auction .auction-timer').getBoundingClientRect();
+                return t.left >= 0 && t.right <= 390 && t.width > 0 && document.documentElement.scrollWidth <= window.innerWidth;
+            })()""")
+
+            # 4) 907x510 Workshop #btn-to-appraisal bottom <= 510 on multi-line tool relics (water_lilies, ming_vase), Ultrasonic Lv.2 lock, no auto-seal, & saveProgress() < 320 KB
+            p20.set_viewport_size({'width': 907, 'height': 510})
+            p20.evaluate("tutorialCompleted = true; tutorialBonusClaimed = true; totalEpisodesCompleted = 2; playerCash = 5000; playerRank = 5; syncVeteranCompactMode()")
+            for relic_key in ['water_lilies', 'ming_vase']:
+                p20.evaluate(f"selectedUnitKey = '{relic_key}'; currentLockerOutcome = 'authentic'; goToWorkshop()")
+                assert p20.evaluate("document.getElementById('btn-to-appraisal').getBoundingClientRect().bottom <= 510"), relic_key
+            p20.evaluate("workshopToolTier = 1; selectTool('sponge'); selectTool('ultrasonic')")
+            assert p20.evaluate("activeTool === 'sponge'")
+            p20.evaluate("workshopToolTier = 2; selectTool('ultrasonic')")
+            assert p20.evaluate("activeTool === 'ultrasonic'")
+            p20.evaluate("mudGrid.fill(0.08); rustGrid.fill(0.08); recomputeGridMetrics(); stampDiscovered = false; usePowerBuffer()")
+            assert p20.evaluate("stampDiscovered === false")
+            save_bytes = p20.evaluate("JSON.stringify(saveProgress()).length")
+            assert save_bytes < 320 * 1024, save_bytes
+
+            # 5) Workshop #modal-museum + Home suspend & resume does NOT force Grade-D appraisal
+            p20.evaluate("quickCleanCheat(); openMuseumModal(); returnToWarehouse()")
+            p20.reload(); p20.wait_for_function('progressReady')
+            p20.locator('#btn-resume').click(); p20.wait_for_function('progressReady')
+            assert p20.evaluate("document.querySelector('.screen.active').id === 'screen-workshop' && !document.getElementById('modal-appraisal').classList.contains('active') && mudRemaining === 0.02")
+
+            # 6) oddsText in 'es' is Spanish & 800x450 'es' Appraisal #btn-keep-museum within certificate/viewport bounds
+            p20.evaluate("""(() => {
+                setAppLanguage('es');
+                switchScreen('screen-unboxing');
+                document.querySelectorAll('.debris-box').forEach(el => clearDebris(el));
+                currentHeavyCrates = [{ unitKey: 'mechanic', outcome: 'authentic', hint: { es: 'Sólido' }, opened: false }];
+                heavyCratesScanned = false;
+                initialLockerOutcome = 'authentic';
+                selectHeavyCrate(0, true);
+            })()""")
+            assert p20.evaluate("""(() => {
+                const txt = document.querySelector('.heavy-crate-odds')?.innerText || '';
+                return txt.includes('Real ~$') && txt.includes('Falso ~$');
+            })()""")
+            p20.set_viewport_size({'width': 800, 'height': 450})
+            p20.evaluate("goToWorkshop(); quickCleanCheat(); openAppraisalModal()")
+            assert p20.evaluate("""(() => {
+                const btn = document.getElementById('btn-keep-museum').getBoundingClientRect();
+                const cert = document.querySelector('#modal-appraisal .certificate-card').getBoundingClientRect();
+                return btn.top >= 0 && btn.bottom <= 450 && btn.left >= 0 && btn.right <= 800 && btn.bottom <= cert.bottom + 1;
+            })()""")
+            p20.evaluate("setAppLanguage('en')")
+            p20.set_viewport_size({'width': 907, 'height': 510})
+
+            # 7) claimEpisodeAndReturn() does not double-pay Museum dividend & sellMuseumRelic() deducts 20% fee
+            p20.evaluate("Object.keys(unlockedRelics).forEach(k => delete unlockedRelics[k]); pendingMuseumTickets = 0; chooseRelicDisposition('museum')")
+            cash_pre_claim = p20.evaluate("playerCash")
+            tickets_pre_claim = p20.evaluate("pendingMuseumTickets")
+            div_expected = p20.evaluate("getMuseumDividend()")
+            assert div_expected > 0
+            p20.evaluate("openTvRecapModal(); claimEpisodeAndReturn()")
+            assert p20.evaluate(f"playerCash === {cash_pre_claim} && pendingMuseumTickets === {tickets_pre_claim + div_expected}")
+            expected_sell = p20.evaluate("Math.round((relicRecords[selectedUnitKey]?.bestVal || REPOSITORIES[selectedUnitKey].baseAppraised) * 0.8)")
+            p20.evaluate("openMuseumScreen(); sellMuseumRelic(selectedUnitKey)")
+            assert p20.evaluate(f"playerCash === {cash_pre_claim + expected_sell}")
+
+            p20_ctx.close()
+            results.append('Check 20 P0/P1/P2 fixes verified: FTUE Step 4 buyout, 390x844 mobile Hub/Museum/Auction, 907x510 multi-line Workshop, 800x450 es Appraisal, #modal-museum suspend/resume, auction pause & buyoutTimer cancel, <320KB save, no auto-seal, single dividend payout, 20% liquidation fee, and es oddsText')
             assert not errors, errors
             browser.close()
     finally:
