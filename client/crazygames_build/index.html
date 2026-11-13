@@ -21281,13 +21281,13 @@
                             if (finishedHaul) {
                                 return {
                                     step: 11,
-                                    targetSelector: '#card-choice-museum',
-                                    allowedSelector: '#card-choice-museum, #card-choice-museum *, #btn-sanctuary-vault, #btn-sanctuary-vault *',
+                                    targetSelector: '#btn-sanctuary-vault',
+                                    allowedSelector: '#btn-sanctuary-vault, #btn-sanctuary-vault *, #card-choice-museum, #card-choice-museum *',
                                     tag: pick({ en: '🏛️ Step 11/12 · Enter Private Museum', es: '🏛️ Paso 11/12 · Entrar al Museo', zh: '🏛️ 第 11/12 步 · 步入私人博物馆' }),
                                     msg: pick({
-                                        en: 'Final stop! Click [Private Museum & Box Office] on the right to collect ticket dividends and claim your First Fortune Grant!',
-                                        es: '¡Última parada! Pulsa [Museo Privado y Taquilla] a la derecha para cobrar entradas y tu Premio Primera Fortuna.',
-                                        zh: '最后一站！点击右侧【私人博物馆与售票处】，进馆收取展览门票分红并领取第一桶金创业大奖！'
+                                        en: 'Final stop! Click [Enter Museum & Tickets] on the right to collect ticket dividends and claim your First Fortune Grant!',
+                                        es: '¡Última parada! Pulsa [Entrar al Museo] a la derecha para cobrar entradas y tu Premio Primera Fortuna.',
+                                        zh: '最后一站！点击右侧【参观展馆与领取门票】，进馆收取展览门票分红并领取第一桶金创业大奖！'
                                     })
                                 };
                             }
@@ -21683,7 +21683,7 @@
                             ring.classList.toggle('is-claim-bonus', !!info.showClaimBonus);
                             ring.classList.toggle('ring-emerald', isEmeraldTarget);
                             ring.classList.toggle('hand-top', !isSwipe && bottom > window.innerHeight - 48);
-                            ring.classList.toggle('hand-left', !isSwipe && right > window.innerWidth - 52);
+                            ring.classList.toggle('hand-left', !isSwipe && (info.targetSelector === '#btn-bid-low' || right > window.innerWidth - 52));
                             if (tagEl) tagEl.innerText = info.tag || '';
                             ring.classList.add('active');
                         } else {
