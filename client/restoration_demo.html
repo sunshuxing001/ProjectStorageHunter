@@ -3680,6 +3680,11 @@
             bottom: -24px;
         }
 
+        #tutorial-spotlight-ring.tag-right .tutorial-spotlight-tag {
+            left: auto;
+            right: 4px;
+        }
+
         #tutorial-coach-dock {
             position: fixed;
             left: 50%;
@@ -21472,7 +21477,7 @@
                                 if (document.getElementById('safe-qte-panel')?.classList.contains('active')) {
                                     return {
                                         step: 7,
-                                        targetSelector: '#btn-qte-strike',
+                                        targetSelector: '#safe-qte-panel',
                                         allowedSelector: unboxingAllowed,
                                         tag: pick({ en: '🎯 Step 7/12 · Hit Green Sweet Spot', es: '🎯 Paso 7/12 · Golpear Zona Verde', zh: '🎯 第 7/12 步 · 瞄准绿区暴击开锁' }),
                                         msg: pick({
@@ -21660,6 +21665,7 @@
                             ring.style.width = `${Math.max(12, right - left)}px`;
                             ring.style.height = `${Math.max(12, bottom - top)}px`;
                             ring.classList.toggle('tag-below', top < 30);
+                            ring.classList.toggle('tag-right', left > window.innerWidth * 0.55);
                             ring.classList.toggle('is-swipe', isSwipe);
                             ring.classList.toggle('is-claim-bonus', !!info.showClaimBonus);
                             ring.classList.toggle('ring-emerald', isEmeraldTarget);
