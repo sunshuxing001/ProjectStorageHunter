@@ -23,8 +23,14 @@ FORBIDDEN_IP_TERMS = (
     'Sotheby', 'Dan & Laura', 'Dan y Laura', '丹与劳拉',
     "Dave 'The Mogul'", "Darrell 'The Gambler'", 'YUUUP',
     'Apple-1', 'Apple Computer', 'Intel 4004', 'Leica M3', 'Summarit',
-    'Taito', 'Space Invaders', 'Victrola', 'Fabergé', 'NASA '
+    'Taito', 'Space Invaders', 'Victrola', 'Fabergé', 'NASA ',
+    'Wozniak', 'Homebrew Computer', 'Byte Shop', 'HP-35', 'Datanetics',
+    'Sanyo', 'Fairchild', 'Busicom', 'Zeiss', 'Leitz', "Master's Voice",
+    'Lalique', 'Rembrandt', 'Apollo 11', 'Sharp', 'SHARP', 'ASML', 'TSMC',
+    'STORAGE WARS', 'Storage Wars'
 )
+CJK_RE = re.compile(r'[\u4e00-\u9fff]')
+EMOJI_RE = re.compile(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\uFE0F\u200D]')
 
 
 def _check_i18n_obj(obj: dict, label: str):
@@ -34,12 +40,31 @@ def _check_i18n_obj(obj: dict, label: str):
         val = obj.get(lang)
         if not isinstance(val, str) or not val.strip():
             raise ValueError(f"{label}.{lang} must be a non-empty string")
+        if lang in ('en', 'es') and CJK_RE.search(val):
+            raise ValueError(f"{label}.{lang} contains untranslated CJK characters")
+        if EMOJI_RE.search(val):
+            raise ValueError(f"{label}.{lang} contains native OS emoji codepoints")
         for bad in FORBIDDEN_JARGON:
             if bad in val:
                 raise ValueError(f"{label}.{lang} contains forbidden developer jargon '{bad}'")
         for ip_term in FORBIDDEN_IP_TERMS:
             if ip_term in val:
                 raise ValueError(f"{label}.{lang} contains forbidden trademark/IP term '{ip_term}'")
+
+
+def _scan_catalog_strings(node, path: str = ''):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            child_path = f"{path}.{k}" if path else str(k)
+            _scan_catalog_strings(v, child_path)
+    elif isinstance(node, list):
+        for idx, v in enumerate(node):
+            _scan_catalog_strings(v, f"{path}[{idx}]")
+    elif isinstance(node, str):
+        if EMOJI_RE.search(node):
+            raise ValueError(f"{path} contains native OS emoji codepoints")
+        if (path.endswith('.en') or path.endswith('.es')) and CJK_RE.search(node):
+            raise ValueError(f"{path} contains untranslated CJK characters")
 
 
 def validate_content_catalog(catalog: dict) -> dict:
@@ -55,6 +80,7 @@ def validate_content_catalog(catalog: dict) -> dict:
     for key, r in relics.items():
         if not re.match(r'^[a-z0-9_]+$', key):
             raise ValueError(f"Invalid relic key '{key}': must be snake_case")
+        assert r.get('restorationProcess','basic') in ('basic','fasteners','kintsugi','precision'), key
         cat = r.get('category')
         if cat not in VALID_CATEGORIES:
             raise ValueError(f"Relic '{key}' has unknown category '{cat}'")
@@ -120,6 +146,8 @@ def validate_content_catalog(catalog: dict) -> dict:
     if unreferenced:
         raise ValueError(f"Orphaned relics not assigned to any district: {sorted(unreferenced)}")
 
+    _scan_catalog_strings(catalog)
+
     return {
         'districts': len(districts),
         'relics': len(relics)
@@ -140,39 +168,125 @@ def sync_catalog_into_source(source_path: Path, catalog_path: Path) -> tuple[str
         source_path.write_text(updated_text, encoding='utf-8')
     return updated_text, stats
 
-def inline_local_images(text: str) -> str:
-    pattern = re.compile(r'assets/resources/items/generated/([a-zA-Z0-9_.-]+\.jpg)')
-    cache = {}
-    def repl(match):
-        filename = match.group(1)
-        if filename not in cache:
-            img_path = ROOT / 'assets' / 'resources' / 'items' / 'generated' / filename
-            if not img_path.exists():
-                raise FileNotFoundError(f"Missing generated asset: {img_path}")
-            with Image.open(img_path) as im:
-                im = im.convert('RGB')
-                im.thumbnail((640, 640), Image.Resampling.LANCZOS)
+def _encode_generated_image(img_path: Path, filename: str) -> str:
+    """Encode a generated .jpg, .png, or .webp asset as a data URI without unnecessary recompression."""
+    if not img_path.exists():
+        raise FileNotFoundError(f"Missing generated asset: {img_path}")
+    raw_bytes = img_path.read_bytes()
+    lower_name = filename.lower()
+    if lower_name.endswith('.webp'):
+        with Image.open(io.BytesIO(raw_bytes)) as im:
+            needs_resize = im.width > 768 or im.height > 768
+            if not needs_resize and im.format == 'WEBP':
+                chosen_bytes = raw_bytes
+            else:
+                im_rgba = im.convert('RGBA')
+                if needs_resize:
+                    im_rgba.thumbnail((768, 768), Image.Resampling.LANCZOS)
                 buf = io.BytesIO()
-                im.save(buf, format='JPEG', quality=84, optimize=True)
-                b64 = base64.b64encode(buf.getvalue()).decode('ascii')
-            cache[filename] = f'data:image/jpeg;base64,{b64}'
-        return cache[filename]
-    return pattern.sub(repl, text)
+                im_rgba.save(buf, format='WEBP', quality=86, method=6)
+                chosen_bytes = buf.getvalue()
+        b64 = base64.b64encode(chosen_bytes).decode('ascii')
+        return f'data:image/webp;base64,{b64}'
+    if lower_name.endswith('.png'):
+        with Image.open(io.BytesIO(raw_bytes)) as im:
+            needs_resize = im.width > 768 or im.height > 768
+            if not needs_resize and im.format == 'PNG':
+                chosen_bytes = raw_bytes
+            else:
+                im_rgba = im.convert('RGBA')
+                if needs_resize:
+                    im_rgba.thumbnail((768, 768), Image.Resampling.LANCZOS)
+                buf = io.BytesIO()
+                im_rgba.save(buf, format='PNG', optimize=True)
+                chosen_bytes = buf.getvalue()
+        b64 = base64.b64encode(chosen_bytes).decode('ascii')
+        return f'data:image/png;base64,{b64}'
+
+    wide_scenes = {'storage_locker_interior_scene.jpg', 'workbench_wood_bg.jpg', 'workbench_wood_refined.jpg', 'appraisal_counter_bg.jpg'}
+    max_box = (1280, 720) if filename in wide_scenes else (768, 768)
+    with Image.open(io.BytesIO(raw_bytes)) as im:
+        needs_resize = im.width > max_box[0] or im.height > max_box[1]
+        is_clean_jpeg = (im.format == 'JPEG' and im.mode in ('RGB', 'L'))
+        im_rgb = im.convert('RGB')
+        if needs_resize:
+            im_rgb.thumbnail(max_box, Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        im_rgb.save(buf, format='JPEG', quality=86, optimize=True)
+        reencoded_bytes = buf.getvalue()
+        # Inline original bytes directly whenever resizing wasn't needed (zero generational PSNR loss or inflation).
+        if not needs_resize and is_clean_jpeg and len(raw_bytes) <= max(len(reencoded_bytes) * 2, 512 * 1024):
+            chosen_bytes = raw_bytes
+        else:
+            chosen_bytes = reencoded_bytes
+    b64 = base64.b64encode(chosen_bytes).decode('ascii')
+    return f'data:image/jpeg;base64,{b64}'
+
+
+def _encode_audio_asset(audio_path: Path) -> str:
+    """Encode an AAC .m4a audio clip directly as a data:audio/mp4 base64 URI."""
+    if not audio_path.exists():
+        raise FileNotFoundError(f"Missing audio asset: {audio_path}")
+    raw_bytes = audio_path.read_bytes()
+    if not raw_bytes:
+        raise ValueError(f"Empty audio asset: {audio_path}")
+    b64 = base64.b64encode(raw_bytes).decode('ascii')
+    return f'data:audio/mp4;base64,{b64}'
+
+
+def inline_local_assets(text: str) -> str:
+    """Inline generated .jpg/.png/.webp images and .m4a audio assets into standalone HTML."""
+    img_pattern = re.compile(r'assets/resources/items/generated/([a-zA-Z0-9_.-]+\.(?:jpg|png|webp))')
+    audio_pattern = re.compile(r'assets/resources/audio/([a-zA-Z0-9_.-]+\.m4a)')
+    cache = {}
+
+    def repl_img(match):
+        filename = match.group(1)
+        key = ('img', filename)
+        if key not in cache:
+            img_path = ROOT / 'assets' / 'resources' / 'items' / 'generated' / filename
+            cache[key] = _encode_generated_image(img_path, filename)
+        return cache[key]
+
+    def repl_audio(match):
+        filename = match.group(1)
+        key = ('audio', filename)
+        if key not in cache:
+            audio_path = ROOT / 'assets' / 'resources' / 'audio' / filename
+            cache[key] = _encode_audio_asset(audio_path)
+        return cache[key]
+
+    text = img_pattern.sub(repl_img, text)
+    text = audio_pattern.sub(repl_audio, text)
+    return text
+
+
+def inline_local_images(text: str) -> str:
+    """Backwards-compatible alias that inlines generated images (.jpg/.png) and audio (.m4a)."""
+    return inline_local_assets(text)
 
 def main():
     source = ROOT/'restoration_demo.html'
     catalog_path = ROOT/'data'/'content_catalog.json'
     text, catalog_stats = sync_catalog_into_source(source, catalog_path)
-    text = inline_local_images(text)
     assert 'https://sdk.crazygames.com/crazygames-sdk-v3.js' in text
     assert 'showMockAdPlayer' not in text
     assert 'modal-multiplayer' not in text
     for ip_term in FORBIDDEN_IP_TERMS:
         assert ip_term not in text, f"Forbidden trademark/IP term remaining in source: {ip_term}"
     assert text.count('crazyGames.happytime()') <= 4, f"Too many happytime() calls ({text.count('crazyGames.happytime()')})"
+    assert not EMOJI_RE.search(text), 'Native OS emoji remaining in source'
+    assert re.search(r"const RELEASE_MODE\s*=\s*'basic'", text), 'Release must remain Basic'
+    scripts = re.findall(r'<script[^>]+src=[\"\']([^\"\']+)', text)
+    assert scripts == ['https://sdk.crazygames.com/crazygames-sdk-v3.js'], scripts
+    # Inline dictionaries, including template literals, must keep en/es free of CJK.
+    for lang, _, value in re.findall(r'\b(en|es)\s*:\s*([\"\'`])((?:\\.|(?!\2).)*?)\2', text, re.S):
+        assert not CJK_RE.search(value), f'CJK in {lang} source text: {value[:80]}'
+    text = inline_local_assets(text)
     assert 'assets/resources/' not in text, "Un-inlined local asset path remaining!"
     html = text.encode('utf-8')
     # The entry is self-contained except for the official SDK. No Cocos engine is needed.
+    assert len(html) < 18 * 1024 * 1024, f"Standalone HTML exceeded 18 MB budget ({len(html)} bytes)"
     build = ROOT/'crazygames_build'
     build.mkdir(exist_ok=True)
     (build/'index.html').write_bytes(html)

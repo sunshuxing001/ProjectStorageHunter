@@ -1,9 +1,0 @@
-{
-  "name": "no-cocos-splash",
-  "version": "1.0.0",
-  "package_version": 2,
-  "description": "Disable the Cocos splash screen for the Douyin mini game build",
-  "contributions": {
-    "builder": "./builder.js"
-  }
-}

@@ -6,9 +6,9 @@
       "badgeKey": "wh.theme_suburban",
       "descKey": "wh.theme_suburban_desc",
       "badge": {
-        "en": "📍 SUBURBAN LOCKER YARD (USA)",
-        "es": "📍 PATIO DE TRASTEROS SUBURBANO",
-        "zh": "📍 布鲁克林工业铁皮仓 (欧美复古)"
+        "en": "SUBURBAN LOCKER YARD (USA)",
+        "es": "PATIO DE TRASTEROS SUBURBANO",
+        "zh": "布鲁克林工业铁皮仓 (欧美复古)"
       },
       "desc": {
         "en": "Industrial storage units filled with vintage electronics, retro arcades, and mechanical relics.",
@@ -18,7 +18,7 @@
       "accent": "#38bdf8",
       "bg": "radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%)",
       "wingMeta": {
-        "ico": "🕹️",
+        "ico": "TECH",
         "en": "Retro Tech",
         "es": "Retro Tech",
         "zh": "复古黄金厅"
@@ -27,16 +27,17 @@
         "mechanic",
         "arcade",
         "gramophone"
-      ]
+      ],
+      "restorationProcess": "basic"
     },
     {
       "id": "seaport",
       "badgeKey": "wh.theme_seaport",
       "descKey": "wh.theme_seaport_desc",
       "badge": {
-        "en": "📍 SEAPORT CUSTOMS DOCKS (MARITIME)",
-        "es": "📍 MUELLES Y ADUANAS DEL PUERTO",
-        "zh": "📍 大西洋海港海关查封仓 (远洋航海)"
+        "en": "SEAPORT CUSTOMS DOCKS (MARITIME)",
+        "es": "MUELLES Y ADUANAS DEL PUERTO",
+        "zh": "大西洋海港海关查封仓 (远洋航海)"
       },
       "desc": {
         "en": "Weathered maritime shipping containers holding naval gear, optics, and overseas cargo.",
@@ -46,7 +47,7 @@
       "accent": "#06b6d4",
       "bg": "radial-gradient(circle at 50% 20%, #0c4a6e 0%, #022c43 100%)",
       "wingMeta": {
-        "ico": "⚓",
+        "ico": "SEA",
         "en": "Maritime",
         "es": "Marítimo",
         "zh": "深海探险厅"
@@ -55,16 +56,17 @@
         "leica",
         "diving",
         "sextant"
-      ]
+      ],
+      "restorationProcess": "basic"
     },
     {
       "id": "beverly_vault",
       "badgeKey": "wh.theme_vault",
       "descKey": "wh.theme_vault_desc",
       "badge": {
-        "en": "📍 EUROPEAN ARISTOCRATIC ARMORY",
-        "es": "📍 ARMERÍA ARISTOCRÁTICA EUROPEA",
-        "zh": "📍 欧洲旧贵族庄园地下武器库 (皇家军武)"
+        "en": "EUROPEAN ARISTOCRATIC ARMORY",
+        "es": "ARMERÍA ARISTOCRÁTICA EUROPEA",
+        "zh": "欧洲旧贵族庄园地下武器库 (皇家军武)"
       },
       "desc": {
         "en": "High-security luxury vaults safeguarding royal military antiques, timepieces, and imperial sabres.",
@@ -74,7 +76,7 @@
       "accent": "#f59e0b",
       "bg": "radial-gradient(circle at 50% 20%, #451a03 0%, #1c0a00 100%)",
       "wingMeta": {
-        "ico": "⚔️",
+        "ico": "ARMS",
         "en": "Militaria",
         "es": "Militaria",
         "zh": "欧陆勋章厅"
@@ -83,16 +85,17 @@
         "mansion",
         "collector",
         "sabre"
-      ]
+      ],
+      "restorationProcess": "fasteners"
     },
     {
       "id": "legation_1900",
       "badgeKey": "wh.theme_legation",
       "descKey": "wh.theme_legation_desc",
       "badge": {
-        "en": "📍 1900 LEGATION QUARTER EXPEDITION VAULT",
-        "es": "📍 BÓVEDA DIPLOMÁTICA DE LAS LEGACIONES 1900",
-        "zh": "📍 1900 旧公使馆远征队遗留密室 (东方遗珍)"
+        "en": "1900 LEGATION QUARTER EXPEDITION VAULT",
+        "es": "BÓVEDA DIPLOMÁTICA DE LAS LEGACIONES 1900",
+        "zh": "1900 旧公使馆远征队遗留密室 (东方遗珍)"
       },
       "desc": {
         "en": "Sealed diplomatic trunks from Eight-Nation Alliance officers holding lost Ming porcelain, Yuanmingyuan jade seals, and Shang bronzes.",
@@ -102,7 +105,7 @@
       "accent": "#f43f5e",
       "bg": "radial-gradient(circle at 50% 20%, #4c0519 0%, #19020a 100%)",
       "wingMeta": {
-        "ico": "🐉",
+        "ico": "EAST",
         "en": "Imperial East",
         "es": "Oriente Imperial",
         "zh": "东方皇朝厅"
@@ -111,26 +114,27 @@
         "ming_vase",
         "jade_seal",
         "bronze_ding"
-      ]
+      ],
+      "restorationProcess": "fasteners"
     },
     {
       "id": "louvre_freeport",
       "badgeKey": "wh.theme_louvre",
       "descKey": "wh.theme_louvre_desc",
       "badge": {
-        "en": "📍 PARIS & AMSTERDAM OLD MASTER FREEPORT",
-        "es": "📍 PUERTO FRANCO DE PINTURA EUROPEA",
-        "zh": "📍 巴黎与阿姆斯特丹保税名画金库 (传世画作/高仿陷阱)"
+        "en": "PARIS & AMSTERDAM OLD MASTER FREEPORT",
+        "es": "PUERTO FRANCO DE PINTURA EUROPEA",
+        "zh": "巴黎与阿姆斯特丹保税名画金库 (传世画作/高仿陷阱)"
       },
       "desc": {
         "en": "Climate-controlled fine art vaults storing Dutch Golden Age portraits, Impressionist canvases, and cunningly aged art forgeries.",
         "es": "Bóvedas de arte con retratos del Siglo de Oro, lienzos impresionistas y astutas falsificaciones.",
-        "zh": "欧洲艺术品自由港恒温画库，封存伦勃朗派肖像、莫奈睡莲真迹及沙皇彩蛋——小心画商混入的高仿赝品！"
+        "zh": "欧洲艺术品自由港恒温画库，封存1655荷兰黄金时代大师肖像、法国印象派睡莲真迹及帝俄宫廷彩蛋——小心画商混入的高仿赝品！"
       },
       "accent": "#fbbf24",
       "bg": "radial-gradient(circle at 50% 20%, #422006 0%, #170b02 100%)",
       "wingMeta": {
-        "ico": "🎨",
+        "ico": "ART",
         "en": "Fine Art",
         "es": "Bellas Artes",
         "zh": "欧洲艺术厅"
@@ -139,16 +143,17 @@
         "rembrandt",
         "water_lilies",
         "faberge"
-      ]
+      ],
+      "restorationProcess": "kintsugi"
     },
     {
       "id": "explorer_guild",
       "badgeKey": "wh.theme_explorer",
       "descKey": "wh.theme_explorer_desc",
       "badge": {
-        "en": "📍 ROYAL GEOGRAPHIC EXPLORER EXPEDITION CRATES",
-        "es": "📍 CAJAS DE EXPEDICIÓN DE EXPLORADOR REAL",
-        "zh": "📍 皇家地理学会探险家遗产木箱 (部落图腾/秘境圣物)"
+        "en": "ROYAL GEOGRAPHIC EXPLORER EXPEDITION CRATES",
+        "es": "CAJAS DE EXPEDICIÓN DE EXPLORADOR REAL",
+        "zh": "皇家地理学会探险家遗产木箱 (部落图腾/秘境圣物)"
       },
       "desc": {
         "en": "Expedition steamer trunks packed with Benin royal ivory masks, Aztec turquoise idols, and Polynesian chief totems.",
@@ -158,7 +163,7 @@
       "accent": "#10b981",
       "bg": "radial-gradient(circle at 50% 20%, #064e3b 0%, #022018 100%)",
       "wingMeta": {
-        "ico": "🗿",
+        "ico": "EXPED",
         "en": "Expedition",
         "es": "Expedición",
         "zh": "秘境图腾厅"
@@ -167,26 +172,27 @@
         "benin_mask",
         "aztec_mask",
         "tiki_totem"
-      ]
+      ],
+      "restorationProcess": "kintsugi"
     },
     {
       "id": "supreme_archive",
       "badgeKey": "wh.theme_archive",
       "descKey": "wh.theme_archive_desc",
       "badge": {
-        "en": "📍 CAIRO & HOUSTON SUPREME ARCHIVE",
-        "es": "📍 ARCHIVO SUPREMO DE EL CAIRO Y HOUSTON",
-        "zh": "📍 开罗与休斯敦世纪绝密档案馆 (古文明与登月传奇)"
+        "en": "CAIRO & HOUSTON SUPREME ARCHIVE",
+        "es": "ARCHIVO SUPREMO DE EL CAIRO Y HOUSTON",
+        "zh": "开罗与休斯敦世纪绝密档案馆 (古文明与登月传奇)"
       },
       "desc": {
-        "en": "Top-clearance vaults holding Pharaoh Tutankhamun gold scarab pectorals, Apollo lunar chronographs, and royal treasures.",
-        "es": "Archivo de máxima seguridad con pectorales de oro faraónicos y cronógrafos lunares Apolo.",
-        "zh": "最高权限机密库房，封存着古埃及法老纯金圣甲虫胸饰与阿波罗11号登月计时仪等旷世奇珍。"
+        "en": "Top-clearance vaults holding 18th-Dynasty Pharaoh gold scarab pectorals, 1969 lunar chronographs, and royal treasures.",
+        "es": "Archivo de máxima seguridad con pectorales de oro faraónicos y cronógrafos lunares de 1969.",
+        "zh": "最高权限机密库房，封存着古埃及法老纯金圣甲虫胸饰与1969登月航天计时仪等旷世奇珍。"
       },
       "accent": "#c084fc",
       "bg": "radial-gradient(circle at 50% 20%, #3b0764 0%, #150228 100%)",
       "wingMeta": {
-        "ico": "👑",
+        "ico": "CROWN",
         "en": "Royal Crown",
         "es": "Corona Real",
         "zh": "王室圣物厅"
@@ -195,26 +201,27 @@
         "scarab_amulet",
         "apollo",
         "genesis_vault"
-      ]
+      ],
+      "restorationProcess": "precision"
     },
     {
       "id": "silicon_archive",
       "badgeKey": "wh.theme_silicon",
       "descKey": "wh.theme_silicon_desc",
       "badge": {
-        "en": "📍 SILICON VALLEY DIGITAL HORIZON VAULT",
-        "es": "📍 BOVEDA DIGITAL DE SILICON VALLEY",
-        "zh": "📍 硅谷数字遗产与半导体绝密档案馆 (现代文明与芯片传奇)"
+        "en": "SILICON VALLEY DIGITAL HORIZON VAULT",
+        "es": "BÓVEDA DIGITAL DE SILICON VALLEY",
+        "zh": "硅谷数字遗产与半导体绝密档案馆 (现代文明与芯片传奇)"
       },
       "desc": {
         "en": "High-tech nitrogen-sealed units containing legendary microprocessors, prototype circuit boards, and advanced EUV nanotech wafers.",
-        "es": "Almacenes de alta tecnologia con microprocesadores pioneros, placas prototipo y obleas nanotecnologicas.",
+        "es": "Almacenes de alta tecnología con microprocesadores pioneros, placas prototipo y obleas nanotecnológicas.",
         "zh": "封存着开启数字时代先河的初代陶瓷芯片、早期手工焊制初代主板以及当代纳米光刻七彩晶圆。"
       },
       "accent": "#00f0ff",
       "bg": "radial-gradient(circle at 50% 20%, #082f49 0%, #030712 100%)",
       "wingMeta": {
-        "ico": "💻",
+        "ico": "CHIP",
         "en": "Digital Era",
         "es": "Era Digital",
         "zh": "未来科技厅"
@@ -223,12 +230,13 @@
         "intel_4004",
         "apple_1",
         "euv_wafer"
-      ]
+      ],
+      "restorationProcess": "precision"
     }
   ],
   "relics": {
     "mechanic": {
-      "texture": "assets/resources/items/generated/retro_boombox_1984.jpg",
+      "texture": "assets/resources/items/generated/retro_boombox_1984_refined.webp",
       "category": "tech",
       "counterfeitChance": 0.25,
       "fakeTitle": {
@@ -273,18 +281,18 @@
         "zh": "封存超过 35 年，货架摆满各种复古元器件与磁带盒。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Heavy metallic handle reflection",
-        "es": "🔍 Pista: Reflejo de manija metálica pesada",
-        "zh": "🔍 门缝线索：露出一角厚重的金属把手"
+        "en": "Doorway Clue: Heavy metallic handle reflection",
+        "es": "Pista: Reflejo de manija metálica pesada",
+        "zh": "门缝线索：露出一角厚重的金属把手"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1984 Industrial import from Tokyo",
-        "es": "🏷️ Etiqueta: Importación industrial de Tokio 1984",
-        "zh": "🏷️ 遗留标签：1984 年日本进口工业品"
+        "en": "Locker Tag: 1984 Industrial import from Tokyo",
+        "es": "Etiqueta: Importación industrial de Tokio 1984",
+        "zh": "遗留标签：1984 年日本进口工业品"
       },
       "cost": 280,
       "baseAppraised": 520,
-      "icon": "📻",
+      "icon": "TECH",
       "mysterySafe": {
         "name": {
           "en": "1970s Industrial Cast-Steel Strongbox",
@@ -320,7 +328,7 @@
           "zh": "一键清运至废品回收站变现。"
         },
         "val": 95,
-        "icon": "🧰"
+        "icon": "SCRAP"
       },
       "secondaryItems": [
         {
@@ -331,7 +339,7 @@
             "zh": "1982 圣莫尼卡复古滑板"
           },
           "val": 70,
-          "icon": "🛹",
+          "icon": "DECK",
           "desc": {
             "en": "Original maple deck with vintage grip tape.",
             "es": "Tabla original de arce con lija vintage.",
@@ -346,7 +354,7 @@
             "zh": "复古 35mm 机械胶卷相机"
           },
           "val": 85,
-          "icon": "📷",
+          "icon": "CAM",
           "desc": {
             "en": "Shutter clicks smoothly, brass gears intact.",
             "es": "Obturador suave, engranajes intactos.",
@@ -376,10 +384,11 @@
         "y": 150,
         "w": 95,
         "h": 60
-      }
+      },
+      "restorationProcess": "basic"
     },
     "mansion": {
-      "texture": "assets/resources/items/generated/antique_pocket_watch_1888.jpg",
+      "texture": "assets/resources/items/generated/antique_pocket_watch_1888.webp",
       "category": "luxury",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -424,18 +433,18 @@
         "zh": "老式红木柜紧锁，地面散落精密齿轮与油纸包装盒。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Gilded brass luster and velvet cloth",
-        "es": "🔍 Pista: Brillo de latón dorado y terciopelo",
-        "zh": "🔍 门缝线索：黄铜底座反光与天鹅绒内衬"
+        "en": "Doorway Clue: Gilded brass luster and velvet cloth",
+        "es": "Pista: Brillo de latón dorado y terciopelo",
+        "zh": "门缝线索：黄铜底座反光与天鹅绒内衬"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: London Workshop archival wax stamp",
-        "es": "🏷️ Etiqueta: Sello de archivo Taller Londres",
-        "zh": "🏷️ 遗留标签：伦敦古董行历史留档印章"
+        "en": "Locker Tag: London Workshop archival wax stamp",
+        "es": "Etiqueta: Sello de archivo Taller Londres",
+        "zh": "遗留标签：伦敦古董行历史留档印章"
       },
       "cost": 650,
       "baseAppraised": 1200,
-      "icon": "⏱️",
+      "icon": "WATCH",
       "mysterySafe": {
         "name": {
           "en": "Victorian Brass Filigree Lockbox",
@@ -471,7 +480,7 @@
           "zh": "送往首饰加工行作为备件及金属熔炼回收。"
         },
         "val": 210,
-        "icon": "⚙️"
+        "icon": "GEARS"
       },
       "secondaryItems": [
         {
@@ -482,7 +491,7 @@
             "zh": "维多利亚双筒黄铜野战望远镜"
           },
           "val": 160,
-          "icon": "🔭",
+          "icon": "OPTIC",
           "desc": {
             "en": "Ground optics with leather neckstrap.",
             "es": "Ópticas pulidas con correa de cuero.",
@@ -497,7 +506,7 @@
             "zh": "1920年代 纯金雕花墨水笔礼盒"
           },
           "val": 190,
-          "icon": "✒️",
+          "icon": "PEN",
           "desc": {
             "en": "14k solid gold nib with hand-chased barrels.",
             "es": "Plumilla de oro de 14k.",
@@ -527,10 +536,11 @@
         "y": 315,
         "w": 85,
         "h": 55
-      }
+      },
+      "restorationProcess": "fasteners"
     },
     "collector": {
-      "texture": "assets/resources/items/generated/crusader_helmet.jpg",
+      "texture": "assets/resources/items/generated/crusader_helmet_refined.webp",
       "category": "militaria",
       "counterfeitChance": 0,
       "titles": {
@@ -564,18 +574,18 @@
         "zh": "石砌中世纪密室，存放着铆接钢甲、锁子甲环与古老王室纹章。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Gilded brass cross gleaming through iron visor",
-        "es": "🔍 Pista: Cruz de latón dorado brillando en la visera",
-        "zh": "🔍 门缝线索：铁面罩缝隙透出黄铜十字金光"
+        "en": "Doorway Clue: Gilded brass cross gleaming through iron visor",
+        "es": "Pista: Cruz de latón dorado brillando en la visera",
+        "zh": "门缝线索：铁面罩缝隙透出黄铜十字金光"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1189 Citadel of Acre Royal Armourer Seal",
-        "es": "🏷️ Etiqueta: Sello Real de Armero Ciudadela de Acre 1189",
-        "zh": "🏷️ 遗留标签：1189 年阿卡要塞皇家军械封印"
+        "en": "Locker Tag: 1189 Citadel of Acre Royal Armourer Seal",
+        "es": "Etiqueta: Sello Real de Armero Ciudadela de Acre 1189",
+        "zh": "遗留标签：1189 年阿卡要塞皇家军械封印"
       },
       "cost": 980,
       "baseAppraised": 1810,
-      "icon": "🛡️",
+      "icon": "ARMOR",
       "mysterySafe": {
         "name": {
           "en": "12th-Century Templar Iron-Bound Reliquary Chest",
@@ -611,7 +621,7 @@
           "zh": "历史铁艺残件与橡木底座打包出售给博物馆修复商。"
         },
         "val": 310,
-        "icon": "⛓️"
+        "icon": "IRON"
       },
       "secondaryItems": [
         {
@@ -622,7 +632,7 @@
             "zh": "哥特式铰接精钢护手铁手套"
           },
           "val": 240,
-          "icon": "🧤",
+          "icon": "GAUNTLET",
           "desc": {
             "en": "Fluted finger plates with brass rivets intact.",
             "es": "Placas articuladas con remaches de latón.",
@@ -637,7 +647,7 @@
             "zh": "中世纪鎏金锤揲纹章圣杯"
           },
           "val": 280,
-          "icon": "🏆",
+          "icon": "CHALICE",
           "desc": {
             "en": "Heavy sterling goblet engraved with crusader lions.",
             "es": "Copa de plata grabada con leones heráldicos.",
@@ -678,16 +688,17 @@
         "y": 320,
         "w": 90,
         "h": 55
-      }
+      },
+      "restorationProcess": "fasteners"
     },
     "gramophone": {
-      "texture": "assets/resources/items/generated/victrola_gramophone.jpg",
+      "texture": "assets/resources/items/generated/victrola_gramophone.webp",
       "category": "luxury",
       "counterfeitChance": 0,
       "titles": {
         "en": "1915 Grand Concert Brass Horn Phonograph",
         "es": "Fonógrafo Imperial de Bocina de Latón 1915",
-        "zh": "1915 维克多纯铜大喇叭留声机"
+        "zh": "1915 音乐会级纯铜大喇叭留声机"
       },
       "origins": {
         "en": "Era: 1915 · Origin: Camden, New Jersey",
@@ -715,18 +726,18 @@
         "zh": "堆满 78 转虫胶老唱片、黄铜号角与丝绒舞台帷幕。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Flared petal brass horn gleaming in dust",
-        "es": "🔍 Pista: Bocina de latón brillando entre el polvo",
-        "zh": "🔍 门缝线索：花瓣状硕大黄铜号角在灰尘中反光"
+        "en": "Doorway Clue: Flared petal brass horn gleaming in dust",
+        "es": "Pista: Bocina de latón brillando entre el polvo",
+        "zh": "门缝线索：花瓣状硕大黄铜号角在灰尘中反光"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1915 Victor Talking Machine Co. plaque",
-        "es": "🏷️ Etiqueta: Placa Victor Talking Machine 1915",
-        "zh": "🏷️ 遗留标签：1915 年胜利留声机公司原厂铜牌"
+        "en": "Locker Tag: 1915 Golden Horn Acoustic Works plaque",
+        "es": "Etiqueta: Placa Gremio Fonográfico Cuerno Dorado 1915",
+        "zh": "遗留标签：1915 年金喇叭留声机公会原厂铜牌"
       },
       "cost": 420,
       "baseAppraised": 780,
-      "icon": "🎺",
+      "icon": "AUDIO",
       "mysterySafe": {
         "name": {
           "en": "Victorian Brass Filigree Lockbox",
@@ -762,7 +773,7 @@
           "zh": "全套打包转让给复古黑胶与爵士乐收藏家。"
         },
         "val": 260,
-        "icon": "💿"
+        "icon": "VINYL"
       },
       "secondaryItems": [
         {
@@ -773,7 +784,7 @@
             "zh": "1930年代镀铬铝带广播麦克风"
           },
           "val": 380,
-          "icon": "🎙️",
+          "icon": "MIC",
           "desc": {
             "en": "Classic broadcast studio mic.",
             "es": "Micrófono clásico de radio.",
@@ -788,18 +799,18 @@
             "zh": "德国红木棱锥机械节拍器"
           },
           "val": 310,
-          "icon": "🎼",
+          "icon": "TEMPO",
           "desc": {
-            "en": " Brass pendulum ticks with precision.",
+            "en": "Brass pendulum ticks with precision.",
             "es": "Péndulo de latón preciso.",
             "zh": "发条动力强劲，黄铜摆杆节奏精准。"
           }
         }
       ],
       "stampName": {
-        "en": "1915 His Master's Voice Brass Medallion",
-        "es": "Medallón de Latón 1915",
-        "zh": "1915 原厂鎏金犬听留声机铭牌"
+        "en": "1915 Golden Horn Phonograph Guild Brass Medallion",
+        "es": "Medallón de Latón Cuerno Dorado 1915",
+        "zh": "1915 金喇叭留声机公会鎏金铭牌"
       },
       "stampPos": {
         "x": 200,
@@ -811,7 +822,7 @@
       "fakeTitle": {
         "en": "Modern Tourist Replica (1915 Grand Concert Brass Horn Phonograph)",
         "es": "Réplica Turística Moderna (Fonógrafo Imperial de Bocina de Latón 1915)",
-        "zh": "现代小作坊高仿工艺品（1915 维克多纯铜大喇叭留声机）"
+        "zh": "现代小作坊高仿工艺品（1915 音乐会级纯铜大喇叭留声机）"
       },
       "fakeDesc": {
         "en": "Mass-produced souvenir alloy with artificial chemical aging and zero historical value.",
@@ -829,10 +840,11 @@
         "y": 135,
         "w": 95,
         "h": 65
-      }
+      },
+      "restorationProcess": "basic"
     },
     "leica": {
-      "texture": "assets/resources/items/generated/leica_m3_camera.jpg",
+      "texture": "assets/resources/items/generated/leica_m3_camera.webp",
       "category": "tech",
       "counterfeitChance": 0,
       "titles": {
@@ -866,18 +878,18 @@
         "zh": "存放着银盐老照片、黄铜放大机镜头与真皮相机套。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Coated glass lens reflection & silver chrome",
-        "es": "🔍 Pista: Reflejo de lente óptico y cromo plateado",
-        "zh": "🔍 门缝线索：多层镀膜光学镜片泛出幽蓝反光"
+        "en": "Doorway Clue: Coated glass lens reflection & silver chrome",
+        "es": "Pista: Reflejo de lente óptico y cromo plateado",
+        "zh": "门缝线索：多层镀膜光学镜片泛出幽蓝反光"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: Ernst Leitz Wetzlar 1954 export crate",
-        "es": "🏷️ Etiqueta: Caja de exportación Ernst Leitz Wetzlar 1954",
-        "zh": "🏷️ 遗留标签：1954 德国徕茨原厂光学仪器封条"
+        "en": "Locker Tag: Wetzlar Precision Optical Guild 1954 export crate",
+        "es": "Etiqueta: Caja de exportación Gremio Óptico de Wetzlar 1954",
+        "zh": "遗留标签：1954 德国威兹勒精密光学公会原厂封条"
       },
       "cost": 540,
       "baseAppraised": 1000,
-      "icon": "📷",
+      "icon": "OPTIC",
       "mysterySafe": {
         "name": {
           "en": "19th-Century Heavy Cast-Iron Safe",
@@ -889,9 +901,9 @@
         "loot": {
           "id": "zeiss_lens",
           "name": {
-            "en": "Carl Zeiss Planar 85mm Gold Prototype Lens",
-            "es": "Lente Prototipo Carl Zeiss Planar",
-            "zh": "蔡司 Planar 85mm 纪念版大光圈镜头"
+            "en": "85mm f/2.0 Coated Rangefinder Gold Prototype Lens",
+            "es": "Lente Prototipo Telemétrico f/2.0 Recubierto",
+            "zh": "85mm f/2.0 多层镀膜旁轴纪念版大光圈镜头"
           },
           "baseVal": 1380,
           "desc": {
@@ -913,18 +925,18 @@
           "zh": "转让给胶片摄影工作室循环利用。"
         },
         "val": 310,
-        "icon": "🎞️"
+        "icon": "FILM"
       },
       "secondaryItems": [
         {
           "id": "sec_lightmeter",
           "name": {
-            "en": "Weston Master Selenium Light Meter",
-            "es": "Fotómetro Weston Master",
-            "zh": "威斯顿硒光电池复古测光表"
+            "en": "1950s Selenium Cell Vintage Light Meter",
+            "es": "Fotómetro Vintage de Selenio 1950",
+            "zh": "1950年代硒光电池复古测光表"
           },
           "val": 420,
-          "icon": "🧭",
+          "icon": "METER",
           "desc": {
             "en": "Needle responds instantly to light.",
             "es": "La aguja responde al instante.",
@@ -934,12 +946,12 @@
         {
           "id": "sec_tripod",
           "name": {
-            "en": " Brass & Walnut Surveyor Tripod",
+            "en": "Brass & Walnut Surveyor Tripod",
             "es": "Trípode de Latón y Nogal",
             "zh": "胡桃木配纯铜云台古董三脚架"
           },
           "val": 490,
-          "icon": "📐",
+          "icon": "TRIPOD",
           "desc": {
             "en": "Heavy-duty geared center column.",
             "es": "Columna central con engranajes.",
@@ -948,9 +960,9 @@
         }
       ],
       "stampName": {
-        "en": "1954 Ernst Leitz Wetzlar Serial #700001",
-        "es": "Número de Serie Ernst Leitz 1954",
-        "zh": "1954 徕茨威茨拉尔传奇首发序列号"
+        "en": "1954 Wetzlar Precision Optical Guild Serial #700001",
+        "es": "Número de Serie Gremio Óptico de Wetzlar 1954",
+        "zh": "1954 威兹勒精密光学公会传奇首发序列号"
       },
       "stampPos": {
         "x": 250,
@@ -980,16 +992,17 @@
         "y": 265,
         "w": 90,
         "h": 60
-      }
+      },
+      "restorationProcess": "basic"
     },
     "diving": {
-      "texture": "assets/resources/items/generated/mark_v_diving_helmet.jpg",
+      "texture": "assets/resources/items/generated/mark_v_diving_helmet.webp",
       "category": "militaria",
       "counterfeitChance": 0,
       "titles": {
-        "en": "1928 US Navy Mark V Copper Diving Helmet",
-        "es": "Casco de Buceo US Navy Mark V 1928",
-        "zh": "1928 美国海军 Mark V 纯铜重潜头盔"
+        "en": "1928 Naval Mark V Copper Diving Helmet",
+        "es": "Casco de Buceo Naval Mark V 1928",
+        "zh": "1928 深海海军 Mark V 纯铜重潜头盔"
       },
       "origins": {
         "en": "Era: 1928 · Origin: Brooklyn, New York",
@@ -1017,18 +1030,18 @@
         "zh": "弥漫着海盐与麻绳气息，堆满黄铜舷窗与轮机舱传令钟。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Heavy grilled brass viewport & copper dome",
-        "es": "🔍 Pista: Escotilla de latón con rejilla y domo de cobre",
-        "zh": "🔍 门缝线索：厚重黄铜护网观察窗与紫铜圆顶"
+        "en": "Doorway Clue: Heavy grilled brass viewport & copper dome",
+        "es": "Pista: Escotilla de latón con rejilla y domo de cobre",
+        "zh": "门缝线索：厚重黄铜护网观察窗与紫铜圆顶"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: A. Schrader's Son Brooklyn Navy Yard 1928",
-        "es": "🏷️ Etiqueta: Astillero Naval de Brooklyn 1928",
-        "zh": "🏷️ 遗留标签：1928 布鲁克林海军造船厂铭牌"
+        "en": "Locker Tag: 1928 Brooklyn Naval Yard Foundry Crate",
+        "es": "Etiqueta: Astillero Naval de Brooklyn 1928",
+        "zh": "遗留标签：1928 布鲁克林海军造船厂铭牌"
       },
       "cost": 780,
       "baseAppraised": 1440,
-      "icon": "⚓",
+      "icon": "NAVAL",
       "mysterySafe": {
         "name": {
           "en": "Victorian Brass Filigree Lockbox",
@@ -1064,7 +1077,7 @@
           "zh": "高纯度船用黄铜按重量溢价回收。"
         },
         "val": 410,
-        "icon": "⛓️"
+        "icon": "BRASS"
       },
       "secondaryItems": [
         {
@@ -1075,7 +1088,7 @@
             "zh": "万向节黄铜罗经船用航海罗盘"
           },
           "val": 640,
-          "icon": "🧭",
+          "icon": "COMPASS",
           "desc": {
             "en": "Floats smoothly in oil bath.",
             "es": "Flota suavemente en baño de aceite.",
@@ -1090,7 +1103,7 @@
             "zh": "轮机舱全速前进黄铜传令钟"
           },
           "val": 780,
-          "icon": "🔔",
+          "icon": "BELL",
           "desc": {
             "en": "Internal bell rings loud when lever moves.",
             "es": "La campana interna suena fuerte.",
@@ -1099,9 +1112,9 @@
         }
       ],
       "stampName": {
-        "en": "1928 US Navy Mark V Schrader Oval Plaque",
-        "es": "Placa Ovalada US Navy Mark V 1928",
-        "zh": "1928 美国海军造船局原厂椭圆铜铭牌"
+        "en": "1928 Naval Diving Foundry Oval Brass Plaque",
+        "es": "Placa Ovalada Fundición Naval Mark V 1928",
+        "zh": "1928 深海潜水装备厂原厂椭圆铜铭牌"
       },
       "stampPos": {
         "x": 255,
@@ -1111,9 +1124,9 @@
       },
       "startBid": 780,
       "fakeTitle": {
-        "en": "Modern Tourist Replica (1928 US Navy Mark V Copper Diving Helmet)",
-        "es": "Réplica Turística Moderna (Casco de Buceo US Navy Mark V 1928)",
-        "zh": "现代小作坊高仿工艺品（1928 美国海军 Mark V 纯铜重潜头盔）"
+        "en": "Modern Tourist Replica (1928 Naval Mark V Copper Diving Helmet)",
+        "es": "Réplica Turística Moderna (Casco de Buceo Naval Mark V 1928)",
+        "zh": "现代小作坊高仿工艺品（1928 深海海军 Mark V 纯铜重潜头盔）"
       },
       "fakeDesc": {
         "en": "Mass-produced souvenir alloy with artificial chemical aging and zero historical value.",
@@ -1131,10 +1144,11 @@
         "y": 145,
         "w": 95,
         "h": 65
-      }
+      },
+      "restorationProcess": "basic"
     },
     "faberge": {
-      "texture": "assets/resources/items/generated/faberge_imperial_egg.jpg",
+      "texture": "assets/resources/items/generated/faberge_imperial_egg.webp",
       "category": "luxury",
       "counterfeitChance": 0,
       "titles": {
@@ -1163,23 +1177,23 @@
         "zh": "欧洲旧贵族公使馆机密金库 (401号)"
       },
       "lockerDescs": {
-        "en": "Double-locked steel doors lined with royal velvet, porcelain сервиз crates, and gilded frames.",
+        "en": "Double-locked steel doors lined with royal velvet, porcelain tea-service crates, and gilded frames.",
         "es": "Puertas de acero con terciopelo real, porcelana y marcos dorados.",
         "zh": "双层钢门密封，内部铺设皇室天鹅绒、名贵瓷器箱与金箔画框。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Cobalt enamel & diamond fire in the dark",
-        "es": "🔍 Pista: Esmalte azul cobalto y fuego de diamantes",
-        "zh": "🔍 门缝线索：钴蓝珐琅与钻石火彩在暗处闪耀"
+        "en": "Doorway Clue: Cobalt enamel & diamond fire in the dark",
+        "es": "Pista: Esmalte azul cobalto y fuego de diamantes",
+        "zh": "门缝线索：钴蓝珐琅与钻石火彩在暗处闪耀"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: St. Petersburg Imperial Court Jeweler Wax Seal",
-        "es": "🏷️ Etiqueta: Sello Imperial de Joyería Real San Petersburgo",
-        "zh": "🏷️ 遗留标签：圣彼得堡沙皇御用珠宝工坊双头鹰火漆"
+        "en": "Locker Tag: St. Petersburg Imperial Court Jeweler Wax Seal",
+        "es": "Etiqueta: Sello Imperial de Joyería Real San Petersburgo",
+        "zh": "遗留标签：圣彼得堡沙皇御用珠宝工坊双头鹰火漆"
       },
       "cost": 1150,
       "baseAppraised": 2130,
-      "icon": "👑",
+      "icon": "CROWN",
       "mysterySafe": {
         "name": {
           "en": "Victorian Brass Filigree Lockbox",
@@ -1215,7 +1229,7 @@
           "zh": "由古董庄园拍卖行整批收购。"
         },
         "val": 580,
-        "icon": "🍴"
+        "icon": "SILVER"
       },
       "secondaryItems": [
         {
@@ -1226,7 +1240,7 @@
             "zh": "18世纪欧洲宫廷微绘珐琅纯金鼻烟盒"
           },
           "val": 980,
-          "icon": "💎",
+          "icon": "SNUFFBOX",
           "desc": {
             "en": "Hand-painted miniature portrait on lid.",
             "es": "Retrato en miniatura pintado a mano.",
@@ -1241,7 +1255,7 @@
             "zh": "一对法式鎏金青铜五头烛台"
           },
           "val": 1220,
-          "icon": "🕯️",
+          "icon": "CANDLE",
           "desc": {
             "en": "Mercury-gilded rococo acanthus scrolls.",
             "es": "Bronce dorado al mercurio estilo rococó.",
@@ -1282,10 +1296,11 @@
         "y": 255,
         "w": 90,
         "h": 60
-      }
+      },
+      "restorationProcess": "basic"
     },
     "arcade": {
-      "texture": "assets/resources/items/generated/arcade_motherboard_1978.jpg",
+      "texture": "assets/resources/items/generated/arcade_motherboard_1978.webp",
       "category": "tech",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -1330,18 +1345,18 @@
         "zh": "80年代街机厅关闭后封存，堆满了厚重显像管配件、投币机总成与基板。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Green circuit board with ceramic DIP chips",
-        "es": "🔍 Pista: Placa de circuito verde con chips cerámicos",
-        "zh": "🔍 门缝线索：静电包装袋破口处露出整齐排布的陶瓷封装芯片"
+        "en": "Doorway Clue: Green circuit board with ceramic DIP chips",
+        "es": "Pista: Placa de circuito verde con chips cerámicos",
+        "zh": "门缝线索：静电包装袋破口处露出整齐排布的陶瓷封装芯片"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1978 Tokyo Coin-Op Works Air Freight",
-        "es": "🏷️ Etiqueta: Flete Aéreo Tokyo Coin-Op Tokio 1978",
-        "zh": "🏷️ 遗留标签：1978 东京街机制作所航空运单"
+        "en": "Locker Tag: 1978 Tokyo Coin-Op Works Air Freight",
+        "es": "Etiqueta: Flete Aéreo Tokyo Coin-Op Tokio 1978",
+        "zh": "遗留标签：1978 东京街机制作所航空运单"
       },
       "cost": 450,
       "baseAppraised": 830,
-      "icon": "🕹️",
+      "icon": "ARCADE",
       "mysterySafe": {
         "name": {
           "en": "Arcade Heavy Cast-Iron Coin Vault",
@@ -1377,7 +1392,7 @@
           "zh": "老电子变压器与纯铜线圈回收。"
         },
         "val": 110,
-        "icon": "📺"
+        "icon": "PARTS"
       },
       "secondaryItems": [
         {
@@ -1388,7 +1403,7 @@
             "zh": "1978 太空侵略者原版透光亚克力招牌"
           },
           "val": 135,
-          "icon": "👾",
+          "icon": "MARQUEE",
           "desc": {
             "en": "Silk-screened neon plexiglass with no cracks.",
             "es": "Plexiglás serigrafiado en perfecto estado.",
@@ -1403,11 +1418,11 @@
             "zh": "工业级全钢两向微动摇杆机构"
           },
           "val": 95,
-          "icon": "🕹️",
+          "icon": "JOYSTICK",
           "desc": {
-            "en": "Cherry microswitches click loud and tactile.",
-            "es": "Microinterruptores Cherry con clic táctil.",
-            "zh": "樱桃微动开关回弹清脆，手感极度解压。"
+            "en": "Gold-contact leaf microswitches click loud and tactile.",
+            "es": "Microinterruptores de lámina con clic táctil.",
+            "zh": "簧片微动开关回弹清脆，手感极度解压。"
           }
         }
       ],
@@ -1433,10 +1448,11 @@
         "y": 155,
         "w": 100,
         "h": 60
-      }
+      },
+      "restorationProcess": "basic"
     },
     "sextant": {
-      "texture": "assets/resources/items/generated/spanish_gilded_sextant_1720.jpg",
+      "texture": "assets/resources/items/generated/spanish_gilded_sextant_1720.webp",
       "category": "maritime",
       "counterfeitChance": 0.2,
       "fakeTitle": {
@@ -1481,18 +1497,18 @@
         "zh": "海港保税区查封集装箱，内有带黄铜锁扣的海图筒、沥青缆绳与沉船木箱。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Curved brass frame with verdigris patina",
-        "es": "🔍 Pista: Marco curvo de latón con pátina verde",
-        "zh": "🔍 门缝线索：破旧麻布缝中露出一弯深绿铜锈的弧形曲臂"
+        "en": "Doorway Clue: Curved brass frame with verdigris patina",
+        "es": "Pista: Marco curvo de latón con pátina verde",
+        "zh": "门缝线索：破旧麻布缝中露出一弯深绿铜锈的弧形曲臂"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1720 Royal Armada Maritime Ledger",
-        "es": "🏷️ Etiqueta: Registro Marítimo Real Armada 1720",
-        "zh": "🏷️ 遗留标签：1720 西班牙皇家舰队领航登记牌"
+        "en": "Locker Tag: 1720 Royal Armada Maritime Ledger",
+        "es": "Etiqueta: Registro Marítimo Real Armada 1720",
+        "zh": "遗留标签：1720 西班牙皇家舰队领航登记牌"
       },
       "cost": 820,
       "baseAppraised": 1520,
-      "icon": "🧭",
+      "icon": "MARINE",
       "mysterySafe": {
         "name": {
           "en": "Brass-Banded Captain's Strongbox",
@@ -1528,7 +1544,7 @@
           "zh": "海运老旧杂物打包变现。"
         },
         "val": 180,
-        "icon": "⚓"
+        "icon": "ROPE"
       },
       "secondaryItems": [
         {
@@ -1539,7 +1555,7 @@
             "zh": "18世纪真皮外包手持黄铜单筒望远镜"
           },
           "val": 190,
-          "icon": "🔭",
+          "icon": "SCOPE",
           "desc": {
             "en": "Multi-draw telescope with clear ground flint glass.",
             "es": "Telescopio extensible con ópticas limpias.",
@@ -1554,7 +1570,7 @@
             "zh": "带平衡万向支架航海磁罗盘"
           },
           "val": 140,
-          "icon": "🧭",
+          "icon": "COMPASS",
           "desc": {
             "en": "Self-leveling gimbal ring swinging freely in heavy bronze.",
             "es": "Anillo cardán autonivelante de bronce.",
@@ -1584,10 +1600,11 @@
         "y": 145,
         "w": 90,
         "h": 60
-      }
+      },
+      "restorationProcess": "basic"
     },
     "sabre": {
-      "texture": "assets/resources/items/generated/napoleon_cavalry_sabre_1805.jpg",
+      "texture": "assets/resources/items/generated/napoleon_cavalry_sabre_1805.webp",
       "category": "militaria",
       "counterfeitChance": 0.18,
       "fakeTitle": {
@@ -1632,18 +1649,18 @@
         "zh": "比弗利欧洲贵族家族拍卖遗留金库，天鹅绒枪箱与旧军官制服中隐现刀鞘。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Gilded Imperial Eagle hilt glittering",
-        "es": "🔍 Pista: Empuñadura dorada con águila imperial visible",
-        "zh": "🔍 门缝线索：丝绒布下露出雕铸着帝国神鹰的纯铜鎏金刀柄"
+        "en": "Doorway Clue: Gilded Imperial Eagle hilt glittering",
+        "es": "Pista: Empuñadura dorada con águila imperial visible",
+        "zh": "门缝线索：丝绒布下露出雕铸着帝国神鹰的纯铜鎏金刀柄"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1805 Manufacture de Versailles Mark",
-        "es": "🏷️ Etiqueta: Marca Armería de Versalles 1805",
-        "zh": "🏷️ 遗留标签：1805 凡尔赛皇家军工厂验核牌"
+        "en": "Locker Tag: 1805 Manufacture de Versailles Mark",
+        "es": "Etiqueta: Marca Armería de Versalles 1805",
+        "zh": "遗留标签：1805 凡尔赛皇家军工厂验核牌"
       },
       "cost": 1350,
       "baseAppraised": 2500,
-      "icon": "⚔️",
+      "icon": "SABRE",
       "mysterySafe": {
         "name": {
           "en": "Napoleonic Iron-Clad Field Strongbox",
@@ -1661,9 +1678,9 @@
           },
           "baseVal": 2100,
           "desc": {
-            "en": "Solid silver and gold star centered with profile of Napoleon Bonaparte.",
-            "es": "Estrella de oro y plata con el perfil de Napoleón.",
-            "zh": "纯银镀金珐琅五臂星芒勋章，正中刻拿破仑侧身浮雕金像。"
+            "en": "Solid silver and gold star centered with profile of the 1804 French Emperor.",
+            "es": "Estrella de oro y plata con el perfil del Emperador de 1804.",
+            "zh": "纯银镀金珐琅五臂星芒勋章，正中刻1804帝国皇帝侧身浮雕金像。"
           }
         }
       },
@@ -1679,7 +1696,7 @@
           "zh": "批量军械辅件清理变现。"
         },
         "val": 280,
-        "icon": "🛡️"
+        "icon": "ARMOR"
       },
       "secondaryItems": [
         {
@@ -1690,7 +1707,7 @@
             "zh": "1805 燧发骑兵制式随身短枪"
           },
           "val": 310,
-          "icon": "🔫",
+          "icon": "PISTOL",
           "desc": {
             "en": "Walnut stock with brass lockplate and cocking hammer.",
             "es": "Culata de nogal con mecanismo de chispa en latón.",
@@ -1705,7 +1722,7 @@
             "zh": "法军军官鎏金月牙护喉护颈牌"
           },
           "val": 160,
-          "icon": "🎖️",
+          "icon": "GORGET",
           "desc": {
             "en": "Cast brass gorget engraved with regimental numbers.",
             "es": "Gola de latón con número de regimiento grabado.",
@@ -1735,10 +1752,11 @@
         "y": 315,
         "w": 95,
         "h": 55
-      }
+      },
+      "restorationProcess": "basic"
     },
     "apollo": {
-      "texture": "assets/resources/items/generated/apollo_chronograph_1969.jpg",
+      "texture": "assets/resources/items/generated/apollo_chronograph_1969.webp",
       "category": "space",
       "counterfeitChance": 0.15,
       "fakeTitle": {
@@ -1783,18 +1801,18 @@
         "zh": "曾属于阿波罗测控工程师的绝密归档库，堆满遥测航空仪器箱与绝密图纸筒。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Matte-black tachymeter bezel visible",
-        "es": "🔍 Pista: Bisel taquimétrico negro visible",
-        "zh": "🔍 门缝线索：帆布堆下露出哑光黑色测速外圈"
+        "en": "Doorway Clue: Matte-black tachymeter bezel visible",
+        "es": "Pista: Bisel taquimétrico negro visible",
+        "zh": "门缝线索：帆布堆下露出哑光黑色测速外圈"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1969 Houston Lunar Mission Avionics Seal",
-        "es": "🏷️ Etiqueta: Sello de Aviónica Misión Lunar Houston 1969",
-        "zh": "🏷️ 遗留标签：1969 休斯敦登月控制中心航电封签"
+        "en": "Locker Tag: 1969 Houston Lunar Mission Avionics Seal",
+        "es": "Etiqueta: Sello de Aviónica Misión Lunar Houston 1969",
+        "zh": "遗留标签：1969 休斯敦登月控制中心航电封签"
       },
       "cost": 1650,
       "baseAppraised": 3050,
-      "icon": "🪐",
+      "icon": "SPACE",
       "mysterySafe": {
         "name": {
           "en": "Heavy Titanium Avionics Flight Box",
@@ -1830,18 +1848,18 @@
           "zh": "航空级特种铝材与高纯度铜导线废品回收。"
         },
         "val": 420,
-        "icon": "🧰"
+        "icon": "WIRE"
       },
       "secondaryItems": [
         {
           "id": "sec_flight_log",
           "name": {
-            "en": "1969 Apollo 11 Mission Flight Plan",
-            "es": "Manual de Vuelo Misión Apolo 11",
-            "zh": "1969 阿波罗11号全套飞行手册"
+            "en": "1969 Lunar Landing Mission Flight Plan",
+            "es": "Manual de Vuelo Misión Lunar 1969",
+            "zh": "1969 载人登月任务全套飞行手册"
           },
           "val": 340,
-          "icon": "📋",
+          "icon": "LOG",
           "desc": {
             "en": "Checklists with handwritten penciled trajectory notes.",
             "es": "Listas de verificación con notas a lápiz.",
@@ -1851,12 +1869,12 @@
         {
           "id": "sec_space_pen",
           "name": {
-            "en": "Zero-G Pressurized Fisher Space Pen",
+            "en": "Zero-G Pressurized Astronaut Space Pen",
             "es": "Bolígrafo Espacial Presurizado",
             "zh": "零重力氮气增压宇航太空笔"
           },
           "val": 180,
-          "icon": "🖊️",
+          "icon": "PEN",
           "desc": {
             "en": "Solid brass body with nitrogen pressurized ink cartridge.",
             "es": "Cuerpo de latón con cartucho de nitrógeno.",
@@ -1886,10 +1904,11 @@
         "y": 295,
         "w": 90,
         "h": 55
-      }
+      },
+      "restorationProcess": "precision"
     },
     "ming_vase": {
-      "texture": "assets/resources/items/generated/ming_blue_dragon_meiping_1415.jpg",
+      "texture": "assets/resources/items/generated/ming_blue_dragon_meiping_1415.webp",
       "category": "oriental",
       "counterfeitChance": 0.25,
       "fakeTitle": {
@@ -1934,18 +1953,18 @@
         "zh": "尘封百年的包铜樟木远征箱，残留着旧公使馆火漆封条、防震稻草与泛黄丝绸画轴。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Cobalt-blue porcelain curve under straw",
-        "es": "🔍 Pista: Curva de porcelana azul cobalto bajo la paja",
-        "zh": "🔍 门缝线索：防震稻草缝隙中透出一抹深邃苍翠的苏麻离青瓷光"
+        "en": "Doorway Clue: Cobalt-blue porcelain curve under straw",
+        "es": "Pista: Curva de porcelana azul cobalto bajo la paja",
+        "zh": "门缝线索：防震稻草缝隙中透出一抹深邃苍翠的苏麻离青瓷光"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1900 Peking Legation Diplomatic Baggage",
-        "es": "🏷️ Etiqueta: Equipaje Diplomático Legación Pekín 1900",
-        "zh": "🏷️ 遗留标签：1900 驻京公使馆外交豁免押运封条"
+        "en": "Locker Tag: 1900 Peking Legation Diplomatic Baggage",
+        "es": "Etiqueta: Equipaje Diplomático Legación Pekín 1900",
+        "zh": "遗留标签：1900 驻京公使馆外交豁免押运封条"
       },
       "cost": 1280,
       "baseAppraised": 2370,
-      "icon": "🏺",
+      "icon": "VASE",
       "mysterySafe": {
         "name": {
           "en": "Imperial Rosewood Zitan Document Box",
@@ -1981,7 +2000,7 @@
           "zh": "老料樟木与包浆铜活件由古家具商溢价收购。"
         },
         "val": 320,
-        "icon": "🪵"
+        "icon": "WOOD"
       },
       "secondaryItems": [
         {
@@ -1992,7 +2011,7 @@
             "zh": "清代玛瑙内画山水珊瑚盖鼻烟壶"
           },
           "val": 420,
-          "icon": "🍶",
+          "icon": "BOTTLE",
           "desc": {
             "en": "Microscopic landscape brushwork painted from inside.",
             "es": "Paisaje microscópico pintado desde el interior.",
@@ -2007,7 +2026,7 @@
             "zh": "清代五十两官铸足银元宝（带铭文）"
           },
           "val": 560,
-          "icon": "🪙",
+          "icon": "SYCEE",
           "desc": {
             "en": "Stamped with treasury silversmith hallmarks.",
             "es": "Sellado con marcas de platero imperial.",
@@ -2037,10 +2056,11 @@
         "y": 285,
         "w": 90,
         "h": 65
-      }
+      },
+      "restorationProcess": "fasteners"
     },
     "jade_seal": {
-      "texture": "assets/resources/items/generated/yuanmingyuan_jade_seal_1790.jpg",
+      "texture": "assets/resources/items/generated/yuanmingyuan_jade_seal_1790.webp",
       "category": "oriental",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -2085,18 +2105,18 @@
         "zh": "封存于欧洲老外交官家族地窖，明黄色御用云锦囊与火漆密函下暗藏玄机。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Deep spinach-green jade dragon claw",
-        "es": "🔍 Pista: Garra de dragón en jade verde espinaca",
-        "zh": "🔍 门缝线索：破损明黄云锦袋口露出一角深绿温润的雕龙玉爪"
+        "en": "Doorway Clue: Deep spinach-green jade dragon claw",
+        "es": "Pista: Garra de dragón en jade verde espinaca",
+        "zh": "门缝线索：破损明黄云锦袋口露出一角深绿温润的雕龙玉爪"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: Imperial Palace Inventory Yellow Silk Slip",
-        "es": "🏷️ Etiqueta: Cinta de Seda Amarilla del Palacio Imperial",
-        "zh": "🏷️ 遗留标签：清宫内务府造办处黄绫题签"
+        "en": "Locker Tag: Imperial Palace Inventory Yellow Silk Slip",
+        "es": "Etiqueta: Cinta de Seda Amarilla del Palacio Imperial",
+        "zh": "遗留标签：清宫内务府造办处黄绫题签"
       },
       "cost": 1550,
       "baseAppraised": 2870,
-      "icon": "🐉",
+      "icon": "JADE",
       "mysterySafe": {
         "name": {
           "en": "Gilded Cloisonné Enamel Palace Casket",
@@ -2108,13 +2128,13 @@
         "loot": {
           "id": "court_beads",
           "name": {
-            "en": "Imperial Tourmaline &东珠 Court Necklace (Chaozhu)",
+            "en": "Imperial Tourmaline & Eastern Pearl Court Necklace",
             "es": "Collar Imperial de Corte con Perlas y Turmalina",
             "zh": "清宫御用东珠碧玺一百零八颗朝珠"
           },
           "baseVal": 2350,
           "desc": {
-            "en": "Manchurian freshwater pearls with ruby-pink tourmaline佛头.",
+            "en": "Manchurian freshwater pearls with ruby-pink tourmaline finial bead.",
             "es": "Perlas imperiales con turmalina rosa tallada.",
             "zh": "松花江天然大东珠配老坑红碧玺佛头塔，皇家礼制巅峰之作。"
           }
@@ -2132,7 +2152,7 @@
           "zh": "由古籍善本与文房藏家整批收购。"
         },
         "val": 380,
-        "icon": "📜"
+        "icon": "SILK"
       },
       "secondaryItems": [
         {
@@ -2143,7 +2163,7 @@
             "zh": "黄杨木嵌白玉三镶吉祥如意"
           },
           "val": 520,
-          "icon": "🪄",
+          "icon": "SCEPTER",
           "desc": {
             "en": "Three mutton-fat jade plaques set in aged boxwood.",
             "es": "Tres placas de jade blanco sobre madera tallada.",
@@ -2158,7 +2178,7 @@
             "zh": "乾隆剔红海水江崖纹朱砂印泥盒"
           },
           "val": 460,
-          "icon": "🔴",
+          "icon": "LACQUER",
           "desc": {
             "en": "Hundreds of layers of red lacquer deeply relief-carved.",
             "es": "Cientos de capas de laca roja talladas en relieve.",
@@ -2188,10 +2208,11 @@
         "y": 125,
         "w": 95,
         "h": 60
-      }
+      },
+      "restorationProcess": "fasteners"
     },
     "bronze_ding": {
-      "texture": "assets/resources/items/generated/shang_bronze_taotie_ding_1100bc.jpg",
+      "texture": "assets/resources/items/generated/shang_bronze_taotie_ding_1100bc.webp",
       "category": "oriental",
       "counterfeitChance": 0.2,
       "fakeTitle": {
@@ -2236,18 +2257,18 @@
         "zh": "上世纪初远东古董巨贾秘密封存的地下金库，堆满拓片木匣与出土青铜器皿。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Flanged bronze leg with malachite patina",
-        "es": "🔍 Pista: Pata de bronce con pátina de malaquita",
-        "zh": "🔍 门缝线索：麻布破口处露出一截布满翠绿孔雀石结晶的扉棱鼎足"
+        "en": "Doorway Clue: Flanged bronze leg with malachite patina",
+        "es": "Pista: Pata de bronce con pátina de malaquita",
+        "zh": "门缝线索：麻布破口处露出一截布满翠绿孔雀石结晶的扉棱鼎足"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1928 Anyang Archaeological Syndicate Crate",
-        "es": "🏷️ Etiqueta: Caja Arqueológica Anyang 1928",
-        "zh": "🏷️ 遗留标签：1928 殷墟甲骨金石考藏木牌"
+        "en": "Locker Tag: 1928 Anyang Archaeological Syndicate Crate",
+        "es": "Etiqueta: Caja Arqueológica Anyang 1928",
+        "zh": "遗留标签：1928 殷墟甲骨金石考藏木牌"
       },
       "cost": 1480,
       "baseAppraised": 2740,
-      "icon": "⚱️",
+      "icon": "BRONZE",
       "mysterySafe": {
         "name": {
           "en": "Han Dynasty Bronze-Locked Lacquer Chest",
@@ -2283,7 +2304,7 @@
           "zh": "金石学拓片与古泉币由博物馆钱币部全数收购。"
         },
         "val": 350,
-        "icon": "🪙"
+        "icon": "COINS"
       },
       "secondaryItems": [
         {
@@ -2294,7 +2315,7 @@
             "zh": "唐代海兽葡萄纹水银古黑漆铜镜"
           },
           "val": 480,
-          "icon": "🪞",
+          "icon": "MIRROR",
           "desc": {
             "en": "High-tin silvery bronze with deep high-relief animals.",
             "es": "Bronce rico en estaño con animales en alto relieve.",
@@ -2309,7 +2330,7 @@
             "zh": "商代契刻贞人卜辞龟甲残片"
           },
           "val": 540,
-          "icon": "🦴",
+          "icon": "ORACLE",
           "desc": {
             "en": "Incised divination characters filled with ancient vermilion.",
             "es": "Caracteres adivinatorios rellenos de bermellón antiguo.",
@@ -2339,10 +2360,11 @@
         "y": 330,
         "w": 90,
         "h": 55
-      }
+      },
+      "restorationProcess": "basic"
     },
     "rembrandt": {
-      "texture": "assets/resources/items/generated/dutch_golden_age_portrait_1655.jpg",
+      "texture": "assets/resources/items/generated/dutch_golden_age_portrait_1655.webp",
       "category": "fineart",
       "counterfeitChance": 0.3,
       "fakeTitle": {
@@ -2367,7 +2389,7 @@
         "zh": "年代：1655 · 产地：荷兰阿姆斯特丹圣路加画家公会"
       },
       "lores": {
-        "en": "Lost Rembrandt-circle chiaroscuro oil on Baltic oak panel. Obscured by 300 years of yellowed linseed varnish and fireplace soot. Dissolving the dark oxidized varnish reveals luminous impasto gold highlights.",
+        "en": "Lost 1655 Dutch Golden Age Master chiaroscuro oil on Baltic oak panel. Obscured by 300 years of yellowed linseed varnish and fireplace soot. Dissolving the dark oxidized varnish reveals luminous impasto gold highlights.",
         "es": "Óleo claroscuro sobre roble báltico. Oculto tras 300 años de barniz amarillento y hollín. Limpiar revela destellos de oro en impasto.",
         "zh": "失传三百年的荷兰黄金时代明暗法（Chiaroscuro）大师真迹。画面被厚重发黑的氧化亚麻籽清漆与壁炉烟垢完全遮蔽，用专业溶剂脱除老漆后，头盔上的厚涂金光恍若神迹。"
       },
@@ -2387,18 +2409,18 @@
         "zh": "欧洲免税艺术港恒温储藏间，摆放着定制雪松木画箱、巴洛克金箔画框与拍卖档案。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Carved Baroque frame & thick impasto gold",
-        "es": "🔍 Pista: Marco barroco tallado y oro en impasto",
-        "zh": "🔍 门缝线索：亚麻防尘布下露出一角巴洛克雕花金框与厚涂亮金笔触"
+        "en": "Doorway Clue: Carved Baroque frame & thick impasto gold",
+        "es": "Pista: Marco barroco tallado y oro en impasto",
+        "zh": "门缝线索：亚麻防尘布下露出一角巴洛克雕花金框与厚涂亮金笔触"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1655 Amsterdam St. Luke Guild Red Wax Seal",
-        "es": "🏷️ Etiqueta: Sello Gremio San Lucas Ámsterdam 1655",
-        "zh": "🏷️ 遗留标签：1655 阿姆斯特丹画家公会背板火漆印"
+        "en": "Locker Tag: 1655 Amsterdam St. Luke Guild Red Wax Seal",
+        "es": "Etiqueta: Sello Gremio San Lucas Ámsterdam 1655",
+        "zh": "遗留标签：1655 阿姆斯特丹画家公会背板火漆印"
       },
       "cost": 1520,
       "baseAppraised": 2810,
-      "icon": "🖼️",
+      "icon": "ART",
       "mysterySafe": {
         "name": {
           "en": "17th-Century Dutch Marquetry Strongbox",
@@ -2410,7 +2432,7 @@
         "loot": {
           "id": "etching_plate",
           "name": {
-            "en": "1648 Original Rembrandt Copper Etching Plate",
+            "en": "1648 Amsterdam Guild Master Copper Etching Plate",
             "es": "Placa de Cobre Grabada Original 1648",
             "zh": "1648 大师亲刻铜版画原版母版"
           },
@@ -2434,7 +2456,7 @@
           "zh": "纯金箔画框构件由顶级画廊装裱工坊高价回收。"
         },
         "val": 390,
-        "icon": "🎨"
+        "icon": "FRAME"
       },
       "secondaryItems": [
         {
@@ -2445,7 +2467,7 @@
             "zh": "1670 荷兰代尔夫特皇家蓝陶大挂盘"
           },
           "val": 440,
-          "icon": "🍽️",
+          "icon": "CHARGER",
           "desc": {
             "en": "Hand-painted Dutch windmill and VOC ship scene.",
             "es": "Escena de molino y navío VOC pintada a mano.",
@@ -2460,7 +2482,7 @@
             "zh": "文艺复兴天然青金石群青颜料药剂瓶"
           },
           "val": 490,
-          "icon": "🧪",
+          "icon": "PIGMENT",
           "desc": {
             "en": "Pure ground Afghan lapis lazuli worth more than gold.",
             "es": "Lapislázuli afgano puro molido, más valioso que el oro.",
@@ -2490,10 +2512,11 @@
         "y": 140,
         "w": 95,
         "h": 65
-      }
+      },
+      "restorationProcess": "kintsugi"
     },
     "water_lilies": {
-      "texture": "assets/resources/items/generated/impressionist_water_lilies_1899.jpg",
+      "texture": "assets/resources/items/generated/impressionist_water_lilies_1899.webp",
       "category": "fineart",
       "counterfeitChance": 0.28,
       "fakeTitle": {
@@ -2538,18 +2561,18 @@
         "zh": "拱顶红砖砌成的巴黎老画商秘窖，散落着美好年代画架、胡桃木调色箱与原始收藏账册。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Luminous emerald & violet impasto strokes",
-        "es": "🔍 Pista: Pinceladas luminosas en verde esmeralda y violeta",
-        "zh": "🔍 门缝线索：画布一角透出斑斓跃动的翠绿与睡莲紫光影笔触"
+        "en": "Doorway Clue: Luminous emerald & violet impasto strokes",
+        "es": "Pista: Pinceladas luminosas en verde esmeralda y violeta",
+        "zh": "门缝线索：画布一角透出斑斓跃动的翠绿与睡莲紫光影笔触"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: Galerie Durand-Ruel Paris 1900 Exhibition Label",
-        "es": "🏷️ Etiqueta: Exposición Galerie Durand-Ruel París 1900",
-        "zh": "🏷️ 遗留标签：1900 巴黎杜朗-吕厄画廊首展编号贴标"
+        "en": "Locker Tag: Paris Belle Époque Salon 1900 Exhibition Label",
+        "es": "Etiqueta: Exposición Salón de París 1900",
+        "zh": "遗留标签：1900 巴黎沙龙画廊首展编号贴标"
       },
       "cost": 1420,
       "baseAppraised": 2630,
-      "icon": "🌸",
+      "icon": "CANVAS",
       "mysterySafe": {
         "name": {
           "en": "Belle Époque Brass-Inlaid Boulle Cabinet Box",
@@ -2561,9 +2584,9 @@
         "loot": {
           "id": "lalique_brooch",
           "name": {
-            "en": "1900 René Lalique Dragonfly Plique-à-Jour Gold Brooch",
-            "es": "Broche Libélula de Oro y Esmalte Lalique 1900",
-            "zh": "1900 莱俪新艺术派透光珐琅蜻蜓黄金胸针"
+            "en": "1900 Parisian Art Nouveau Master Glassmaker Dragonfly Gold Brooch",
+            "es": "Broche Libélula de Oro y Esmalte Art Nouveau de París 1900",
+            "zh": "1900 巴黎新艺术派玻璃大师透光珐琅蜻蜓黄金胸针"
           },
           "baseVal": 2150,
           "desc": {
@@ -2585,7 +2608,7 @@
           "zh": "由巴黎美术学院画材古董商整批收购。"
         },
         "val": 340,
-        "icon": "🖌️"
+        "icon": "EASEL"
       },
       "secondaryItems": [
         {
@@ -2596,11 +2619,11 @@
             "zh": "19世纪巴黎雕塑大师亲签炭笔淡彩手稿"
           },
           "val": 460,
-          "icon": "📝",
+          "icon": "SKETCH",
           "desc": {
-            "en": "On watermarked laid Arches paper with studio stamp.",
-            "es": "Sobre papel Arches con filigrana y sello de taller.",
-            "zh": "带有法国阿尔什手工水纹纸印记与画室红印。"
+            "en": "On watermarked laid cotton rag paper with studio stamp.",
+            "es": "Sobre papel verjurado artesanal con filigrana y sello de taller.",
+            "zh": "带有法国手工水纹绵纸印记与画室红印。"
           }
         },
         {
@@ -2611,7 +2634,7 @@
             "zh": "法兰西帝国风格鎏金青铜壁炉座钟"
           },
           "val": 510,
-          "icon": "🕰️",
+          "icon": "CLOCK",
           "desc": {
             "en": "Silk-suspension pendulum chime rings crystal clear.",
             "es": "Péndulo de suspensión de seda con sonería cristalina.",
@@ -2620,9 +2643,9 @@
         }
       ],
       "stampName": {
-        "en": "1899 Giverny Red Impasto Signature & Durand-Ruel Stamp",
-        "es": "Firma Roja de Giverny 1899 y Sello Durand-Ruel",
-        "zh": "1899 大师朱红油彩亲笔签名与画廊火漆背章"
+        "en": "1899 Giverny Red Impasto Signature & Paris Salon Stamp",
+        "es": "Firma Roja de Giverny 1899 y Sello del Salón de París",
+        "zh": "1899 大师朱红油彩亲笔签名与巴黎沙龙火漆背章"
       },
       "stampPos": {
         "x": 315,
@@ -2641,10 +2664,11 @@
         "y": 150,
         "w": 100,
         "h": 65
-      }
+      },
+      "restorationProcess": "kintsugi"
     },
     "benin_mask": {
-      "texture": "assets/resources/items/generated/benin_ivory_leopard_mask_1550.jpg",
+      "texture": "assets/resources/items/generated/benin_ivory_leopard_mask_1550_refined.webp",
       "category": "tribal",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -2689,18 +2713,18 @@
         "zh": "牛皮捆扎的远洋邮轮重型行李箱，内有手绘尼日尔河航海日志、黄铜金秤与部落礼器。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Warm honey-patina ivory & coral crown",
-        "es": "🔍 Pista: Marfil con pátina miel y corona de coral",
-        "zh": "🔍 门缝线索：亚麻探险袋下露出一圈镶嵌红珊瑚珠的蜜色雕花冠冕"
+        "en": "Doorway Clue: Warm honey-patina ivory & coral crown",
+        "es": "Pista: Marfil con pátina miel y corona de coral",
+        "zh": "门缝线索：亚麻探险袋下露出一圈镶嵌红珊瑚珠的蜜色雕花冠冕"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1897 Royal Geographical Society Specimen Label",
-        "es": "🏷️ Etiqueta: Real Sociedad Geográfica Londres 1897",
-        "zh": "🏷️ 遗留标签：1897 伦敦皇家地理学会远征队藏品木牌"
+        "en": "Locker Tag: 1897 Royal Geographical Society Specimen Label",
+        "es": "Etiqueta: Real Sociedad Geográfica Londres 1897",
+        "zh": "遗留标签：1897 伦敦皇家地理学会远征队藏品木牌"
       },
       "cost": 1320,
       "baseAppraised": 2440,
-      "icon": "🎭",
+      "icon": "MASK",
       "mysterySafe": {
         "name": {
           "en": "Ashanti Cast-Bronze Goldweight Strongbox (Kuduo)",
@@ -2736,7 +2760,7 @@
           "zh": "古董铜质测绘仪器由科学史藏家打包收购。"
         },
         "val": 310,
-        "icon": "🧭"
+        "icon": "SURVEY"
       },
       "secondaryItems": [
         {
@@ -2747,7 +2771,7 @@
             "zh": "一套十二枚西非沙金交易几何图腾铜砝码"
           },
           "val": 380,
-          "icon": "⚖️",
+          "icon": "WEIGHT",
           "desc": {
             "en": "Intricate lost-wax miniatures used for weighing gold dust.",
             "es": "Miniaturas a la cera perdida para pesar polvo de oro.",
@@ -2762,7 +2786,7 @@
             "zh": "1885 探险家羊皮装帧手绘博物志与地图册"
           },
           "val": 410,
-          "icon": "📓",
+          "icon": "JOURNAL",
           "desc": {
             "en": "Filled with botanical watercolors and tribal artifact notes.",
             "es": "Lleno de acuarelas botánicas y notas de artefactos.",
@@ -2792,10 +2816,11 @@
         "y": 290,
         "w": 90,
         "h": 60
-      }
+      },
+      "restorationProcess": "kintsugi"
     },
     "aztec_mask": {
-      "texture": "assets/resources/items/generated/aztec_turquoise_serpent_mask_1480.jpg",
+      "texture": "assets/resources/items/generated/aztec_turquoise_serpent_mask_1480_refined.webp",
       "category": "tribal",
       "counterfeitChance": 0.24,
       "fakeTitle": {
@@ -2840,18 +2865,18 @@
         "zh": "缠绕着干枯雨林藤蔓的防水探险箱，塞满了黑曜石祭刀、神庙石刻拓片与黄金饰片。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Brilliant sky-blue turquoise mosaic tiles",
-        "es": "🔍 Pista: Mosaico brillante de turquesa azul cielo",
-        "zh": "🔍 门缝线索：枯叶缝隙下闪烁着天蓝色高瓷绿松石与纯金蛇眼的光芒"
+        "en": "Doorway Clue: Brilliant sky-blue turquoise mosaic tiles",
+        "es": "Pista: Mosaico brillante de turquesa azul cielo",
+        "zh": "门缝线索：枯叶缝隙下闪烁着天蓝色高瓷绿松石与纯金蛇眼的光芒"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1924 Yucatan Archaeological Expedition Seal",
-        "es": "🏷️ Etiqueta: Expedición Arqueológica Yucatán 1924",
-        "zh": "🏷️ 遗留标签：1924 尤卡坦半岛神庙考古发掘封签"
+        "en": "Locker Tag: 1924 Yucatan Archaeological Expedition Seal",
+        "es": "Etiqueta: Expedición Arqueológica Yucatán 1924",
+        "zh": "遗留标签：1924 尤卡坦半岛神庙考古发掘封签"
       },
       "cost": 1450,
       "baseAppraised": 2680,
-      "icon": "🐍",
+      "icon": "IDOL",
       "mysterySafe": {
         "name": {
           "en": "Carved Mayan Limestone & Gold Coffer",
@@ -2887,7 +2912,7 @@
           "zh": "考古营地装备与石雕残件打包变现。"
         },
         "val": 340,
-        "icon": "🪨"
+        "icon": "STONE"
       },
       "secondaryItems": [
         {
@@ -2898,7 +2923,7 @@
             "zh": "阿兹特克烟雾镜神黑曜石占卜圆镜"
           },
           "val": 450,
-          "icon": "⚫",
+          "icon": "MIRROR",
           "desc": {
             "en": "Flawlessly ground volcanic glass set in gilded wood frame.",
             "es": "Vidrio volcánico pulido a la perfección en marco dorado.",
@@ -2913,7 +2938,7 @@
             "zh": "奥尔梅克冰种蓝绿翡翠祭祀圭板"
           },
           "val": 490,
-          "icon": "💎",
+          "icon": "JADE",
           "desc": {
             "en": "Translucent Guatemalan jadeite incised with jaguar glyphs.",
             "es": "Jadeíta translúcida grabada con glifos de jaguar.",
@@ -2943,10 +2968,11 @@
         "y": 310,
         "w": 90,
         "h": 60
-      }
+      },
+      "restorationProcess": "kintsugi"
     },
     "tiki_totem": {
-      "texture": "assets/resources/items/generated/polynesian_tiki_navigators_staff_1770.jpg",
+      "texture": "assets/resources/items/generated/polynesian_tiki_navigators_staff_1770_refined.webp",
       "category": "tribal",
       "counterfeitChance": 0.2,
       "fakeTitle": {
@@ -2991,18 +3017,18 @@
         "zh": "18世纪太平洋探险帆船船长遗留的柚木海箱，内铺树皮布（Tapa）、星象海图与黑珍珠贝。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Iridescent abalone eye & dense ironwood",
-        "es": "🔍 Pista: Ojo de abulón iridiscente y madera de hierro",
-        "zh": "🔍 门缝线索：树皮布包裹下透出幽蓝绚丽的鲍鱼贝螺钿神眼与玄黑铁木纹"
+        "en": "Doorway Clue: Iridescent abalone eye & dense ironwood",
+        "es": "Pista: Ojo de abulón iridiscente y madera de hierro",
+        "zh": "门缝线索：树皮布包裹下透出幽蓝绚丽的鲍鱼贝螺钿神眼与玄黑铁木纹"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1779 HMS Resolution Pacific Voyage Log",
-        "es": "🏷️ Etiqueta: Bitácora del Pacífico HMS Resolution 1779",
-        "zh": "🏷️ 遗留标签：1779 皇家海军“决心号”南太平洋科考铭牌"
+        "en": "Locker Tag: 1779 HMS Resolution Pacific Voyage Log",
+        "es": "Etiqueta: Bitácora del Pacífico HMS Resolution 1779",
+        "zh": "遗留标签：1779 皇家海军“决心号”南太平洋科考铭牌"
       },
       "cost": 1180,
       "baseAppraised": 2180,
-      "icon": "🗿",
+      "icon": "TOTEM",
       "mysterySafe": {
         "name": {
           "en": "Maori Carved Wakahuia Treasure Feather Box",
@@ -3038,7 +3064,7 @@
           "zh": "由海洋民族志博物馆与贝雕工坊整批收购。"
         },
         "val": 290,
-        "icon": "🐚"
+        "icon": "SHELL"
       },
       "secondaryItems": [
         {
@@ -3049,7 +3075,7 @@
             "zh": "波利尼西亚领航员贝壳编织星象海流图"
           },
           "val": 370,
-          "icon": "🌌",
+          "icon": "CHART",
           "desc": {
             "en": "Ancient oceanic navigation chart mapping ocean swells and stars.",
             "es": "Antigua carta de navegación oceánica con conchas.",
@@ -3064,7 +3090,7 @@
             "zh": "大溪地天然孔雀绿伴彩大黑珍珠连贝标本"
           },
           "val": 460,
-          "icon": "🦪",
+          "icon": "PEARL",
           "desc": {
             "en": "Natural blister pearl with metallic peacock overtones.",
             "es": "Perla natural con reflejos metálicos de pavo real.",
@@ -3094,10 +3120,11 @@
         "y": 120,
         "w": 90,
         "h": 60
-      }
+      },
+      "restorationProcess": "basic"
     },
     "scarab_amulet": {
-      "texture": "assets/resources/items/generated/pharaoh_gold_scarab_pectoral_1330bc.jpg",
+      "texture": "assets/resources/items/generated/pharaoh_gold_scarab_pectoral_1330bc_refined.webp",
       "category": "ancient",
       "counterfeitChance": 0.25,
       "fakeTitle": {
@@ -3142,18 +3169,18 @@
         "zh": "1920年代英国埃及考古爵士遗留的砂岩保密室，堆满雪花石膏罐、亚麻绷带木箱与莎草纸卷。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Gleaming 24K gold wings & deep lapis blue",
-        "es": "🔍 Pista: Alas de oro de 24k y azul lapislázuli profundo",
-        "zh": "🔍 门缝线索：亚麻裹布与黄沙下闪烁着24K纯金羽翼与深邃青金石光芒"
+        "en": "Doorway Clue: Gleaming 24K gold wings & deep lapis blue",
+        "es": "Pista: Alas de oro de 24k y azul lapislázuli profundo",
+        "zh": "门缝线索：亚麻裹布与黄沙下闪烁着24K纯金羽翼与深邃青金石光芒"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1922 Luxor Department of Antiquities Wax Seal",
-        "es": "🏷️ Etiqueta: Sello de Antigüedades de Luxor 1922",
-        "zh": "🏷️ 遗留标签：1922 卢克索帝王谷考古发掘火漆铅封"
+        "en": "Locker Tag: 1922 Luxor Department of Antiquities Wax Seal",
+        "es": "Etiqueta: Sello de Antigüedades de Luxor 1922",
+        "zh": "遗留标签：1922 卢克索帝王谷考古发掘火漆铅封"
       },
       "cost": 1750,
       "baseAppraised": 3240,
-      "icon": "🪲",
+      "icon": "RELIC",
       "mysterySafe": {
         "name": {
           "en": "Egyptian Alabaster & Gold Hieroglyph Canopic Shrine",
@@ -3189,7 +3216,7 @@
           "zh": "由古文明研究所与博物馆修复室高价收购。"
         },
         "val": 440,
-        "icon": "🏺"
+        "icon": "DIG"
       },
       "secondaryItems": [
         {
@@ -3200,7 +3227,7 @@
             "zh": "古埃及王室松石绿釉陶沙伯提侍从俑"
           },
           "val": 560,
-          "icon": "🧍",
+          "icon": "USHABTI",
           "desc": {
             "en": "Inscribed with Chapter 6 of the Book of the Dead.",
             "es": "Inscrita con el Capítulo 6 del Libro de los Muertos.",
@@ -3215,7 +3242,7 @@
             "zh": "古埃及彩绘金箔《亡灵书》神庙莎草纸真迹卷"
           },
           "val": 620,
-          "icon": "📜",
+          "icon": "PAPYRUS",
           "desc": {
             "en": "Hand-painted Anubis weighing of the heart scene with gold leaf.",
             "es": "Escena de Anubis pintada a mano con pan de oro.",
@@ -3245,48 +3272,49 @@
         "y": 310,
         "w": 95,
         "h": 55
-      }
+      },
+      "restorationProcess": "precision"
     },
     "genesis_vault": {
-      "texture": "assets/resources/items/generated/genesis_cold_storage_vault.jpg",
+      "texture": "assets/resources/items/generated/genesis_cold_storage_vault.webp",
       "category": "tech",
       "counterfeitChance": 0.22,
       "fakeTier": "tier3",
       "fakeTitle": {
         "en": "Consumer NAS Enclosure with Blown Capacitors",
-        "es": "Carcasa NAS Domestica con Condensadores Rotos",
+        "es": "Carcasa NAS Doméstica con Condensadores Rotos",
         "zh": "电容鼓包的退役家用低端双盘位NAS壳"
       },
       "fakeDesc": {
         "en": "Ordinary cast-iron shell with corrupted SATA bridge and dead firmware EEPROM.",
-        "es": "Carcasa comun de hierro con puente SATA danado y firmware muerto.",
+        "es": "Carcasa común de hierro con puente SATA dañado y firmware muerto.",
         "zh": "普通钣金铁皮喷漆，SATA桥接芯片击穿烧焦，仅剩空壳废铁。"
       },
       "fakeVal": 75,
       "titles": {
         "en": "2009 Genesis Block Cryptographic Hardware Vault",
-        "es": "Boveda Criptografica en Hardware Genesis 2009",
+        "es": "Bóveda Criptográfica en Hardware Genesis 2009",
         "zh": "2009 创世区块早期硬件级密码学冷存储保密库"
       },
       "origins": {
         "en": "Era: 2009 · Zurich Cryptographic Data Bunker",
-        "es": "Ano: 2009 · Bunker Criptografico de Zurich",
+        "es": "Año: 2009 · Búnker Criptográfico de Zúrich",
         "zh": "年代：2009 · 产地：瑞士苏黎世地下高防数字地堡"
       },
       "lores": {
         "en": "A heavy brushed titanium and brass armored RAID vault with gold-plated connectors and sapphire window. Scrubbing removes hardened heat-dissipating thermal paste and server-room carbon soot.",
-        "es": "Caja RAID de titanio cepillado y laton con conectores chapados en oro. Limpiar retira pasta termica y hollin de servidores.",
+        "es": "Caja RAID de titanio cepillado y latón con conectores chapados en oro. Limpiar retira pasta térmica y hollín de servidores.",
         "zh": "重型拉丝钛合金与黄铜装甲冷备硬盘柜，配镀金总线接口与蓝宝石观景透窗。洗尽机房重油尘垢与硬化导热硅脂后，工业机械美感摄人心魄。"
       },
       "lockerTags": {
-        "en": "Unit #703",
-        "es": "Unidad #703",
-        "zh": "档案 · 703号"
+        "en": "Unit #709",
+        "es": "Unidad #709",
+        "zh": "档案 · 709号"
       },
       "lockerTitles": {
-        "en": "Offshore Server Liquidation Vault (#703)",
-        "es": "Boveda de Servidores Offshore (#703)",
-        "zh": "离岸服务器查封特种冷备金库 (#703)"
+        "en": "Offshore Server Liquidation Vault (#709)",
+        "es": "Bóveda de Servidores Offshore (#709)",
+        "zh": "离岸服务器查封特种冷备金库 (#709)"
       },
       "lockerDescs": {
         "en": "Climate-controlled server locker sealed since the early crypto era. Armored storage racks and tamper-proof cable seals.",
@@ -3294,22 +3322,22 @@
         "zh": "恒温恒湿机房退租密封盲仓，防静电隔离网下封存着重型离线数据硬件库。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Heavy titanium chassis with gold bus connectors peeking out",
-        "es": "🔍 Pista: Chasis de titanio con conectores dorados visible",
-        "zh": "🔍 门缝线索：防静电罩布下隐约露出带有纯金镀层的重型钛合金机箱一角"
+        "en": "Doorway Clue: Heavy titanium chassis with gold bus connectors peeking out",
+        "es": "Pista: Chasis de titanio con conectores dorados visible",
+        "zh": "门缝线索：防静电罩布下隐约露出带有纯金镀层的重型钛合金机箱一角"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 2009 P2P Network Genesis Archive Seal",
-        "es": "🏷️ Etiqueta: Sello de Red P2P Archivo Genesis 2009",
-        "zh": "🏷️ 遗留标签：2009 早期节点离线私钥物理存储凭证"
+        "en": "Locker Tag: 2009 P2P Network Genesis Archive Seal",
+        "es": "Etiqueta: Sello de Red P2P Archivo Genesis 2009",
+        "zh": "遗留标签：2009 早期节点离线私钥物理存储凭证"
       },
       "cost": 1780,
       "baseAppraised": 3300,
-      "icon": "💾",
+      "icon": "VAULT",
       "mysterySafe": {
         "name": {
           "en": "Bespoke Biometric Keypad Strongbox",
-          "es": "Caja Fuerte Biometrica con Teclado",
+          "es": "Caja Fuerte Biométrica con Teclado",
           "zh": "离线物理双重密钥机械装甲盒"
         },
         "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
@@ -3324,7 +3352,7 @@
           "baseVal": 3800,
           "desc": {
             "en": "Indestructible fireproof titanium plate stamped with early peer-to-peer genesis signatures.",
-            "es": "Placa ignifuga de titanio con firmas originales del protocolo.",
+            "es": "Placa ignífuga de titanio con firmas originales del protocolo.",
             "zh": "耐火防腐耐高温纯钛金属板，清晰刻印早期去中心化协议创始签名。"
           }
         }
@@ -3337,25 +3365,25 @@
         },
         "desc": {
           "en": "Data center enterprise wiring liquidation.",
-          "es": "Liquidacion de cableado de centro de datos.",
+          "es": "Liquidación de cableado de centro de datos.",
           "zh": "机房高纯度铜导线与镀银端子打包变现。"
         },
         "val": 290,
-        "icon": "🔌"
+        "icon": "CABLE"
       },
       "secondaryItems": [
         {
           "id": "sec_quantum_usb",
           "name": {
             "en": "Encrypted Hardware Key with Solid Brass Housing",
-            "es": "Llave Criptografica con Carcasa de Laton",
+            "es": "Llave Criptográfica con Carcasa de Latón",
             "zh": "实心黄铜防爆硬件加密锁"
           },
           "val": 340,
-          "icon": "🔑",
+          "icon": "DONGLE",
           "desc": {
             "en": "Zero-tamper offline security dongle with intact seals.",
-            "es": "Dispositivo criptografico sin manipulaciones.",
+            "es": "Dispositivo criptográfico sin manipulaciones.",
             "zh": "物理防拆微动开关完好，外壳带军工级绝缘涂层。"
           }
         },
@@ -3367,7 +3395,7 @@
             "zh": "高纯度镀金差分总线有源终结器"
           },
           "val": 210,
-          "icon": "🧰",
+          "icon": "BUS",
           "desc": {
             "en": "Heavy ceramic substrate with gold pins in mint state.",
             "es": "Sustrato ceramico con pines dorados impecables.",
@@ -3397,21 +3425,22 @@
         "y": 140,
         "w": 95,
         "h": 60
-      }
+      },
+      "restorationProcess": "precision"
     },
     "intel_4004": {
-      "texture": "assets/resources/items/generated/intel_4004_wafer_1971.jpg",
+      "texture": "assets/resources/items/generated/intel_4004_wafer_1971.webp",
       "category": "tech",
       "counterfeitChance": 0.25,
       "fakeTier": "tier2",
       "fakeTitle": {
         "en": "Modern Laser-Etched Replica Microcontroller",
-        "es": "Microcontrolador Moderno Grabado con Laser",
+        "es": "Microcontrolador Moderno Grabado con Láser",
         "zh": "现代廉价单片机打磨假标山寨芯片"
       },
       "fakeDesc": {
         "en": "Modern SOP plastic IC glued onto replica white ceramic substrate with fake gold foil.",
-        "es": "Circuito integrado moderno pegado sobre falsa ceramica.",
+        "es": "Circuito integrado moderno pegado sobre falsa cerámica.",
         "zh": "现代贴片废芯片用金箔胶水粘在白瓷片上，刻字刀痕生硬无原厂倒角。"
       },
       "fakeVal": 50,
@@ -3422,11 +3451,11 @@
       },
       "origins": {
         "en": "Era: 1971 · Santa Clara, California",
-        "es": "Ano: 1971 · Santa Clara, California",
+        "es": "Año: 1971 · Santa Clara, California",
         "zh": "年代：1971 · 产地：美国加州圣克拉拉"
       },
       "lores": {
-        "en": "The world first commercially available microprocessor. Preserved in a walnut case with original 2-inch silicon die wafer. Scrubbing clears hardened thermal resin and vintage flux residue.",
+        "en": "The world's first commercially available microprocessor. Preserved in a walnut case with original 2-inch silicon die wafer. Scrubbing clears hardened thermal resin and vintage flux residue.",
         "es": "El primer microprocesador comercial del mundo en estuche de nogal. Limpiar retira resina y fundente.",
         "zh": "人类首颗商用单片微处理器，开启个人计算机时代文明曙光。配套2英寸早期完整晶圆，洗净老松香助焊剂与发黑保护树脂后金线引脚熠熠生辉。"
       },
@@ -3436,32 +3465,32 @@
         "zh": "硅谷 · 801号"
       },
       "lockerTitles": {
-        "en": "Silicon Valley Fairchild Engineer Locker (#801)",
-        "es": "Trastero de Ingeniero de Silicon Valley (#801)",
-        "zh": "硅谷仙童半导体元老工程师遗留仓 (#801)"
+        "en": "Silicon Valley Planar Semiconductor Lab Engineer Locker (#801)",
+        "es": "Trastero de Ingeniero de Semiconductores de Silicon Valley (#801)",
+        "zh": "硅谷平面工艺半导体实验室元老工程师遗留仓 (#801)"
       },
       "lockerDescs": {
         "en": "Storage locker leased by an early microprocessor designer. Test benches, oscilloscope tubes, and vintage component cases.",
-        "es": "Trastero de pionero de los semiconductores con instrumental y componentes clasicos.",
+        "es": "Trastero de pionero de los semiconductores con instrumental y componentes clásicos.",
         "zh": "早期微处理器研发元勋长期托管仓库，防震箱内装有示波器、古董逻辑测试夹与未开封芯片盒。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Velvet walnut box showing white ceramic DIP pins & gold lid",
-        "es": "🔍 Pista: Estuche de nogal con pines dorados de ceramica blanca",
-        "zh": "🔍 门缝线索：胡桃木展盒边缘露出一抹经典的白陶瓷白底与纯金封盖引脚"
+        "en": "Doorway Clue: Velvet walnut box showing white ceramic DIP pins & gold lid",
+        "es": "Pista: Estuche de nogal con pines dorados de cerámica blanca",
+        "zh": "门缝线索：胡桃木展盒边缘露出一抹经典的白陶瓷白底与纯金封盖引脚"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1971 MCS-4 Development Program Archive",
-        "es": "🏷️ Etiqueta: Archivo del Proyecto MCS-4 1971",
-        "zh": "🏷️ 遗留标签：1971 硅谷第一代四位微型计算机研发组封签"
+        "en": "Locker Tag: 1971 4-Bit Microprocessor Development Archive",
+        "es": "Etiqueta: Archivo del Proyecto Microprocesador 4-Bit 1971",
+        "zh": "遗留标签：1971 硅谷第一代四位微型计算机研发组封签"
       },
       "cost": 1650,
       "baseAppraised": 3100,
-      "icon": "🔬",
+      "icon": "CHIP",
       "mysterySafe": {
         "name": {
           "en": "Vintage Engineering Prototype Safe",
-          "es": "Caja de Prototipos de Ingenieria Vintage",
+          "es": "Caja de Prototipos de Ingeniería Vintage",
           "zh": "硅谷实验室重型机械密码箱"
         },
         "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
@@ -3469,14 +3498,14 @@
         "loot": {
           "id": "busicom_141pf_chipset",
           "name": {
-            "en": "1971 Busicom 141-PF Calculator Gold Chipset",
-            "es": "Conjunto de Chips Dorados Busicom 141-PF 1971",
-            "zh": "1971 日本联星 Busicom 计算器全套纯金引脚核心芯片组"
+            "en": "1971 Desktop Printing Calculator Gold Chipset",
+            "es": "Conjunto de Chips Dorados de Calculadora Impresora 1971",
+            "zh": "1971 桌面打印计算器全套纯金引脚核心芯片组"
           },
           "baseVal": 3200,
           "desc": {
             "en": "Complete original 4-chip family that gave birth to the microchip revolution.",
-            "es": "Juego completo de 4 chips que inicio la revolucion digital.",
+            "es": "Juego completo de 4 chips que inició la revolución digital.",
             "zh": "开启人类微处理器历史的4颗核心芯片家族，黄金引脚完好未上锡。"
           }
         }
@@ -3489,37 +3518,37 @@
         },
         "desc": {
           "en": "Semiconductor precious metal recycling liquidation.",
-          "es": "Liquidacion de metales preciosos de laboratorio.",
+          "es": "Liquidación de metales preciosos de laboratorio.",
           "zh": "半导体实验室高导电含金废料一键变现。"
         },
         "val": 260,
-        "icon": "⚡"
+        "icon": "WIRE"
       },
       "secondaryItems": [
         {
           "id": "sec_wirewrap_gun",
           "name": {
             "en": "1970s Electric Wire-Wrap Prototyping Tool",
-            "es": "Herramienta de Cableado por Enrollado Anos 70",
-            "zh": "70年代贝尔实验室电驱动紧密绕线枪"
+            "es": "Herramienta de Cableado por Enrollado Años 70",
+            "zh": "70年代半导体实验室电驱动紧密绕线枪"
           },
           "val": 240,
-          "icon": "🔧",
+          "icon": "TOOL",
           "desc": {
             "en": "Pneumatic-style wire-wrapping gun with hardened tool-steel nose.",
-            "es": "Herramienta clasica de ingenieria con boquilla de acero.",
+            "es": "Herramienta clásica de ingeniería con boquilla de acero.",
             "zh": "纯钢枪头未见磨损，早期硅谷纯手工连线主板神器。"
           }
         },
         {
           "id": "sec_hp35_calculator",
           "name": {
-            "en": "1972 HP-35 Scientific Pocket Calculator",
-            "es": "Calculadora Cientifica HP-35 de 1972",
-            "zh": "1972 惠普 HP-35 首款掌上工程科学计算器"
+            "en": "1972 Vintage Scientific Pocket Calculator",
+            "es": "Calculadora Científica de Bolsillo 1972",
+            "zh": "1972 初代工程科学掌上计算器"
           },
           "val": 310,
-          "icon": "🧮",
+          "icon": "CALC",
           "desc": {
             "en": "Iconic red LED bubble display in pristine working condition.",
             "es": "Pantalla LED roja de burbujas en perfecto estado.",
@@ -3529,7 +3558,7 @@
       ],
       "stampName": {
         "en": "Santa Clara Fab-1 Ceramic Inspection Gold Seal",
-        "es": "Sello Dorado de Inspeccion Fab 1 Santa Clara",
+        "es": "Sello Dorado de Inspección Fab 1 Santa Clara",
         "zh": "加州圣克拉拉晶圆一厂质检纯金暗标"
       },
       "stampPos": {
@@ -3549,21 +3578,22 @@
         "y": 135,
         "w": 95,
         "h": 60
-      }
+      },
+      "restorationProcess": "precision"
     },
     "apple_1": {
-      "texture": "assets/resources/items/generated/apple_1_prototype_1976.jpg",
+      "texture": "assets/resources/items/generated/apple_1_prototype_1976.webp",
       "category": "tech",
       "counterfeitChance": 0.2,
       "fakeTier": "tier4",
       "fakeTitle": {
         "en": "Modern Green DIY PCB Replica with Fake Aging",
-        "es": "Replica Moderna de PCB DIY Envejecida",
+        "es": "Réplica Moderna de PCB DIY Envejecida",
         "zh": "现代开源复刻走线电路板做旧假板"
       },
       "fakeDesc": {
         "en": "Modern epoxy fiberglass board chemically stained with tea and modern clone ICs.",
-        "es": "Placa moderna de fibra de vidrio tenida quimicamente.",
+        "es": "Placa moderna de fibra de vidrio teñida químicamente.",
         "zh": "用高锰酸钾与茶水做旧的现代绿色玻纤板，焊点规整光滑露出机器贴片破绽。"
       },
       "fakeVal": 80,
@@ -3574,13 +3604,13 @@
       },
       "origins": {
         "en": "Era: 1976 · Los Altos Garage, California",
-        "es": "Ano: 1976 · Garaje de Los Altos, California",
+        "es": "Año: 1976 · Garaje de Los Altos, California",
         "zh": "年代：1976 · 产地：美国加州洛斯阿尔托斯"
       },
       "lores": {
-        "en": "One of only ~200 original units hand-assembled by Steve Wozniak. Mounted on walnut base with gold edge connector. Scrubbing removes yellowed flux crust and vintage dust.",
-        "es": "Una de las pocas placas soldadas a mano por Steve Wozniak. Limpiar retira fundente amarillento y polvo.",
-        "zh": "纯手工焊制传世孤品之一。金引脚总线与蓝色大电容排列整齐，洗去老旧氧化松香与泛黄浮尘后，硅谷传奇重现眼前。"
+        "en": "One of only ~200 original units hand-assembled by a legendary garage pioneer. Mounted on walnut base with gold edge connector. Scrubbing removes yellowed flux crust and vintage dust.",
+        "es": "Una de las pocas placas soldadas a mano por un legendario pionero de garaje. Limpiar retira fundente amarillento y polvo.",
+        "zh": "由早期硅谷车库传奇先驱纯手工焊制的传世孤品之一。金引脚总线与蓝色大电容排列整齐，洗去老旧氧化松香与泛黄浮尘后，硅谷传奇重现眼前。"
       },
       "lockerTags": {
         "en": "Unit #802",
@@ -3588,28 +3618,28 @@
         "zh": "硅谷 · 802号"
       },
       "lockerTitles": {
-        "en": "Homebrew Computer Club Founder Locker (#802)",
-        "es": "Trastero de Miembro de Homebrew Computer Club (#802)",
-        "zh": "家酿计算机俱乐部早期元勋车库仓 (#802)"
+        "en": "Silicon Valley Hobbyist Club Founder Locker (#802)",
+        "es": "Trastero de Fundador del Club de Aficionados de Silicon Valley (#802)",
+        "zh": "硅谷计算机爱好者俱乐部早期元勋车库仓 (#802)"
       },
       "lockerDescs": {
         "en": "Sealed garage unit filled with vintage computer magazines, cassette interface boards, and timber display boxes.",
-        "es": "Garaje sellado con revistas informaticas clasicas y placas de cinta.",
+        "es": "Garaje sellado con revistas informáticas clásicas y placas de cinta.",
         "zh": "旧金山湾区封存仓，满箱早期技术杂志、磁带机接口卡与木制电脑外壳。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Yellow-green PCB with blue axial capacitors & ceramic 6502 CPU",
-        "es": "🔍 Pista: Placa PCB amarillo-verdosa con condensadores azules y CPU 6502",
-        "zh": "🔍 门缝线索：黄绿色手工覆铜板露出醒目的卧式蓝色大电容与白陶瓷处理器"
+        "en": "Doorway Clue: Yellow-green PCB with blue axial capacitors & ceramic 6502 CPU",
+        "es": "Pista: Placa PCB amarillo-verdosa con condensadores azules y CPU 6502",
+        "zh": "门缝线索：黄绿色手工覆铜板露出醒目的卧式蓝色大电容与白陶瓷处理器"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 1976 Byte Shop Palo Alto Sales Tag",
-        "es": "🏷️ Etiqueta: Etiqueta de Venta Byte Shop Palo Alto 1976",
-        "zh": "🏷️ 遗留标签：1976 帕罗奥多 Byte Shop 早期出厂订购档案"
+        "en": "Locker Tag: 1976 Peninsula Electronics Shop Sales Tag",
+        "es": "Etiqueta: Etiqueta de Venta de Peninsula Electronics Shop 1976",
+        "zh": "遗留标签：1976 半岛电子商店早期出厂订购档案"
       },
       "cost": 1950,
       "baseAppraised": 3900,
-      "icon": "🖥️",
+      "icon": "BOARD",
       "mysterySafe": {
         "name": {
           "en": "Heavy Steel Cassette Storage Safe",
@@ -3628,7 +3658,7 @@
           "baseVal": 3600,
           "desc": {
             "en": "Ultra-rare magnetic media loaded with original basic program in working state.",
-            "es": "Cinta magnetica historica con el interprete BASIC original.",
+            "es": "Cinta magnética histórica con el intérprete BASIC original.",
             "zh": "记录着早期纯机器码的磁带载体，外壳无消磁损伤，科技史顶级文献。"
           }
         }
@@ -3641,22 +3671,22 @@
         },
         "desc": {
           "en": "Scrap vintage power supply components.",
-          "es": "Chatarra de fuentes de alimentacion clasicas.",
+          "es": "Chatarra de fuentes de alimentación clásicas.",
           "zh": "早期重型硅钢变压器与铜芯废线打包变现。"
         },
         "val": 280,
-        "icon": "🔌"
+        "icon": "CABLE"
       },
       "secondaryItems": [
         {
           "id": "sec_dantan_keyboard",
           "name": {
-            "en": "1976 Datanetics ASCII Mechanical Keyboard",
-            "es": "Teclado Mecanico ASCII Datanetics 1976",
-            "zh": "1976 达塔耐蒂克斯 ASCII 早期机械键盘"
+            "en": "1976 Gold-Contact Mechanical Switch ASCII Keyboard",
+            "es": "Teclado Mecánico ASCII de Contactos Dorados 1976",
+            "zh": "1976 镀金触点微动开关 ASCII 早期机械键盘"
           },
           "val": 350,
-          "icon": "⌨️",
+          "icon": "KEYBD",
           "desc": {
             "en": "Solid tactile keycaps with original matrix encoder board.",
             "es": "Teclas tactiles en matriz con codificador original.",
@@ -3666,12 +3696,12 @@
         {
           "id": "sec_sanyo_monitor",
           "name": {
-            "en": "1976 Sanyo 9-Inch Green-Phosphor CRT Monitor",
-            "es": "Monitor Sanyo de Fosforo Verde 9 de 1976",
-            "zh": "1976 三洋 9 英寸绿色荧光单色显像管监视器"
+            "en": "1976 Vintage Green-Phosphor CRT 9-Inch Monitor",
+            "es": "Monitor Vintage CRT de Fósforo Verde de 9\" 1976",
+            "zh": "1976 复古 9 英寸绿色荧光单色显像管监视器"
           },
           "val": 290,
-          "icon": "📺",
+          "icon": "CRT",
           "desc": {
             "en": "Warm green CRT glow with zero burn-in shadow.",
             "es": "Tubo fosforo verde sin quemaduras de pantalla.",
@@ -3701,21 +3731,22 @@
         "y": 135,
         "w": 100,
         "h": 60
-      }
+      },
+      "restorationProcess": "precision"
     },
     "euv_wafer": {
-      "texture": "assets/resources/items/generated/euv_3nm_ai_wafer.jpg",
+      "texture": "assets/resources/items/generated/euv_3nm_ai_wafer.webp",
       "category": "tech",
       "counterfeitChance": 0.18,
       "fakeTier": "tier3",
       "fakeTitle": {
         "en": "Decorative Holographic Rainbow Laser Glass Plate",
-        "es": "Placa de Cristal Laser Holografica Decorativa",
+        "es": "Placa de Cristal Láser Holográfica Decorativa",
         "zh": "现代激光全息贴膜镀层装饰玻璃圆盘"
       },
       "fakeDesc": {
         "en": "Ordinary thin float glass with glued holographic vinyl foil, lacking microchip circuit patterns.",
-        "es": "Cristal comun con lamina holografica de vinilo sin circuitos.",
+        "es": "Cristal común con lámina holográfica de vinilo sin circuitos.",
         "zh": "普通廉价钠钙玻璃覆全息七彩反光膜，显微镜下无任何微米级芯片蚀刻走线。"
       },
       "fakeVal": 90,
@@ -3725,13 +3756,13 @@
         "zh": "300毫米 3nm EUV 极紫外光刻先进制程先导原版硅晶圆 (钛金无尘展示环)"
       },
       "origins": {
-        "en": "Era: 2024 · Hsinchu Science Park Advanced Fab",
-        "es": "Ano: 2024 · Parque Cientifico de Hsinchu",
+        "en": "Era: 2024 · Advanced Lithography Cleanroom Fab",
+        "es": "Año: 2024 · Centro Avanzado de Litografía Nanométrica",
         "zh": "年代：2024 · 产地：现代先进制程纳米半导体研发中心"
       },
       "lores": {
         "en": "The apex of modern human industrial civilization. 300mm ultra-pure monocrystalline silicon featuring billions of 3nm AI accelerator dies. Scrubbing clears vacuum packaging seal wax and cleanroom transit film.",
-        "es": "El cenit de la civilizacion industrial moderna. Oblea de 300mm con miles de millones de transistores. Limpiar retira film de transporte.",
+        "es": "El cenit de la civilización industrial moderna. Oblea de 300mm con miles de millones de transistores. Limpiar retira film de transporte.",
         "zh": "当代人类精密制造工业皇冠上的明珠。十二英寸超纯单晶硅基底凝聚数十亿晶体管，光线流转呈现绚烂七彩衍射。洗去无尘静电保护蜡后，微观世界如外星巨构。"
       },
       "lockerTags": {
@@ -3741,31 +3772,31 @@
       },
       "lockerTitles": {
         "en": "High-Tech Semiconductor Executive Vault (#803)",
-        "es": "Boveda Ejecutiva de Semiconductores (#803)",
+        "es": "Bóveda Ejecutiva de Semiconductores (#803)",
         "zh": "跨国高科技芯片高管专属托管金库 (#803)"
       },
       "lockerDescs": {
         "en": "Reinforced high-tech storage unit with nitrogen-sealed cases and shock-absorbent composite racks.",
-        "es": "Deposito de alta tecnologia con maletines sellados al nitrogeno.",
+        "es": "Depósito de alta tecnología con maletines sellados al nitrógeno.",
         "zh": "充氮密封航天级安全箱阵列，多道防静电警示封条封存着未公开的纳米晶圆试样。"
       },
       "clueDoors": {
-        "en": "🔍 Doorway Clue: Iridescent rainbow diffraction light shimmering through dark gap",
-        "es": "🔍 Pista: Destello de luz iridiscente con arcoiris visible",
-        "zh": "🔍 门缝线索：幽暗缝隙中泛出一圈如同极光般绚丽耀眼的彩虹衍射微光"
+        "en": "Doorway Clue: Iridescent rainbow diffraction light shimmering through dark gap",
+        "es": "Pista: Destello de luz iridiscente con arcoiris visible",
+        "zh": "门缝线索：幽暗缝隙中泛出一圈如同极光般绚丽耀眼的彩虹衍射微光"
       },
       "clueTags": {
-        "en": "🏷️ Locker Tag: 3nm Foundry Engineering Sample Audit Tag",
-        "es": "🏷️ Etiqueta: Etiqueta de Muestra de Ingenieria Fab 3nm",
-        "zh": "🏷️ 遗留标签：极紫外光刻纳米工程流片特批质检牌"
+        "en": "Locker Tag: 3nm Foundry Engineering Sample Audit Tag",
+        "es": "Etiqueta: Etiqueta de Muestra de Ingeniería Fab 3nm",
+        "zh": "遗留标签：极紫外光刻纳米工程流片特批质检牌"
       },
       "cost": 2200,
       "baseAppraised": 4400,
-      "icon": "✨",
+      "icon": "WAFER",
       "mysterySafe": {
         "name": {
           "en": "Hermetic Cleanroom Inert Gas Strongbox",
-          "es": "Caja Hermetica con Gas Inerte de Sala Blanca",
+          "es": "Caja Hermética con Gas Inerte de Sala Blanca",
           "zh": "无尘室级充氩气全密封气压保险箱"
         },
         "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
@@ -3774,13 +3805,13 @@
           "id": "euv_photomask_quartz",
           "name": {
             "en": "Extreme UV Lithography Optical Quartz Reticle Photomask",
-            "es": "Fotomascara de Cuarzo Optico para Litografia EUV",
+            "es": "Fotomáscara de Cuarzo Óptico para Litografía EUV",
             "zh": "极紫外光刻全反射多层高纯石英光学掩膜版"
           },
           "baseVal": 4200,
           "desc": {
             "en": "Pristine multi-layer Mo/Si reflective reticle capable of nanometer-scale precision.",
-            "es": "Reticula reflectante de molibdeno y silicio con precision nanometrica.",
+            "es": "Retícula reflectante de molibdeno y silicio con precisión nanométrica.",
             "zh": "数十层钼硅原子级纳米反射镀膜，现代微电子工业的精密原版。"
           }
         }
@@ -3788,16 +3819,16 @@
       "salvageJunk": {
         "name": {
           "en": "Titanium Cleanroom Clamps & Nitrogen Valves",
-          "es": "Abrazaderas de Titanio y Valvulas de Nitrogeno",
+          "es": "Abrazaderas de Titanio y Válvulas de Nitrógeno",
           "zh": "钛合金高真空密封快拆卡箍与精密氮气阀"
         },
         "desc": {
           "en": "High-purity vacuum hardware liquidation.",
-          "es": "Liquidacion de componentes de vacio de alta pureza.",
+          "es": "Liquidación de componentes de vacío de alta pureza.",
           "zh": "高等级纯钛流体接头按精密合金一键变现。"
         },
         "val": 320,
-        "icon": "🔩"
+        "icon": "VALVES"
       },
       "secondaryItems": [
         {
@@ -3808,10 +3839,10 @@
             "zh": "11N级超高纯直拉法单晶硅高纯籽晶棒"
           },
           "val": 380,
-          "icon": "💎",
+          "icon": "INGOT",
           "desc": {
             "en": "Cylindrical high-purity silicon ingot with mirror-like grey luster.",
-            "es": "Lingote cilindrico de silicio puro con brillo metalico.",
+            "es": "Lingote cilíndrico de silicio puro con brillo metálico.",
             "zh": "通体深灰银亮金属光泽，晶向结构完美无任何位错缺陷。"
           }
         },
@@ -3819,21 +3850,21 @@
           "id": "sec_cleanroom_loupe",
           "name": {
             "en": "Achromatic 100x Optical Inspection Loupe",
-            "es": "Lupa de Inspeccion Optica Acromatica 100x",
+            "es": "Lupa de Inspección Óptica Acromática 100x",
             "zh": "全消色差多透镜组 100x 高倍光学晶圆检测放大镜"
           },
           "val": 260,
-          "icon": "🔍",
+          "icon": "LOUPE",
           "desc": {
             "en": "Heavy brass and fluorite glass lens for inspecting micro-dies.",
-            "es": "Lente de fluorita y laton para inspeccion micrometrica.",
+            "es": "Lente de fluorita y latón para inspección micrométrica.",
             "zh": "萤石多层镀膜镜片，视场平坦无畸变，鉴别微纳电路细节利器。"
           }
         }
       ],
       "stampName": {
         "en": "Nanotechnology Cleanroom Prime Quality Holographic Seal",
-        "es": "Sello Holografico de Sala Blanca Nanotecnologia",
+        "es": "Sello Holográfico de Sala Blanca Nanotecnología",
         "zh": "微纳制造先导中心超纯无尘全息防伪金标"
       },
       "stampPos": {
@@ -3853,10 +3884,11 @@
         "y": 130,
         "w": 95,
         "h": 60
-      }
+      },
+      "restorationProcess": "precision"
     }
   },
   "textureAliases": {
-    "watch": "assets/resources/items/generated/antique_pocket_watch_1888.jpg"
+    "watch": "assets/resources/items/generated/antique_pocket_watch_1888.webp"
   }
 }

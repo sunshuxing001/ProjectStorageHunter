@@ -2,90 +2,63 @@
 
 ## Upload files
 
-- Game: `../crazygames_build/index.html` (the portal rejects archives; the ZIP `../storage_hunter_crazygames_v1.1.0-basic.zip` is a backup)
-  - Build outputs are not committed to git. Run `python3 client/tools/build_crazygames.py` first to generate `index.html`, the ZIP and `build-manifest.json`.
-- Landscape cover (1920x1080): `cover_landscape_1920x1080.png`
-- 16:9 Thumbnail cover (800x450): `cover_800x450.png`
-- Portrait cover (800x1200): `cover_portrait_800x1200.png`
-- Square cover (800x800): `cover_square_800x800.png`
-- Landscape video: `preview_landscape_1920x1080.mp4`
-- Portrait video: `preview_portrait_1080x1620.mp4`
+- Game: `../crazygames_build/index.html` — 11,964,362 bytes (11.96 MB / 11.41 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
+- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 8,411,614 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
+- Covers: `cover_landscape_1920x1080.png`, `cover_800x450.png`, `cover_portrait_800x1200.png`, `cover_square_800x800.png`.
+- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.634 seconds, 8,159,274 bytes.
+- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.552 seconds, 8,484,822 bytes.
 
-| Cover Asset | Resolution | Aspect Ratio | Purpose |
-| :--- | :--- | :--- | :--- |
-| `cover_landscape_1920x1080.png` | `1920x1080` | 16:9 | Primary portal landscape cover |
-| `cover_800x450.png` | `800x450` | 16:9 | Standard 16:9 portal grid thumbnail |
-| `cover_portrait_800x1200.png` | `800x1200` | 2:3 | Mobile & vertical carousel cover |
-| `cover_square_800x800.png` | `800x800` | 1:1 | Square icon & featured tile |
+Build outputs are ignored by git. Run the build command to regenerate the entry, ZIP and `build-manifest.json`; that manifest is authoritative for current sizes and SHA256. Submit as HTML5 / Canvas 2D. The abandoned Cocos project has been removed.
 
-The ZIP is a self-contained HTML5/Canvas build with `index.html` at its root. It loads only the official CrazyGames SDK externally. Submit it as HTML5, not as a Cocos engine export. The Cocos project in `assets/` is an independent implementation and is not included in this upload.
-
-This build explicitly uses `RELEASE_MODE = 'basic'`: it does not request midgame or rewarded ads by default (`?ads=1` may be appended in the CrazyGames QA Tool to test SDK ad hooks prior to Full Launch). Video offers are hidden in Basic Launch. Players may purchase optional locksmith services, ultrasonic lockpicking, workshop tool upgrades, and mirror buffing with earned in-game cash, and receive an automatic interest-free guild grant if cash drops below the minimum locker reserve. No real-money purchases are present. Initial player funds are $1,250.
-
-Responsive desktop and mobile layouts (`907x510`, `800x450`, `1920x1080`, `390x844` portrait, and `844x390` landscape) are verified.
+`RELEASE_MODE = 'basic'` disables ad requests by default. The six Full Launch ad hooks remain available through `?ads=1` for SDK QA. Optional services use earned game cash; there are no real-money purchases. Initial funds are $1,250. Platform mute and ad mute share the audio integration.
 
 ## Suggested portal metadata
 
 **Title:** Storage Hunter: Clean & Flip
 
-**Short description:** Bid on abandoned storage lockers across 8 global districts, uncover 24 legendary relics, and restore them for huge profits!
+**Short description:** Bid on abandoned storage lockers, restore 24 hidden treasures, and build a museum across eight global districts.
 
-**Description:** Hunt for 24 cultural and modern relics across 8 iconic warehouse districts—from Suburban Self-Storage, Seaport Maritime Lockers, and Aristocratic Armories to the 1900 Legation Quarter, European Fine Art Freeport, Royal Explorer's Guild, Cairo & Houston Supreme Archive, and the Silicon Valley Digital Horizon Vault. Sweep your flashlight through the shutter gap to spot hidden clues, outbid rival hunters (Duke, Elena, and Tex), and beware of empty dud lockers and counterfeit appraisal traps! Clear away themed excavation debris, crack Mystery Safes with the Crowbar Timing QTE, then take your discovery to the Workshop for 4-step spatial restoration (Sponge, Wire Brush, Ultrasonic Gun, and Polishing Buffer) to uncover hidden Maker's Seals. Haggle with VIP collectors at the appraisal desk and enshrine masterpieces in your 24-relic Private Museum to earn passive ticket dividends and `+$200` Continental Set Bonuses!
+**Description:** Sweep a flashlight through cluttered storage lockers, study physical clues, and outbid three rival collectors. Clear stacked debris, choose a sealed chest, and crack the safe with a crowbar timing challenge. Bring your find to a warm wooden workbench: foam away mud, brush off rust, pulse-clean crevices, and polish the actual object. Inspect exposed marks with a loupe or UV lamp to authenticate your discovery. Later districts add seized screws, gold crack repair, and air cleaning with a power test. Negotiate a price at the collector counter or display your treasures in a museum with walking visitors, featured exhibits, ticket revenue and +$200 district set bonuses.
 
 **Controls:**
-- **Lobby, Warehouse & Private Museum:** Click or tap to choose between Storage Auctions and your Private Museum, switch between the 8 global districts, or collect exhibition ticket revenue.
-- **Flashlight Auction:** Move the mouse or drag on touch screens across the shutter gap to aim your flashlight and reveal hidden clues; click bid buttons or Pass.
-- **Unboxing & Mystery Safe QTE:** Click debris crates to excavate mystery boxes and heavy vault chests; press `SPACE` or click/tap the strike button in the green sweet spot during the Crowbar Timing QTE to crack the Mystery Safe.
-- **4-Step Workshop Restoration & Appraisal:** Select a restoration tool, then hold and drag across the relic canvas to clean mud, remove rust, scan for the hidden Maker's Seal, and buff to a Grade-S mirror shine. Click Appraisal to sell to a buyer, haggle with Lord Sterling, or enshrine the relic in your Museum.
 
-**Category:** Casual / Simulation (choose available portal options).
+- Move the mouse or drag to aim the flashlight. Bid with buttons or Space / 1 (+$30), 2 (+$60), B (buyout), P (pass). Hotkeys pause while a modal or editable control has focus.
+- Click or tap physical debris and chests. Strike the safe's green torque zone with Space or the touch button.
+- Select a tool, then hold and drag on the object. Sponge foam removes mud after 300ms; brushing thick mud causes damage. Ultrasonic cleaning unlocks at Toolbox Lv.2. Turbo increases manual polishing for six seconds after 75% cleaning; it does not complete restoration automatically.
+- Hold a loupe or UV lamp over a cleaned mark for 500ms. Use the repair pen along the lit crack, tap screws, or blow three dusty contacts and press the power test, as appropriate to the district.
+- Adjust the 85–135% offer slider, watch buyer patience, and sell or keep the item. The counter includes the final ledger and one claim action. Replicas can go to the mistake shelf.
+- Scroll the museum corridor horizontally to explore eight wings. Click an exhibit to feature it; expand the inventory to feature any owned relic or sell it. Ticket bubbles and the ticket button collect the same earned revenue once.
 
-**Features:** Single-player, 24 unique relics across 8 themed warehouse districts, flashlight auction peek, multi-crate mystery & crowbar safe QTE, 4-step spatial restoration & Maker's Seal radar, counterfeit/forgery traps, VIP collector haggling, Private Museum with Box Office tickets & `+$200` Continental Set Bonuses, 12-step First Fortune interactive onboarding, English/Spanish/Simplified Chinese localization, cloud/local saved progress. No multiplayer or backend accounts.
+**Category:** Casual / Simulation, using the available portal options.
 
-## Account binding
+**Features:** 24 transparent relics, eight districts, three additional district repair processes, Toolbox Lv.1–5, eight ranks with concrete perks, dynamic museum visitors, continuous price negotiation, English/Spanish/Simplified Chinese, nine embedded AAC audio tracks, SDK cloud/local progress. No multiplayer or external login.
 
-Publisher ownership comes from the Developer Portal account that creates the game and uploads this ZIP. No publisher secret or API key belongs in the HTML.
+First-time players enter live auction gameplay immediately, with a non-blocking three-step contextual guide. Returning players enter the locker lobby and can continue a suspended episode. The existing `storage-hunter.progress.v1` save key is retained, including migration of old 8×8 condition grids and defaults for new fields.
 
-The SDK Data module stores progress for the current CrazyGames player. Guest progress is stored locally by the platform. The game uses localStorage only when the SDK is unavailable. Real guest-to-account migration, cloud synchronization, and different-user isolation still require platform preview checks with real accounts.
-
-## Local verification
+## Verification and media
 
 Run from the project root:
 
 ```sh
+python3 client/tools/check_js.py
 python3 client/tools/build_crazygames.py
+python3 client/tools/create_covers.py
+python3 client/tools/record_previews.py
 python3 client/tests/test_crazygames.py
 ```
 
-The browser tests use isolated Chrome contexts and a stub SDK. They verify ad callbacks (in a test-only Full configuration), platform mute, duplicate reward protection, cash/loot/canvas persistence, settlement, and 10 official viewport sizes plus mobile portrait. Production Basic mode is separately verified to send no ad requests and retain cash alternatives.
+Check 1–22 use isolated Chrome contexts and an SDK stub. They cover Basic mode with no ad requests, all six Full hooks, callback/mute behavior, exact accounting and duplicate protection, refresh/resume, all 24 bundled WebPs, manual district processes, alpha-exterior zero progress, legacy saves, upgrades, visitor animation, featured exhibits, and seven viewports: 1280×720, 1920×1080, 907×510, 800×450, 390×844, 844×390, 360×540. Build validation enforces native-emoji/IP/translation rules, one external SDK script, and an entry below 18 MiB.
 
-Recreate artwork and preview media:
+Workshop visuals use six curated cutouts with removed photographic stands, fine procedural grime, contact shadows, and highlights masked to the actual relic alpha. Regenerate these derivatives with `python3 client/tools/refine_visual_assets.py`; the automatic preparation script preserves them. Run `python3 client/tools/inspect_overhaul.py --visual-check --out docs/overhaul/visual-review` to inspect all 24 bundled highlight masks and capture dirty/clean checkpoints.
 
-```sh
-python3 client/tools/create_covers.py
-python3 client/tools/record_previews.py
-```
+The videos begin with the corresponding cover for 0.8 seconds, then show scripted interactions on the actual bundled UI. Cleaning uses real pointer strokes without changing condition grids or granting a seal; the displayed grade is the grade achieved. Videos are silent, remuxed standard MP4s with nonempty sample tables and no `moof` fragments. Dimensions, durations and bytes are recorded in `../../docs/overhaul/media-validation.json`.
 
-Videos contain only the real game UI, begin with the corresponding cover, have no audio track, and last approximately 16 seconds. Recording uses the game’s available tools without fast-forwarding.
+Toolbox Lv.4 collects the final 3% of residual dirt; Lv.5 expands tool coverage and speed. Rank 5 adds buyer patience, Rank 6 marks the UV inspection region, Rank 7 discounts reserves by 8%, and Rank 8 improves the VIP offer ceiling and featured-gallery attendance. Museum ticket production remains tied to earned round/disposition revenue; visitors visualize that same ledger.
 
-## Still required before submitting for review
+## Account binding and submission status
 
-- Confirmed by the developer on 2026-11-09: necessary code/art/audio rights are owned, and this is not a finished template or a 1:1 clone.
-- Confirmed by the developer on 2026-11-09: another person has now played the game, satisfying the previously outstanding playtest confirmation.
-- Upload files to the portal, run its SDK/preview checks, and resolve any findings.
-- Review the final portal metadata and submit for Basic Launch.
+Publisher ownership comes from the Developer Portal account that creates the record and uploads the entry. No publisher secret or API key belongs in the HTML. The SDK Data module stores progress for the current player; localStorage is used when the SDK is unavailable. Real account migration, cloud synchronization and user isolation still need platform preview checks.
 
-The Developer Portal requires the independent-playtest confirmation before opening the submission form. No game record has been created or submitted yet.
-
-## Global & Digital Relics Expansion & Compliance Hardening (v1.1.0-basic)
-
-- **24 Unique Relics & 8 Iconic Warehouse Districts:** Expanded the catalog to 24 masterpieces across 8 global districts (adding `genesis_vault`, `intel_4004`, `apple_1`, and `euv_wafer` plus the Silicon Valley Digital Horizon Vault), with Turn-1 reserve scaling in the starter district and progressive rank/collection unlocking across higher districts.
-- **Interactive Auction, Unboxing & Appraisal Systems:** Flashlight Shutter Peek clues, Multi-Crate Mystery & Safe Crowbar Timing QTE, Counterfeit/Forgery Appraisal Traps, 4-Step Spatial Restoration with Maker's Seal Discovery, VIP Collector Haggle risk/reward, and Private Museum Continental Set Bonuses (`+$200` per completed district set).
-- **CrazyGames SDK v3 & QA Compliance Hardening:** Synchronous pre-transition Midgame Ad hook with first-episode tutorial exemption and 3-minute cooldown, AdBlock / `adError` anti-soft-lock bailout fallback (`+$450` emergency advance), `adError` zero-FX scrap guard, `?ads=1` QA preview toggle alignment, strict `happytime()` milestone-only gating, browser right-click / arrow & spacebar scroll suppression, and 100% original IP/trademark-clean naming.
-- **Updated Submission Artwork:** Added `cover_800x450.png` alongside refreshed `1920x1080`, `800x1200`, and `800x800` covers showcasing the flagship global relics, plus refreshed `1920x1080` and `1080x1620` gameplay preview videos.
-
-## Navigation fix (v1.0.2-basic)
-
-Reload now opens the locker selection screen with a Continue saved game action for an unfinished episode. Back to lockers suspends the current episode without clearing its saved masks, collected loot or valuation. Beginning a different auction asks before abandoning an unfinished locker. Cash spent while on the home screen is retained when resuming. Existing v1 saves remain compatible.
-
-The debris counter is retained after exposing a relic and reset for the next auction, fixing repeated unboxing rounds.
+- Developer confirmed code/art/audio rights and independent playtesting on 2026-11-09.
+- Upload the entry and media, run the portal SDK/preview checks, and review the metadata before Basic Launch submission.
+- No game record has been created or submitted by this overhaul work.

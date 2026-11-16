@@ -1,0 +1,150 @@
+{
+  "bundle": "crazygames_build/index.html",
+  "checks": [
+    {
+      "key": "mechanic",
+      "exteriorSamples": 35989,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 21429
+    },
+    {
+      "key": "mansion",
+      "exteriorSamples": 39269,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 18593
+    },
+    {
+      "key": "collector",
+      "exteriorSamples": 40476,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 17958
+    },
+    {
+      "key": "gramophone",
+      "exteriorSamples": 41475,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 16361
+    },
+    {
+      "key": "leica",
+      "exteriorSamples": 43199,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 15405
+    },
+    {
+      "key": "diving",
+      "exteriorSamples": 36160,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 21267
+    },
+    {
+      "key": "faberge",
+      "exteriorSamples": 44423,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 13739
+    },
+    {
+      "key": "arcade",
+      "exteriorSamples": 40625,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 17477
+    },
+    {
+      "key": "sextant",
+      "exteriorSamples": 35181,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 20622
+    },
+    {
+      "key": "sabre",
+      "exteriorSamples": 56501,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 2323
+    },
+    {
+      "key": "apollo",
+      "exteriorSamples": 39396,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 18724
+    },
+    {
+      "key": "ming_vase",
+      "exteriorSamples": 45814,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 12720
+    },
+    {
+      "key": "jade_seal",
+      "exteriorSamples": 38810,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 19154
+    },
+    {
+      "key": "bronze_ding",
+      "exteriorSamples": 32776,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 24084
+    },
+    {
+      "key": "rembrandt",
+      "exteriorSamples": 36338,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 21688
+    },
+    {
+      "key": "water_lilies",
+      "exteriorSamples": 35608,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 22581
+    },
+    {
+      "key": "benin_mask",
+      "exteriorSamples": 42382,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 15662
+    },
+    {
+      "key": "aztec_mask",
+      "exteriorSamples": 36223,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 21892
+    },
+    {
+      "key": "tiki_totem",
+      "exteriorSamples": 48678,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 10047
+    },
+    {
+      "key": "scarab_amulet",
+      "exteriorSamples": 33310,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 22480
+    },
+    {
+      "key": "genesis_vault",
+      "exteriorSamples": 36426,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 21774
+    },
+    {
+      "key": "intel_4004",
+      "exteriorSamples": 34969,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 23131
+    },
+    {
+      "key": "apple_1",
+      "exteriorSamples": 41177,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 17241
+    },
+    {
+      "key": "euv_wafer",
+      "exteriorSamples": 36239,
+      "exteriorLeaks": 0,
+      "litSurfaceSamples": 21984
+    }
+  ],
+  "screenshots": "Dirty and clean visual checkpoints; clean uses QA helper, not a gameplay completion trial"
+}

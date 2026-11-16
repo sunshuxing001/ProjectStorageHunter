@@ -1,0 +1,21 @@
+## 099. prop.salvage · 仓库道具
+
+- 生成原图：`output/imagegen/storage-hunter/prop_salvage.png`
+- 原图规格：1024 × 1024，PNG，sRGB，真实 RGBA 透明
+- 游戏文件：`client/assets/resources/items/generated/art_v3_prop_salvage.webp`
+- 游戏规格：512 × 512，压缩后 ≤ 40 KiB。
+- 依赖：无
+
+参考图：
+
+- `client/assets/resources/items/generated/salvage_scrap_crate.jpg` — subject/composition reference
+
+```text
+Use case: stylized-concept
+Asset type: interactive prop cutout
+Subject: compact pile of salvageable metal, folded canvas and worn crate fragments
+Style: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.
+Background: genuine transparent RGBA; no floor plane or display stand. Preserve thin edges and internal openings. If the selected model cannot emit alpha, use a single flat #FF00FF key background for later extraction; never draw a checkerboard.
+Constraints: One isolated object, coherent three-quarter warehouse perspective. No floor rectangle, outline glow or text. Keep the latch, handle and clickable mass visible.
+Delivery: PNG master, 1024 x 1024 pixels, sRGB, true RGBA transparency. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.
+```

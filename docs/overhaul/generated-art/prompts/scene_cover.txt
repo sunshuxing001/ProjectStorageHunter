@@ -1,0 +1,20 @@
+## 081. scene.cover · 场景与封面
+
+- 生成原图：`output/imagegen/storage-hunter/scene_cover.png`
+- 原图规格：3840 × 2160，PNG，sRGB，不透明 RGB
+- 游戏文件：`client/assets/resources/items/generated/art_v3_scene_cover.jpg`
+- 游戏规格：1920 × 1080，压缩后 ≤ 500 KiB。
+- 依赖：无
+
+参考图：
+
+- `client/assets/resources/items/generated/cover_keyart_bg.jpg` — composition reference
+
+```text
+Use case: stylized-concept
+Asset type: environment artwork
+Subject: original antique restoration key art: open storage bay, copper diving helmet, blue-white vase, silver cassette radio and restoration tools
+Style: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.
+Constraints: Wide composition with important subjects within the central crop for mobile. Keep gameplay overlay regions quiet. No baked buttons, lettering, prices, people or item labels. Cover only: leave the upper-left 22% by 18% clear for the platform badge; compose the actual title separately in the existing cover tool.
+Delivery: PNG master, 3840 x 2160 pixels, sRGB, opaque RGB. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.
+```

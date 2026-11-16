@@ -1,0 +1,2735 @@
+{
+  "status": "INCOMPLETE_DELIVERY",
+  "expectedJobs": 140,
+  "delivered": 50,
+  "missingCount": 90,
+  "metadataPass": 50,
+  "deliveredByKind": {
+    "relic cutout": 24,
+    "registered surface layer": 8,
+    "environment artwork": 9,
+    "character portrait": 6,
+    "effect atlas": 2,
+    "scene layer": 1
+  },
+  "missingByKind": {
+    "registered surface layer": 40,
+    "interactive prop cutout": 14,
+    "tool cutout": 9,
+    "effect atlas": 14,
+    "surface decal atlas": 2,
+    "lighting/shadow atlas": 3,
+    "museum visitor atlas": 4,
+    "scene layer": 2,
+    "small illustrated UI icon atlas": 1,
+    "loading emblem": 1
+  },
+  "rawBytes": 65479599,
+  "note": "PNG master sizes are not runtime package sizes. Pixel and visual review is required beyond alpha-channel presence.",
+  "zip": {
+    "crcError": null,
+    "entries": 51,
+    "mismatches": []
+  },
+  "missing": [
+    {
+      "id": "relic.mansion.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_mansion_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.mansion.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_mansion_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.collector.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_collector_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.collector.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_collector_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.gramophone.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_gramophone_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.gramophone.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_gramophone_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.leica.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_leica_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.leica.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_leica_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.diving.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_diving_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.faberge.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_faberge_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.faberge.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_faberge_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.arcade.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_arcade_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.arcade.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_arcade_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.sextant.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_sextant_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.sextant.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_sextant_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.apollo.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_apollo_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.ming_vase.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_ming_vase_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.ming_vase.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_ming_vase_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.jade_seal.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_jade_seal_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.jade_seal.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_jade_seal_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.bronze_ding.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_bronze_ding_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.bronze_ding.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_bronze_ding_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.rembrandt.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_rembrandt_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.rembrandt.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_rembrandt_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.water_lilies.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_water_lilies_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.water_lilies.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_water_lilies_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.benin_mask.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_benin_mask_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.benin_mask.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_benin_mask_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.tiki_totem.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_tiki_totem_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.tiki_totem.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_tiki_totem_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.scarab_amulet.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_scarab_amulet_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.scarab_amulet.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_scarab_amulet_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.genesis_vault.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_genesis_vault_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.genesis_vault.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_genesis_vault_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.intel_4004.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_intel_4004_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.intel_4004.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_intel_4004_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.apple_1.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_apple_1_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.apple_1.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_apple_1_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.euv_wafer.mud",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_euv_wafer_mud.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "relic.euv_wafer.corrosion",
+      "kind": "registered surface layer",
+      "expected": "output/imagegen/storage-hunter/relic_euv_wafer_corrosion.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.debris_box",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_debris_box.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.debris_wood",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_debris_wood.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.debris_web",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_debris_web.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.debris_parts",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_debris_parts.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.debris_paper",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_debris_paper.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.debris_cement",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_debris_cement.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.clutter_crate",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_clutter_crate.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.clutter_tarp",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_clutter_tarp.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.clutter_case",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_clutter_case.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.secondary_camera",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_secondary_camera.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.secondary_token",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_secondary_token.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.salvage",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_salvage.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.heavy_safe",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_heavy_safe.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "prop.mystery_chest",
+      "kind": "interactive prop cutout",
+      "expected": "output/imagegen/storage-hunter/prop_mystery_chest.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "tool.sponge",
+      "kind": "tool cutout",
+      "expected": "output/imagegen/storage-hunter/tool_sponge.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "tool.wirebrush",
+      "kind": "tool cutout",
+      "expected": "output/imagegen/storage-hunter/tool_wirebrush.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "tool.ultrasonic",
+      "kind": "tool cutout",
+      "expected": "output/imagegen/storage-hunter/tool_ultrasonic.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "tool.polish",
+      "kind": "tool cutout",
+      "expected": "output/imagegen/storage-hunter/tool_polish.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "tool.loupe",
+      "kind": "tool cutout",
+      "expected": "output/imagegen/storage-hunter/tool_loupe.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "tool.uv",
+      "kind": "tool cutout",
+      "expected": "output/imagegen/storage-hunter/tool_uv.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "tool.kintsugi",
+      "kind": "tool cutout",
+      "expected": "output/imagegen/storage-hunter/tool_kintsugi.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "tool.air",
+      "kind": "tool cutout",
+      "expected": "output/imagegen/storage-hunter/tool_air.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "tool.crowbar",
+      "kind": "tool cutout",
+      "expected": "output/imagegen/storage-hunter/tool_crowbar.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.brush_contact",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_brush_contact.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.rust_flakes",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_rust_flakes.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.mist_jet",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_mist_jet.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.reveal",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_reveal.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.coin",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_coin.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.debris_dust",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_debris_dust.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.uv_resin",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_uv_resin.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.kintsugi",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_kintsugi.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.air_puff",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_air_puff.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.camera_flash",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_camera_flash.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.power_contact",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_power_contact.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.scratch_decals",
+      "kind": "surface decal atlas",
+      "expected": "output/imagegen/storage-hunter/fx_scratch_decals.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.hallmark_decals",
+      "kind": "surface decal atlas",
+      "expected": "output/imagegen/storage-hunter/fx_hallmark_decals.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.screw_states",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_screw_states.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.contact_shadow",
+      "kind": "lighting/shadow atlas",
+      "expected": "output/imagegen/storage-hunter/fx_contact_shadow.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.flashlight",
+      "kind": "lighting/shadow atlas",
+      "expected": "output/imagegen/storage-hunter/fx_flashlight.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.gallery_spotlight",
+      "kind": "lighting/shadow atlas",
+      "expected": "output/imagegen/storage-hunter/fx_gallery_spotlight.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.shutter_dust",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_shutter_dust.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "fx.gavel_impact",
+      "kind": "effect atlas",
+      "expected": "output/imagegen/storage-hunter/fx_gavel_impact.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "visitor.ochre",
+      "kind": "museum visitor atlas",
+      "expected": "output/imagegen/storage-hunter/visitor_ochre.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "visitor.teal",
+      "kind": "museum visitor atlas",
+      "expected": "output/imagegen/storage-hunter/visitor_teal.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "visitor.plum",
+      "kind": "museum visitor atlas",
+      "expected": "output/imagegen/storage-hunter/visitor_plum.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "visitor.sand",
+      "kind": "museum visitor atlas",
+      "expected": "output/imagegen/storage-hunter/visitor_sand.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "setpiece.case_glass",
+      "kind": "scene layer",
+      "expected": "output/imagegen/storage-hunter/setpiece_case_glass.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "setpiece.shutter",
+      "kind": "scene layer",
+      "expected": "output/imagegen/storage-hunter/setpiece_shutter.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "ui.icons",
+      "kind": "small illustrated UI icon atlas",
+      "expected": "output/imagegen/storage-hunter/ui_icons.png",
+      "reportedStatus": "missing"
+    },
+    {
+      "id": "ui.emblem",
+      "kind": "loading emblem",
+      "expected": "output/imagegen/storage-hunter/ui_emblem.png",
+      "reportedStatus": "missing"
+    }
+  ],
+  "images": [
+    {
+      "id": "relic.mechanic.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_mechanic_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 856428,
+      "format": "PNG",
+      "sha256": "7cd453b52e51148dd61b555532c6e5464c86fdc4a5101486bd299127415c444d",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.56366,
+        "alphaBelow33Fraction": 0.56632,
+        "opaqueFraction": 0.42341,
+        "partialAlphaFraction": 0.01292,
+        "bbox": [
+          71,
+          163,
+          952,
+          860
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 61716,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.mechanic.mud",
+      "kind": "registered surface layer",
+      "file": "output/imagegen/storage-hunter/relic_mechanic_mud.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 796641,
+      "format": "PNG",
+      "sha256": "b301362862731e25314e0170984ebb5b030e9e3ba50f219d8a0a253126c41ffe",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.84247,
+        "alphaBelow33Fraction": 0.8951,
+        "opaqueFraction": 0.02339,
+        "partialAlphaFraction": 0.13415,
+        "bbox": [
+          72,
+          163,
+          951,
+          859
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 258962,
+        "budgetBytes": 32768,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.mechanic.corrosion",
+      "kind": "registered surface layer",
+      "file": "output/imagegen/storage-hunter/relic_mechanic_corrosion.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 560026,
+      "format": "PNG",
+      "sha256": "ca8ca30947317e8b0c9fb1426dbf64a5e0293eaf5aeeeb0d827a1aa4c902064c",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.89962,
+        "alphaBelow33Fraction": 0.93572,
+        "opaqueFraction": 0.01743,
+        "partialAlphaFraction": 0.08295,
+        "bbox": [
+          72,
+          163,
+          950,
+          849
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 213314,
+        "budgetBytes": 32768,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.mansion.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_mansion_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 771966,
+      "format": "PNG",
+      "sha256": "67c678819ec5cad5431a68a3e588b06e1fb3f28e13f4cc4a204ffaca70a8ef57",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.62733,
+        "alphaBelow33Fraction": 0.62873,
+        "opaqueFraction": 0.36583,
+        "partialAlphaFraction": 0.00683,
+        "bbox": [
+          169,
+          72,
+          854,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 58424,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.collector.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_collector_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 952703,
+      "format": "PNG",
+      "sha256": "ce2216a3cd26c2e96e2c29f599c2d260ee3cd365c2e27e49f0d998abd08eb8aa",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.56444,
+        "alphaBelow33Fraction": 0.56566,
+        "opaqueFraction": 0.42949,
+        "partialAlphaFraction": 0.00608,
+        "bbox": [
+          208,
+          71,
+          816,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 67434,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.gramophone.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_gramophone_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 648039,
+      "format": "PNG",
+      "sha256": "b956d05b6fdc289ea122c6862f638df0a0e36e3229efd0a88cad08bf2709cbf0",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.72821,
+        "alphaBelow33Fraction": 0.72965,
+        "opaqueFraction": 0.26454,
+        "partialAlphaFraction": 0.00725,
+        "bbox": [
+          216,
+          71,
+          809,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 54170,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.leica.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_leica_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 813615,
+      "format": "PNG",
+      "sha256": "d20414346dd49fe93d175842f648b891e55cd461d94f84da6ee5442dd43a2b20",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.58634,
+        "alphaBelow33Fraction": 0.58752,
+        "opaqueFraction": 0.40752,
+        "partialAlphaFraction": 0.00614,
+        "bbox": [
+          72,
+          245,
+          952,
+          779
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 51250,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.diving.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_diving_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 914547,
+      "format": "PNG",
+      "sha256": "103b79f21736561d25925061bcae34699d0ee70ad629bd618f206c65fa2698fd",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.59064,
+        "alphaBelow33Fraction": 0.59219,
+        "opaqueFraction": 0.40198,
+        "partialAlphaFraction": 0.00739,
+        "bbox": [
+          183,
+          71,
+          840,
+          951
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 70712,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.diving.mud",
+      "kind": "registered surface layer",
+      "file": "output/imagegen/storage-hunter/relic_diving_mud.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 585068,
+      "format": "PNG",
+      "sha256": "ba8bd9c991bd4ccf326ff9883468339aeccf99cbc164458170659d4a3a53d4eb",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.89605,
+        "alphaBelow33Fraction": 0.93244,
+        "opaqueFraction": 0.01709,
+        "partialAlphaFraction": 0.08686,
+        "bbox": [
+          186,
+          71,
+          839,
+          944
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 199070,
+        "budgetBytes": 32768,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.faberge.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_faberge_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 739214,
+      "format": "PNG",
+      "sha256": "9e31a632f3a1739b8a30a5076584b99ab7e8eda593b523175a1564cda42ef25a",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.75193,
+        "alphaBelow33Fraction": 0.75333,
+        "opaqueFraction": 0.24076,
+        "partialAlphaFraction": 0.00731,
+        "bbox": [
+          273,
+          71,
+          751,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 79742,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.arcade.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_arcade_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 982469,
+      "format": "PNG",
+      "sha256": "78782eef40ec260fb5a4a17faf8308e28452a4e19ffa808b88ae21d0b8ee7dc1",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.52667,
+        "alphaBelow33Fraction": 0.52805,
+        "opaqueFraction": 0.46721,
+        "partialAlphaFraction": 0.00613,
+        "bbox": [
+          71,
+          191,
+          952,
+          832
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 68676,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.sextant.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_sextant_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 985036,
+      "format": "PNG",
+      "sha256": "9ade090cded081c2f0a64e0d448efa1529c46d84db1b7717634aff240ad49c2a",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.61143,
+        "alphaBelow33Fraction": 0.61411,
+        "opaqueFraction": 0.37164,
+        "partialAlphaFraction": 0.01693,
+        "bbox": [
+          71,
+          88,
+          952,
+          936
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 96676,
+        "budgetBytes": 81920,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.sabre.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_sabre_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 288992,
+      "format": "PNG",
+      "sha256": "212bc557ad5edbde9d181ffc16de855d81222330590ed48592fbc6c024bbda21",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.90628,
+        "alphaBelow33Fraction": 0.90763,
+        "opaqueFraction": 0.08656,
+        "partialAlphaFraction": 0.00716,
+        "bbox": [
+          72,
+          71,
+          952,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 36254,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.sabre.mud",
+      "kind": "registered surface layer",
+      "file": "output/imagegen/storage-hunter/relic_sabre_mud.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 302913,
+      "format": "PNG",
+      "sha256": "de28bfcf752b370a5d57aadc00d85e9ca352c0b47e6a31f83dd2b1e6e1668aef",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.94013,
+        "alphaBelow33Fraction": 0.95313,
+        "opaqueFraction": 0.01756,
+        "partialAlphaFraction": 0.04231,
+        "bbox": [
+          72,
+          71,
+          950,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 80602,
+        "budgetBytes": 32768,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.sabre.corrosion",
+      "kind": "registered surface layer",
+      "file": "output/imagegen/storage-hunter/relic_sabre_corrosion.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 328762,
+      "format": "PNG",
+      "sha256": "6f65feac0357b8458aa64d730dc28f94ca27a845673bca029e3d15b2d68999f1",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.92434,
+        "alphaBelow33Fraction": 0.9344,
+        "opaqueFraction": 0.03126,
+        "partialAlphaFraction": 0.0444,
+        "bbox": [
+          72,
+          71,
+          949,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 79788,
+        "budgetBytes": 32768,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.apollo.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_apollo_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 838560,
+      "format": "PNG",
+      "sha256": "be7adb9a4092338066fe0f6e077969155f1c062dcec2a5c4109291ca93c1c973",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.57487,
+        "alphaBelow33Fraction": 0.57647,
+        "opaqueFraction": 0.41774,
+        "partialAlphaFraction": 0.00739,
+        "bbox": [
+          183,
+          71,
+          842,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 57080,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.apollo.mud",
+      "kind": "registered surface layer",
+      "file": "output/imagegen/storage-hunter/relic_apollo_mud.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 712293,
+      "format": "PNG",
+      "sha256": "6a99385bdefff39e680fce02a1b0672e746d3b7f232f361cb38c1ccacb511ecb",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.85822,
+        "alphaBelow33Fraction": 0.90285,
+        "opaqueFraction": 0.0288,
+        "partialAlphaFraction": 0.11298,
+        "bbox": [
+          183,
+          72,
+          842,
+          946
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 234938,
+        "budgetBytes": 32768,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.ming_vase.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_ming_vase_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 748232,
+      "format": "PNG",
+      "sha256": "7d0272aa2be39a73322f18c00dc1910a2ac7d57f1ddfe1d4071a531c3538cd18",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.6775,
+        "alphaBelow33Fraction": 0.6785,
+        "opaqueFraction": 0.31706,
+        "partialAlphaFraction": 0.00543,
+        "bbox": [
+          254,
+          71,
+          771,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 63208,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.jade_seal.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_jade_seal_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 958571,
+      "format": "PNG",
+      "sha256": "901a288adea2b798f0a0ad5da7132083280af6ba4bdf68c717f4bf0b27852463",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.55869,
+        "alphaBelow33Fraction": 0.56031,
+        "opaqueFraction": 0.4337,
+        "partialAlphaFraction": 0.00761,
+        "bbox": [
+          120,
+          71,
+          903,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 76448,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.bronze_ding.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_bronze_ding_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1057180,
+      "format": "PNG",
+      "sha256": "96dc754f07b7b7803e02db33f5943a3208fa29d4e07455701487a65f665ddecb",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.57271,
+        "alphaBelow33Fraction": 0.57496,
+        "opaqueFraction": 0.41659,
+        "partialAlphaFraction": 0.0107,
+        "bbox": [
+          92,
+          72,
+          931,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 96494,
+        "budgetBytes": 81920,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.rembrandt.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_rembrandt_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1451557,
+      "format": "PNG",
+      "sha256": "ec9723579d18add5d4ecec07ca6a4a46b35c7cb06e2ae10ef35617273b230fbd",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.35349,
+        "alphaBelow33Fraction": 0.35532,
+        "opaqueFraction": 0.63955,
+        "partialAlphaFraction": 0.00696,
+        "bbox": [
+          108,
+          71,
+          914,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 105296,
+        "budgetBytes": 81920,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.water_lilies.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_water_lilies_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1625206,
+      "format": "PNG",
+      "sha256": "ae437571689778f9cc1d2195306d786a3b39623da0933865f8940005d0e4e470",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.27523,
+        "alphaBelow33Fraction": 0.27622,
+        "opaqueFraction": 0.71808,
+        "partialAlphaFraction": 0.00669,
+        "bbox": [
+          74,
+          71,
+          949,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 125584,
+        "budgetBytes": 81920,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.benin_mask.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_benin_mask_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 748192,
+      "format": "PNG",
+      "sha256": "facd731f021f38b7288725f815cab599d13a42ca43b4cb953912886a40b527e9",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.70744,
+        "alphaBelow33Fraction": 0.71057,
+        "opaqueFraction": 0.27674,
+        "partialAlphaFraction": 0.01582,
+        "bbox": [
+          272,
+          71,
+          752,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 84252,
+        "budgetBytes": 81920,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.aztec_mask.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_aztec_mask_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1122885,
+      "format": "PNG",
+      "sha256": "e01d666e33aad487df1049b838bea0a12af68ea5efe3fbb8d3e84cfbc5fcd27f",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.55527,
+        "alphaBelow33Fraction": 0.55687,
+        "opaqueFraction": 0.43736,
+        "partialAlphaFraction": 0.00737,
+        "bbox": [
+          156,
+          71,
+          869,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 101214,
+        "budgetBytes": 81920,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.aztec_mask.mud",
+      "kind": "registered surface layer",
+      "file": "output/imagegen/storage-hunter/relic_aztec_mask_mud.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1308184,
+      "format": "PNG",
+      "sha256": "babb0b83c56cbb762d72a4165de5cda62d040e1cdebd34415e3bedceee15ed5f",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.69462,
+        "alphaBelow33Fraction": 0.76234,
+        "opaqueFraction": 0.07893,
+        "partialAlphaFraction": 0.22646,
+        "bbox": [
+          156,
+          72,
+          868,
+          943
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 334240,
+        "budgetBytes": 32768,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.aztec_mask.corrosion",
+      "kind": "registered surface layer",
+      "file": "output/imagegen/storage-hunter/relic_aztec_mask_corrosion.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1378739,
+      "format": "PNG",
+      "sha256": "22717f1a4491cff830cedab8eaa1634f0e5aa22d12e417548d981b3a9787f63b",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.59639,
+        "alphaBelow33Fraction": 0.63344,
+        "opaqueFraction": 0.19416,
+        "partialAlphaFraction": 0.20945,
+        "bbox": [
+          156,
+          72,
+          868,
+          949
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 298324,
+        "budgetBytes": 32768,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.tiki_totem.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_tiki_totem_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 622728,
+      "format": "PNG",
+      "sha256": "37ee6fc9401dfe28f097e59876a433bad1daa4c12ebce80e627657ba5d8be822",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.74715,
+        "alphaBelow33Fraction": 0.74844,
+        "opaqueFraction": 0.24677,
+        "partialAlphaFraction": 0.00608,
+        "bbox": [
+          331,
+          71,
+          693,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 50162,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.scarab_amulet.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_scarab_amulet_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1261944,
+      "format": "PNG",
+      "sha256": "36ab20c523e32bdb1eaef597bfda01679431b61ed0494bc4d030fa8e92825318",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.55271,
+        "alphaBelow33Fraction": 0.55603,
+        "opaqueFraction": 0.43044,
+        "partialAlphaFraction": 0.01684,
+        "bbox": [
+          71,
+          71,
+          952,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 140048,
+        "budgetBytes": 81920,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "relic.genesis_vault.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_genesis_vault_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 899985,
+      "format": "PNG",
+      "sha256": "8845f2b527fcba19a48adc802678a1c5391ec62a69bf833c405e49cea3e2d867",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.48375,
+        "alphaBelow33Fraction": 0.48496,
+        "opaqueFraction": 0.51085,
+        "partialAlphaFraction": 0.0054,
+        "bbox": [
+          131,
+          71,
+          893,
+          952
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 45124,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.intel_4004.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_intel_4004_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 842990,
+      "format": "PNG",
+      "sha256": "d98fcd43d476d315f0c6131afce585b0e7047154e5147b34bbaf7174e77f7cc7",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.55615,
+        "alphaBelow33Fraction": 0.55763,
+        "opaqueFraction": 0.43615,
+        "partialAlphaFraction": 0.0077,
+        "bbox": [
+          71,
+          110,
+          952,
+          913
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 51416,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.apple_1.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_apple_1_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1029264,
+      "format": "PNG",
+      "sha256": "8b4cad1fd9c08a1f02624853042d86863c2325d204fc6782960351726c4f6217",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.51606,
+        "alphaBelow33Fraction": 0.5169,
+        "opaqueFraction": 0.47879,
+        "partialAlphaFraction": 0.00515,
+        "bbox": [
+          71,
+          207,
+          952,
+          816
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 74408,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "relic.euv_wafer.clean",
+      "kind": "relic cutout",
+      "file": "output/imagegen/storage-hunter/relic_euv_wafer_clean.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 1347099,
+      "format": "PNG",
+      "sha256": "1fcee8c41ea225424f5395609cf1a6681d78c0e52a4ab1aa6b947aa31bc1b9ec",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.45103,
+        "alphaBelow33Fraction": 0.45212,
+        "opaqueFraction": 0.54353,
+        "partialAlphaFraction": 0.00544,
+        "bbox": [
+          71,
+          98,
+          952,
+          926
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 103934,
+        "budgetBytes": 81920,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "scene.locker",
+      "kind": "environment artwork",
+      "file": "output/imagegen/storage-hunter/scene_locker.png",
+      "size": [
+        2048,
+        1152
+      ],
+      "expectedSize": [
+        2048,
+        1152
+      ],
+      "mode": "RGB",
+      "bytes": 2650906,
+      "format": "PNG",
+      "sha256": "d6ee93047337fe774f6b837bb4fa2679529195e970c4a0c13bdf03e23c7e657d",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 145825,
+        "budgetBytes": 204800,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "scene.locker_empty",
+      "kind": "environment artwork",
+      "file": "output/imagegen/storage-hunter/scene_locker_empty.png",
+      "size": [
+        2048,
+        1152
+      ],
+      "expectedSize": [
+        2048,
+        1152
+      ],
+      "mode": "RGB",
+      "bytes": 2633100,
+      "format": "PNG",
+      "sha256": "f5c52093e528fd36b8910b939b17556fef040cd9d6eef9630fa4bc1d06f2f951",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 142548,
+        "budgetBytes": 204800,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "scene.locker_replica",
+      "kind": "environment artwork",
+      "file": "output/imagegen/storage-hunter/scene_locker_replica.png",
+      "size": [
+        2048,
+        1152
+      ],
+      "expectedSize": [
+        2048,
+        1152
+      ],
+      "mode": "RGB",
+      "bytes": 2671891,
+      "format": "PNG",
+      "sha256": "977c1430bf4799b5c8470827214b94fef1d0341b9fa78bff652382c8f2b26acb",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 149219,
+        "budgetBytes": 204800,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "scene.workbench",
+      "kind": "environment artwork",
+      "file": "output/imagegen/storage-hunter/scene_workbench.png",
+      "size": [
+        2048,
+        1152
+      ],
+      "expectedSize": [
+        2048,
+        1152
+      ],
+      "mode": "RGB",
+      "bytes": 2766687,
+      "format": "PNG",
+      "sha256": "ed9696ab3fbed087df581bf2f684148f8a8dd5a92865494dc04244fddad7285a",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 141548,
+        "budgetBytes": 204800,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "scene.counter",
+      "kind": "environment artwork",
+      "file": "output/imagegen/storage-hunter/scene_counter.png",
+      "size": [
+        2048,
+        1152
+      ],
+      "expectedSize": [
+        2048,
+        1152
+      ],
+      "mode": "RGB",
+      "bytes": 1899961,
+      "format": "PNG",
+      "sha256": "bac019eaba312b28fcb6879695105a62b29876b2ecce9a8dc3a5cc9b04e4e19a",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 83483,
+        "budgetBytes": 204800,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "scene.warehouse",
+      "kind": "environment artwork",
+      "file": "output/imagegen/storage-hunter/scene_warehouse.png",
+      "size": [
+        2048,
+        1152
+      ],
+      "expectedSize": [
+        2048,
+        1152
+      ],
+      "mode": "RGB",
+      "bytes": 2295446,
+      "format": "PNG",
+      "sha256": "b19258929f3b21f1118650ea792ca7ffab99ea902a28293276ecfdf95dac4ba7",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 155166,
+        "budgetBytes": 204800,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "scene.museum",
+      "kind": "environment artwork",
+      "file": "output/imagegen/storage-hunter/scene_museum.png",
+      "size": [
+        2048,
+        1152
+      ],
+      "expectedSize": [
+        2048,
+        1152
+      ],
+      "mode": "RGB",
+      "bytes": 2591228,
+      "format": "PNG",
+      "sha256": "0337412a453ea93112394ed9817bf87af8fcf32ae737942e573f5a06956656c6",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 157262,
+        "budgetBytes": 204800,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "scene.clubhouse",
+      "kind": "environment artwork",
+      "file": "output/imagegen/storage-hunter/scene_clubhouse.png",
+      "size": [
+        2048,
+        1152
+      ],
+      "expectedSize": [
+        2048,
+        1152
+      ],
+      "mode": "RGB",
+      "bytes": 3048581,
+      "format": "PNG",
+      "sha256": "8009c90f83ec786c5bc335e243a74e00500e62319f81005ec41589452d8faa48",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 211873,
+        "budgetBytes": 204800,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "scene.cover",
+      "kind": "environment artwork",
+      "file": "output/imagegen/storage-hunter/scene_cover.png",
+      "size": [
+        3840,
+        2160
+      ],
+      "expectedSize": [
+        3840,
+        2160
+      ],
+      "mode": "RGB",
+      "bytes": 6089732,
+      "format": "PNG",
+      "sha256": "638139519002d7f92d0d439342eb9a5a078ed339abff380d1dacf00e85654972",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 320942,
+        "budgetBytes": 512000,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "character.auctioneer_dan",
+      "kind": "character portrait",
+      "file": "output/imagegen/storage-hunter/character_auctioneer_dan.png",
+      "size": [
+        1024,
+        1280
+      ],
+      "expectedSize": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "bytes": 1464353,
+      "format": "PNG",
+      "sha256": "8ef8910d15bcf42842bdc105f6dae1983457b9c5e443a497f45ec1ff723df657",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.51147,
+        "alphaBelow33Fraction": 0.51272,
+        "opaqueFraction": 0.48159,
+        "partialAlphaFraction": 0.00694,
+        "bbox": [
+          70,
+          65,
+          953,
+          1216
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 64556,
+        "budgetBytes": 61440,
+        "fitsBudget": false
+      }
+    },
+    {
+      "id": "character.player_dennis",
+      "kind": "character portrait",
+      "file": "output/imagegen/storage-hunter/character_player_dennis.png",
+      "size": [
+        1024,
+        1280
+      ],
+      "expectedSize": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "bytes": 1385442,
+      "format": "PNG",
+      "sha256": "ce8182dd9ee89ec027897201f7de2b32ab2dca9d0cda813229979407cc0ebf80",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.48506,
+        "alphaBelow33Fraction": 0.48634,
+        "opaqueFraction": 0.50884,
+        "partialAlphaFraction": 0.0061,
+        "bbox": [
+          65,
+          65,
+          959,
+          1216
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 50512,
+        "budgetBytes": 61440,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "character.rival_dave",
+      "kind": "character portrait",
+      "file": "output/imagegen/storage-hunter/character_rival_dave.png",
+      "size": [
+        1024,
+        1280
+      ],
+      "expectedSize": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "bytes": 983338,
+      "format": "PNG",
+      "sha256": "a5e298840219aacb30463b82dfa3abbcf51e97ee6bf391c5d8737678e18f8943",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.5022,
+        "alphaBelow33Fraction": 0.50335,
+        "opaqueFraction": 0.49191,
+        "partialAlphaFraction": 0.00589,
+        "bbox": [
+          66,
+          64,
+          956,
+          1216
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 35208,
+        "budgetBytes": 61440,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "character.rival_mary",
+      "kind": "character portrait",
+      "file": "output/imagegen/storage-hunter/character_rival_mary.png",
+      "size": [
+        1024,
+        1280
+      ],
+      "expectedSize": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "bytes": 1207712,
+      "format": "PNG",
+      "sha256": "1f577f8345bf080bc56cd047db2eb911609b268de152f225df18426f840230c8",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.48387,
+        "alphaBelow33Fraction": 0.48487,
+        "opaqueFraction": 0.50989,
+        "partialAlphaFraction": 0.00624,
+        "bbox": [
+          74,
+          64,
+          950,
+          1216
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 46716,
+        "budgetBytes": 61440,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "character.rival_darrell",
+      "kind": "character portrait",
+      "file": "output/imagegen/storage-hunter/character_rival_darrell.png",
+      "size": [
+        1024,
+        1280
+      ],
+      "expectedSize": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "bytes": 1277428,
+      "format": "PNG",
+      "sha256": "ce6910a50b349e797559dc2ee36bb4d908b5b54890b1ffdb349c052e8492da51",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.47484,
+        "alphaBelow33Fraction": 0.47579,
+        "opaqueFraction": 0.52022,
+        "partialAlphaFraction": 0.00494,
+        "bbox": [
+          51,
+          74,
+          973,
+          1216
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 54242,
+        "budgetBytes": 61440,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "character.vip_collector",
+      "kind": "character portrait",
+      "file": "output/imagegen/storage-hunter/character_vip_collector.png",
+      "size": [
+        1024,
+        1280
+      ],
+      "expectedSize": [
+        1024,
+        1280
+      ],
+      "mode": "RGBA",
+      "bytes": 1385397,
+      "format": "PNG",
+      "sha256": "3e636dba59b952111df92244e881f9ed31190b3dc09e68ffd75c98ef0884bc5b",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.48661,
+        "alphaBelow33Fraction": 0.4876,
+        "opaqueFraction": 0.50815,
+        "partialAlphaFraction": 0.00524,
+        "bbox": [
+          54,
+          65,
+          969,
+          1216
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 58950,
+        "budgetBytes": 61440,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "fx.foam",
+      "kind": "effect atlas",
+      "file": "output/imagegen/storage-hunter/fx_foam.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "expectedSize": [
+        2048,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 536215,
+      "format": "PNG",
+      "sha256": "27be9a4bcabe68faa153b6b84695cb821e794763c1e24885a2484112670725b0",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.9185,
+        "alphaBelow33Fraction": 0.93395,
+        "opaqueFraction": 0.04004,
+        "partialAlphaFraction": 0.04146,
+        "bbox": [
+          93,
+          126,
+          1944,
+          883
+        ]
+      },
+      "atlasFrames": [
+        {
+          "index": 1,
+          "alpha": {
+            "transparentFraction": 0.95531,
+            "alphaBelow33Fraction": 0.963,
+            "opaqueFraction": 0.0217,
+            "partialAlphaFraction": 0.02299,
+            "bbox": [
+              172,
+              182,
+              330,
+              316
+            ]
+          },
+          "sha256": "d8e8223085326d9310f88a92633dd81b08e866131b1a52630b0e281c8554e0cc",
+          "bboxCenter": [
+            251.0,
+            249.0
+          ]
+        },
+        {
+          "index": 2,
+          "alpha": {
+            "transparentFraction": 0.86138,
+            "alphaBelow33Fraction": 0.88523,
+            "opaqueFraction": 0.06599,
+            "partialAlphaFraction": 0.07263,
+            "bbox": [
+              95,
+              150,
+              414,
+              367
+            ]
+          },
+          "sha256": "a4ec2b4540aef39c31a0c5eb66d69a4de5cf01316afc1750f9ff4460b19027be",
+          "bboxCenter": [
+            254.5,
+            258.5
+          ]
+        },
+        {
+          "index": 3,
+          "alpha": {
+            "transparentFraction": 0.81701,
+            "alphaBelow33Fraction": 0.84364,
+            "opaqueFraction": 0.12692,
+            "partialAlphaFraction": 0.05607,
+            "bbox": [
+              86,
+              126,
+              418,
+              372
+            ]
+          },
+          "sha256": "6b3a56bbf90f4f13c98053e8aeb3c9bf2454118ea9005eb578fbe781673b8ded",
+          "bboxCenter": [
+            252.0,
+            249.0
+          ]
+        },
+        {
+          "index": 4,
+          "alpha": {
+            "transparentFraction": 0.83423,
+            "alphaBelow33Fraction": 0.86439,
+            "opaqueFraction": 0.08522,
+            "partialAlphaFraction": 0.08054,
+            "bbox": [
+              90,
+              157,
+              408,
+              360
+            ]
+          },
+          "sha256": "ea01d96fe6389a572f18d6bcaf52d8204ff1d0e4b570314367257334d0a82bbe",
+          "bboxCenter": [
+            249.0,
+            258.5
+          ]
+        },
+        {
+          "index": 5,
+          "alpha": {
+            "transparentFraction": 0.91122,
+            "alphaBelow33Fraction": 0.93573,
+            "opaqueFraction": 0.01829,
+            "partialAlphaFraction": 0.07049,
+            "bbox": [
+              93,
+              140,
+              419,
+              371
+            ]
+          },
+          "sha256": "d87eea763cdb13a91930a6ed572896d47c0758d88dc40815759c76ffc7e370b3",
+          "bboxCenter": [
+            256.0,
+            255.5
+          ]
+        },
+        {
+          "index": 6,
+          "alpha": {
+            "transparentFraction": 0.9691,
+            "alphaBelow33Fraction": 0.97971,
+            "opaqueFraction": 0.00221,
+            "partialAlphaFraction": 0.02869,
+            "bbox": [
+              108,
+              148,
+              406,
+              361
+            ]
+          },
+          "sha256": "54f98a4558b351cd642349a21b1e45c1ea8f639b24f8e4798ab56985e21b526d",
+          "bboxCenter": [
+            257.0,
+            254.5
+          ]
+        },
+        {
+          "index": 7,
+          "alpha": {
+            "transparentFraction": 0.99977,
+            "alphaBelow33Fraction": 0.99995,
+            "opaqueFraction": 0.0,
+            "partialAlphaFraction": 0.00023,
+            "bbox": [
+              212,
+              271,
+              241,
+              301
+            ]
+          },
+          "sha256": "f8b75e7b8b027adaaa26ed3275f83b1c298593710d03759dbd044e4aa6546e0e",
+          "bboxCenter": [
+            226.5,
+            286.0
+          ]
+        },
+        {
+          "index": 8,
+          "alpha": {
+            "transparentFraction": 0.99998,
+            "alphaBelow33Fraction": 0.99999,
+            "opaqueFraction": 0.0,
+            "partialAlphaFraction": 2e-05,
+            "bbox": [
+              212,
+              272,
+              214,
+              274
+            ]
+          },
+          "sha256": "087e6b7c40dc88e1efb77ff4fcf2b75cc1dff7f7fd8330f430ebce1334de135c",
+          "bboxCenter": [
+            213.0,
+            273.0
+          ]
+        }
+      ],
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 63578,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "fx.polish",
+      "kind": "effect atlas",
+      "file": "output/imagegen/storage-hunter/fx_polish.png",
+      "size": [
+        2048,
+        1024
+      ],
+      "expectedSize": [
+        2048,
+        1024
+      ],
+      "mode": "RGBA",
+      "bytes": 228180,
+      "format": "PNG",
+      "sha256": "f5ba00d9c3efb9d45b9e4fe65d9f06cffca710a2a4a6d3acdfb2bb2bef08c5e3",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.95759,
+        "alphaBelow33Fraction": 0.9856,
+        "opaqueFraction": 4e-05,
+        "partialAlphaFraction": 0.04237,
+        "bbox": [
+          73,
+          65,
+          1967,
+          762
+        ]
+      },
+      "atlasFrames": [
+        {
+          "index": 1,
+          "alpha": {
+            "transparentFraction": 0.96731,
+            "alphaBelow33Fraction": 0.99409,
+            "opaqueFraction": 0.0,
+            "partialAlphaFraction": 0.03269,
+            "bbox": [
+              73,
+              65,
+              422,
+              215
+            ]
+          },
+          "sha256": "98fc5fa89660077fee91a1978c041d1f279602e6984a34d786edf11fcec272b1",
+          "bboxCenter": [
+            247.5,
+            140.0
+          ]
+        },
+        {
+          "index": 2,
+          "alpha": {
+            "transparentFraction": 0.95067,
+            "alphaBelow33Fraction": 0.98425,
+            "opaqueFraction": 0.0,
+            "partialAlphaFraction": 0.04933,
+            "bbox": [
+              68,
+              65,
+              427,
+              251
+            ]
+          },
+          "sha256": "b0497bdf3635a84097dd651ee9cfeaec22854dac4569dc11922c097c683038a7",
+          "bboxCenter": [
+            247.5,
+            158.0
+          ]
+        },
+        {
+          "index": 3,
+          "alpha": {
+            "transparentFraction": 0.93747,
+            "alphaBelow33Fraction": 0.97294,
+            "opaqueFraction": 0.0002,
+            "partialAlphaFraction": 0.06233,
+            "bbox": [
+              68,
+              65,
+              427,
+              248
+            ]
+          },
+          "sha256": "118cf9611645d59fd23e6cd71496cc629ea17457c5ebe674291c6711bb78f545",
+          "bboxCenter": [
+            247.5,
+            156.5
+          ]
+        },
+        {
+          "index": 4,
+          "alpha": {
+            "transparentFraction": 0.96746,
+            "alphaBelow33Fraction": 0.98239,
+            "opaqueFraction": 4e-05,
+            "partialAlphaFraction": 0.0325,
+            "bbox": [
+              85,
+              65,
+              431,
+              188
+            ]
+          },
+          "sha256": "0b523dca52ad95ae833df4aff0a01ef8eb224e2361dbbaf4114e4872a7b56faa",
+          "bboxCenter": [
+            258.0,
+            126.5
+          ]
+        },
+        {
+          "index": 5,
+          "alpha": {
+            "transparentFraction": 0.9424,
+            "alphaBelow33Fraction": 0.97629,
+            "opaqueFraction": 6e-05,
+            "partialAlphaFraction": 0.05754,
+            "bbox": [
+              80,
+              63,
+              446,
+              250
+            ]
+          },
+          "sha256": "41e92e660325bb4273cdbd9831c446b4724c7c6f92847551376c0ed053735141",
+          "bboxCenter": [
+            263.0,
+            156.5
+          ]
+        },
+        {
+          "index": 6,
+          "alpha": {
+            "transparentFraction": 0.94287,
+            "alphaBelow33Fraction": 0.97928,
+            "opaqueFraction": 0.0,
+            "partialAlphaFraction": 0.05713,
+            "bbox": [
+              89,
+              63,
+              444,
+              239
+            ]
+          },
+          "sha256": "563c165e47b5b1af92544f46f121f87d31a8a56a6e035cbca21ef8822da4b36f",
+          "bboxCenter": [
+            266.5,
+            151.0
+          ]
+        },
+        {
+          "index": 7,
+          "alpha": {
+            "transparentFraction": 0.9622,
+            "alphaBelow33Fraction": 0.99556,
+            "opaqueFraction": 0.0,
+            "partialAlphaFraction": 0.0378,
+            "bbox": [
+              108,
+              63,
+              442,
+              222
+            ]
+          },
+          "sha256": "c211a8f7fa34308298c117ebddd99ab304d28fe82280ae442e7d3fb6a5d1afec",
+          "bboxCenter": [
+            275.0,
+            142.5
+          ]
+        },
+        {
+          "index": 8,
+          "alpha": {
+            "transparentFraction": 0.99035,
+            "alphaBelow33Fraction": 1.0,
+            "opaqueFraction": 0.0,
+            "partialAlphaFraction": 0.00965,
+            "bbox": null
+          },
+          "sha256": "08579f9982749f6945d785ecfa349570523a97bf6fea22e3c8fac984b44c203a"
+        }
+      ],
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 27608,
+        "budgetBytes": 81920,
+        "fitsBudget": true
+      }
+    },
+    {
+      "id": "setpiece.case_back",
+      "kind": "scene layer",
+      "file": "output/imagegen/storage-hunter/setpiece_case_back.png",
+      "size": [
+        1024,
+        1536
+      ],
+      "expectedSize": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "bytes": 1883974,
+      "format": "PNG",
+      "sha256": "eaa9183c0219a8ff489166f62a8b6326ee7e48f58e86274701a667b13cbcdbad",
+      "reportedStatus": "ready",
+      "hasEmbeddedColorProfile": false,
+      "metadataPass": true,
+      "alpha": {
+        "transparentFraction": 0.2546,
+        "alphaBelow33Fraction": 0.25552,
+        "opaqueFraction": 0.73795,
+        "partialAlphaFraction": 0.00745,
+        "bbox": [
+          47,
+          61,
+          976,
+          1474
+        ]
+      },
+      "packedEstimate": {
+        "quality": 86,
+        "bytes": 47188,
+        "budgetBytes": 57344,
+        "fitsBudget": true
+      }
+    }
+  ],
+  "surfaceAlignment": [
+    {
+      "id": "relic.mechanic.mud",
+      "alphaIntersectionOverUnion": 0.24188,
+      "layerAlphaOutsideCleanFraction": 0.0,
+      "cleanAreaCoveredFraction": 0.24188
+    },
+    {
+      "id": "relic.mechanic.corrosion",
+      "alphaIntersectionOverUnion": 0.14823,
+      "layerAlphaOutsideCleanFraction": 0.0,
+      "cleanAreaCoveredFraction": 0.14823
+    },
+    {
+      "id": "relic.diving.mud",
+      "alphaIntersectionOverUnion": 0.16568,
+      "layerAlphaOutsideCleanFraction": 0.0,
+      "cleanAreaCoveredFraction": 0.16568
+    },
+    {
+      "id": "relic.sabre.mud",
+      "alphaIntersectionOverUnion": 0.50735,
+      "layerAlphaOutsideCleanFraction": 0.0,
+      "cleanAreaCoveredFraction": 0.50735
+    },
+    {
+      "id": "relic.sabre.corrosion",
+      "alphaIntersectionOverUnion": 0.7102,
+      "layerAlphaOutsideCleanFraction": 0.0,
+      "cleanAreaCoveredFraction": 0.7102
+    },
+    {
+      "id": "relic.apollo.mud",
+      "alphaIntersectionOverUnion": 0.22937,
+      "layerAlphaOutsideCleanFraction": 0.0,
+      "cleanAreaCoveredFraction": 0.22937
+    },
+    {
+      "id": "relic.aztec_mask.mud",
+      "alphaIntersectionOverUnion": 0.53632,
+      "layerAlphaOutsideCleanFraction": 0.0,
+      "cleanAreaCoveredFraction": 0.53632
+    },
+    {
+      "id": "relic.aztec_mask.corrosion",
+      "alphaIntersectionOverUnion": 0.82721,
+      "layerAlphaOutsideCleanFraction": 0.0,
+      "cleanAreaCoveredFraction": 0.82721
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "relic.mechanic.mud",
+    "severity": "blocker",
+    "issue": "泥垢层残留重新绘制的按钮、音量旋钮和磁带结构，叠加后出现双轮廓与黑色划痕式脏点。",
+    "sourceSha256": "b301362862731e25314e0170984ebb5b030e9e3ba50f219d8a0a253126c41ffe",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Return only deposits as RGBA. Do not reproduce switches, knobs, speaker rims, tape decks or meter colors. Check the composite at 100% for doubled details."
+  },
+  {
+    "id": "relic.mechanic.corrosion",
+    "severity": "blocker",
+    "issue": "腐蚀层再次描绘旋钮、均衡器和卡座，局部结构与母图不一致。",
+    "sourceSha256": "ca8ca30947317e8b0c9fb1426dbf64a5e0293eaf5aeeeb0d827a1aa4c902064c",
+    "revisionInstruction": "Return only material corrosion residue on the approved exact clean-master geometry. Do not include a second rendering of any buttons, sliders, tape decks or casing edges. Match every structural landmark before extracting the layer."
+  },
+  {
+    "id": "relic.apollo.mud",
+    "severity": "blocker",
+    "issue": "泥垢层新增表盘刻度、字母和数字，叠加后像换了表盘；不满足只增加泥污的要求。",
+    "sourceSha256": "6a99385bdefff39e680fce02a1b0672e746d3b7f232f361cb38c1ccacb511ecb",
+    "revisionInstruction": "Do not redraw the watch face, hands, indices, bezel or bracelet. No letters or numerals. Preserve all clean-master pixels and geometry; deliver only separate dust/mud residue. The watch must be identical after the deposit layer is hidden."
+  },
+  {
+    "id": "relic.aztec_mask.mud",
+    "severity": "blocker",
+    "issue": "泥垢层包含面具的眼睛、鼻、牙齿和镶嵌结构，叠加出现眼部重影。",
+    "sourceSha256": "babb0b83c56cbb762d72a4165de5cda62d040e1cdebd34415e3bedceee15ed5f",
+    "revisionInstruction": "Preserve the approved mask exactly, especially pupils, eyelids, teeth, nose, mosaic boundaries and gold ornaments. Return only mud deposits with alpha. No duplicated eyes, facial structure or turquoise base color."
+  },
+  {
+    "id": "relic.aztec_mask.corrosion",
+    "severity": "blocker",
+    "issue": "腐蚀层大面积带有重新绘制的脸部与眼睛，覆盖成第二张面具，而非独立表面沉积层。",
+    "sourceSha256": "22717f1a4491cff830cedab8eaa1634f0e5aa22d12e417548d981b3a9787f63b",
+    "revisionInstruction": "Return only sparse material-appropriate deposits and tarnish. Never redraw the mask, eyes, teeth, mosaic or gold ornaments. Preserve the clean master exactly; compare a clean-plus-layer preview before delivery."
+  },
+  {
+    "id": "fx.polish",
+    "severity": "blocker",
+    "issue": "八帧主要是固定位置的半圆弧，像气泡外缘；不适合作为贴着不同材质移动的抛光反射。",
+    "sourceSha256": "f5ba00d9c3efb9d45b9e4fe65d9f06cffca710a2a4a6d3acdfb2bb2bef08c5e3",
+    "revisionInstruction": "Create a narrow anisotropic specular streak sweeping across the contact area through eight frames. No fixed circle, bubble rim or lens-shaped outline. Preserve a stable contact pivot, fade in and fully fade out; no object is included. Use the approved artifact materials as a style reference."
+  },
+  {
+    "id": "scene.locker_replica",
+    "severity": "blocker",
+    "issue": "中心是一整件巨大花瓶，未清楚表现局部塑料合模线；作为全关背景会与不同藏品、轮廓层冲突。",
+    "sourceSha256": "977c1430bf4799b5c8470827214b94fef1d0341b9fa78bff652382c8f2b26acb",
+    "revisionInstruction": "Match the approved normal locker camera and lighting. Keep the central gameplay zone free for the actual variable relic. Show only a small partly covered anonymous prop corner with a visible molded-plastic seam and cheap mismatched finish off the main relic placement. No full giant centerpiece and no textual verdict."
+  },
+  {
+    "id": "scene.warehouse",
+    "severity": "style-review",
+    "issue": "金属和建筑边缘偏漫画描线，与写实仓库和工作台存在材质差异。",
+    "sourceSha256": "b19258929f3b21f1118650ea792ca7ffab99ea902a28293276ecfdf95dac4ba7",
+    "revisionInstruction": "Match the approved scene.workbench and scene.locker tactile realistic rendering and soft lighting. Remove comic black outlines and cel-shaded surfaces while preserving the three shutter doors and empty number plates."
+  },
+  {
+    "id": "scene.museum",
+    "severity": "style-review",
+    "issue": "画廊墙面和线条偏漫画，和写实藏品、展柜的材质语言不一致。",
+    "sourceSha256": "0337412a453ea93112394ed9817bf87af8fcf32ae737942e573f5a06956656c6",
+    "revisionInstruction": "Match the approved workbench and cabinet realistic material rendering. Use photographic/tactile wood and plaster, soft natural light and restrained edges instead of comic outlines; preserve the empty corridor composition."
+  },
+  {
+    "id": "scene.clubhouse",
+    "severity": "style-review",
+    "issue": "家具和墙板使用明显线描，与工作台的写实质感不一致。",
+    "sourceSha256": "8009c90f83ec786c5bc335e243a74e00500e62319f81005ec41589452d8faa48",
+    "revisionInstruction": "Keep the room layout but match the approved workbench realistic wood/leather surface treatment and natural lighting. Remove heavy illustration outlines and flat cel shading."
+  },
+  {
+    "id": "scene.cover",
+    "severity": "style-review",
+    "issue": "封面采用较强线描风格，需要与最终保留的写实藏品和工作台统一。",
+    "sourceSha256": "638139519002d7f92d0d439342eb9a5a078ed339abff380d1dacf00e85654972",
+    "revisionInstruction": "Retain the subjects and platform badge safe area, but render in the same tactile realistic style as the approved relics and workbench, without comic black outlines, text or UI."
+  }
+]

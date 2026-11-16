@@ -25,3 +25,6 @@ __pycache__/
 client/crazygames_build/
 client/storage_hunter_crazygames_*.zip
 client/submission/build-manifest.json
+
+# Original delivery archive duplicates the versioned PNG masters and report.
+output/imagegen/storage-hunter-delivery.zip

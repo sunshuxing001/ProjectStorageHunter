@@ -1,0 +1,242 @@
+[
+  {
+    "key": "mechanic",
+    "file": "retro_boombox_1984.webp",
+    "size": [
+      767,
+      591
+    ],
+    "transparentFraction": 0.4406,
+    "bytes": 68070
+  },
+  {
+    "key": "mansion",
+    "file": "antique_pocket_watch_1888.webp",
+    "size": [
+      530,
+      723
+    ],
+    "transparentFraction": 0.44,
+    "bytes": 68164
+  },
+  {
+    "key": "collector",
+    "file": "crusader_helmet.webp",
+    "size": [
+      443,
+      768
+    ],
+    "transparentFraction": 0.44,
+    "bytes": 45736
+  },
+  {
+    "key": "gramophone",
+    "file": "victrola_gramophone.webp",
+    "size": [
+      460,
+      685
+    ],
+    "transparentFraction": 0.4677,
+    "bytes": 57310
+  },
+  {
+    "key": "leica",
+    "file": "leica_m3_camera.webp",
+    "size": [
+      768,
+      469
+    ],
+    "transparentFraction": 0.4401,
+    "bytes": 44768
+  },
+  {
+    "key": "diving",
+    "file": "mark_v_diving_helmet.webp",
+    "size": [
+      620,
+      739
+    ],
+    "transparentFraction": 0.4405,
+    "bytes": 80014
+  },
+  {
+    "key": "faberge",
+    "file": "faberge_imperial_egg.webp",
+    "size": [
+      386,
+      712
+    ],
+    "transparentFraction": 0.4399,
+    "bytes": 79662
+  },
+  {
+    "key": "arcade",
+    "file": "arcade_motherboard_1978.webp",
+    "size": [
+      768,
+      531
+    ],
+    "transparentFraction": 0.44,
+    "bytes": 65534
+  },
+  {
+    "key": "sextant",
+    "file": "spanish_gilded_sextant_1720.webp",
+    "size": [
+      684,
+      604
+    ],
+    "transparentFraction": 0.4827,
+    "bytes": 79696
+  },
+  {
+    "key": "sabre",
+    "file": "napoleon_cavalry_sabre_1805.webp",
+    "size": [
+      768,
+      120
+    ],
+    "transparentFraction": 0.6684,
+    "bytes": 24170
+  },
+  {
+    "key": "apollo",
+    "file": "apollo_chronograph_1969.webp",
+    "size": [
+      568,
+      768
+    ],
+    "transparentFraction": 0.4396,
+    "bytes": 63570
+  },
+  {
+    "key": "ming_vase",
+    "file": "ming_blue_dragon_meiping_1415.webp",
+    "size": [
+      387,
+      768
+    ],
+    "transparentFraction": 0.4408,
+    "bytes": 61536
+  },
+  {
+    "key": "jade_seal",
+    "file": "yuanmingyuan_jade_seal_1790.webp",
+    "size": [
+      703,
+      534
+    ],
+    "transparentFraction": 0.4407,
+    "bytes": 67522
+  },
+  {
+    "key": "bronze_ding",
+    "file": "shang_bronze_taotie_ding_1100bc.webp",
+    "size": [
+      673,
+      705
+    ],
+    "transparentFraction": 0.4402,
+    "bytes": 79848
+  },
+  {
+    "key": "rembrandt",
+    "file": "dutch_golden_age_portrait_1655.webp",
+    "size": [
+      657,
+      768
+    ],
+    "transparentFraction": 0.4388,
+    "bytes": 73464
+  },
+  {
+    "key": "water_lilies",
+    "file": "impressionist_water_lilies_1899.webp",
+    "size": [
+      685,
+      768
+    ],
+    "transparentFraction": 0.4399,
+    "bytes": 72190
+  },
+  {
+    "key": "benin_mask",
+    "file": "benin_ivory_leopard_mask_1550.webp",
+    "size": [
+      402,
+      559
+    ],
+    "transparentFraction": 0.5003,
+    "bytes": 46428
+  },
+  {
+    "key": "aztec_mask",
+    "file": "aztec_turquoise_serpent_mask_1480.webp",
+    "size": [
+      538,
+      749
+    ],
+    "transparentFraction": 0.4402,
+    "bytes": 75120
+  },
+  {
+    "key": "tiki_totem",
+    "file": "polynesian_tiki_navigators_staff_1770.webp",
+    "size": [
+      306,
+      633
+    ],
+    "transparentFraction": 0.4392,
+    "bytes": 34456
+  },
+  {
+    "key": "scarab_amulet",
+    "file": "pharaoh_gold_scarab_pectoral_1330bc.webp",
+    "size": [
+      628,
+      649
+    ],
+    "transparentFraction": 0.4397,
+    "bytes": 72628
+  },
+  {
+    "key": "genesis_vault",
+    "file": "genesis_cold_storage_vault.webp",
+    "size": [
+      661,
+      768
+    ],
+    "transparentFraction": 0.4399,
+    "bytes": 45834
+  },
+  {
+    "key": "intel_4004",
+    "file": "intel_4004_wafer_1971.webp",
+    "size": [
+      744,
+      678
+    ],
+    "transparentFraction": 0.4406,
+    "bytes": 49202
+  },
+  {
+    "key": "apple_1",
+    "file": "apple_1_prototype_1976.webp",
+    "size": [
+      768,
+      526
+    ],
+    "transparentFraction": 0.4403,
+    "bytes": 61314
+  },
+  {
+    "key": "euv_wafer",
+    "file": "euv_3nm_ai_wafer.webp",
+    "size": [
+      768,
+      667
+    ],
+    "transparentFraction": 0.4401,
+    "bytes": 77200
+  }
+]

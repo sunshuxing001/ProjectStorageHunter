@@ -1,0 +1,42 @@
+{
+  "method": "Real pointer strokes, three 7s tool sweeps, Lv.1 tools and Rank 1; one representative per process; excludes loading and appraisal",
+  "meanSeconds": 21.2,
+  "samples": [
+    {
+      "key": "mechanic",
+      "seconds": 21.19,
+      "grade": "S",
+      "mud": 0.0016206073710218502,
+      "rust": 0.007493873811176538,
+      "polish": 0.9967436759819827,
+      "process": true
+    },
+    {
+      "key": "collector",
+      "seconds": 21.23,
+      "grade": "S",
+      "mud": 0.018983894657897998,
+      "rust": 0.04361932544614955,
+      "polish": 0.9790115974989942,
+      "process": true
+    },
+    {
+      "key": "water_lilies",
+      "seconds": 21.2,
+      "grade": "S",
+      "mud": 0.006936548565551581,
+      "rust": 0.02895654331319931,
+      "polish": 0.97711848477534,
+      "process": true
+    },
+    {
+      "key": "euv_wafer",
+      "seconds": 21.19,
+      "grade": "S",
+      "mud": 1.2290694295980135e-06,
+      "rust": 2.5083049095448037e-06,
+      "polish": 0.9999974916950903,
+      "process": true
+    }
+  ]
+}

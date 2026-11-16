@@ -1,0 +1,1413 @@
+{
+  "schemaVersion": 1,
+  "pathBase": "package or project root",
+  "allowedStatuses": [
+    "missing",
+    "generated",
+    "needs-review",
+    "needs-layer-extraction",
+    "ready"
+  ],
+  "items": [
+    {
+      "id": "relic.mechanic.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_mechanic_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.mechanic.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_mechanic_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.mechanic.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_mechanic_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.mansion.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_mansion_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.mansion.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_mansion_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.mansion.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_mansion_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.collector.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_collector_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.collector.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_collector_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.collector.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_collector_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.gramophone.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_gramophone_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.gramophone.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_gramophone_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.gramophone.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_gramophone_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.leica.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_leica_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.leica.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_leica_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.leica.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_leica_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.diving.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_diving_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.diving.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_diving_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.diving.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_diving_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.faberge.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_faberge_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.faberge.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_faberge_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.faberge.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_faberge_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.arcade.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_arcade_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.arcade.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_arcade_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.arcade.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_arcade_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.sextant.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_sextant_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.sextant.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_sextant_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.sextant.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_sextant_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.sabre.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_sabre_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.sabre.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_sabre_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.sabre.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_sabre_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.apollo.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_apollo_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.apollo.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_apollo_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.apollo.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_apollo_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.ming_vase.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_ming_vase_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.ming_vase.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_ming_vase_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.ming_vase.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_ming_vase_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.jade_seal.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_jade_seal_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.jade_seal.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_jade_seal_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.jade_seal.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_jade_seal_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.bronze_ding.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_bronze_ding_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.bronze_ding.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_bronze_ding_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.bronze_ding.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_bronze_ding_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.rembrandt.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_rembrandt_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.rembrandt.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_rembrandt_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.rembrandt.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_rembrandt_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.water_lilies.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_water_lilies_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.water_lilies.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_water_lilies_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.water_lilies.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_water_lilies_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.benin_mask.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_benin_mask_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.benin_mask.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_benin_mask_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.benin_mask.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_benin_mask_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.aztec_mask.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_aztec_mask_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.aztec_mask.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_aztec_mask_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.aztec_mask.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_aztec_mask_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.tiki_totem.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_tiki_totem_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.tiki_totem.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_tiki_totem_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.tiki_totem.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_tiki_totem_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.scarab_amulet.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_scarab_amulet_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.scarab_amulet.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_scarab_amulet_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.scarab_amulet.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_scarab_amulet_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.genesis_vault.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_genesis_vault_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.genesis_vault.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_genesis_vault_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.genesis_vault.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_genesis_vault_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.intel_4004.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_intel_4004_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.intel_4004.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_intel_4004_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.intel_4004.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_intel_4004_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.apple_1.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_apple_1_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.apple_1.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_apple_1_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.apple_1.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_apple_1_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.euv_wafer.clean",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_euv_wafer_clean.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.euv_wafer.mud",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_euv_wafer_mud.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "relic.euv_wafer.corrosion",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/relic_euv_wafer_corrosion.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "scene.locker",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/scene_locker.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "scene.locker_empty",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/scene_locker_empty.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "scene.locker_replica",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/scene_locker_replica.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "scene.workbench",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/scene_workbench.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "scene.counter",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/scene_counter.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "scene.warehouse",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/scene_warehouse.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "scene.museum",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/scene_museum.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "scene.clubhouse",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/scene_clubhouse.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "scene.cover",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/scene_cover.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "character.auctioneer_dan",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/character_auctioneer_dan.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "character.player_dennis",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/character_player_dennis.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "character.rival_dave",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/character_rival_dave.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "character.rival_mary",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/character_rival_mary.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "character.rival_darrell",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/character_rival_darrell.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "character.vip_collector",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/character_vip_collector.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.debris_box",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_debris_box.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.debris_wood",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_debris_wood.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.debris_web",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_debris_web.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.debris_parts",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_debris_parts.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.debris_paper",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_debris_paper.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.debris_cement",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_debris_cement.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.clutter_crate",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_clutter_crate.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.clutter_tarp",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_clutter_tarp.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.clutter_case",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_clutter_case.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.secondary_camera",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_secondary_camera.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.secondary_token",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_secondary_token.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.salvage",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_salvage.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.heavy_safe",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_heavy_safe.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "prop.mystery_chest",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/prop_mystery_chest.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "tool.sponge",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/tool_sponge.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "tool.wirebrush",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/tool_wirebrush.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "tool.ultrasonic",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/tool_ultrasonic.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "tool.polish",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/tool_polish.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "tool.loupe",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/tool_loupe.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "tool.uv",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/tool_uv.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "tool.kintsugi",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/tool_kintsugi.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "tool.air",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/tool_air.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "tool.crowbar",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/tool_crowbar.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.foam",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_foam.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.brush_contact",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_brush_contact.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.rust_flakes",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_rust_flakes.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.mist_jet",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_mist_jet.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.polish",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_polish.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.reveal",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_reveal.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.coin",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_coin.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.debris_dust",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_debris_dust.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.uv_resin",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_uv_resin.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.kintsugi",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_kintsugi.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.air_puff",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_air_puff.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.camera_flash",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_camera_flash.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.power_contact",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_power_contact.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.scratch_decals",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_scratch_decals.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.hallmark_decals",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_hallmark_decals.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.screw_states",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_screw_states.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.contact_shadow",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_contact_shadow.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.flashlight",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_flashlight.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.gallery_spotlight",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_gallery_spotlight.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.shutter_dust",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_shutter_dust.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "fx.gavel_impact",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/fx_gavel_impact.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "visitor.ochre",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/visitor_ochre.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "visitor.teal",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/visitor_teal.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "visitor.plum",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/visitor_plum.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "visitor.sand",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/visitor_sand.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "setpiece.case_back",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/setpiece_case_back.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "setpiece.case_glass",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/setpiece_case_glass.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "setpiece.shutter",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/setpiece_shutter.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "ui.icons",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/ui_icons.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    },
+    {
+      "id": "ui.emblem",
+      "status": "missing",
+      "rawPath": "output/imagegen/storage-hunter/ui_emblem.png",
+      "actualSize": null,
+      "alphaVerified": false,
+      "model": null,
+      "promptChanged": false,
+      "notes": ""
+    }
+  ]
+}

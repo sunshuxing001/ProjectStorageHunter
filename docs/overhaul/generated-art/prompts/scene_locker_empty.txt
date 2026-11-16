@@ -1,0 +1,20 @@
+## 074. scene.locker_empty · 场景与封面
+
+- 生成原图：`output/imagegen/storage-hunter/scene_locker_empty.png`
+- 原图规格：2048 × 1152，PNG，sRGB，不透明 RGB
+- 游戏文件：`client/assets/resources/items/generated/art_v3_scene_locker_empty.jpg`
+- 游戏规格：1280 × 720，压缩后 ≤ 200 KiB。
+- 依赖：无
+
+参考图：
+
+- 无既有参考图；后续批次沿用已完成样张的风格。
+
+```text
+Use case: stylized-concept
+Asset type: environment artwork
+Subject: abandoned storage bay with visibly torn empty cartons, collapsed packing material, worn tyre and bare shelving; no hidden treasure
+Style: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.
+Constraints: Wide composition with important subjects within the central crop for mobile. Keep gameplay overlay regions quiet. No baked buttons, lettering, prices, people or item labels. Cover only: leave the upper-left 22% by 18% clear for the platform badge; compose the actual title separately in the existing cover tool.
+Delivery: PNG master, 2048 x 1152 pixels, sRGB, opaque RGB. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.
+```

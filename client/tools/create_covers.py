@@ -1,191 +1,393 @@
-"""Create high-resolution submission covers compositing the game's photorealistic relic artwork
-with a before/after restoration split effect and crisp title typography.
+"""Generate CrazyGames submission covers from the unified key-art scene.
+
+Produces 4 aspect-ratio-tailored PNG covers compliant with CrazyGames guidelines
+(clean full-bleed artwork, zero outer borders, zero CTA/marketing badges, and
+title lockup kept clear of safe margins and the top-left 22% x 18% label zone):
+  - cover_landscape_1920x1080.png (16:9)
+  - cover_800x450.png (16:9)
+  - cover_portrait_800x1200.png (2:3)
+  - cover_square_800x800.png (1:1)
 """
-import math
-import random
+from __future__ import annotations
+
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
+from typing import Tuple
+
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'submission'
 ASSETS = ROOT / 'assets' / 'resources' / 'items' / 'generated'
-FONT = '/System/Library/Fonts/Supplemental/Arial Black.ttf'
+KEYART_PATH = ASSETS / 'cover_keyart_bg.jpg'
+
+FONT_CONDENSED_HEAVY = '/System/Library/Fonts/Avenir Next Condensed.ttc'
+FONT_SANS_PATH = '/System/Library/Fonts/Avenir Next.ttc'
+FONT_IMPACT_FALLBACK = '/System/Library/Fonts/Supplemental/Impact.ttf'
 
 
-def make_split_relic_card(img_path: Path, size: int, split_ratio: float = 0.46) -> Image.Image:
-    """Create a rounded relic card showing dirty/rusted patina on the left and gleaming restored relic on the right."""
-    src = Image.open(img_path).convert('RGBA').resize((size, size), Image.Resampling.LANCZOS)
-    if 'retro_boombox' in img_path.name:
-        sd_clean = ImageDraw.Draw(src)
-        sd_clean.rectangle(
-            (int(size * 0.375), int(size * 0.752), int(size * 0.495), int(size * 0.776)),
-            fill=(164, 167, 162, 255),
+def _load_font(path: str, size: int, index: int = 0) -> ImageFont.FreeTypeFont:
+    try:
+        return ImageFont.truetype(path, size, index=index)
+    except OSError:
+        return ImageFont.truetype(FONT_IMPACT_FALLBACK, size)
+
+
+def _vertical_gradient(
+    width: int,
+    height: int,
+    top_rgb: Tuple[int, int, int],
+    bottom_rgb: Tuple[int, int, int],
+    mid_rgb: Tuple[int, int, int] | None = None,
+) -> Image.Image:
+    grad = Image.new('RGBA', (1, height))
+    px = grad.load()
+    for y in range(height):
+        t = y / max(1, height - 1)
+        if mid_rgb is None:
+            r = int(top_rgb[0] * (1 - t) + bottom_rgb[0] * t)
+            g = int(top_rgb[1] * (1 - t) + bottom_rgb[1] * t)
+            b = int(top_rgb[2] * (1 - t) + bottom_rgb[2] * t)
+        elif t < 0.5:
+            u = t * 2.0
+            r = int(top_rgb[0] * (1 - u) + mid_rgb[0] * u)
+            g = int(top_rgb[1] * (1 - u) + mid_rgb[1] * u)
+            b = int(top_rgb[2] * (1 - u) + mid_rgb[2] * u)
+        else:
+            u = (t - 0.5) * 2.0
+            r = int(mid_rgb[0] * (1 - u) + bottom_rgb[0] * u)
+            g = int(mid_rgb[1] * (1 - u) + bottom_rgb[1] * u)
+            b = int(mid_rgb[2] * (1 - u) + bottom_rgb[2] * u)
+        px[0, y] = (r, g, b, 255)
+    return grad.resize((width, height), Image.Resampling.BILINEAR)
+
+
+def _make_ceiling_canvas(w: int, h: int, top_scrim_end_ratio: float) -> Image.Image:
+    """Create a deep warehouse slate ceiling base matching cover_keyart_bg top (#0d1520)."""
+    base = _vertical_gradient(w, h, (11, 18, 28), (13, 21, 32), mid_rgb=(13, 21, 32))
+    glow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    cx, cy = w // 2, int(h * 0.28)
+    rx, ry = int(w * 0.36), int(h * 0.16)
+    gd.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(26, 36, 52, 55))
+    glow = glow.filter(ImageFilter.GaussianBlur(max(12, w // 14)))
+    base = Image.alpha_composite(base, glow)
+
+    scrim_h = max(1, int(h * top_scrim_end_ratio))
+    scrim_alpha = Image.new('L', (1, scrim_h))
+    spx = scrim_alpha.load()
+    for y in range(scrim_h):
+        t = y / max(1, scrim_h - 1)
+        spx[0, y] = int(85 * ((1.0 - t) ** 1.6))
+    scrim = Image.new('RGBA', (w, scrim_h), (7, 11, 18, 255))
+    scrim.putalpha(scrim_alpha.resize((w, scrim_h), Image.Resampling.BILINEAR))
+    base.alpha_composite(scrim, (0, 0))
+    return base
+
+
+def _compose_keyart(w: int, h: int) -> Tuple[Image.Image, float]:
+    """Compose aspect-appropriate key art and return (canvas_rgba, shutter_top_ratio)."""
+    src = Image.open(KEYART_PATH).convert('RGBA')
+    src = ImageEnhance.Contrast(src).enhance(1.06)
+    src = ImageEnhance.Color(src).enhance(1.08)
+    sw, sh = src.size
+
+    aspect = w / float(h)
+    if aspect > 1.35:
+        # 16:9 widescreen: full scene framing with subtle dark top gradient for crisp title contrast
+        canvas = src.resize((w, h), Image.Resampling.LANCZOS)
+        top_band_h = int(h * 0.38)
+        fade = Image.new('L', (1, top_band_h))
+        fpx = fade.load()
+        for y in range(top_band_h):
+            t = y / max(1, top_band_h - 1)
+            fpx[0, y] = int(140 * ((1.0 - t) ** 1.6))
+        overlay = Image.new('RGBA', (w, top_band_h), (8, 12, 20, 255))
+        overlay.putalpha(fade.resize((w, top_band_h), Image.Resampling.BILINEAR))
+        canvas.alpha_composite(overlay, (0, 0))
+        return canvas, 0.388
+
+    if aspect >= 0.9:
+        # 1:1 square: centers diving helmet + sparkling dragon vase + tools + boombox
+        crop_box = (int(sw * 0.24), 0, int(sw * 0.92), sh)
+        cropped = src.crop(crop_box)
+        scaled_h = int(round(w * cropped.height / cropped.width))
+        scaled = cropped.resize((w, scaled_h), Image.Resampling.LANCZOS)
+        anchor_y = h - scaled_h
+
+        # Feather strictly within the flat dark band (y < 0.105) above the horizontal beam
+        feather_h = max(1, int(scaled_h * 0.10))
+        alpha = Image.new('L', (1, scaled_h), 255)
+        apx = alpha.load()
+        for y in range(feather_h):
+            t = y / max(1, feather_h - 1)
+            apx[0, y] = int(255 * (t ** 1.3))
+        scaled.putalpha(alpha.resize((w, scaled_h), Image.Resampling.BILINEAR))
+
+        canvas = _make_ceiling_canvas(w, h, top_scrim_end_ratio=0.30)
+        canvas.alpha_composite(scaled, (0, anchor_y))
+        shutter_top = (anchor_y + 0.388 * scaled_h) / float(h)
+        return canvas, shutter_top
+
+    # 2:3 portrait: frames rolled-up bay shutter + copper helmet + dragon vase + restoration brush cleanly
+    crop_box = (int(sw * 0.255), 0, int(sw * 0.678), sh)
+    cropped = src.crop(crop_box)
+    scaled_h = int(round(w * cropped.height / cropped.width))
+    scaled = cropped.resize((w, scaled_h), Image.Resampling.LANCZOS)
+    anchor_y = h - scaled_h
+
+    # Feather strictly above the ceiling crossbeam (y_ratio < 0.105) so no beam fades out mid-air
+    feather_h = max(1, int(scaled_h * 0.10))
+    alpha = Image.new('L', (1, scaled_h), 255)
+    apx = alpha.load()
+    for y in range(feather_h):
+        t = y / max(1, feather_h - 1)
+        apx[0, y] = int(255 * (t ** 1.3))
+    scaled.putalpha(alpha.resize((w, scaled_h), Image.Resampling.BILINEAR))
+
+    canvas = _make_ceiling_canvas(w, h, top_scrim_end_ratio=0.34)
+    canvas.alpha_composite(scaled, (0, anchor_y))
+    shutter_top = (anchor_y + 0.388 * scaled_h) / float(h)
+    return canvas, shutter_top
+
+
+def _render_gradient_word(
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    top_rgb: Tuple[int, int, int],
+    mid_rgb: Tuple[int, int, int],
+    bottom_rgb: Tuple[int, int, int],
+    stroke_color: Tuple[int, int, int, int],
+    stroke_width: int,
+    shadow_offset: int,
+    shadow_blur: int,
+) -> Image.Image:
+    """Render crisp metallic-gradient typography with ink outline and soft shadow."""
+    probe = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(probe)
+    bx0, by0, bx1, by1 = pd.textbbox((0, 0), text, font=font, stroke_width=stroke_width)
+    tw = max(1, bx1 - bx0)
+    th = max(1, by1 - by0)
+
+    pad = stroke_width + shadow_blur * 2 + shadow_offset + 12
+    cw = tw + pad * 2
+    ch = th + pad * 2
+    tx = pad - bx0
+    ty = pad - by0
+
+    shadow = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shadow)
+    sd.text(
+        (tx, ty + shadow_offset),
+        text,
+        font=font,
+        fill=(6, 9, 15, 225),
+        stroke_width=stroke_width + 2,
+        stroke_fill=(6, 9, 15, 225),
+    )
+    shadow = shadow.filter(ImageFilter.GaussianBlur(shadow_blur))
+
+    outline = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    od = ImageDraw.Draw(outline)
+    od.text(
+        (tx, ty),
+        text,
+        font=font,
+        fill=stroke_color,
+        stroke_width=stroke_width,
+        stroke_fill=stroke_color,
+    )
+
+    glyph_mask = Image.new('L', (cw, ch), 0)
+    gd = ImageDraw.Draw(glyph_mask)
+    gd.text((tx, ty), text, font=font, fill=255)
+    fill_grad = _vertical_gradient(cw, ch, top_rgb, bottom_rgb, mid_rgb=mid_rgb)
+    tight_grad = _vertical_gradient(cw, max(1, th), top_rgb, bottom_rgb, mid_rgb=mid_rgb)
+    fill_grad.paste(tight_grad, (0, max(0, min(ch - th, pad))))
+    fill_layer = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    fill_layer.paste(fill_grad, (0, 0), glyph_mask)
+
+    bevel_mask = ImageChops.subtract(
+        glyph_mask,
+        ImageChops.offset(glyph_mask, 0, max(2, th // 22)),
+    )
+    bevel_layer = Image.new('RGBA', (cw, ch), (255, 255, 240, 125))
+    bevel_layer.putalpha(bevel_mask.point(lambda a: int(a * 0.45)))
+
+    composed = Image.alpha_composite(shadow, outline)
+    composed = Image.alpha_composite(composed, fill_layer)
+    composed = Image.alpha_composite(composed, bevel_layer)
+    return composed
+
+
+def _render_tracked_subtitle(
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    tracking_px: int,
+    fill: Tuple[int, int, int, int],
+    rule_w: int,
+    rule_h: int,
+) -> Image.Image:
+    """Render clean tracked subtitle with tapered gold accent lines (no button/pill box)."""
+    probe = Image.new('RGBA', (16, 16), (0, 0, 0, 0))
+    pd = ImageDraw.Draw(probe)
+    char_metrics = []
+    total_chars_w = 0
+    max_top = 10**6
+    max_bot = -10**6
+    for idx, ch in enumerate(text):
+        b = pd.textbbox((0, 0), ch, font=font, stroke_width=2)
+        cw = b[2] - b[0]
+        adv = int(pd.textlength(ch, font=font))
+        char_metrics.append((ch, b, cw, adv))
+        total_chars_w += adv + (tracking_px if idx < len(text) - 1 else 0)
+        max_top = min(max_top, b[1])
+        max_bot = max(max_bot, b[3])
+
+    text_h = max(1, max_bot - max_top)
+    gap = max(12, rule_w // 4)
+    pad = 16
+    cw = total_chars_w + (rule_w + gap) * 2 + pad * 2
+    ch = text_h + pad * 2
+
+    layer = Image.new('RGBA', (cw, ch), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(layer)
+
+    cur_x = pad + rule_w + gap
+    base_y = pad - max_top
+    for ch_s, _, _, adv in char_metrics:
+        ld.text((cur_x, base_y + 2), ch_s, font=font, fill=(6, 9, 15, 215), stroke_width=3, stroke_fill=(6, 9, 15, 215))
+        ld.text((cur_x, base_y), ch_s, font=font, fill=fill, stroke_width=2, stroke_fill=(26, 14, 4, 240))
+        cur_x += adv + tracking_px
+
+    mid_y = ch // 2
+    ld.rectangle((pad, mid_y - rule_h // 2, pad + rule_w, mid_y + max(1, rule_h // 2)), fill=(251, 191, 36, 220))
+    ld.rectangle((cw - pad - rule_w, mid_y - rule_h // 2, cw - pad, mid_y + max(1, rule_h // 2)), fill=(251, 191, 36, 220))
+    return layer
+
+
+def _trim_alpha(im: Image.Image) -> Tuple[Image.Image, Tuple[int, int, int, int]]:
+    bbox = im.getbbox()
+    if not bbox:
+        return im, (0, 0, im.width, im.height)
+    return im.crop(bbox), bbox
+
+
+def _draw_title_lockup(canvas: Image.Image, shutter_top_ratio: float) -> Tuple[float, float, float, float]:
+    """Composite crisp STORAGE HUNTER / CLEAN & FLIP lockup above shutter within safe bounds."""
+    w, h = canvas.size
+    aspect = w / float(h)
+
+    if aspect > 1.35:
+        # 16:9: top starts at 12.2% and ends cleanly above shutter (~38.8%), left >= 28% (clears 22%x18%)
+        title_font_path = FONT_SANS_PATH
+        f1_size = int(h * 0.090)
+        f2_size = int(h * 0.106)
+        f3_size = int(h * 0.030)
+        top_y = int(h * 0.122)
+        gap_12 = int(h * 0.008)
+        gap_23 = int(h * 0.015)
+        stroke1, stroke2 = max(4, h // 210), max(5, h // 180)
+        rule_w = int(w * 0.038)
+    elif aspect >= 0.9:
+        # 1:1 square: below 18% top-left zone and cleanly above shutter (~49.4%)
+        title_font_path = FONT_SANS_PATH
+        f1_size = int(h * 0.096)
+        f2_size = int(h * 0.112)
+        f3_size = int(h * 0.031)
+        top_y = int(h * 0.186)
+        gap_12 = int(h * 0.010)
+        gap_23 = int(h * 0.016)
+        stroke1, stroke2 = max(4, h // 190), max(5, h // 160)
+        rule_w = int(w * 0.052)
+    else:
+        # 2:3 portrait: bold upper lockup clear of top-left 22% x 18% and sitting above shutter (~46%)
+        title_font_path = FONT_CONDENSED_HEAVY
+        f1_size = int(w * 0.132)
+        f2_size = int(w * 0.154)
+        f3_size = int(w * 0.040)
+        top_y = int(h * 0.188)
+        gap_12 = int(h * 0.008)
+        gap_23 = int(h * 0.015)
+        stroke1, stroke2 = max(4, w // 170), max(5, w // 145)
+        rule_w = int(w * 0.062)
+
+    f1 = _load_font(title_font_path, f1_size, index=8)
+    f2 = _load_font(title_font_path, f2_size, index=8)
+    f3 = _load_font(FONT_SANS_PATH, f3_size, index=0)
+
+    line1, _ = _trim_alpha(
+        _render_gradient_word(
+            'STORAGE',
+            f1,
+            top_rgb=(255, 253, 240),
+            mid_rgb=(254, 240, 138),
+            bottom_rgb=(245, 198, 72),
+            stroke_color=(24, 13, 4, 255),
+            stroke_width=stroke1,
+            shadow_offset=max(3, f1_size // 18),
+            shadow_blur=max(3, f1_size // 20),
         )
-    clean = ImageEnhance.Contrast(src).enhance(1.12)
-    clean = ImageEnhance.Color(clean).enhance(1.15)
-
-    # Create a weathered/rusted left side
-    dirty = ImageEnhance.Color(src).enhance(0.35)
-    dirty = ImageEnhance.Brightness(dirty).enhance(0.55)
-    grime = Image.new('RGBA', (size, size), (68, 38, 18, 145))
-    rng = random.Random(42)
-    gd = ImageDraw.Draw(grime)
-    for _ in range(280):
-        rx = rng.randint(0, size)
-        ry = rng.randint(0, size)
-        rr = rng.randint(2, max(4, size // 45))
-        col = rng.choice([(42, 22, 10, 190), (112, 52, 20, 175), (88, 64, 38, 165)])
-        gd.ellipse((rx - rr, ry - rr, rx + rr, ry + rr), fill=col)
-    dirty = Image.alpha_composite(dirty, grime)
-
-    # Combine dirty (left) and clean (right) with diagonal split
-    combined = clean.copy()
-    mask = Image.new('L', (size, size), 0)
-    md = ImageDraw.Draw(mask)
-    split_xTop = int(size * (split_ratio + 0.06))
-    split_xBot = int(size * (split_ratio - 0.06))
-    md.polygon([(0, 0), (split_xTop, 0), (split_xBot, size), (0, size)], fill=255)
-    mask = mask.filter(ImageFilter.GaussianBlur(2))
-    combined.paste(dirty, (0, 0), mask)
-
-    # Draw glowing golden restoration laser line along split
-    overlay = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    od = ImageDraw.Draw(overlay)
-    od.line([(split_xTop, 0), (split_xBot, size)], fill=(251, 191, 36, 235), width=max(4, size // 95))
-    od.line([(split_xTop, 0), (split_xBot, size)], fill=(255, 250, 220, 255), width=max(2, size // 200))
-
-    # Rounded corner mask & metallic gold frame
-    card_mask = Image.new('L', (size, size), 0)
-    cd = ImageDraw.Draw(card_mask)
-    radius = int(size * 0.07)
-    cd.rounded_rectangle((0, 0, size - 1, size - 1), radius=radius, fill=255)
-
-    framed = Image.new('RGBA', (size, size), (0, 0, 0, 0))
-    combined = Image.alpha_composite(combined, overlay)
-    framed.paste(combined, (0, 0), card_mask)
-
-    fd = ImageDraw.Draw(framed)
-    fd.rounded_rectangle(
-        (2, 2, size - 3, size - 3),
-        radius=radius,
-        outline=(245, 158, 11, 230),
-        width=max(4, size // 90),
     )
-    return framed
-
-
-def draw_sparkle(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int, color='#fef08a'):
-    draw.polygon(
-        [
-            (cx - r, cy),
-            (cx - int(r * 0.2), cy - int(r * 0.2)),
-            (cx, cy - r),
-            (cx + int(r * 0.2), cy - int(r * 0.2)),
-            (cx + r, cy),
-            (cx + int(r * 0.2), cy + int(r * 0.2)),
-            (cx, cy + r),
-            (cx - int(r * 0.2), cy + int(r * 0.2)),
-        ],
-        fill=color,
+    line2, _ = _trim_alpha(
+        _render_gradient_word(
+            'HUNTER',
+            f2,
+            top_rgb=(254, 240, 138),
+            mid_rgb=(245, 158, 11),
+            bottom_rgb=(194, 82, 10),
+            stroke_color=(28, 12, 2, 255),
+            stroke_width=stroke2,
+            shadow_offset=max(4, f2_size // 17),
+            shadow_blur=max(4, f2_size // 19),
+        )
+    )
+    line3, _ = _trim_alpha(
+        _render_tracked_subtitle(
+            'CLEAN & FLIP',
+            f3,
+            tracking_px=max(2, f3_size // 6),
+            fill=(248, 250, 252, 255),
+            rule_w=rule_w,
+            rule_h=max(2, f3_size // 11),
+        )
     )
 
+    total_h = line1.height + gap_12 + line2.height + gap_23 + line3.height
+    shutter_px = int(h * shutter_top_ratio)
+    if top_y + total_h > shutter_px - int(h * 0.018):
+        top_y = max(int(h * 0.122), shutter_px - int(h * 0.018) - total_h)
 
-def make(width: int, height: int, filename: str):
+    y1 = top_y
+    y2 = y1 + line1.height + gap_12
+    y3 = y2 + line2.height + gap_23
+
+    x1 = (w - line1.width) // 2
+    x2 = (w - line2.width) // 2
+    x3 = (w - line3.width) // 2
+
+    canvas.alpha_composite(line1, (x1, y1))
+    canvas.alpha_composite(line2, (x2, y2))
+    canvas.alpha_composite(line3, (x3, y3))
+
+    min_x = min(x1, x2, x3) / float(w)
+    max_x = max(x1 + line1.width, x2 + line2.width, x3 + line3.width) / float(w)
+    min_y = y1 / float(h)
+    max_y = (y3 + line3.height) / float(h)
+    return min_x, min_y, max_x, max_y
+
+
+def make(width: int, height: int, filename: str) -> Tuple[float, float, float, float]:
+    """Build one submission cover at 2x supersampling and save crisp RGB PNG."""
     scale = 2
     w, h = width * scale, height * scale
-    im = Image.new('RGBA', (w, h), (11, 15, 25, 255))
+    canvas, shutter_top = _compose_keyart(w, h)
+    norm_bbox = _draw_title_lockup(canvas, shutter_top)
 
-    # Rich radial warehouse spotlight background
-    bg = Image.new('RGBA', (w, h), (11, 15, 25, 255))
-    bpx = bg.load()
-    for y in range(0, h, 2):
-        for x in range(0, w, 2):
-            glow = max(0.0, 1.0 - math.hypot((x - w * 0.5) / (w * 0.65), (y - h * 0.58) / (h * 0.65)))
-            r = int(11 + glow * 38)
-            g = int(16 + glow * 32)
-            b = int(28 + glow * 42)
-            bpx[x, y] = (r, g, b, 255)
-            if x + 1 < w:
-                bpx[x + 1, y] = (r, g, b, 255)
-            if y + 1 < h:
-                bpx[x, y + 1] = (r, g, b, 255)
-            if x + 1 < w and y + 1 < h:
-                bpx[x + 1, y + 1] = (r, g, b, 255)
-    im = bg
-
-    portrait = height > width
-    landscape = width / height > 1.5
-
-    # Supporting side relics (Imperial Faberge Egg & Pharaoh Gold Scarab Pectoral)
-    if landscape:
-        side_size = int(h * 0.42)
-        left_card = make_split_relic_card(ASSETS / 'faberge_imperial_egg.jpg', side_size, 0.42)
-        right_card = make_split_relic_card(ASSETS / 'pharaoh_gold_scarab_pectoral_1330bc.jpg', side_size, 0.45)
-        left_rot = left_card.rotate(10, expand=True, resample=Image.Resampling.BICUBIC)
-        right_rot = right_card.rotate(-10, expand=True, resample=Image.Resampling.BICUBIC)
-        im.alpha_composite(left_rot, (int(w * 0.08), int(h * 0.42)))
-        im.alpha_composite(right_rot, (int(w * 0.92 - right_rot.width), int(h * 0.42)))
-
-    # Hero Centerpiece Card (1415 Ming Yongle Blue-and-White Dragon Meiping Vase Before/After Restoration)
-    hero_size = int(h * 0.58 if landscape else (w * 0.68 if portrait else w * 0.58))
-    hero_card = make_split_relic_card(ASSETS / 'ming_blue_dragon_meiping_1415.jpg', hero_size, 0.46)
-    hx = (w - hero_size) // 2
-    hy = int(h * (0.36 if landscape else (0.39 if portrait else 0.37)))
-
-    # Drop shadow under hero card
-    shadow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(shadow)
-    sd.rounded_rectangle(
-        (hx - 12, hy + 18, hx + hero_size + 12, hy + hero_size + 28),
-        radius=int(hero_size * 0.08),
-        fill=(0, 0, 0, 190),
-    )
-    shadow = shadow.filter(ImageFilter.GaussianBlur(28))
-    im = Image.alpha_composite(im, shadow)
-    im.alpha_composite(hero_card, (hx, hy))
-
-    d = ImageDraw.Draw(im)
-
-    # Sparkles on the restored right half of hero card
-    draw_sparkle(d, hx + int(hero_size * 0.82), hy + int(hero_size * 0.20), int(hero_size * 0.065))
-    draw_sparkle(d, hx + int(hero_size * 0.68), hy + int(hero_size * 0.76), int(hero_size * 0.05))
-    draw_sparkle(d, hx + int(hero_size * 0.92), hy + int(hero_size * 0.52), int(hero_size * 0.045))
-
-    # Crisp Title Typography
-    fs = int(w * (0.048 if landscape else 0.076))
-    font = ImageFont.truetype(FONT, fs)
-    sub_font = ImageFont.truetype(FONT, int(fs * 0.35))
-    top = int(h * (0.032 if landscape else 0.045))
-
-    for text, y_off, fill_col in [
-        ('STORAGE', top, '#fef08a'),
-        ('HUNTER', top + int(fs * 0.96), '#f59e0b'),
-    ]:
-        box = d.textbbox((0, 0), text, font=font)
-        tw = box[2] - box[0]
-        tx = (w - tw) // 2
-        d.text((tx, y_off + 6), text, font=font, fill=(0, 0, 0, 210), stroke_width=6, stroke_fill=(0, 0, 0, 210))
-        d.text((tx, y_off), text, font=font, fill=fill_col, stroke_width=3, stroke_fill='#451a03')
-
-    label = 'CLEAN & FLIP'
-    box = d.textbbox((0, 0), label, font=sub_font)
-    lw = box[2] - box[0]
-    lh = box[3] - box[1]
-    pill_y = top + int(fs * 2.34)
-    pill_pad_x = int(lw * 0.18)
-    pill_pad_y = int(lh * 0.35)
-    d.rounded_rectangle(
-        ((w - lw) // 2 - pill_pad_x, pill_y - pill_pad_y, (w + lw) // 2 + pill_pad_x, pill_y + lh + pill_pad_y),
-        radius=int(lh * 0.6),
-        fill=(15, 23, 42, 230),
-        outline=(245, 158, 11, 220),
-        width=4,
-    )
-    d.text(((w - lw) // 2, pill_y - box[1]), label, font=sub_font, fill='#f8fafc')
-
-    out_img = im.convert('RGB').resize((width, height), Image.Resampling.LANCZOS)
-    OUT.mkdir(exist_ok=True)
-    out_img.save(OUT / filename, quality=95)
+    out_img = canvas.convert('RGB').resize((width, height), Image.Resampling.LANCZOS)
+    OUT.mkdir(parents=True, exist_ok=True)
+    out_path = OUT / filename
+    out_img.save(out_path, format='PNG', optimize=True)
+    return norm_bbox
 
 
 if __name__ == '__main__':
@@ -196,6 +398,10 @@ if __name__ == '__main__':
         (800, 800, 'cover_square_800x800.png'),
     ]
     for w, h, name in targets:
-        make(w, h, name)
-        print(OUT / name)
-
+        bx0, by0, bx1, by1 = make(w, h, name)
+        clear_tl = (bx0 >= 0.225) or (by0 >= 0.185)
+        safe = (bx0 >= 0.12) and (by0 >= 0.12) and (bx1 <= 0.88) and (by1 <= 0.88)
+        print(
+            f'{OUT / name} | title_bbox=({bx0:.3f},{by0:.3f},{bx1:.3f},{by1:.3f}) '
+            f'safe12={safe} clear_top_left_22x18={clear_tl}'
+        )

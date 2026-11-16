@@ -1,0 +1,62 @@
+[
+  {
+    "key": "mechanic",
+    "file": "retro_boombox_1984_refined.webp",
+    "size": [
+      630,
+      497
+    ],
+    "bytes": 67420,
+    "transparentFraction": 0.3999
+  },
+  {
+    "key": "collector",
+    "file": "crusader_helmet_refined.webp",
+    "size": [
+      438,
+      662
+    ],
+    "bytes": 54052,
+    "transparentFraction": 0.4006
+  },
+  {
+    "key": "benin_mask",
+    "file": "benin_ivory_leopard_mask_1550_refined.webp",
+    "size": [
+      305,
+      526
+    ],
+    "bytes": 50412,
+    "transparentFraction": 0.4008
+  },
+  {
+    "key": "tiki_totem",
+    "file": "polynesian_tiki_navigators_staff_1770_refined.webp",
+    "size": [
+      238,
+      642
+    ],
+    "bytes": 38840,
+    "transparentFraction": 0.4007
+  },
+  {
+    "key": "scarab_amulet",
+    "file": "pharaoh_gold_scarab_pectoral_1330bc_refined.webp",
+    "size": [
+      497,
+      545
+    ],
+    "bytes": 78180,
+    "transparentFraction": 0.4588
+  },
+  {
+    "key": "aztec_mask",
+    "file": "aztec_turquoise_serpent_mask_1480_refined.webp",
+    "size": [
+      546,
+      677
+    ],
+    "bytes": 78152,
+    "transparentFraction": 0.3998
+  }
+]

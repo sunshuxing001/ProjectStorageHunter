@@ -1,0 +1,73 @@
+{
+  "date": "2026-11-16",
+  "phase": 4,
+  "jsSyntax": "PASS",
+  "singleFileBuild": "PASS",
+  "browserChecksPassed": 22,
+  "entryBytes": 11964362,
+  "entrySha256": "c67318ef8fb6124d291d7ff561165a755ea3b86df86dd95a3f27ee39239217cd",
+  "entryBudgetBytes": 18874368,
+  "sourceWebPs": 24,
+  "bundledWebPsDecoded": 24,
+  "districtProcesses": "24/24 completed through real tools",
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      907,
+      510
+    ],
+    [
+      800,
+      450
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      360,
+      540
+    ]
+  ],
+  "media": "Two MP4s; verified non-fragmented, nonempty sample tables, dimensions and duration",
+  "pace": "Four representative processes, Lv.1 tools and Rank 1, real pointer sweeps; mean 21.2 seconds",
+  "assetException": "Narrow curved sabre retains 66.84% transparent pixels to preserve its silhouette; exceeds the 65% visual target by 1.84 percentage points.",
+  "workshopMetrics": "PASS: seven viewports × en/es/zh × C/S; no label/value/grade overlap or clipping",
+  "visualRefinement": "Six curated relic derivatives, refined bench lighting, close contact shadows, fine procedural deposits and alpha-masked gloss/sweep",
+  "surfaceHighlights": "PASS: all 24 bundled relics, zero exterior pixels for persistent gloss and live sweep",
+  "visualEvidence": "visual-review/cutouts-before-after.jpg; visual-review/workshop-dirty-1280x720.png; visual-review/workshop-clean-1280x720.png; matching 390x844 views",
+  "prePushVerification": {
+    "date": "2026-11-16",
+    "jsSyntax": "PASS",
+    "build": "PASS",
+    "browserChecksPassed": 22,
+    "mediaRerecorded": [
+      {
+        "duration": 17.634,
+        "width": 1920,
+        "height": 1080,
+        "file": "preview_landscape_1920x1080.mp4",
+        "bytes": 8159274
+      },
+      {
+        "duration": 17.552,
+        "width": 1080,
+        "height": 1620,
+        "file": "preview_portrait_1080x1620.mp4",
+        "bytes": 8484822
+      }
+    ],
+    "generatedArtIntegration": "Not integrated; 50 of 140 masters delivered; missing and revision prompts included"
+  }
+}

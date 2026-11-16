@@ -1,0 +1,16 @@
+[
+  {
+    "duration": 17.634,
+    "width": 1920,
+    "height": 1080,
+    "file": "preview_landscape_1920x1080.mp4",
+    "bytes": 8159274
+  },
+  {
+    "duration": 17.552,
+    "width": 1080,
+    "height": 1620,
+    "file": "preview_portrait_1080x1620.mp4",
+    "bytes": 8484822
+  }
+]

@@ -1,0 +1,8 @@
+你负责为《Storage Hunter: Clean & Flip》制作生成式游戏美术。
+请先完整阅读 HANDOFF.md 和 STYLE_GUIDE.md，再按 TASKS.csv、manifest.json 和 ALL_PROMPTS.md 执行。
+全部 140 项任务都有独立 prompt、参考图、文件名和尺寸；不得使用代码绘图或程序纹理冒充生成素材。
+先完成 scene.workbench、relic.mechanic.clean、fx.foam、fx.polish 四项以统一质感，再按依赖完成其余任务。
+干净藏品生成后，泥垢与腐蚀必须基于同一张母图编辑，严禁改变物品轮廓、位置或视角。
+生成原图保存到 output/imagegen/storage-hunter/，严格使用清单文件名；不要覆盖参考图、改游戏代码或擅自接入。
+透明图须有真实 alpha；场景不带文字、商标、水印、按钮或额外人物；特效须逐格稳定，不能用静图拉伸假装序列帧。
+请交付原始 PNG、必要的逐帧 PNG，以及 delivery-report.json。完成不了的项如实标记 missing/needs-review，不要使用占位图。

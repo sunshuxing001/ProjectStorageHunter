@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "currentImageCoverage": "39/39",
+  "preparedJobs": 140,
+  "promptRecordsMatchManifest": true,
+  "dependenciesAndAtlasGeometry": "PASS",
+  "noForbiddenIpTermsInPrompts": true,
+  "gameBuildHashUnchanged": true,
+  "gameBuildSha256": "c67318ef8fb6124d291d7ff561165a755ea3b86df86dd95a3f27ee39239217cd",
+  "imagesGenerated": 0,
+  "apiCallsMade": 0,
+  "estimatedEntryBytesWithSingleInlining": 13214501,
+  "verificationScope": "Preparation documents only; no art generation or gameplay change occurred.",
+  "rawResolutionSpecs": "PASS: all 140 masters meet or exceed runtime sizes",
+  "handoffBundle": "PASS: ZIP CRC, 140 prompt files, 37 verified image references, CSV coverage and sizes",
+  "handoffBundleBytes": 3280835
+}

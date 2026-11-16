@@ -1,0 +1,21 @@
+## 107. tool.uv · 工具
+
+- 生成原图：`output/imagegen/storage-hunter/tool_uv.png`
+- 原图规格：1024 × 1024，PNG，sRGB，真实 RGBA 透明
+- 游戏文件：`client/assets/resources/items/generated/art_v3_tool_uv.webp`
+- 游戏规格：256 × 256，压缩后 ≤ 24 KiB。
+- 依赖：无
+
+参考图：
+
+- 无既有参考图；后续批次沿用已完成样张的风格。
+
+```text
+Use case: stylized-concept
+Asset type: tool cutout
+Subject: compact black ultraviolet inspection flashlight with violet lens glass
+Style: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.
+Background: genuine transparent RGBA; no floor plane or display stand. Preserve thin edges and internal openings. If the selected model cannot emit alpha, use a single flat #FF00FF key background for later extraction; never draw a checkerboard.
+Constraints: Single physical tool at a readable slight diagonal, complete silhouette, working tip clearly visible. No abstract lightning bolt, emoji, UI badge or diagram. Runtime pointer transform may move or rotate this raster.
+Delivery: PNG master, 1024 x 1024 pixels, sRGB, true RGBA transparency. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.
+```
