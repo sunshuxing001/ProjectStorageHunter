@@ -37,7 +37,7 @@ def main():
                 sys.path.insert(0,str(ROOT/'tests'))
                 from overhaul_checks import check_generated_art
                 check_generated_art(page,f'http://127.0.0.1:{server.server_port}/crazygames_build/index.html')
-                print('Generated art: 139 decoded images/atlases, pointer cleaning, refresh, legacy migration passed')
+                print('Generated art: 143 decoded images/atlases, pointer cleaning, refresh, legacy migration passed')
                 browser.close();return
             if args.visual_check:
                 import json

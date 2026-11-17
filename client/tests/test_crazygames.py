@@ -1537,7 +1537,7 @@ def run():
             from quality_checks import check_quality
             check_quality(alpha_page,built_url)
             alpha_ctx.close()
-            results.append('Check 22: transparent background exact-state preservation; continuous counter accounting/refresh/duplicate protection; independent auction budgets and keyboard controls; 24 decoded relics and manual district processes; legacy saves, Lv.5 upgrades, animated museum and seven viewports; 139 generated images/atlases decoded, registered deposits, real pointer cleaning, new-art refresh and legacy surface migration')
+            results.append('Check 22: transparent background exact-state preservation; continuous counter accounting/refresh/duplicate protection; independent auction budgets and keyboard controls; 24 decoded relics and manual district processes; legacy saves, Lv.5 upgrades, animated museum and seven viewports; 143 generated images/atlases decoded, registered deposits, real pointer cleaning, new-art refresh and legacy surface migration')
             results.append('Check 23: browser shortcut/repeat protection; menu pause; localized buyer/premium feedback and deal lock/restore; real pointer sampling invariance; SDK safe areas and readable touch actions')
             assert not errors, errors
             browser.close()

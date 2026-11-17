@@ -1,5 +1,5 @@
 {
-  "bundleSha256": "e84a3920b39412c8a2dfe7d0446eaa78d6eb871abfcf82c7f39eb6c4a9abd050",
+  "bundleSha256": "9dff7debccc68b18a5ffafceb059b44ae102123cfad3a7de7455e8f1aa4f1454",
   "cases": [
     {
       "viewport": [
@@ -37,11 +37,14 @@
       "walkFrames": [
         0,
         1,
-        2,
-        3
+        3,
+        4,
+        5,
+        6,
+        7
       ],
-      "distance": 64.53040000000006,
-      "stationaryFallback": true,
+      "distance": 65.26080000000012,
+      "allVisitorsWalk": true,
       "pauseAndFacing": true
     },
     {
@@ -81,10 +84,14 @@
         0,
         1,
         2,
-        3
+        3,
+        4,
+        5,
+        6,
+        7
       ],
-      "distance": 64.53040000000001,
-      "stationaryFallback": true,
+      "distance": 65.26520000000008,
+      "allVisitorsWalk": true,
       "pauseAndFacing": true
     },
     {
@@ -124,10 +131,14 @@
         0,
         1,
         2,
-        3
+        3,
+        4,
+        5,
+        6,
+        7
       ],
-      "distance": 75.53040000000001,
-      "stationaryFallback": true,
+      "distance": 74.79120000000009,
+      "allVisitorsWalk": true,
       "pauseAndFacing": true
     },
     {
@@ -165,12 +176,15 @@
       },
       "walkFrames": [
         0,
-        1,
         2,
-        3
+        3,
+        4,
+        5,
+        6,
+        7
       ],
-      "distance": 65.2608,
-      "stationaryFallback": true,
+      "distance": 65.26960000000008,
+      "allVisitorsWalk": true,
       "pauseAndFacing": true
     },
     {
@@ -208,12 +222,15 @@
       },
       "walkFrames": [
         0,
-        1,
         2,
-        3
+        3,
+        4,
+        5,
+        6,
+        7
       ],
-      "distance": 64.53040000000001,
-      "stationaryFallback": true,
+      "distance": 64.53040000000004,
+      "allVisitorsWalk": true,
       "pauseAndFacing": true
     },
     {
@@ -251,12 +268,15 @@
       },
       "walkFrames": [
         0,
-        1,
         2,
-        3
+        3,
+        4,
+        5,
+        6,
+        7
       ],
-      "distance": 65.2652,
-      "stationaryFallback": true,
+      "distance": 64.53040000000007,
+      "allVisitorsWalk": true,
       "pauseAndFacing": true
     },
     {
@@ -296,10 +316,14 @@
         0,
         1,
         2,
-        3
+        3,
+        4,
+        5,
+        6,
+        7
       ],
-      "distance": 64.52600000000002,
-      "stationaryFallback": true,
+      "distance": 65.26520000000008,
+      "allVisitorsWalk": true,
       "pauseAndFacing": true
     },
     {
@@ -339,10 +363,13 @@
         0,
         1,
         2,
-        3
+        3,
+        4,
+        6,
+        7
       ],
-      "distance": 64.52600000000008,
-      "stationaryFallback": true,
+      "distance": 64.52600000000011,
+      "allVisitorsWalk": true,
       "pauseAndFacing": true
     }
   ],

@@ -160,14 +160,25 @@ def check_phase4(page, built_url):
     feature=page.evaluate('featuredRelicKey');page.evaluate('saveProgress()')
     before=page.locator('.museum-visitor').first.get_attribute('style');page.wait_for_timeout(250)
     assert page.locator('.museum-visitor').first.get_attribute('style')!=before
-    # Actual gait frames must advance while the visitor moves; incomplete atlases must not slide.
-    gait=[]
-    stationary=page.evaluate('museumVisitors.slice(1,4).map(v=>v.x)')
+    # All 4 visitors use 8-frame .walk atlases while moving, advance >=4 frames, pause with menu, and revert to idle/photo atlas when stopped.
+    page.evaluate("museumVisitors.slice(0,4).forEach((v,i)=>{v.wait=0;v.photo=false;v.x=150+i*120;v.target=320+i*120;})")
+    start_xs=page.evaluate('museumVisitors.slice(0,4).map(v=>v.x)')
+    gaits=[[] for _ in range(4)]
+    arts=[None]*4
     for _ in range(8):
-        gait.append(page.locator('.visitor-body').first.get_attribute('data-frame'))
+        snap=page.evaluate('[0,1,2,3].map(i=>{const b=document.querySelector(`[data-visitor="${i}"] .visitor-body`);return {art:b.dataset.art,frame:b.dataset.frame};})')
+        for i,s in enumerate(snap):
+            gaits[i].append(s['frame'])
+            arts[i]=s['art']
         page.wait_for_timeout(180)
-    assert len(set(gait))>=3,gait
-    assert page.evaluate('museumVisitors.slice(1,4).map(v=>v.x)')==stationary
+    end_xs=page.evaluate('museumVisitors.slice(0,4).map(v=>v.x)')
+    for i in range(4):
+        assert end_xs[i]>start_xs[i]+20,(i,start_xs[i],end_xs[i])
+        assert arts[i]==f'visitor.{["ochre","teal","plum","sand"][i]}.walk',(i,arts[i])
+        assert len(set(gaits[i]))>=4,(i,gaits[i])
+    page.evaluate("museumVisitors[1].x=museumVisitors[1].target=285;museumVisitors[1].wait=1.6;museumVisitors[1].photo=false")
+    page.wait_for_timeout(80)
+    assert page.evaluate("(() => {const b=document.querySelector('[data-visitor=\"1\"] .visitor-body'); return b.dataset.art==='visitor.teal' && (b.dataset.frame==='4'||b.dataset.frame==='5');})()")
     page.evaluate("document.getElementById('game-menu').open=true")
     paused=page.evaluate('museumVisitors.map(v=>[v.x,v.walkDistance])')
     page.wait_for_timeout(250)
@@ -258,7 +269,7 @@ def check_generated_art(page, built_url):
         return {id,ok:im?.complete&&im.naturalWidth===a.size[0]&&im.naturalHeight===a.size[1]
             &&(!atlas||(im.naturalWidth%atlas.columns===0&&im.naturalHeight%atlas.rows===0&&atlas.count<=atlas.columns*atlas.rows))};
     })""")
-    assert len(decoded)==139 and all(a['ok'] for a in decoded),decoded
+    assert len(decoded)==143 and all(a['ok'] for a in decoded),decoded
     page.set_viewport_size({'width':1280,'height':720})
     page.evaluate("""() => {
         document.querySelectorAll('.modal-mask,.counter-ledger').forEach(e=>e.classList.remove('active'));

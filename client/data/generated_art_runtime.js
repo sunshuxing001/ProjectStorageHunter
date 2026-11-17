@@ -26,9 +26,14 @@ const Art = {
         return `<span class="art-sprite ${cls}" data-art="${id}" data-frame="${n}" aria-hidden="true" style="background-image:url('${GENERATED_ART[id].src}');background-size:${a.columns * 100}% ${a.rows * 100}%;background-position:${x}% ${y}%"></span>`;
     },
     frame(node, id, frame) {
-        if (!node) return;
-        const a = GENERATED_ART[id].atlas;
+        const a = GENERATED_ART[id] && GENERATED_ART[id].atlas;
+        if (!node || !a) return;
         const n = Math.max(0, Math.min(a.count - 1, frame));
+        if (node.dataset.art !== id) {
+            node.dataset.art = id;
+            node.style.backgroundImage = `url('${GENERATED_ART[id].src}')`;
+            node.style.backgroundSize = `${a.columns * 100}% ${a.rows * 100}%`;
+        }
         node.dataset.frame = n;
         node.style.backgroundPosition = `${a.columns > 1 ? n % a.columns * 100 / (a.columns - 1) : 0}% ${a.rows > 1 ? Math.floor(n / a.columns) * 100 / (a.rows - 1) : 0}%`;
     },

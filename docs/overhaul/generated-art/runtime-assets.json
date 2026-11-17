@@ -1,7 +1,7 @@
 {
-  "masters": 140,
-  "runtimeAssets": 139,
-  "imageBytes": 11442413,
+  "masters": 144,
+  "runtimeAssets": 143,
+  "imageBytes": 11533783,
   "note": "Registration preserves the full master frame; runtime sizes are independent of master specifications.",
   "images": [
     {
@@ -1829,6 +1829,62 @@
       ],
       "bytes": 3342,
       "includeInGameBundle": true
+    },
+    {
+      "id": "visitor.ochre.walk",
+      "source": "output/imagegen/storage-hunter-museum-walk-rework/visitor_ochre_walk.png",
+      "file": "client/assets/resources/items/generated/art_v3_visitor_ochre_walk.webp",
+      "sourceSha256": "ef5c5a0bf78c98a61584478337707b76473c9072adf295223bb842af05bff502",
+      "sha256": "cd8540755c82567c67b0630412fd3164e1de37cab2caa1cdbd44960a4ca29c3d",
+      "size": [
+        512,
+        384
+      ],
+      "bytes": 23094,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
+    },
+    {
+      "id": "visitor.teal.walk",
+      "source": "output/imagegen/storage-hunter-museum-walk-rework/visitor_teal_walk.png",
+      "file": "client/assets/resources/items/generated/art_v3_visitor_teal_walk.webp",
+      "sourceSha256": "c5ba5ed915793fe32b8bae682e92b1459670e7f111cdab721bd1cb1647ee6b58",
+      "sha256": "e8cdb0dcb3ba1e70ba1e2ab67bb3bc50b2ddc644381fd82cbaab4320f153d7ca",
+      "size": [
+        512,
+        384
+      ],
+      "bytes": 21056,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
+    },
+    {
+      "id": "visitor.plum.walk",
+      "source": "output/imagegen/storage-hunter-museum-walk-rework/visitor_plum_walk.png",
+      "file": "client/assets/resources/items/generated/art_v3_visitor_plum_walk.webp",
+      "sourceSha256": "feb4d0940ed4e81b44bfed7d3481ceba77a6987682574ab68e9e592d52d74e8d",
+      "sha256": "82902f6749914ee07a51dbff7838eeffe346b8865dda6e245b0b5155328d00c8",
+      "size": [
+        512,
+        384
+      ],
+      "bytes": 23072,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
+    },
+    {
+      "id": "visitor.sand.walk",
+      "source": "output/imagegen/storage-hunter-museum-walk-rework/visitor_sand_walk.png",
+      "file": "client/assets/resources/items/generated/art_v3_visitor_sand_walk.webp",
+      "sourceSha256": "468f51fe53236e7bd5f7808c2b581cf2630ca066276a94733be38024f321c1e8",
+      "sha256": "1d74a3931d862cbba5bb0afd1bf6fe7d2b1e9f068ea16fe7033b40a15b8eb5e0",
+      "size": [
+        512,
+        384
+      ],
+      "bytes": 24148,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
     }
   ]
 }
