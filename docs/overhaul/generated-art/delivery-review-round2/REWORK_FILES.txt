@@ -1,0 +1,11 @@
+output/imagegen/storage-hunter/fx_uv_resin.png
+output/imagegen/storage-hunter/fx_kintsugi.png
+output/imagegen/storage-hunter/fx_air_puff.png
+output/imagegen/storage-hunter/fx_camera_flash.png
+output/imagegen/storage-hunter/fx_power_contact.png
+output/imagegen/storage-hunter/fx_hallmark_decals.png
+output/imagegen/storage-hunter/fx_contact_shadow.png
+output/imagegen/storage-hunter/fx_shutter_dust.png
+output/imagegen/storage-hunter/fx_gavel_impact.png
+output/imagegen/storage-hunter/ui_icons.png
+output/imagegen/storage-hunter/scene_locker_replica.png

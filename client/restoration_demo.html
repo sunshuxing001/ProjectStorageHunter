@@ -1036,7 +1036,7 @@
 
         #screen-unboxing {
             background: linear-gradient(rgba(12, 11, 16, 0.56), rgba(10, 9, 13, 0.72)),
-                url('assets/resources/items/generated/storage_locker_interior_scene.jpg') center/cover no-repeat;
+                url('assets/resources/items/generated/art_v3_scene_locker.jpg') center/cover no-repeat;
         }
 
         .haul-three-columns {
@@ -1439,7 +1439,7 @@
             padding: 18px 24px;
             gap: 18px;
             background: linear-gradient(rgba(16, 12, 9, 0.34), rgba(16, 12, 9, 0.48)),
-                url('assets/resources/items/generated/workbench_wood_refined.jpg') center/cover no-repeat;
+                url('assets/resources/items/generated/art_v3_scene_workbench.jpg') center/cover no-repeat;
         }
 
         .ws-sidebar-left {
@@ -5782,7 +5782,7 @@
         /* Collector Buyer Offers & Haggle Desk in Appraisal Counter */
         #modal-appraisal {
             background: linear-gradient(rgba(10, 8, 6, 0.48), rgba(10, 8, 6, 0.62)),
-                url('assets/resources/items/generated/appraisal_counter_bg.jpg') center/cover no-repeat;
+                url('assets/resources/items/generated/art_v3_scene_counter.jpg') center/cover no-repeat;
         }
 
         .certificate-card {
@@ -9231,7 +9231,7 @@
 
 
         /* Phase 2: one locker stage and one continuous trading counter. */
-        #screen-unboxing {position:relative;padding:8px!important;overflow:auto;background:linear-gradient(#10121344,#08080677),url('assets/resources/items/generated/storage_locker_interior_scene.jpg') center/cover;}
+        #screen-unboxing {position:relative;padding:8px!important;overflow:auto;background:linear-gradient(#10121344,#08080677),url('assets/resources/items/generated/art_v3_scene_locker.jpg') center/cover;}
         #screen-unboxing .unboxing-header {position:relative;z-index:2;background:#1c1713bb;padding:6px 12px;border:0;flex:none;}
         #screen-unboxing .unboxing-header h2 {font-size:14px;}
         #screen-unboxing .unboxing-header p {display:none;}
@@ -9240,7 +9240,7 @@
         #unboxing-scene-stage .safe-zone {position:absolute;right:1%;top:5%;width:23%;z-index:3;}
         #unboxing-scene-stage .salvage-zone,#unboxing-scene-stage .safe-zone {background:none;border:0;box-shadow:none;padding:4px;}
         #unboxing-scene-stage .bulk-scrap-box,#unboxing-scene-stage .col-card-title,#unboxing-scene-stage #haul-crown-col-hint,#unboxing-scene-stage #safe-desc,#unboxing-scene-stage #safe-name {display:none;}
-        #unboxing-scene-stage #btn-scrap-claim {min-height:125px;width:100%;display:flex;align-items:end;justify-content:center;padding:8px;color:#fff;text-shadow:0 2px 3px #000;background:linear-gradient(transparent 60%,#201610),url('assets/resources/items/generated/salvage_scrap_crate.jpg') center/cover;border:1px solid #c8ac70;clip-path:polygon(4% 10%,92% 0,100% 90%,8% 100%);box-shadow:0 10px 15px #000a;}
+        #unboxing-scene-stage #btn-scrap-claim {min-height:125px;width:100%;display:flex;align-items:end;justify-content:center;padding:8px;color:#fff;text-shadow:0 2px 3px #000;background:linear-gradient(transparent 60%,#201610),url('assets/resources/items/generated/art_v3_prop_salvage.webp') center/cover;border:1px solid #c8ac70;clip-path:polygon(4% 10%,92% 0,100% 90%,8% 100%);box-shadow:0 10px 15px #000a;}
         #unboxing-scene-stage .sec-finds-mini {padding:3px;background:#20180dbb;max-height:155px;overflow:auto;}
         #unboxing-scene-stage .excavation-center-box {position:relative;margin:0 auto;width:49%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:none;border:0;box-shadow:none;padding:8px 0;gap:4px;}
         #unboxing-scene-stage #unboxing-stage-box {width:100%;height:auto;min-height:180px;flex:1;background:none;border:0;box-shadow:none;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;}
@@ -9361,7 +9361,7 @@
         #modal-appraisal .cert-header {padding-right:24px;white-space:normal;overflow-wrap:anywhere;}
 
 
-        #screen-warehouse {background:linear-gradient(#151b1edf,#1d2429d9),url('assets/resources/items/generated/storage_locker_interior_scene.jpg') center/cover!important;}
+        #screen-warehouse {background:linear-gradient(#151b1edf,#1d2429d9),url('assets/resources/items/generated/art_v3_scene_locker.jpg') center/cover!important;}
         #screen-warehouse .unit-card {background:#252b2c;border:3px solid #5d6664;border-radius:4px;box-shadow:inset 0 0 14px #0008,3px 8px 8px #0007;}
         #screen-warehouse .unit-visual-banner {position:relative;min-height:65px;background:repeating-linear-gradient(#536060 0 7px,#78837e 8px,#374244 10px);border:6px solid #293435;box-shadow:inset 0 -6px 5px #0009;}
         #screen-warehouse .unit-visual-banner img {opacity:0!important;}
@@ -9442,12 +9442,80 @@
             #screen-workshop .ws-sidebar-right {gap:4px;}
             #screen-workshop .btn-ws-action button {min-height:29px;padding:5px;}
         }
+        /* Reviewed raster artwork; CSS retains layout, masks and interaction states. */
+        .art-cutout {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;}
+        .art-sprite {display:inline-block;background-repeat:no-repeat;pointer-events:none;vertical-align:middle;flex:none;}
+        .ui-svg-ico.art-sprite {width:1.35em;height:1.35em;min-width:1.35em;filter:none;}
+        .tool-ico {width:44px;height:40px;display:flex;align-items:center;justify-content:center;}
+        .tool-ico .art-cutout,.process-tool>.art-cutout {width:40px;height:36px;}
+        .inspection-tool-art {width:32px;height:32px;}
+        #btn-tool-loupe,#btn-tool-uv {display:inline-flex;align-items:center;justify-content:center;gap:4px;}
+        #screen-workshop {background:linear-gradient(#17100a18,#17100a30),url('assets/resources/items/generated/art_v3_scene_workbench.jpg') center/cover!important;}
+        #workbench-box {background:none!important;box-shadow:none!important;border-color:transparent!important;}
+        #screen-warehouse {background:linear-gradient(#151b1e72,#131a1fd9),url('assets/resources/items/generated/art_v3_scene_warehouse.jpg') center/cover!important;}
+        #screen-sanctuary {background:linear-gradient(#151a1e55,#151a1eb5),url('assets/resources/items/generated/art_v3_scene_clubhouse.jpg') center/cover!important;}
+        #screen-museum {background:linear-gradient(#111a1a70,#111a1acf),url('assets/resources/items/generated/art_v3_scene_museum.jpg') center/cover!important;}
+        #museum-gallery-world {background:url('assets/resources/items/generated/art_v3_scene_museum.jpg') center/cover;}
+        #screen-unboxing {background:linear-gradient(#12161524,#12161555),url('assets/resources/items/generated/art_v3_scene_locker.jpg') center/cover!important;}
+        #modal-appraisal {background:linear-gradient(#18140e22,#18140e88),url('assets/resources/items/generated/art_v3_scene_counter.jpg') center/cover!important;}
+        #screen-warehouse .unit-visual-banner {background:url('assets/resources/items/generated/art_v3_setpiece_shutter.webp') center/100% 100%;border:0;box-shadow:none;min-height:120px;}
+        #screen-warehouse .unit-visual-banner::after {display:none;}
+        #screen-warehouse .unit-visual-banner::before {top:10%;left:38%;width:24%;font-size:16px;background:#182426d9;}
+        #auction-shutter-door {background:url('assets/resources/items/generated/art_v3_setpiece_shutter.webp') center/100% 100%;border:0;}
+        #auction-viewport {background-size:cover;background-position:center;}
+        #screen-auction .interior-clutter-item .art-cutout {width:100%;height:100%;}
+        #screen-auction #auction-evidence-detail {background:none;border:0;box-shadow:none;}
+        #generated-flashlight-beam {position:absolute;width:250px;height:250px;transform:translate(-50%,-50%);pointer-events:none;z-index:6;mix-blend-mode:screen;opacity:.45;}
+        #generated-flashlight-beam>.art-sprite {width:100%;height:100%;}
+        #unboxing-scene-stage .debris-icon .art-cutout {width:100%;height:100%;}
+        #unboxing-scene-stage #btn-scrap-claim {background:url('assets/resources/items/generated/art_v3_prop_salvage.webp') center/contain no-repeat;border:0;clip-path:none;box-shadow:none;}
+        #unboxing-scene-stage .heavy-crate-card {background:linear-gradient(#261a0d22,#261a0d99),url('assets/resources/items/generated/art_v3_prop_mystery_chest.webp') center/contain no-repeat;border:1px solid #a38c5755;box-shadow:none;}
+        #qte-needle .art-cutout {width:100%;height:100%;}
+        .coin-sprite {width:100%;height:100%;}
+        .art-burst {position:fixed;transform:translate(-50%,-50%);pointer-events:none;z-index:200;}
+        .process-screw {background:none;border:0;box-shadow:none;width:34px;height:34px;}
+        .process-screw .art-sprite {width:100%;height:100%;}
+        .process-screw.loose {opacity:.15;}
+        .process-point.precision {background:none;border:1px dashed #d4ba7b;box-shadow:none;}
+        .process-point.precision .art-sprite {width:55px;height:55px;position:absolute;left:50%;top:50%;transform:translate(-50%,-73.5%);}
+        .power-sprite {width:28px;height:28px;}
+        .repair-raster-guide,.repair-raster-gold {position:absolute;left:25%;top:27%;width:48%;height:44%;pointer-events:none;}
+        .repair-raster-guide {opacity:.3;filter:grayscale(1);}
+        .repair-raster-guide>.art-sprite,.repair-raster-gold>.art-sprite {width:100%;height:100%;}
+        .gallery-case-back,.gallery-case-glass {position:absolute;left:16px;right:16px;top:23px;height:204px;pointer-events:none;}
+        .gallery-case-glass {z-index:3;opacity:.58;}
+        .gallery-glass {top:72px;height:110px;border:0;background:none;box-shadow:none;}
+        .gallery-spotlight {left:0;width:100%;height:200px;background:none;clip-path:none;}
+        .gallery-spotlight>.art-sprite {width:100%;height:100%;}
+        .gallery-glass img {width:105px;height:105px;}
+        .museum-visitor {width:80px;height:120px;filter:none;}
+        .visitor-body {width:100%;height:100%;}
+        .museum-visitor .visitor-flash {position:absolute;left:27px;top:8px;width:52px;height:52px;opacity:1;animation:none;}
+        .visitor-ticket {bottom:110px;}
+        @media(max-height:620px) and (min-width:601px) {.tool-ico{height:26px}.tool-ico .art-cutout,.process-tool>.art-cutout{width:28px;height:26px}}
+        @media(max-width:600px) {#screen-warehouse .unit-visual-banner{min-height:88px}.tool-ico{width:32px;height:30px}.tool-ico .art-cutout,.process-tool>.art-cutout{width:32px;height:30px}}
+
+
+        @media(max-height:450px) and (min-width:601px) {
+            #screen-workshop .tool-ico {height:18px;width:24px;}
+            #screen-workshop .tool-ico .art-cutout,#screen-workshop .process-tool>.art-cutout {width:24px;height:18px;}
+            #screen-workshop .tools-box {gap:3px;}
+            #screen-workshop .tool-card {min-height:38px;padding:2px 1px;}
+            #screen-workshop .ws-sidebar-right {gap:3px;}
+            #screen-workshop .btn-ws-action {gap:3px;}
+            #screen-workshop .btn-ws-action button {min-height:25px;padding:4px;font-size:10px;}
+        }
+
+        #screen-auction .auction-relic-silhouette {object-fit:contain;border:0;border-radius:0;box-shadow:none;}
+        #screen-auction .interior-clutter-item {animation:none;}
+        #unboxing-scene-stage #buried-container {background:none;border:0;box-shadow:none;border-radius:0;}
+        #unboxing-scene-stage #relic-glow {display:none;}
     </style>
 </head>
 
 <body>
     <div id="loading-overlay" role="status" aria-live="polite">
-        <div class="loading-emblem"><img src="assets/resources/items/generated/ui_gavel_emblem.png" alt="" width="64" height="64" style="display:block;margin:0 auto;"></div>
+        <div class="loading-emblem"><img src="assets/resources/items/generated/art_v3_ui_emblem.webp" alt="" width="64" height="64" style="display:block;margin:0 auto;"></div>
         <div class="loading-title" id="loading-title-text">STORAGE HUNTER</div>
         <div class="loading-sub" id="loading-sub-text">AUCTION · RESTORE · APPRAISE</div>
         <div class="loading-bar-track">
@@ -9455,6 +9523,97 @@
         </div>
         <div class="loading-status" id="loading-status-text">Initializing Workshop... 12%</div>
         <script>
+/* __GENERATED_ART_START__ */
+const GENERATED_ART = {"relic.mechanic.clean":{"src":"assets/resources/items/generated/art_v3_relic_mechanic_clean.webp","size":[768,768],"atlas":null},"relic.mechanic.mud":{"src":"assets/resources/items/generated/art_v3_relic_mechanic_mud.webp","size":[640,640],"atlas":null},"relic.mechanic.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_mechanic_corrosion.webp","size":[640,640],"atlas":null},"relic.mansion.clean":{"src":"assets/resources/items/generated/art_v3_relic_mansion_clean.webp","size":[768,768],"atlas":null},"relic.mansion.mud":{"src":"assets/resources/items/generated/art_v3_relic_mansion_mud.webp","size":[640,640],"atlas":null},"relic.mansion.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_mansion_corrosion.webp","size":[640,640],"atlas":null},"relic.collector.clean":{"src":"assets/resources/items/generated/art_v3_relic_collector_clean.webp","size":[768,768],"atlas":null},"relic.collector.mud":{"src":"assets/resources/items/generated/art_v3_relic_collector_mud.webp","size":[640,640],"atlas":null},"relic.collector.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_collector_corrosion.webp","size":[640,640],"atlas":null},"relic.gramophone.clean":{"src":"assets/resources/items/generated/art_v3_relic_gramophone_clean.webp","size":[768,768],"atlas":null},"relic.gramophone.mud":{"src":"assets/resources/items/generated/art_v3_relic_gramophone_mud.webp","size":[640,640],"atlas":null},"relic.gramophone.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_gramophone_corrosion.webp","size":[640,640],"atlas":null},"relic.leica.clean":{"src":"assets/resources/items/generated/art_v3_relic_leica_clean.webp","size":[768,768],"atlas":null},"relic.leica.mud":{"src":"assets/resources/items/generated/art_v3_relic_leica_mud.webp","size":[640,640],"atlas":null},"relic.leica.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_leica_corrosion.webp","size":[640,640],"atlas":null},"relic.diving.clean":{"src":"assets/resources/items/generated/art_v3_relic_diving_clean.webp","size":[768,768],"atlas":null},"relic.diving.mud":{"src":"assets/resources/items/generated/art_v3_relic_diving_mud.webp","size":[640,640],"atlas":null},"relic.diving.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_diving_corrosion.webp","size":[640,640],"atlas":null},"relic.faberge.clean":{"src":"assets/resources/items/generated/art_v3_relic_faberge_clean.webp","size":[768,768],"atlas":null},"relic.faberge.mud":{"src":"assets/resources/items/generated/art_v3_relic_faberge_mud.webp","size":[640,640],"atlas":null},"relic.faberge.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_faberge_corrosion.webp","size":[640,640],"atlas":null},"relic.arcade.clean":{"src":"assets/resources/items/generated/art_v3_relic_arcade_clean.webp","size":[768,768],"atlas":null},"relic.arcade.mud":{"src":"assets/resources/items/generated/art_v3_relic_arcade_mud.webp","size":[640,640],"atlas":null},"relic.arcade.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_arcade_corrosion.webp","size":[640,640],"atlas":null},"relic.sextant.clean":{"src":"assets/resources/items/generated/art_v3_relic_sextant_clean.webp","size":[768,768],"atlas":null},"relic.sextant.mud":{"src":"assets/resources/items/generated/art_v3_relic_sextant_mud.webp","size":[640,640],"atlas":null},"relic.sextant.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_sextant_corrosion.webp","size":[640,640],"atlas":null},"relic.sabre.clean":{"src":"assets/resources/items/generated/art_v3_relic_sabre_clean.webp","size":[768,768],"atlas":null},"relic.sabre.mud":{"src":"assets/resources/items/generated/art_v3_relic_sabre_mud.webp","size":[640,640],"atlas":null},"relic.sabre.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_sabre_corrosion.webp","size":[640,640],"atlas":null},"relic.apollo.clean":{"src":"assets/resources/items/generated/art_v3_relic_apollo_clean.webp","size":[768,768],"atlas":null},"relic.apollo.mud":{"src":"assets/resources/items/generated/art_v3_relic_apollo_mud.webp","size":[640,640],"atlas":null},"relic.apollo.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_apollo_corrosion.webp","size":[640,640],"atlas":null},"relic.ming_vase.clean":{"src":"assets/resources/items/generated/art_v3_relic_ming_vase_clean.webp","size":[768,768],"atlas":null},"relic.ming_vase.mud":{"src":"assets/resources/items/generated/art_v3_relic_ming_vase_mud.webp","size":[640,640],"atlas":null},"relic.ming_vase.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_ming_vase_corrosion.webp","size":[640,640],"atlas":null},"relic.jade_seal.clean":{"src":"assets/resources/items/generated/art_v3_relic_jade_seal_clean.webp","size":[768,768],"atlas":null},"relic.jade_seal.mud":{"src":"assets/resources/items/generated/art_v3_relic_jade_seal_mud.webp","size":[640,640],"atlas":null},"relic.jade_seal.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_jade_seal_corrosion.webp","size":[640,640],"atlas":null},"relic.bronze_ding.clean":{"src":"assets/resources/items/generated/art_v3_relic_bronze_ding_clean.webp","size":[768,768],"atlas":null},"relic.bronze_ding.mud":{"src":"assets/resources/items/generated/art_v3_relic_bronze_ding_mud.webp","size":[640,640],"atlas":null},"relic.bronze_ding.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_bronze_ding_corrosion.webp","size":[640,640],"atlas":null},"relic.rembrandt.clean":{"src":"assets/resources/items/generated/art_v3_relic_rembrandt_clean.webp","size":[768,768],"atlas":null},"relic.rembrandt.mud":{"src":"assets/resources/items/generated/art_v3_relic_rembrandt_mud.webp","size":[640,640],"atlas":null},"relic.rembrandt.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_rembrandt_corrosion.webp","size":[640,640],"atlas":null},"relic.water_lilies.clean":{"src":"assets/resources/items/generated/art_v3_relic_water_lilies_clean.webp","size":[768,768],"atlas":null},"relic.water_lilies.mud":{"src":"assets/resources/items/generated/art_v3_relic_water_lilies_mud.webp","size":[640,640],"atlas":null},"relic.water_lilies.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_water_lilies_corrosion.webp","size":[640,640],"atlas":null},"relic.benin_mask.clean":{"src":"assets/resources/items/generated/art_v3_relic_benin_mask_clean.webp","size":[768,768],"atlas":null},"relic.benin_mask.mud":{"src":"assets/resources/items/generated/art_v3_relic_benin_mask_mud.webp","size":[640,640],"atlas":null},"relic.benin_mask.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_benin_mask_corrosion.webp","size":[640,640],"atlas":null},"relic.aztec_mask.clean":{"src":"assets/resources/items/generated/art_v3_relic_aztec_mask_clean.webp","size":[768,768],"atlas":null},"relic.aztec_mask.mud":{"src":"assets/resources/items/generated/art_v3_relic_aztec_mask_mud.webp","size":[640,640],"atlas":null},"relic.aztec_mask.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_aztec_mask_corrosion.webp","size":[640,640],"atlas":null},"relic.tiki_totem.clean":{"src":"assets/resources/items/generated/art_v3_relic_tiki_totem_clean.webp","size":[768,768],"atlas":null},"relic.tiki_totem.mud":{"src":"assets/resources/items/generated/art_v3_relic_tiki_totem_mud.webp","size":[640,640],"atlas":null},"relic.tiki_totem.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_tiki_totem_corrosion.webp","size":[640,640],"atlas":null},"relic.scarab_amulet.clean":{"src":"assets/resources/items/generated/art_v3_relic_scarab_amulet_clean.webp","size":[768,768],"atlas":null},"relic.scarab_amulet.mud":{"src":"assets/resources/items/generated/art_v3_relic_scarab_amulet_mud.webp","size":[640,640],"atlas":null},"relic.scarab_amulet.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_scarab_amulet_corrosion.webp","size":[640,640],"atlas":null},"relic.genesis_vault.clean":{"src":"assets/resources/items/generated/art_v3_relic_genesis_vault_clean.webp","size":[768,768],"atlas":null},"relic.genesis_vault.mud":{"src":"assets/resources/items/generated/art_v3_relic_genesis_vault_mud.webp","size":[640,640],"atlas":null},"relic.genesis_vault.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_genesis_vault_corrosion.webp","size":[640,640],"atlas":null},"relic.intel_4004.clean":{"src":"assets/resources/items/generated/art_v3_relic_intel_4004_clean.webp","size":[768,768],"atlas":null},"relic.intel_4004.mud":{"src":"assets/resources/items/generated/art_v3_relic_intel_4004_mud.webp","size":[640,640],"atlas":null},"relic.intel_4004.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_intel_4004_corrosion.webp","size":[640,640],"atlas":null},"relic.apple_1.clean":{"src":"assets/resources/items/generated/art_v3_relic_apple_1_clean.webp","size":[768,768],"atlas":null},"relic.apple_1.mud":{"src":"assets/resources/items/generated/art_v3_relic_apple_1_mud.webp","size":[640,640],"atlas":null},"relic.apple_1.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_apple_1_corrosion.webp","size":[640,640],"atlas":null},"relic.euv_wafer.clean":{"src":"assets/resources/items/generated/art_v3_relic_euv_wafer_clean.webp","size":[768,768],"atlas":null},"relic.euv_wafer.mud":{"src":"assets/resources/items/generated/art_v3_relic_euv_wafer_mud.webp","size":[640,640],"atlas":null},"relic.euv_wafer.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_euv_wafer_corrosion.webp","size":[640,640],"atlas":null},"scene.locker":{"src":"assets/resources/items/generated/art_v3_scene_locker.jpg","size":[1280,720],"atlas":null},"scene.locker_empty":{"src":"assets/resources/items/generated/art_v3_scene_locker_empty.jpg","size":[1280,720],"atlas":null},"scene.locker_replica":{"src":"assets/resources/items/generated/art_v3_scene_locker_replica.jpg","size":[1280,720],"atlas":null},"scene.workbench":{"src":"assets/resources/items/generated/art_v3_scene_workbench.jpg","size":[1280,720],"atlas":null},"scene.counter":{"src":"assets/resources/items/generated/art_v3_scene_counter.jpg","size":[1280,720],"atlas":null},"scene.warehouse":{"src":"assets/resources/items/generated/art_v3_scene_warehouse.jpg","size":[1280,720],"atlas":null},"scene.museum":{"src":"assets/resources/items/generated/art_v3_scene_museum.jpg","size":[1280,720],"atlas":null},"scene.clubhouse":{"src":"assets/resources/items/generated/art_v3_scene_clubhouse.jpg","size":[1280,720],"atlas":null},"character.auctioneer_dan":{"src":"assets/resources/items/generated/art_v3_character_auctioneer_dan.webp","size":[512,640],"atlas":null},"character.player_dennis":{"src":"assets/resources/items/generated/art_v3_character_player_dennis.webp","size":[512,640],"atlas":null},"character.rival_dave":{"src":"assets/resources/items/generated/art_v3_character_rival_dave.webp","size":[512,640],"atlas":null},"character.rival_mary":{"src":"assets/resources/items/generated/art_v3_character_rival_mary.webp","size":[512,640],"atlas":null},"character.rival_darrell":{"src":"assets/resources/items/generated/art_v3_character_rival_darrell.webp","size":[512,640],"atlas":null},"character.vip_collector":{"src":"assets/resources/items/generated/art_v3_character_vip_collector.webp","size":[512,640],"atlas":null},"prop.debris_box":{"src":"assets/resources/items/generated/art_v3_prop_debris_box.webp","size":[512,512],"atlas":null},"prop.debris_wood":{"src":"assets/resources/items/generated/art_v3_prop_debris_wood.webp","size":[512,512],"atlas":null},"prop.debris_web":{"src":"assets/resources/items/generated/art_v3_prop_debris_web.webp","size":[512,512],"atlas":null},"prop.debris_parts":{"src":"assets/resources/items/generated/art_v3_prop_debris_parts.webp","size":[512,512],"atlas":null},"prop.debris_paper":{"src":"assets/resources/items/generated/art_v3_prop_debris_paper.webp","size":[512,512],"atlas":null},"prop.debris_cement":{"src":"assets/resources/items/generated/art_v3_prop_debris_cement.webp","size":[512,512],"atlas":null},"prop.clutter_crate":{"src":"assets/resources/items/generated/art_v3_prop_clutter_crate.webp","size":[512,512],"atlas":null},"prop.clutter_tarp":{"src":"assets/resources/items/generated/art_v3_prop_clutter_tarp.webp","size":[512,512],"atlas":null},"prop.clutter_case":{"src":"assets/resources/items/generated/art_v3_prop_clutter_case.webp","size":[512,512],"atlas":null},"prop.secondary_camera":{"src":"assets/resources/items/generated/art_v3_prop_secondary_camera.webp","size":[512,512],"atlas":null},"prop.secondary_token":{"src":"assets/resources/items/generated/art_v3_prop_secondary_token.webp","size":[512,512],"atlas":null},"prop.salvage":{"src":"assets/resources/items/generated/art_v3_prop_salvage.webp","size":[512,512],"atlas":null},"prop.heavy_safe":{"src":"assets/resources/items/generated/art_v3_prop_heavy_safe.webp","size":[512,512],"atlas":null},"prop.mystery_chest":{"src":"assets/resources/items/generated/art_v3_prop_mystery_chest.webp","size":[512,512],"atlas":null},"tool.sponge":{"src":"assets/resources/items/generated/art_v3_tool_sponge.webp","size":[256,256],"atlas":null},"tool.wirebrush":{"src":"assets/resources/items/generated/art_v3_tool_wirebrush.webp","size":[256,256],"atlas":null},"tool.ultrasonic":{"src":"assets/resources/items/generated/art_v3_tool_ultrasonic.webp","size":[256,256],"atlas":null},"tool.polish":{"src":"assets/resources/items/generated/art_v3_tool_polish.webp","size":[256,256],"atlas":null},"tool.loupe":{"src":"assets/resources/items/generated/art_v3_tool_loupe.webp","size":[256,256],"atlas":null},"tool.uv":{"src":"assets/resources/items/generated/art_v3_tool_uv.webp","size":[256,256],"atlas":null},"tool.kintsugi":{"src":"assets/resources/items/generated/art_v3_tool_kintsugi.webp","size":[256,256],"atlas":null},"tool.air":{"src":"assets/resources/items/generated/art_v3_tool_air.webp","size":[256,256],"atlas":null},"tool.crowbar":{"src":"assets/resources/items/generated/art_v3_tool_crowbar.webp","size":[256,256],"atlas":null},"fx.foam":{"src":"assets/resources/items/generated/art_v3_fx_foam.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"gather, spread, crest, thin, pop, dissolve, dissipate, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.brush_contact":{"src":"assets/resources/items/generated/art_v3_fx_brush_contact.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"touch, flex, scrape, shed dust, trail, release, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.rust_flakes":{"src":"assets/resources/items/generated/art_v3_fx_rust_flakes.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"lift, split, scatter, spread, drift, fall, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.mist_jet":{"src":"assets/resources/items/generated/art_v3_fx_mist_jet.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"begin, gather, jet, peak, spread, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.polish":{"src":"assets/resources/items/generated/art_v3_fx_polish.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"begin, grow, sweep, crest, pass, soften, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.reveal":{"src":"assets/resources/items/generated/art_v3_fx_reveal.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"begin, grow, reveal, peak, scatter, settle, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.coin":{"src":"assets/resources/items/generated/art_v3_fx_coin.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"loop","sequence":"front, quarter turn, edge, rear quarter, back, rear quarter, edge, front quarter","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.debris_dust":{"src":"assets/resources/items/generated/art_v3_fx_debris_dust.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"impact, expand, scatter, spread, settle, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.uv_resin":{"src":"assets/resources/items/generated/art_v3_fx_uv_resin.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"dark, light, glow, bright, glow, soften, fade, dark","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.kintsugi":{"src":"assets/resources/items/generated/art_v3_fx_kintsugi.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"start, deposit, bridge, settle, bind, brighten, cure, cured","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.air_puff":{"src":"assets/resources/items/generated/art_v3_fx_air_puff.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"start, jet, lift, scatter, thin, settle, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.camera_flash":{"src":"assets/resources/items/generated/art_v3_fx_camera_flash.webp","size":[1024,256],"atlas":{"columns":4,"rows":1,"count":4,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"dark, bright, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.power_contact":{"src":"assets/resources/items/generated/art_v3_fx_power_contact.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"off, charge, flicker, stabilize, on, on, on, on","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.scratch_decals":{"src":"assets/resources/items/generated/art_v3_fx_scratch_decals.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent scratch variations, not temporal frames","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.hallmark_decals":{"src":"assets/resources/items/generated/art_v3_fx_hallmark_decals.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"steel, brass, copper, porcelain, jade, wood, gilded frame, circuit substrate; independent variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.screw_states":{"src":"assets/resources/items/generated/art_v3_fx_screw_states.webp","size":[1024,256],"atlas":{"columns":4,"rows":1,"count":4,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"seated, turning, lifted, removed","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.contact_shadow":{"src":"assets/resources/items/generated/art_v3_fx_contact_shadow.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent aspect-ratio variations from compact to wide; static variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.flashlight":{"src":"assets/resources/items/generated/art_v3_fx_flashlight.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent beam variations, stable direction and origin; static variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.gallery_spotlight":{"src":"assets/resources/items/generated/art_v3_fx_gallery_spotlight.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent light variations; static variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.shutter_dust":{"src":"assets/resources/items/generated/art_v3_fx_shutter_dust.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"start, fall, scatter, drift, settle, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.gavel_impact":{"src":"assets/resources/items/generated/art_v3_fx_gavel_impact.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"approach, contact, impact, spread, settle, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"visitor.ochre":{"src":"assets/resources/items/generated/art_v3_visitor_ochre.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"visitor.teal":{"src":"assets/resources/items/generated/art_v3_visitor_teal.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"visitor.plum":{"src":"assets/resources/items/generated/art_v3_visitor_plum.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"visitor.sand":{"src":"assets/resources/items/generated/art_v3_visitor_sand.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"setpiece.case_back":{"src":"assets/resources/items/generated/art_v3_setpiece_case_back.webp","size":[512,768],"atlas":null},"setpiece.case_glass":{"src":"assets/resources/items/generated/art_v3_setpiece_case_glass.webp","size":[512,768],"atlas":null},"setpiece.shutter":{"src":"assets/resources/items/generated/art_v3_setpiece_shutter.webp","size":[512,768],"atlas":null},"ui.icons":{"src":"assets/resources/items/generated/art_v3_ui_icons.webp","size":[1024,640],"atlas":{"columns":8,"rows":5,"count":38,"cellSize":[128,128],"fps":0,"playback":"variants","sequence":"Each cell depicts this semantic item in exact order: gavel, museum, vault, ticket, flashlight, loupe, tag, crown, box, trash, lock, unlock, warning, check, sparkle, trophy, chat, coin, video, arrowLeft, refresh, globe, radar, wrench, dice, ledger, scroll, key, shield, pin, mood-confident, mood-skeptical, mood-curious, mood-folded, mood-shocked, mood-annoyed, mood-excited, mood-crowned. Unused cells are transparent.","gutterPixels":12,"pivot":[0.5,0.5]}},"ui.emblem":{"src":"assets/resources/items/generated/art_v3_ui_emblem.webp","size":[128,128],"atlas":null}};
+// Raster playback only. Art comes from the reviewed delivery; geometry below
+// controls clipping, hit testing and placement rather than drawing substitute art.
+const Art = {
+    images: new Map(),
+    ready: false,
+    async preload(onProgress) {
+        const jobs = Object.entries(GENERATED_ART);
+        let loaded = 0;
+        await Promise.all(jobs.map(async ([id, job]) => {
+            const img = new Image();
+            img.src = job.src;
+            await img.decode();
+            this.images.set(id, img);
+            onProgress?.(++loaded, jobs.length);
+        }));
+        this.ready = true;
+    },
+    tag(id, cls = '') {
+        return `<img class="art-cutout ${cls}" data-art="${id}" src="${GENERATED_ART[id].src}" alt="" draggable="false">`;
+    },
+    sprite(id, frame = 0, cls = '') {
+        const a = GENERATED_ART[id].atlas;
+        const n = Math.max(0, Math.min(a.count - 1, frame));
+        const x = a.columns > 1 ? (n % a.columns) * 100 / (a.columns - 1) : 0;
+        const y = a.rows > 1 ? Math.floor(n / a.columns) * 100 / (a.rows - 1) : 0;
+        return `<span class="art-sprite ${cls}" data-art="${id}" data-frame="${n}" aria-hidden="true" style="background-image:url('${GENERATED_ART[id].src}');background-size:${a.columns * 100}% ${a.rows * 100}%;background-position:${x}% ${y}%"></span>`;
+    },
+    frame(node, id, frame) {
+        if (!node) return;
+        const a = GENERATED_ART[id].atlas;
+        const n = Math.max(0, Math.min(a.count - 1, frame));
+        node.dataset.frame = n;
+        node.style.backgroundPosition = `${a.columns > 1 ? n % a.columns * 100 / (a.columns - 1) : 0}% ${a.rows > 1 ? Math.floor(n / a.columns) * 100 / (a.rows - 1) : 0}%`;
+    },
+    draw(ctx, id, x, y, w, h = w, frame = 0, alpha = 1) {
+        const im = this.images.get(id);
+        if (!im || !ctx || w <= 0 || h <= 0 || alpha <= 0) return;
+        const a = GENERATED_ART[id].atlas;
+        ctx.save();
+        ctx.globalAlpha *= alpha;
+        if (a) {
+            const n = Math.max(0, Math.min(a.count - 1, frame));
+            const cw = im.naturalWidth / a.columns, ch = im.naturalHeight / a.rows;
+            ctx.drawImage(im, n % a.columns * cw, Math.floor(n / a.columns) * ch, cw, ch, x, y, w, h);
+        } else ctx.drawImage(im, x, y, w, h);
+        ctx.restore();
+    },
+    animate(node, id, {loop = false, fps = 24, frames = null} = {}) {
+        if (!node) return;
+        const a = GENERATED_ART[id].atlas, sequence = frames || Array.from({length:a.count}, (_, i) => i);
+        const start = performance.now();
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const tick = now => {
+            if (!node.isConnected) return;
+            const index = reduced ? 0 : Math.floor((now - start) * fps / 1000);
+            this.frame(node, id, sequence[loop ? index % sequence.length : Math.min(index, sequence.length - 1)]);
+            if (!reduced && (loop || index < sequence.length - 1)) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+    },
+    burst(id, anchor, size = 160) {
+        const layer = document.getElementById('fx-overlay-layer');
+        if (!layer || !anchor || document.hidden) return;
+        const r = anchor.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const canvas = document.createElement('canvas');
+        canvas.width = canvas.height = 256;
+        canvas.className = 'art-burst';
+        canvas.dataset.art = id;
+        Object.assign(canvas.style, {left:`${r.x+r.width/2}px`,top:`${r.y+r.height/2}px`,width:`${size}px`,height:`${size}px`});
+        layer.appendChild(canvas);
+        const ctx = canvas.getContext('2d'), a = GENERATED_ART[id].atlas, start = performance.now();
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const tick = now => {
+            if (!canvas.isConnected) return;
+            const frame = reduced ? Math.min(3, a.count-1) : Math.floor((now-start)*a.fps/1000);
+            if (frame >= a.count) {canvas.remove();return;}
+            ctx.clearRect(0,0,256,256);
+            this.draw(ctx,id,0,0,256,256,frame);
+            if (!reduced) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        setTimeout(()=>canvas.remove(),1000);
+    }
+};
+window.GeneratedArt = Art;
+
+/* __GENERATED_ART_END__ */
+
             (function () {
                 var l = (navigator.language || 'en').toLowerCase();
                 var t = document.getElementById('loading-title-text');
@@ -9513,7 +9672,7 @@
     <div id="tutorial-coach-dock" hidden role="region" aria-live="polite" aria-label="Mentor Guide">
         <div class="tutorial-coach-card" id="tutorial-coach-card">
             <div class="tutorial-avatar-wrap" id="tutorial-avatar-wrap">
-                <img src="assets/resources/items/generated/char_auctioneer_dan.jpg" alt="Mentor Dan">
+                <img src="assets/resources/items/generated/art_v3_character_auctioneer_dan.webp" alt="Mentor Dan">
             </div>
             <div class="tutorial-body" id="tutorial-body-box">
                 <div class="tutorial-meta-row">
@@ -9549,11 +9708,11 @@
                     lockers</button>
                 <button id="btn-sanctuary-nav" class="lang-btn"
                     style="background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.4);"
-                    onclick="openSanctuaryScreen()"><svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M12 2 2 7v2h20V7Z"/></svg> <span id="txt-sanctuary-nav" data-i18n="nav.sanctuary">Sanctuary
+                    onclick="openSanctuaryScreen()"><span class="art-sprite ui-svg-ico" aria-hidden="true" style="background-image:url('assets/resources/items/generated/art_v3_ui_icons.webp');background-size:800% 500%;background-position:14.285714285714286% 0%;"></span> <span id="txt-sanctuary-nav" data-i18n="nav.sanctuary">Sanctuary
                         Hall</span></button>
                 <button id="btn-museum" class="lang-btn"
                     style="background:rgba(245,158,11,0.18); color:var(--gold-light); border:1px solid rgba(245,158,11,0.4);"
-                    onclick="openMuseumModal()"><svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="4"/><path d="M12 8v4l2 2"/></svg> <span data-i18n="nav.vault">Relic Vault</span> (<span
+                    onclick="openMuseumModal()"><span class="art-sprite ui-svg-ico" aria-hidden="true" style="background-image:url('assets/resources/items/generated/art_v3_ui_icons.webp');background-size:800% 500%;background-position:14.285714285714286% 0%;"></span> <span data-i18n="nav.vault">Relic Vault</span> (<span
                         id="txt-vault-count">0/24</span>)</button>
             </div>
             <div class="hud-stats">
@@ -9569,7 +9728,7 @@
                 <!-- Master Sound Toggle, Ambient BGM Toggle & Language Switcher -->
                 <button id="btn-bgm-toggle" class="lang-btn active" onclick="toggleBgm()" title="Master Sound On/Off"
                     aria-label="Toggle Game Sound"
-                    style="border:1px solid rgba(255,255,255,0.18); padding:4px 8px;"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" style="vertical-align:-2px"><path d="M9 4L5 7.5H2v5h3L9 16V4z" fill="currentColor"/><path d="M12.5 7a3.8 3.8 0 010 6m2.2-8.2a7 7 0 010 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+                    style="border:1px solid rgba(255,255,255,0.18); padding:4px 8px;"><span class="art-sprite ui-svg-ico" aria-hidden="true" style="background-image:url('assets/resources/items/generated/art_v3_ui_icons.webp');background-size:800% 500%;background-position:28.571428571428573% 0%;"></span></button>
                 <button id="btn-groove-toggle" class="lang-btn active" onclick="toggleGrooveBgm()" title="Ambient Music On/Off"
                     aria-label="Toggle Ambient Groove"
                     style="border:1px solid rgba(255,255,255,0.18); padding:4px 8px;"><svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true" style="vertical-align:-2px"><path d="M7 14.5V5l9-2v9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="5.2" cy="14.5" r="2.3" fill="currentColor"/><circle cx="14.2" cy="12.5" r="2.3" fill="currentColor"/></svg></button>
@@ -9607,7 +9766,7 @@
                         <div class="hub-card-visual">
                             <span class="hub-visual-badge" id="hub-auction-badge">LIVE AUCTION · 8 DISTRICTS</span>
                             <img class="hub-banner-bg"
-                                src="assets/resources/items/generated/storage_locker_interior_scene.jpg"
+                                src="assets/resources/items/generated/art_v3_scene_locker.jpg"
                                 alt="Storage Locker Auction">
                         </div>
                         <h3 class="hub-card-title" id="hub-auction-title">Storage Locker Auction</h3>
@@ -9659,7 +9818,7 @@
             <div class="museum-screen-top">
                 <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                     <button type="button" class="btn-exit-to-hub" id="btn-museum-exit" onclick="openSanctuaryScreen()">
-                        <svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> <span id="txt-museum-exit">Back to Lobby</span>
+                        <span class="art-sprite ui-svg-ico" aria-hidden="true" style="background-image:url('assets/resources/items/generated/art_v3_ui_icons.webp');background-size:800% 500%;background-position:42.857142857142854% 50%;"></span> <span id="txt-museum-exit">Back to Lobby</span>
                     </button>
                     <div class="sanctuary-title-block">
                         <h2 id="museum-screen-title">PRIVATE MUSEUM & TICKET BOX OFFICE</h2>
@@ -9698,7 +9857,7 @@
             <div class="sanctuary-cta-row">
                 <button type="button" class="btn-exit-to-hub" id="btn-museum-bottom-exit"
                     onclick="openSanctuaryScreen()">
-                    <svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> <span id="txt-museum-bottom-exit">Back to Lobby</span>
+                    <span class="art-sprite ui-svg-ico" aria-hidden="true" style="background-image:url('assets/resources/items/generated/art_v3_ui_icons.webp');background-size:800% 500%;background-position:42.857142857142854% 50%;"></span> <span id="txt-museum-bottom-exit">Back to Lobby</span>
                 </button>
                 <button type="button" class="btn-sanctuary-auction" style="width:auto; margin:0; padding:8px 22px;"
                     onclick="enterWarehouseFromSanctuary()">
@@ -9714,7 +9873,7 @@
                 <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
                     <button type="button" class="btn-exit-to-hub" id="btn-warehouse-exit"
                         onclick="openSanctuaryScreen()">
-                        <svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> <span id="txt-warehouse-exit">Back to Lobby</span>
+                        <span class="art-sprite ui-svg-ico" aria-hidden="true" style="background-image:url('assets/resources/items/generated/art_v3_ui_icons.webp');background-size:800% 500%;background-position:42.857142857142854% 50%;"></span> <span id="txt-warehouse-exit">Back to Lobby</span>
                     </button>
                     <div>
                         <h2 data-i18n="wh.title">Choose an Abandoned Storage Locker</h2>
@@ -9724,7 +9883,7 @@
                 </div>
                 <button class="lang-btn"
                     style="background:rgba(59,130,246,0.2); border:1px solid var(--blue); color:#93c5fd; padding:6px 12px; font-size:12px;"
-                    onclick="rotateWarehouseWave()" id="btn-rotate-wave"><svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> <span data-i18n="wh.rotate_wave">Next
+                    onclick="rotateWarehouseWave()" id="btn-rotate-wave"><span class="art-sprite ui-svg-ico" aria-hidden="true" style="background-image:url('assets/resources/items/generated/art_v3_ui_icons.webp');background-size:800% 500%;background-position:57.142857142857146% 50%;"></span> <span data-i18n="wh.rotate_wave">Next
                         District (24 Relics)</span></button>
             </div>
 
@@ -9743,7 +9902,7 @@
                 <div class="unit-card" id="unit-card-0" data-unit="mechanic">
                     <div class="unit-tag" id="tag-unit-mechanic">Unit #104</div>
                     <div class="unit-visual-banner">
-                        <img id="img-unit-mechanic" src="assets/resources/items/generated/retro_boombox_1984.webp"
+                        <img id="img-unit-mechanic" src="assets/resources/items/generated/art_v3_relic_mechanic_clean.webp"
                             alt="Unit 104 Preview">
                         <div class="unit-shutter-overlay"></div>
                         <div class="unit-mystery-question">?</div>
@@ -9785,7 +9944,7 @@
                 <div class="unit-card" id="unit-card-1" data-unit="mansion">
                     <div class="unit-tag" id="tag-unit-mansion" style="background:#8b5cf6; color:#fff;">Rare #217</div>
                     <div class="unit-visual-banner">
-                        <img id="img-unit-mansion" src="assets/resources/items/generated/antique_pocket_watch_1888.webp"
+                        <img id="img-unit-mansion" src="assets/resources/items/generated/art_v3_relic_mansion_clean.webp"
                             alt="Unit 217 Preview">
                         <div class="unit-shutter-overlay"></div>
                         <div class="unit-mystery-question">?</div>
@@ -9828,7 +9987,7 @@
                     <div class="unit-tag" id="tag-unit-collector" style="background:#ea580c; color:#fff;">Legendary #309
                     </div>
                     <div class="unit-visual-banner">
-                        <img id="img-unit-collector" src="assets/resources/items/generated/crusader_helmet.webp"
+                        <img id="img-unit-collector" src="assets/resources/items/generated/art_v3_relic_collector_clean.webp"
                             alt="Unit 309 Preview">
                         <div class="unit-shutter-overlay"></div>
                         <div class="unit-mystery-question">?</div>
@@ -9874,7 +10033,7 @@
             <div class="auction-stage-box">
                 <div class="auction-top-bar">
                     <div class="auctioneer-box">
-                        <img class="auctioneer-portrait" src="assets/resources/items/generated/char_auctioneer_dan.jpg"
+                        <img class="auctioneer-portrait" src="assets/resources/items/generated/art_v3_character_auctioneer_dan.webp"
                             alt="Auctioneer Hank">
                         <div>
                             <div class="auction-venue-pill" id="auction-venue-pill">SUBURBAN LOCKER YARD</div>
@@ -9889,7 +10048,7 @@
                     <div style="display:flex; align-items:center; gap:10px;">
                         <button type="button" class="btn-exit-to-hub" id="btn-auction-exit"
                             onclick="openSanctuaryScreen()">
-                            <svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg> <span id="txt-auction-exit">Back to Lobby</span>
+                            <span class="art-sprite ui-svg-ico" aria-hidden="true" style="background-image:url('assets/resources/items/generated/art_v3_ui_icons.webp');background-size:800% 500%;background-position:42.857142857142854% 50%;"></span> <span id="txt-auction-exit">Back to Lobby</span>
                         </button>
                         <div class="auction-timer">
                             <svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>
@@ -9904,17 +10063,17 @@
                             LOCKER SHUTTER CLOSED
                         </div>
                         <img class="auction-scene-bg"
-                            src="assets/resources/items/generated/storage_locker_interior_scene.jpg"
+                            src="assets/resources/items/generated/art_v3_scene_locker.jpg"
                             alt="Abandoned Storage Locker Interior">
                         <img class="auction-relic-silhouette" id="auction-silhouette-img"
-                            src="assets/resources/items/generated/retro_boombox_1984.webp" alt="Mysterious Silhouette">
+                            src="assets/resources/items/generated/art_v3_relic_mechanic_clean.webp" alt="Mysterious Silhouette">
                         <div class="locker-interior-preview" id="auction-interior-clutter">
                             <div class="interior-clutter-item" id="ico-clutter-1"></div>
                             <div class="interior-clutter-item" id="ico-clutter-2"></div>
                             <div class="interior-clutter-item" id="ico-clutter-3"></div>
                             <div class="interior-clutter-item" id="ico-clutter-4"></div>
                             <div class="interior-clutter-item" id="ico-clutter-5"></div>
-                            <svg id="auction-evidence-detail" viewBox="0 0 120 100" aria-hidden="true"><path d="M23 10L29 35 24 60 32 86" fill="none" stroke="#b6f5cd" stroke-width="3"/><circle cx="29" cy="35" r="5" fill="#d8edc3"/><path d="m48 25 35 18" stroke="#b1c8ef" stroke-width="9" opacity=".8"/></svg>
+                            <span id="auction-evidence-detail" aria-hidden="true"></span>
                         </div>
                         <div class="auction-flashlight-mask" id="auction-flashlight-mask"></div>
                         <div class="flashlight-clue-tag" id="auction-flashlight-clue">Shine beam here to inspect
@@ -9931,7 +10090,7 @@
                             <span class="bid-comic-burst" id="burst-bidder-player">+$30!</span>
                             <div class="bidder-portrait-wrap" id="avatar-bidder-player">
                                 <img class="bidder-portrait-img"
-                                    src="assets/resources/items/generated/char_player_dennis.jpg" alt="Dennis">
+                                    src="assets/resources/items/generated/art_v3_character_player_dennis.webp" alt="Dennis">
                                 <span class="bidder-mood-badge" id="mood-bidder-player" data-mood="confident"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 8.5h2.5M11 8.5h2.5M7 13a3.5 3.5 0 0 0 6 0"/></svg></span>
                             </div>
                             <div class="bidder-name" id="name-bidder-player" data-i18n="auction.player_name">Dennis
@@ -9948,7 +10107,7 @@
                             <span class="bid-comic-burst" id="burst-bidder-dave">+$50!</span>
                             <div class="bidder-portrait-wrap" id="avatar-bidder-dave">
                                 <img class="bidder-portrait-img"
-                                    src="assets/resources/items/generated/char_rival_dave.jpg" alt="Duke">
+                                    src="assets/resources/items/generated/art_v3_character_rival_dave.webp" alt="Duke">
                                 <span class="bidder-mood-badge" id="mood-bidder-dave" data-mood="confident"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 8.5h2.5M11 8.5h2.5M7 13a3.5 3.5 0 0 0 6 0"/></svg></span>
                             </div>
                             <div class="bidder-name" id="name-bidder-dave" data-i18n="auction.dave_name">Duke 'The
@@ -9964,7 +10123,7 @@
                             <span class="bid-comic-burst" id="burst-bidder-mary">+$40!</span>
                             <div class="bidder-portrait-wrap" id="avatar-bidder-mary">
                                 <img class="bidder-portrait-img"
-                                    src="assets/resources/items/generated/char_rival_mary.jpg" alt="Elena">
+                                    src="assets/resources/items/generated/art_v3_character_rival_mary.webp" alt="Elena">
                                 <span class="bidder-mood-badge" id="mood-bidder-mary" data-mood="curious"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5"/><path d="m13 13 4 4"/></svg></span>
                             </div>
                             <div class="bidder-name" id="name-bidder-mary" data-i18n="auction.mary_name">Elena 'Curio
@@ -9980,7 +10139,7 @@
                             <span class="bid-comic-burst" id="burst-bidder-darrell">+$50!</span>
                             <div class="bidder-portrait-wrap" id="avatar-bidder-darrell">
                                 <img class="bidder-portrait-img"
-                                    src="assets/resources/items/generated/char_rival_darrell.jpg" alt="Tex">
+                                    src="assets/resources/items/generated/art_v3_character_rival_darrell.webp" alt="Tex">
                                 <span class="bidder-mood-badge" id="mood-bidder-darrell" data-mood="confident"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M6.5 8.5h2.5M11 8.5h2.5M7 13a3.5 3.5 0 0 0 6 0"/></svg></span>
                             </div>
                             <div class="bidder-name" id="name-bidder-darrell" data-i18n="auction.darrell_name">Tex 'The
@@ -10043,7 +10202,7 @@
                                     Liquidation</div>
                                 <div class="bulk-scrap-box">
                                     <img id="bulk-scrap-img"
-                                        src="assets/resources/items/generated/salvage_scrap_crate.jpg"
+                                        src="assets/resources/items/generated/art_v3_prop_salvage.webp"
                                         style="width:100%; height:90px; object-fit:cover; border-radius:8px; border:1px solid #475569;"
                                         alt="Scrap">
                                     <div class="bulk-scrap-name" id="bulk-scrap-name">Bulk Vintage Wiring & Scrap Crate
@@ -10104,7 +10263,7 @@
                                 <div class="unboxing-stage" id="unboxing-stage-box">
                                     <div class="buried-relic-container" id="buried-container">
                                         <img id="buried-relic-img" class="buried-relic-img"
-                                            src="assets/resources/items/generated/retro_boombox_1984.webp" alt="Relic">
+                                            src="assets/resources/items/generated/art_v3_relic_mechanic_clean.webp" alt="Relic">
                                         <div class="dud-overlay-visual" id="dud-overlay-visual">
                                             <div style="filter:drop-shadow(0 4px 10px rgba(0,0,0,0.9)); color:#fca5a5;">
                                                 <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
@@ -10179,7 +10338,7 @@
                                     <div class="mystery-safe-box conceal-content" id="mystery-safe-container">
                                         <div class="safe-img-wrap" role="button" tabindex="0" onclick="startCrowbarQTE()" onkeydown="if(event.key==='Enter')startCrowbarQTE()">
                                             <img id="mystery-safe-img"
-                                                src="assets/resources/items/generated/antique_heavy_safe.jpg"
+                                                src="assets/resources/items/generated/art_v3_prop_heavy_safe.webp"
                                                 alt="Mystery Safe">
                                             <span class="safe-badge-locked" id="safe-status-badge">LOCKED</span>
                                         </div>
@@ -10229,7 +10388,7 @@
                                             </div>
                                             <div class="qte-track" onclick="strikeCrowbarQTE()">
                                                 <div class="qte-sweet-label" id="qte-sweet-lbl">SWEET SPOT</div>
-                                                <div class="qte-needle" id="qte-needle"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 85V35Q50 22 64 20" fill="none" stroke="#b4c2c8" stroke-width="9"/><path d="M50 82V45" stroke="#4c2520" stroke-width="11"/></svg></div>
+                                                <div class="qte-needle" id="qte-needle"><img class="art-cutout" src="assets/resources/items/generated/art_v3_tool_crowbar.webp" alt=""></div>
                                             </div>
                                             <button class="btn-qte-strike" id="btn-qte-strike"
                                                 onclick="strikeCrowbarQTE()">STRIKE LATCH NOW!</button>
@@ -10312,11 +10471,11 @@
                             </div>
                             <div class="ws-inspect-bar">
                                 <button type="button" class="btn-inspect-tool loupe" id="btn-tool-loupe" onclick="selectTool('loupe')">
-                                    <svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                                    <img class="art-cutout inspection-tool-art" src="assets/resources/items/generated/art_v3_tool_loupe.webp" alt="">
                                     <span>Loupe 2.2x</span>
                                 </button>
                                 <button type="button" class="btn-inspect-tool" id="btn-tool-uv" onclick="selectTool('uv')">
-                                    <svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5c-.5.5-1.4.5-1.9 0"/></svg>
+                                    <img class="art-cutout inspection-tool-art" src="assets/resources/items/generated/art_v3_tool_uv.webp" alt="">
                                     <span>UV Lamp</span>
                                 </button>
                             </div>
@@ -10345,14 +10504,7 @@
                                 </div>
                                 <div class="onboarding-overlay" id="ws-onboarding-guide">
                                     <div class="onboarding-hand-ring">
-                                        <svg viewBox="0 0 36 36" width="42" height="42" aria-hidden="true">
-                                            <rect x="4" y="13" width="28" height="15" rx="5" fill="#15803d" />
-                                            <rect x="4" y="8" width="28" height="14" rx="5" fill="#facc15"
-                                                stroke="#ca8a04" stroke-width="1.2" />
-                                            <circle cx="11" cy="14" r="1.6" fill="#a16207" opacity="0.55" />
-                                            <circle cx="19" cy="12" r="1.3" fill="#a16207" opacity="0.55" />
-                                            <circle cx="25" cy="16" r="1.7" fill="#a16207" opacity="0.55" />
-                                        </svg>
+                                        <img class="art-cutout" src="assets/resources/items/generated/art_v3_tool_sponge.webp" alt="">
                                     </div>
                                     <div class="onboarding-badge" id="ws-canvas-onboarding-badge" data-i18n="ws.onboarding_prompt">HOLD & DRAG ACROSS
                                         RELIC TO
@@ -10380,8 +10532,8 @@
                                     Lv.2 ($500)</button>
                             </div>
                             <div class="tools-box">
-                                <button class="tool-card process-tool" data-tool="kintsugi" onclick="selectTool('kintsugi')" hidden><svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="m8 29 5-11L26 4l6 6-14 13Z" fill="#d6ad4c" stroke="#f9e4a9"/><path d="m8 29 7-3-4-4Z" fill="#fff3b0"/></svg><span class="tool-name" data-process-label="repair">Repair pen</span></button>
-                                <button class="tool-card process-tool" data-tool="air" onclick="selectTool('air')" hidden><svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M9 27c-8-8-3-18 5-18s11 10 5 18Z" fill="#35747c" stroke="#93ced1"/><path d="m15 9 4-7 4 2-3 7M24 14l8-3M25 19h9" stroke="#b7e6ef" stroke-width="2"/></svg><span class="tool-name" data-process-label="air">Air blower</span></button>
+                                <button class="tool-card process-tool" data-tool="kintsugi" onclick="selectTool('kintsugi')" hidden><img class="art-cutout" src="assets/resources/items/generated/art_v3_tool_kintsugi.webp" alt=""><span class="tool-name" data-process-label="repair">Repair pen</span></button>
+                                <button class="tool-card process-tool" data-tool="air" onclick="selectTool('air')" hidden><img class="art-cutout" src="assets/resources/items/generated/art_v3_tool_air.webp" alt=""><span class="tool-name" data-process-label="air">Air blower</span></button>
                                 <div class="tool-card active" data-tool="sponge" onclick="selectTool('sponge')">
                                     <span class="tool-step-pill" data-step-lbl="1">NEXT</span>
                                     <div class="tool-ico">
@@ -10484,7 +10636,7 @@
                         <div class="won-locker-showcase">
                             <div class="won-showcase-thumb">
                                 <img id="won-modal-scene-img"
-                                    src="assets/resources/items/generated/storage_locker_interior_scene.jpg"
+                                    src="assets/resources/items/generated/art_v3_scene_locker.jpg"
                                     alt="Won Locker Interior">
                                 <span class="won-unlocked-badge" id="won-modal-unlocked-badge">UNLOCKED</span>
                                 <div class="won-district-tag" id="won-modal-district">SUBURBAN LOCKER YARD (USA)
@@ -10509,9 +10661,9 @@
                         </div>
                         <div class="won-rivals-strip">
                             <div class="won-rival-avatars">
-                                <img src="assets/resources/items/generated/char_rival_dave.jpg" alt="Duke">
-                                <img src="assets/resources/items/generated/char_rival_mary.jpg" alt="Elena">
-                                <img src="assets/resources/items/generated/char_rival_darrell.jpg" alt="Tex">
+                                <img src="assets/resources/items/generated/art_v3_character_rival_dave.webp" alt="Duke">
+                                <img src="assets/resources/items/generated/art_v3_character_rival_mary.webp" alt="Elena">
+                                <img src="assets/resources/items/generated/art_v3_character_rival_darrell.webp" alt="Tex">
                             </div>
                             <div class="won-rivals-text" id="won-modal-rivals-text">Duke: “Darn it, you beat me to
                                 the punch!” ·
@@ -10553,7 +10705,7 @@
 
                         <div class="cert-col-left">
                             <div class="cert-relic-showcase">
-                                <img id="cert-relic-img" src="assets/resources/items/generated/retro_boombox_1984.webp"
+                                <img id="cert-relic-img" src="assets/resources/items/generated/art_v3_relic_mechanic_clean.webp"
                                     alt="Appraised Relic">
                                 <div class="cert-relic-meta">
                                     <div class="cert-relic-name" id="cert-relic-title">1984 Retro Dual-Deck Boombox
@@ -10592,7 +10744,7 @@
 
                         <div class="cert-col-right">
                             <!-- Live Collector Offers & Haggle Negotiation Desk -->
-                            <img id="counter-buyer-portrait" src="assets/resources/items/generated/char_rival_mary.jpg" alt="Collector at the counter">
+                            <img id="counter-buyer-portrait" src="assets/resources/items/generated/art_v3_character_rival_mary.webp" alt="Collector at the counter">
                             <div class="buyer-haggle-desk" id="buyer-haggle-desk">
                                 <div class="buyer-desk-header">
                                     <span id="buyer-desk-title">COLLECTOR OFFERS & HAGGLE DESK</span>
@@ -10605,14 +10757,14 @@
                                     <div class="buyer-offer-card" id="buyer-card-pawn"
                                         onclick="selectBuyerOffer('pawn')">
                                         <img class="buyer-avatar-sm"
-                                            src="assets/resources/items/generated/char_rival_dave.jpg" alt="Pawn Boss">
+                                            src="assets/resources/items/generated/art_v3_character_rival_dave.webp" alt="Pawn Boss">
                                         <div class="buyer-name-sm" id="buyer-name-pawn">Pawn Boss</div>
                                         <div class="buyer-bid-sm" id="buyer-bid-pawn">$2,250</div>
                                     </div>
                                     <div class="buyer-offer-card selected" id="buyer-card-gallery"
                                         onclick="selectBuyerOffer('gallery')">
                                         <img class="buyer-avatar-sm"
-                                            src="assets/resources/items/generated/char_rival_mary.jpg"
+                                            src="assets/resources/items/generated/art_v3_character_rival_mary.webp"
                                             alt="Gallery Curator">
                                         <div class="buyer-name-sm" id="buyer-name-gallery">Boutique Gallery</div>
                                         <div class="buyer-bid-sm" id="buyer-bid-vip-gal-unused" style="display:none;">
@@ -10621,7 +10773,7 @@
                                     </div>
                                     <div class="buyer-offer-card" id="buyer-card-vip" onclick="selectBuyerOffer('vip')">
                                         <img class="buyer-avatar-sm"
-                                            src="assets/resources/items/generated/char_vip_collector.jpg"
+                                            src="assets/resources/items/generated/art_v3_character_vip_collector.webp"
                                             alt="VIP Collector">
                                         <div class="buyer-name-sm" id="buyer-name-vip">Lord Sterling</div>
                                         <div class="buyer-bid-sm" id="buyer-bid-vip">$2,450</div>
@@ -10749,7 +10901,7 @@
                     onclick="if(event.target===this) closeTutorialCompleteModal(false)">
                     <div class="tutorial-complete-card">
                         <div class="tutorial-complete-avatar-wrap">
-                            <img src="assets/resources/items/generated/char_auctioneer_dan.jpg" alt="Mentor Dan">
+                            <img src="assets/resources/items/generated/art_v3_character_auctioneer_dan.webp" alt="Mentor Dan">
                             <span class="tutorial-complete-grad-dot"><svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
                         </div>
                         <div class="tutorial-complete-badge" id="tutorial-complete-badge">FIRST FORTUNE GRADUATE · FREE PLAY UNLOCKED</div>
@@ -10971,46 +11123,7 @@
                     // ========================================================
                     // 0A-2. Unified Vector UI Iconography Map
                     // ========================================================
-                    const UI_ICONS = {
-                        gavel: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0 0 0 0 0 0 0a2.12 2.12 0 0 1 0-3L11 10"/><path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/></svg>',
-                        museum: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M4 18h16"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="M3 10l9-6 9 6Z"/></svg>',
-                        vault: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5v-1"/><path d="M12 16.5v-1"/><path d="M15.5 12h1"/><path d="M7.5 12h1"/></svg>',
-                        ticket: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>',
-                        flashlight: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6c0 2-2 2-2 4v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-2-2-2-2-4V2h12z"/><line x1="6" y1="6" x2="18" y2="6"/><line x1="12" y1="12" x2="12" y2="12"/></svg>',
-                        loupe: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
-                        tag: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><circle cx="7" cy="7" r="1.2"/></svg>',
-                        crown: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 17 2-10 5 4 3-7 3 7 5-4 2 10Z"/><path d="M4 20h16"/></svg>',
-                        box: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>',
-                        trash: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="m19 6-1 14H6L5 6"/></svg>',
-                        lock: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
-                        unlock: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.6-1.7"/></svg>',
-                        warning: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>',
-                        check: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>',
-                        sparkle: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4Z"/></svg>',
-                        trophy: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
-                        chat: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-                        coin: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2 5 2 5 4a2.5 2.5 0 0 1-5 0"/><path d="M12 6v12"/></svg>',
-                        video: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
-                        arrowLeft: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
-                        refresh: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M8 16H3v5"/></svg>',
-                        globe: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
-                        radar: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3"/><path d="M12 18v3"/><path d="M3 12h3"/><path d="M18 12h3"/></svg>',
-                        wrench: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
-                        dice: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
-                        ledger: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16"/><path d="M7 15V9"/><path d="M12 15V5"/><path d="M17 15v-3"/></svg>',
-                        scroll: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h6"/></svg>',
-                        key: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3"/></svg>',
-                        shield: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
-                        pin: '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>',
-                        'mood-confident': '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 10h2.5"/><path d="M13.5 10H16"/><path d="M8.5 14.5c1 1.4 5.5 1.4 7 0"/></svg>',
-                        'mood-skeptical': '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 9.5l3 1"/><path d="M13.5 10h2.5"/><path d="M9 15.5h6"/></svg>',
-                        'mood-curious': '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9.2" cy="10" r="1" fill="currentColor"/><circle cx="14.8" cy="10" r="1" fill="currentColor"/><path d="M9.5 15c1.5-.8 3.5-.8 5 0"/></svg>',
-                        'mood-folded': '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6"/><path d="M15 9l-6 6"/></svg>',
-                        'mood-shocked': '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="9.5" r="1" fill="currentColor"/><circle cx="15" cy="9.5" r="1" fill="currentColor"/><circle cx="12" cy="15.5" r="2"/></svg>',
-                        'mood-annoyed': '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 9l3 1.5"/><path d="M16 9l-3 1.5"/><path d="M9 16c1.5-1 4.5-1 6 0"/></svg>',
-                        'mood-excited': '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5l1.5 1.5 1.5-1.5"/><path d="M13 9.5l1.5 1.5 1.5-1.5"/><path d="M8 14c1.2 2 6.8 2 8 0"/></svg>',
-                        'mood-crowned': '<svg class="ui-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 17 2-10 5 4 3-7 3 7 5-4 2 10Z"/><path d="M4 20h16"/></svg>'
-                    };
+                    const UI_ICONS = Object.fromEntries(["gavel", "museum", "vault", "ticket", "flashlight", "loupe", "tag", "crown", "box", "trash", "lock", "unlock", "warning", "check", "sparkle", "trophy", "chat", "coin", "video", "arrowLeft", "refresh", "globe", "radar", "wrench", "dice", "ledger", "scroll", "key", "shield", "pin", "mood-confident", "mood-skeptical", "mood-curious", "mood-folded", "mood-shocked", "mood-annoyed", "mood-excited", "mood-crowned"].map((name,i)=>[name,Art.sprite('ui.icons',i,'ui-svg-ico')]));
                     function uiIcon(name, extraClass = '') {
                         const svg = UI_ICONS[name] || UI_ICONS.box;
                         if (!extraClass) return svg;
@@ -12455,7 +12568,7 @@
   ],
   "relics": {
     "mechanic": {
-      "texture": "assets/resources/items/generated/retro_boombox_1984_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_mechanic_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.25,
       "fakeTitle": {
@@ -12518,7 +12631,7 @@
           "es": "Caja Fuerte Industrial de Acero 1970",
           "zh": "1970年代工业重型铸钢保险柜"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 480,
         "loot": {
           "id": "chronograph_watch",
@@ -12607,7 +12720,7 @@
       "restorationProcess": "basic"
     },
     "mansion": {
-      "texture": "assets/resources/items/generated/antique_pocket_watch_1888.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_mansion_clean.webp",
       "category": "luxury",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -12670,7 +12783,7 @@
           "es": "Cofre Victoriano de Latón y Roble",
           "zh": "维多利亚镀金花丝古董木盒"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 620,
         "loot": {
           "id": "diamond_cameo_brooch",
@@ -12759,7 +12872,7 @@
       "restorationProcess": "fasteners"
     },
     "collector": {
-      "texture": "assets/resources/items/generated/crusader_helmet_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_collector_clean.webp",
       "category": "militaria",
       "counterfeitChance": 0,
       "titles": {
@@ -12811,7 +12924,7 @@
           "es": "Cofre Relicario Templario Siglo XII",
           "zh": "12世纪圣殿骑士团铁箍圣物铁匣"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 480,
         "loot": {
           "id": "damascus_dagger",
@@ -12911,7 +13024,7 @@
       "restorationProcess": "fasteners"
     },
     "gramophone": {
-      "texture": "assets/resources/items/generated/victrola_gramophone.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_gramophone_clean.webp",
       "category": "luxury",
       "counterfeitChance": 0,
       "titles": {
@@ -12963,7 +13076,7 @@
           "es": "Cofre Victoriano de Latón y Roble",
           "zh": "维多利亚镀金花丝古董木盒"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 540,
         "loot": {
           "id": "opera_glasses",
@@ -13063,7 +13176,7 @@
       "restorationProcess": "basic"
     },
     "leica": {
-      "texture": "assets/resources/items/generated/leica_m3_camera.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_leica_clean.webp",
       "category": "tech",
       "counterfeitChance": 0,
       "titles": {
@@ -13115,7 +13228,7 @@
           "es": "Caja Fuerte de Hierro Siglo XIX",
           "zh": "19世纪重型铸铁防盗保险箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 550,
         "loot": {
           "id": "zeiss_lens",
@@ -13215,7 +13328,7 @@
       "restorationProcess": "basic"
     },
     "diving": {
-      "texture": "assets/resources/items/generated/mark_v_diving_helmet.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_diving_clean.webp",
       "category": "militaria",
       "counterfeitChance": 0,
       "titles": {
@@ -13267,7 +13380,7 @@
           "es": "Cofre Victoriano de Latón y Roble",
           "zh": "维多利亚镀金花丝古董木盒"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 650,
         "loot": {
           "id": "sextant",
@@ -13367,7 +13480,7 @@
       "restorationProcess": "basic"
     },
     "faberge": {
-      "texture": "assets/resources/items/generated/faberge_imperial_egg.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_faberge_clean.webp",
       "category": "luxury",
       "counterfeitChance": 0,
       "titles": {
@@ -13419,7 +13532,7 @@
           "es": "Cofre Victoriano de Latón y Roble",
           "zh": "维多利亚镀金花丝古董木盒"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 780,
         "loot": {
           "id": "tiara_comb",
@@ -13519,7 +13632,7 @@
       "restorationProcess": "basic"
     },
     "arcade": {
-      "texture": "assets/resources/items/generated/arcade_motherboard_1978.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_arcade_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -13582,7 +13695,7 @@
           "es": "Caja Fuerte de Monedas de Hierro",
           "zh": "街机硬币重型铸铁防盗机箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 380,
         "loot": {
           "id": "gold_tokens_roll",
@@ -13671,7 +13784,7 @@
       "restorationProcess": "basic"
     },
     "sextant": {
-      "texture": "assets/resources/items/generated/spanish_gilded_sextant_1720.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_sextant_clean.webp",
       "category": "maritime",
       "counterfeitChance": 0.2,
       "fakeTitle": {
@@ -13734,7 +13847,7 @@
           "es": "Cofre Fuerte de Capitán con Herrajes",
           "zh": "加固黄铜箍大航海船长保密柜"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 580,
         "loot": {
           "id": "gold_astrolabe",
@@ -13823,7 +13936,7 @@
       "restorationProcess": "basic"
     },
     "sabre": {
-      "texture": "assets/resources/items/generated/napoleon_cavalry_sabre_1805.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_sabre_clean.webp",
       "category": "militaria",
       "counterfeitChance": 0.18,
       "fakeTitle": {
@@ -13886,7 +13999,7 @@
           "es": "Caja de Campaña Blindada Napoleónica",
           "zh": "拿破仑时期铁甲随军战地钱箱"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 850,
         "loot": {
           "id": "legion_honour_cross",
@@ -13975,7 +14088,7 @@
       "restorationProcess": "basic"
     },
     "apollo": {
-      "texture": "assets/resources/items/generated/apollo_chronograph_1969.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_apollo_clean.webp",
       "category": "space",
       "counterfeitChance": 0.15,
       "fakeTitle": {
@@ -14038,7 +14151,7 @@
           "es": "Caja de Vuelo de Titanio Blindada",
           "zh": "钛合金密封航空黑匣强固箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 920,
         "loot": {
           "id": "lunar_module_altimeter",
@@ -14127,7 +14240,7 @@
       "restorationProcess": "precision"
     },
     "ming_vase": {
-      "texture": "assets/resources/items/generated/ming_blue_dragon_meiping_1415.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_ming_vase_clean.webp",
       "category": "oriental",
       "counterfeitChance": 0.25,
       "fakeTitle": {
@@ -14190,7 +14303,7 @@
           "es": "Cofre Imperial de Palisandro Zitan",
           "zh": "明清宫廷紫檀包铜百宝匣"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 790,
         "loot": {
           "id": "chenghua_cup",
@@ -14279,7 +14392,7 @@
       "restorationProcess": "fasteners"
     },
     "jade_seal": {
-      "texture": "assets/resources/items/generated/yuanmingyuan_jade_seal_1790.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_jade_seal_clean.webp",
       "category": "oriental",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -14342,7 +14455,7 @@
           "es": "Cofre de Palacio en Esmalte Cloisonné Dorado",
           "zh": "清乾隆掐丝珐琅鎏金缠枝莲纹宝匣"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 890,
         "loot": {
           "id": "court_beads",
@@ -14431,7 +14544,7 @@
       "restorationProcess": "fasteners"
     },
     "bronze_ding": {
-      "texture": "assets/resources/items/generated/shang_bronze_taotie_ding_1100bc.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_bronze_ding_clean.webp",
       "category": "oriental",
       "counterfeitChance": 0.2,
       "fakeTitle": {
@@ -14494,7 +14607,7 @@
           "es": "Cofre Lacado con Cerradura de Bronce Han",
           "zh": "汉代青铜铺首衔环朱漆秘匣"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 860,
         "loot": {
           "id": "jade_bi_disc",
@@ -14583,7 +14696,7 @@
       "restorationProcess": "basic"
     },
     "rembrandt": {
-      "texture": "assets/resources/items/generated/dutch_golden_age_portrait_1655.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_rembrandt_clean.webp",
       "category": "fineart",
       "counterfeitChance": 0.3,
       "fakeTitle": {
@@ -14646,7 +14759,7 @@
           "es": "Cofre Holandés de Marquetería Siglo XVII",
           "zh": "17世纪荷兰郁金香木镶嵌细工秘柜"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 840,
         "loot": {
           "id": "etching_plate",
@@ -14735,7 +14848,7 @@
       "restorationProcess": "kintsugi"
     },
     "water_lilies": {
-      "texture": "assets/resources/items/generated/impressionist_water_lilies_1899.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_water_lilies_clean.webp",
       "category": "fineart",
       "counterfeitChance": 0.28,
       "fakeTitle": {
@@ -14798,7 +14911,7 @@
           "es": "Cofre Francés Boulle con Incrustaciones de Latón",
           "zh": "19世纪法国布尔工艺玳瑁镶铜首饰箱"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 810,
         "loot": {
           "id": "lalique_brooch",
@@ -14887,7 +15000,7 @@
       "restorationProcess": "kintsugi"
     },
     "benin_mask": {
-      "texture": "assets/resources/items/generated/benin_ivory_leopard_mask_1550_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_benin_mask_clean.webp",
       "category": "tribal",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -14950,7 +15063,7 @@
           "es": "Cofre Ritual Ashanti de Bronce Fundido (Kuduo)",
           "zh": "阿散蒂王室失蜡法精铸青铜藏金柜 (Kuduo)"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 760,
         "loot": {
           "id": "benin_leopard",
@@ -15039,7 +15152,7 @@
       "restorationProcess": "kintsugi"
     },
     "aztec_mask": {
-      "texture": "assets/resources/items/generated/aztec_turquoise_serpent_mask_1480_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_aztec_mask_clean.webp",
       "category": "tribal",
       "counterfeitChance": 0.24,
       "fakeTitle": {
@@ -15102,7 +15215,7 @@
           "es": "Cofre Maya de Piedra Caliza y Oro Tallado",
           "zh": "玛雅浮雕历法石刻镶金祭祀石匣"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 830,
         "loot": {
           "id": "mixtec_pectoral",
@@ -15191,7 +15304,7 @@
       "restorationProcess": "kintsugi"
     },
     "tiki_totem": {
-      "texture": "assets/resources/items/generated/polynesian_tiki_navigators_staff_1770_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_tiki_totem_clean.webp",
       "category": "tribal",
       "counterfeitChance": 0.2,
       "fakeTitle": {
@@ -15254,7 +15367,7 @@
           "es": "Cofre del Tesoro Polinesio Tallado (Wakahuia)",
           "zh": "毛利大酋长螺旋浮雕镶贝传家宝匣 (Wakahuia)"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 740,
         "loot": {
           "id": "hei_tiki_pounamu",
@@ -15343,7 +15456,7 @@
       "restorationProcess": "basic"
     },
     "scarab_amulet": {
-      "texture": "assets/resources/items/generated/pharaoh_gold_scarab_pectoral_1330bc_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_scarab_amulet_clean.webp",
       "category": "ancient",
       "counterfeitChance": 0.25,
       "fakeTitle": {
@@ -15406,7 +15519,7 @@
           "es": "Cofre Canópico Egipcio de Alabastro y Oro",
           "zh": "古埃及雪花石膏镶金圣书体卡诺匹斯秘匣"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 960,
         "loot": {
           "id": "horus_eye_ring",
@@ -15495,7 +15608,7 @@
       "restorationProcess": "precision"
     },
     "genesis_vault": {
-      "texture": "assets/resources/items/generated/genesis_cold_storage_vault.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_genesis_vault_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.22,
       "fakeTier": "tier3",
@@ -15559,7 +15672,7 @@
           "es": "Caja Fuerte Biométrica con Teclado",
           "zh": "离线物理双重密钥机械装甲盒"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 1150,
         "loot": {
           "id": "satoshi_paper_wallet",
@@ -15648,7 +15761,7 @@
       "restorationProcess": "precision"
     },
     "intel_4004": {
-      "texture": "assets/resources/items/generated/intel_4004_wafer_1971.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_intel_4004_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.25,
       "fakeTier": "tier2",
@@ -15712,7 +15825,7 @@
           "es": "Caja de Prototipos de Ingeniería Vintage",
           "zh": "硅谷实验室重型机械密码箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 980,
         "loot": {
           "id": "busicom_141pf_chipset",
@@ -15801,7 +15914,7 @@
       "restorationProcess": "precision"
     },
     "apple_1": {
-      "texture": "assets/resources/items/generated/apple_1_prototype_1976.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_apple_1_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.2,
       "fakeTier": "tier4",
@@ -15865,7 +15978,7 @@
           "es": "Caja Fuerte de Cintas de Alta Seguridad",
           "zh": "加州银行早期数据磁带重型铸钢保密箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 1280,
         "loot": {
           "id": "apple1_cassette_basic",
@@ -15954,7 +16067,7 @@
       "restorationProcess": "precision"
     },
     "euv_wafer": {
-      "texture": "assets/resources/items/generated/euv_3nm_ai_wafer.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_euv_wafer_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.18,
       "fakeTier": "tier3",
@@ -16018,7 +16131,7 @@
           "es": "Caja Hermética con Gas Inerte de Sala Blanca",
           "zh": "无尘室级充氩气全密封气压保险箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 1400,
         "loot": {
           "id": "euv_photomask_quartz",
@@ -16108,7 +16221,7 @@
     }
   },
   "textureAliases": {
-    "watch": "assets/resources/items/generated/antique_pocket_watch_1888.webp"
+    "watch": "assets/resources/items/generated/art_v3_relic_mansion_clean.webp"
   }
 };
         /* __CONTENT_CATALOG_END__ */
@@ -16199,7 +16312,7 @@
                         const rawLoot = rawSafe.loot || {};
                         r.mysterySafe = {
                             name: ensureI18nObj(rawSafe.name || rawSafe.title, "Heavy Cast-Steel Strongbox", "Caja Fuerte de Acero", "重型铸钢密封保险箱"),
-                            img: rawSafe.img || "assets/resources/items/generated/antique_heavy_safe.jpg",
+                            img: rawSafe.img || "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
                             flipVal: (Number.isFinite(rawSafe.flipVal) && rawSafe.flipVal >= 0) ? Math.round(rawSafe.flipVal) : 450,
                             loot: {
                                 id: rawLoot.id || `${key}_safe_loot`,
@@ -16269,7 +16382,7 @@
                             r.flawPos.x = r.stampPos.x > 210 ? 115 : 290;
                             r.flawPos.y = r.stampPos.y > 210 ? 135 : 275;
                         }
-                        r.texture = r.texture || RELIC_TEXTURE_MAP[key] || "assets/resources/items/generated/retro_boombox_1984.webp";
+                        r.texture = r.texture || RELIC_TEXTURE_MAP[key] || "assets/resources/items/generated/art_v3_relic_mechanic_clean.webp";
                         return r;
                     }
 
@@ -16697,32 +16810,9 @@
                     // ========================================================
                     // COMMERCIAL JUICE ENGINE & UNIFIED ILLUSTRATED PROP SVGS
                     // ========================================================
-                    const GOLD_COIN_SVG = `<svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
-        <defs>
-            <radialGradient id="cgGoldCoin" cx="35%" cy="30%" r="70%">
-                <stop offset="0%" stop-color="#fef9c3"/>
-                <stop offset="45%" stop-color="#facc15"/>
-                <stop offset="100%" stop-color="#b45309"/>
-            </radialGradient>
-        </defs>
-        <circle cx="14" cy="14" r="12" fill="url(#cgGoldCoin)" stroke="#fef08a" stroke-width="1.6"/>
-        <circle cx="14" cy="14" r="8.8" fill="none" stroke="#92400e" stroke-width="1" opacity="0.55"/>
-        <text x="14" y="18.2" text-anchor="middle" font-size="12" font-weight="900" fill="#78350f" font-family="system-ui,sans-serif">$</text>
-    </svg>`;
+                    const GOLD_COIN_SVG = Art.sprite('fx.coin',0,'coin-sprite');
 
-                    const CUSTOM_PROP_SVGS = {
-                        'debris-type-box': `<svg viewBox="0 0 44 44" width="36" height="36"><defs><linearGradient id="dbBoxTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient><linearGradient id="dbBoxSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#92400e"/><stop offset="100%" stop-color="#451a03"/></linearGradient></defs><polygon points="22,4 39,12 39,31 22,39 5,31 5,12" fill="url(#dbBoxSide)" stroke="#fbbf24" stroke-width="1.5"/><polygon points="22,4 39,12 22,20 5,12" fill="url(#dbBoxTop)"/><line x1="22" y1="20" x2="22" y2="39" stroke="#fde68a" stroke-width="1.4" opacity="0.65"/><polygon points="12,8.5 30,16.8 26,18.6 8,10.3" fill="#fef3c7" opacity="0.82"/><circle cx="10" cy="24" r="1.5" fill="#fbbf24"/><circle cx="34" cy="24" r="1.5" fill="#fbbf24"/></svg>`,
-                        'debris-type-wood': `<svg viewBox="0 0 44 44" width="36" height="36"><defs><linearGradient id="dbWood1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#b45309"/><stop offset="50%" stop-color="#9a3412"/><stop offset="100%" stop-color="#7c2d12"/></linearGradient></defs><g transform="rotate(-9 22 15)"><rect x="3" y="9" width="38" height="11" rx="2.5" fill="url(#dbWood1)" stroke="#fdba74" stroke-width="1.3"/><line x1="8" y1="14.5" x2="35" y2="14.5" stroke="#431407" stroke-width="1.2" opacity="0.6"/><circle cx="8" cy="14.5" r="1.8" fill="#e2e8f0"/><circle cx="36" cy="14.5" r="1.8" fill="#e2e8f0"/></g><g transform="rotate(7 22 29)"><rect x="4" y="23" width="36" height="11" rx="2.5" fill="#7c2d12" stroke="#fb923c" stroke-width="1.3"/><line x1="9" y1="28.5" x2="34" y2="28.5" stroke="#431407" stroke-width="1.2" opacity="0.6"/><circle cx="9" cy="28.5" r="1.8" fill="#cbd5e1"/><circle cx="35" cy="28.5" r="1.8" fill="#cbd5e1"/></g></svg>`,
-                        'debris-type-parts': `<svg viewBox="0 0 44 44" width="36" height="36"><defs><linearGradient id="dbTool" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#dc2626"/><stop offset="100%" stop-color="#7f1d1d"/></linearGradient></defs><path d="M15 14 V9.5 A2 2 0 0 1 17 7.5 H27 A2 2 0 0 1 29 9.5 V14" fill="none" stroke="#e2e8f0" stroke-width="2.6"/><rect x="5" y="14" width="34" height="22" rx="4" fill="url(#dbTool)" stroke="#fca5a5" stroke-width="1.4"/><rect x="5" y="22" width="34" height="3.5" fill="#450a0a"/><rect x="18" y="19.5" width="8" height="8" rx="1.5" fill="#fbbf24" stroke="#78350f" stroke-width="1.2"/><circle cx="10" cy="18" r="1.3" fill="#fca5a5"/><circle cx="34" cy="18" r="1.3" fill="#fca5a5"/></svg>`,
-                        'debris-type-paper': `<svg viewBox="0 0 44 44" width="36" height="36"><rect x="7" y="8" width="26" height="30" rx="2" transform="rotate(-5 20 23)" fill="#d97706" opacity="0.55"/><path d="M10 6 H29 L36 13 V36 A2 2 0 0 1 34 38 H10 A2 2 0 0 1 8 36 V8 A2 2 0 0 1 10 6 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/><path d="M29 6 V13 H36" fill="#fde68a" stroke="#f59e0b" stroke-width="1.2"/><line x1="13" y1="17" x2="30" y2="17" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/><line x1="13" y1="22.5" x2="30" y2="22.5" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/><line x1="13" y1="28" x2="23" y2="28" stroke="#92400e" stroke-width="1.8" stroke-linecap="round"/><circle cx="29" cy="30" r="3.8" fill="#dc2626" stroke="#fef08a" stroke-width="1"/></svg>`,
-                        'debris-type-cement': `<svg viewBox="0 0 44 44" width="36" height="36"><defs><linearGradient id="dbStone" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#64748b"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs><polygon points="11,7 31,5 39,19 32,36 12,37 4,22" fill="url(#dbStone)" stroke="#cbd5e1" stroke-width="1.4"/><polygon points="11,7 31,5 25,18 14,17" fill="#94a3b8" opacity="0.35"/><polyline points="15,13 23,21 19,30" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/><circle cx="29" cy="15" r="2.2" fill="#e2e8f0" opacity="0.7"/></svg>`,
-                        'debris-type-web': `<svg viewBox="0 0 44 44" width="36" height="36"><g stroke="#e2e8f0" stroke-width="1.35" fill="none" opacity="0.9"><line x1="5" y1="5" x2="39" y2="39"/><line x1="39" y1="5" x2="5" y2="39"/><line x1="22" y1="3" x2="22" y2="41"/><line x1="3" y1="22" x2="41" y2="22"/><polygon points="22,9 31,13 35,22 31,31 22,35 13,31 9,22 13,13" stroke="#94a3b8"/><polygon points="22,15 27,17 29,22 27,27 22,29 17,27 15,22 17,17" stroke="#cbd5e1"/><circle cx="22" cy="22" r="2.5" fill="#fbbf24" stroke="none"/></g></svg>`,
-                        'sec-loot-0': `<svg viewBox="0 0 28 28" width="20" height="20"><rect x="3" y="6" width="22" height="16" rx="3" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.4"/><circle cx="14" cy="14" r="4.5" fill="#93c5fd" stroke="#dbeafe" stroke-width="1.2"/></svg>`,
-                        'sec-loot-1': `<svg viewBox="0 0 28 28" width="20" height="20"><polygon points="14,3 24,9 24,19 14,25 4,19 4,9" fill="#78350f" stroke="#fbbf24" stroke-width="1.4"/><circle cx="14" cy="14" r="3.5" fill="#fde047"/></svg>`,
-                        'clutter-crate': `<svg viewBox="0 0 44 44" width="38" height="38"><rect x="5" y="10" width="34" height="26" rx="3" fill="#291d12" stroke="#78350f" stroke-width="1.5"/><line x1="5" y1="18" x2="39" y2="18" stroke="#451a03" stroke-width="2"/><line x1="8" y1="12" x2="36" y2="34" stroke="#451a03" stroke-width="2"/></svg>`,
-                        'clutter-tarp': `<svg viewBox="0 0 44 44" width="38" height="38"><path d="M4 34 L12 13 L26 10 L40 34 Z" fill="#1e293b" stroke="#475569" stroke-width="1.5"/><path d="M12 13 L21 34 M26 10 L29 34" stroke="#0f172a" stroke-width="1.5"/></svg>`,
-                        'clutter-case': `<svg viewBox="0 0 44 44" width="38" height="38"><rect x="6" y="15" width="32" height="20" rx="3" fill="#1f242d" stroke="#64748b" stroke-width="1.4"/><path d="M16 15 V11 H28 V15" fill="none" stroke="#64748b" stroke-width="2"/><rect x="19" y="22" width="6" height="5" fill="#b45309"/></svg>`
-                    };
+                    const CUSTOM_PROP_SVGS = Object.fromEntries(Object.entries({"debris-type-box": "prop.debris_box", "debris-type-wood": "prop.debris_wood", "debris-type-web": "prop.debris_web", "debris-type-parts": "prop.debris_parts", "debris-type-paper": "prop.debris_paper", "debris-type-cement": "prop.debris_cement", "sec-loot-0": "prop.secondary_camera", "sec-loot-1": "prop.secondary_token", "clutter-crate": "prop.clutter_crate", "clutter-tarp": "prop.clutter_tarp", "clutter-case": "prop.clutter_case"}).map(([key,id])=>[key,Art.tag(id)]));
 
                     function clearTransientFX() {
                         const layer = document.getElementById('fx-overlay-layer');
@@ -16776,6 +16866,7 @@
                                 const coin = document.createElement('div');
                                 coin.className = 'fx-fly-coin';
                                 coin.innerHTML = GOLD_COIN_SVG;
+                                Art.animate(coin.firstElementChild,'fx.coin',{loop:true});
                                 coin.style.left = `${sx - 12}px`;
                                 coin.style.top = `${sy - 12}px`;
                                 layer.appendChild(coin);
@@ -16804,36 +16895,8 @@
                     }
 
                     function spawnDebrisSplinters(anchorEl) {
-                        const layer = document.getElementById('fx-overlay-layer');
-                        if (!layer || !anchorEl) return;
-                        const r = anchorEl.getBoundingClientRect();
-                        if (r.width <= 0) return;
-                        const cx = r.left + r.width * 0.5;
-                        const cy = r.top + r.height * 0.5;
-                        const palette = ['#f59e0b', '#b45309', '#fde047', '#cbd5e1', '#78350f'];
-                        for (let i = 0; i < 7; i++) {
-                            const chip = document.createElement('div');
-                            chip.className = 'fx-debris-chip';
-                            chip.style.left = `${cx}px`;
-                            chip.style.top = `${cy}px`;
-                            chip.style.background = palette[i % palette.length];
-                            layer.appendChild(chip);
-                            const vx = (Math.random() - 0.5) * 150;
-                            const vy = -35 - Math.random() * 75;
-                            const rot = (Math.random() - 0.5) * 420;
-                            if (typeof chip.animate === 'function') {
-                                const anim = chip.animate([
-                                    { transform: 'translate(-50%, -50%) scale(1) rotate(0deg)', opacity: 1 },
-                                    { transform: `translate(${vx.toFixed(1)}px, ${(vy + 85).toFixed(1)}px) scale(0.35) rotate(${rot.toFixed(0)}deg)`, opacity: 0 }
-                                ], { duration: 440, easing: 'cubic-bezier(0.18, 0.85, 0.35, 1)', fill: 'forwards' });
-                                anim.onfinish = () => chip.remove();
-                            }
-                            setTimeout(() => chip.remove(), 500);
-                        }
+                        Art.burst('fx.debris_dust',anchorEl,190);
                     }
-
-                    let WS_DPR = Math.min(2, window.devicePixelRatio || 1);
-                    window.WS_DPR = WS_DPR;
 
                     function setupWorkshopCanvasesHiDPI() {
                         const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -16868,7 +16931,8 @@
                         bindAuctionFlashlight();
                         crazyGames.refreshAdButtons();
                         await Promise.all([
-                            preloadRelicImages((loaded, total) => setLoadingProgress(20 + (loaded / Math.max(1, total)) * 65)),
+                            preloadRelicImages(),
+                            Art.preload((loaded,total)=>setLoadingProgress(20+loaded/total*65)),
                             crazyGames.init()
                         ]);
                         setLoadingProgress(92);
@@ -17471,6 +17535,7 @@
                         shutter.classList.remove('rolling');
                         void shutter.offsetWidth;
                         shutter.classList.add('rolling');
+                        Art.burst('fx.shutter_dust',document.getElementById('auction-viewport'),320);
                         _shutterResetTimer = setTimeout(() => {
                             shutter.classList.remove('rolling');
                             _shutterResetTimer = null;
@@ -17613,6 +17678,9 @@
                         }
                         document.getElementById('auction-viewport').style.setProperty('--beam-x',px+'%');
                         document.getElementById('auction-viewport').style.setProperty('--beam-y',py+'%');
+                        let beam=document.getElementById('generated-flashlight-beam');
+                        if(!beam){beam=document.createElement('div');beam.id='generated-flashlight-beam';beam.innerHTML=Art.sprite('fx.flashlight',0);document.getElementById('auction-viewport').appendChild(beam);}
+                        beam.style.left=px+'%';beam.style.top=py+'%';
                         const nearCenter = Math.hypot(px - 50, py - 54) < 25;
                         if (sil) {
                             sil.classList.toggle('lit', nearCenter);
@@ -17926,7 +17994,7 @@
                         const silImg = document.getElementById('auction-silhouette-img');
                         if (silImg) {
                             silImg.src = currentLockerOutcome === 'empty_junk'
-                                ? 'assets/resources/items/generated/antique_mystery_chest.jpg'
+                                ? 'assets/resources/items/generated/art_v3_prop_mystery_chest.webp'
                                 : (RELIC_TEXTURE_MAP[unitKey] || RELIC_TEXTURE_MAP.mechanic);
                             silImg.classList.remove('lit');
                         }
@@ -17950,22 +18018,25 @@
 
                         setTimeout(() => {
                             shutter.classList.add('open');
+                            Art.burst('fx.shutter_dust',document.getElementById('auction-viewport'),280);
                             shutter.innerText = I18N_DICT['auction.shutter_rising'][currentLang];
                             audio.playTone(300, 0.4, 'sawtooth', 0.15);
                         }, 300);
 
+                        // Generated cutout props inside the photographic locker
+                        document.getElementById('auction-viewport').style.backgroundImage=`url("${GENERATED_ART['scene.'+(currentLockerOutcome==='empty_junk'?'locker_empty':currentLockerOutcome==='counterfeit'?'locker_replica':'locker')].src}")`;
                         // Unified dark-silhouetted prop shapes inside locker (zero jarring OS emojis)
                         document.getElementById('ico-clutter-1').innerHTML = CUSTOM_PROP_SVGS['clutter-crate'];
                         document.getElementById('ico-clutter-2').innerHTML = CUSTOM_PROP_SVGS['clutter-tarp'];
                         document.getElementById('ico-clutter-3').innerHTML = CUSTOM_PROP_SVGS['clutter-case'];
                         document.getElementById('ico-clutter-4').innerHTML = CUSTOM_PROP_SVGS['clutter-crate'];
-                        document.getElementById('ico-clutter-5').innerHTML = '<svg viewBox="0 0 120 100" aria-hidden="true"><path d="M8 15h104M8 50h104M8 85h104M12 10v85M108 10v85" stroke="#897961" stroke-width="6" fill="none"/></svg>';
+                        document.getElementById('ico-clutter-5').innerHTML=Art.tag('prop.debris_wood');
                         const empty=currentLockerOutcome==='empty_junk';
                         if(empty) {
-                            const torn='<svg viewBox="0 0 100 80" aria-hidden="true"><path d="m8 24 28 7 22-17 34 12-7 49-67-3Z" fill="#614b35" stroke="#a88d62" stroke-width="3"/><path d="m8 24 10-16 18 23 22-17 16-8 18 20-34 13Z" fill="#1c1710"/><path d="m36 31 2 26" stroke="#251f14" stroke-width="4"/></svg>';
+                            const torn=Art.tag('prop.debris_box');
                             document.getElementById('ico-clutter-1').innerHTML=torn;
-                            document.getElementById('ico-clutter-4').innerHTML=torn;
-                            document.getElementById('ico-clutter-3').innerHTML='<svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="44" rx="42" ry="20" fill="#25272a" stroke="#5d6061" stroke-width="6"/><ellipse cx="50" cy="44" rx="23" ry="7" fill="#0c0e10"/></svg>';
+                            document.getElementById('ico-clutter-4').innerHTML=Art.tag('prop.debris_paper');
+                            document.getElementById('ico-clutter-3').innerHTML=Art.tag('prop.salvage');
                         }
                         document.getElementById('auction-viewport').dataset.cargo=empty?'discarded':'packed';
                         document.getElementById('auction-evidence-detail').style.display=currentLockerOutcome==='counterfeit'?'block':'none';
@@ -18131,6 +18202,7 @@
                             auctionClosing = true;
                             if (auctionInterval) clearInterval(auctionInterval);
                             audio.playGavel();
+                        Art.burst('fx.gavel_impact',document.querySelector('.auctioneer-portrait')||document.getElementById('auction-viewport'),160);
                             triggerScreenShake();
                             setBidderMood('player', 'crowned');
                             ['dave', 'mary', 'darrell'].forEach(id => {
@@ -18194,6 +18266,7 @@
                         }
                         auctionClosing = true;
                         audio.playGavel();
+                        Art.burst('fx.gavel_impact',document.querySelector('.auctioneer-portrait')||document.getElementById('auction-viewport'),160);
                         triggerScreenShake();
                         currentAuctionBid = buyoutTarget;
                         highestBidder = 'Dennis';
@@ -18866,7 +18939,8 @@
                             const icoEl = b.querySelector('.debris-icon');
                             const titleEl = b.querySelector('.debris-title');
                             if (icoEl) icoEl.innerHTML = CUSTOM_PROP_SVGS[item.cls] || CUSTOM_PROP_SVGS['debris-type-box'];
-                            if (titleEl) titleEl.innerText = item[currentLang] || item.en;
+                            const labels={'debris-type-box':{en:'Packing box',es:'Caja de embalaje',zh:'旧包装纸箱'},'debris-type-wood':{en:'Wooden slats',es:'Tablas de madera',zh:'散落木板'},'debris-type-web':{en:'Cobwebs',es:'Telarañas',zh:'陈年蛛网'},'debris-type-parts':{en:'Metal parts tray',es:'Bandeja de piezas',zh:'生锈零件盒'},'debris-type-paper':{en:'Old wrapping paper',es:'Papel de embalaje',zh:'泛黄包装纸'},'debris-type-cement':{en:'Rubble',es:'Escombros',zh:'水泥碎块'}};
+                            if (titleEl) titleEl.innerText = labels[item.cls]?.[currentLang] || labels[item.cls]?.en || item.en;
                         });
                     }
 
@@ -19121,7 +19195,7 @@
 
                         const relicImg = document.getElementById('buried-relic-img');
                         const relicSrc = isDud
-                            ? 'assets/resources/items/generated/salvage_scrap_crate.jpg'
+                            ? 'assets/resources/items/generated/art_v3_prop_salvage.webp'
                             : (RELIC_TEXTURE_MAP[selectedUnitKey] || RELIC_TEXTURE_MAP.mechanic);
                         if (relicImg) {
                             relicImg.src = relicSrc;
@@ -19846,7 +19920,7 @@
                             }
                         }
 
-                        if (relicImg) relicImg.classList.add('revealed');
+                        if (relicImg) {relicImg.classList.add('revealed');if(!silent)Art.burst('fx.reveal',relicImg,220);}
                         if (relicGlow) relicGlow.style.boxShadow = 'inset 0 0 40px rgba(245, 158, 11, 0.9)';
                         if (relicBadge) relicBadge.classList.add('visible');
 
@@ -19922,12 +19996,7 @@
                     // 7. ASMR WORKSHOP RESTORATION ENGINE
                     // ========================================================
 
-                    const TOOL_SVG_ICONS = {
-                        sponge: `<svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><rect x="4" y="13" width="28" height="15" rx="5" fill="#15803d"/><rect x="4" y="8" width="28" height="14" rx="5" fill="#facc15" stroke="#ca8a04" stroke-width="1.2"/><circle cx="11" cy="14" r="1.6" fill="#a16207" opacity="0.55"/><circle cx="19" cy="12" r="1.3" fill="#a16207" opacity="0.55"/><circle cx="25" cy="16" r="1.7" fill="#a16207" opacity="0.55"/></svg>`,
-                        wirebrush: `<svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><path d="M7 28 L19 16" stroke="#b45309" stroke-width="5" stroke-linecap="round"/><path d="M17 14 L27 7" stroke="#92400e" stroke-width="4.5" stroke-linecap="round"/><path d="M21 11 L25 16 M23 9 L28 14 M26 7 L31 12" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/></svg>`,
-                        ultrasonic: `<svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><circle cx="18" cy="18" r="13" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.8"/><polygon points="20,5 10,19 17,19 15,31 26,16 19,16" fill="#67e8f9" stroke="#0284c7" stroke-width="1.2" stroke-linejoin="round"/></svg>`,
-                        polish: `<svg viewBox="0 0 36 36" width="26" height="26" aria-hidden="true"><circle cx="18" cy="19" r="11" fill="#f472b6" opacity="0.28" stroke="#f9a8d4" stroke-width="1.5"/><path d="M18 4 L21 14 L31 17 L21 20 L18 30 L15 20 L5 17 L15 14 Z" fill="#fef08a" stroke="#f59e0b" stroke-width="1.2"/></svg>`
-                    };
+                    const TOOL_SVG_ICONS = Object.fromEntries(['sponge','wirebrush','ultrasonic','polish'].map(name=>[name,Art.tag('tool.'+name)]));
 
                     function updateToolRackForCategory(category) {
                         const toolsBox = document.querySelector('.tools-box');
@@ -20237,14 +20306,14 @@
                         if (scrapImg) urls.add(scrapImg);
                         if (safeImg) urls.add(safeImg);
                         [
-                            'assets/resources/items/generated/storage_locker_interior_scene.jpg',
-                            'assets/resources/items/generated/char_auctioneer_dan.jpg',
-                            'assets/resources/items/generated/char_player_dennis.jpg',
-                            'assets/resources/items/generated/char_rival_dave.jpg',
-                            'assets/resources/items/generated/char_rival_mary.jpg',
-                            'assets/resources/items/generated/char_rival_darrell.jpg',
-                            'assets/resources/items/generated/char_vip_collector.jpg',
-                            'assets/resources/items/generated/antique_mystery_chest.jpg'
+                            'assets/resources/items/generated/art_v3_scene_locker.jpg',
+                            'assets/resources/items/generated/art_v3_character_auctioneer_dan.webp',
+                            'assets/resources/items/generated/art_v3_character_player_dennis.webp',
+                            'assets/resources/items/generated/art_v3_character_rival_dave.webp',
+                            'assets/resources/items/generated/art_v3_character_rival_mary.webp',
+                            'assets/resources/items/generated/art_v3_character_rival_darrell.webp',
+                            'assets/resources/items/generated/art_v3_character_vip_collector.webp',
+                            'assets/resources/items/generated/art_v3_prop_mystery_chest.webp'
                         ].forEach(u => urls.add(u));
 
                         const list = [...urls];
@@ -20364,131 +20433,45 @@
 
                     function renderLoadedRelic(img) {
                         buildObjectAlphaMask(img);
-                        ctxClean.clearRect(0, 0, 500, 500);
+                        ctxClean.clearRect(0,0,500,500);
                         let left=500,right=0,bottom=0;
-                        for(let y=35;y<465;y+=2) for(let x=35;x<465;x+=2) {
-                            if(objectAlphaPixels[(y*500+x)*4+3]<=32) continue;
-                            left=Math.min(left,x);right=Math.max(right,x);bottom=Math.max(bottom,y);
-                        }
-                        // A small contact pool grounds the piece; close ambient occlusion follows its edges.
-                        if(right>left) {
-                            ctxClean.save();
-                            ctxClean.translate((left+right)/2,bottom-5);
-                            ctxClean.scale(Math.max(28,(right-left)*.46),11);
-                            const shadow=ctxClean.createRadialGradient(0,0,.05,0,0,1);
-                            shadow.addColorStop(0,'rgba(10,7,5,.44)');
-                            shadow.addColorStop(.5,'rgba(10,7,5,.20)');
-                            shadow.addColorStop(1,'rgba(10,7,5,0)');
-                            ctxClean.fillStyle=shadow;ctxClean.fillRect(-1,-1,2,2);ctxClean.restore();
-                        }
-                        ctxClean.save();
-                        ctxClean.shadowColor='rgba(12,9,6,.48)';
-                        ctxClean.shadowBlur=4;ctxClean.shadowOffsetY=3;
-                        drawRelicImage(ctxClean,img);ctxClean.restore();
-                        if(typeof drawStampSeal==='function') drawStampSeal(selectedUnitKey);
+                        for(let y=35;y<465;y+=2)for(let x=35;x<465;x+=2)if(objectAlphaPixels[(y*500+x)*4+3]>32){left=Math.min(left,x);right=Math.max(right,x);bottom=Math.max(bottom,y);}
+                        if(right>left)Art.draw(ctxClean,'fx.contact_shadow',left-12,bottom-20,right-left+24,38,Math.min(7,Math.round((right-left)/60)),.65);
+                        drawRelicImage(ctxClean,img);
+                        drawStampSeal(selectedUnitKey);
                     }
 
                     function drawStampSeal(key) {
-                        if (!ctxStamp) return;
-                        ctxStamp.clearRect(0, 0, 500, 500);
-                        const repo = REPOSITORIES[key];
-                        if (!repo) return;
-                        const isFake = !!(currentItemIsFake || currentLockerOutcome === 'counterfeit');
-
-                        if (isFake) {
-                            const fp = repo.flawPos || { x: 120, y: 180, w: 92, h: 60 };
-                            const uvActive = (activeTool === 'uv');
-                            ctxStamp.save();
-                            // Subtle polymer glue seam & modern laser misprint; glows bright neon green under UV blacklight
-                            ctxStamp.strokeStyle = uvActive ? 'rgba(74, 222, 128, 0.96)' : 'rgba(148, 163, 184, 0.24)';
-                            ctxStamp.lineWidth = uvActive ? 3.2 : 1.8;
-                            ctxStamp.lineCap = 'round';
-                            ctxStamp.lineJoin = 'round';
-                            if (uvActive) {
-                                ctxStamp.shadowColor = '#4ade80';
-                                ctxStamp.shadowBlur = 14;
-                            }
-                            ctxStamp.beginPath();
-                            ctxStamp.moveTo(fp.x + 6, fp.y + fp.h * 0.52);
-                            ctxStamp.lineTo(fp.x + fp.w * 0.34, fp.y + fp.h * 0.36);
-                            ctxStamp.lineTo(fp.x + fp.w * 0.62, fp.y + fp.h * 0.64);
-                            ctxStamp.lineTo(fp.x + fp.w - 6, fp.y + fp.h * 0.38);
-                            ctxStamp.stroke();
-
-                            ctxStamp.fillStyle = uvActive ? 'rgba(192, 132, 252, 0.95)' : 'rgba(100, 116, 139, 0.14)';
-                            ctxStamp.font = '700 9px monospace';
-                            ctxStamp.fillText('SYN-RESIN-04', fp.x + 10, fp.y + fp.h - 10);
-
-                            if (currentRelicImg) {
-                                ctxStamp.globalCompositeOperation = 'destination-in';
-                                drawRelicImage(ctxStamp, currentRelicImg);
-                            }
-                            ctxStamp.restore();
-                            return;
-                        }
-                        if (currentLockerOutcome !== 'authentic' || !repo.stampPos) return;
-                        const sp = repo.stampPos;
-                        const cx = sp.x + sp.w / 2;
-                        const cy = sp.y + sp.h / 2;
-                        const rx = Math.max(18, Math.min(34, Math.min(sp.w, sp.h) * 0.45));
-
+                        if(!ctxStamp)return;
+                        ctxStamp.clearRect(0,0,500,500);
+                        const repo=REPOSITORIES[key];if(!repo)return;
+                        const fake=currentItemIsFake||currentLockerOutcome==='counterfeit';
+                        const sp=fake?repo.flawPos:repo.stampPos;
+                        if(!sp||(!fake&&currentLockerOutcome!=='authentic'))return;
+                        const materials={tech:7,space:0,militaria:0,maritime:1,luxury:1,oriental:4,fineart:6,tribal:5,ancient:2};
+                        const frame=fake?(activeTool==='uv'?[2,3,4,5,4,3][Math.floor(performance.now()/130)%6]:3):(materials[repo.category]||0);
                         ctxStamp.save();
-                        // Small recessed serial marks, appropriate to the material and era.
-                        const metal = ['tech','space','militaria','maritime'].includes(repo.category);
-                        ctxStamp.strokeStyle = metal ? 'rgba(25,31,32,.6)' : 'rgba(69,49,28,.55)';
-                        ctxStamp.lineWidth = 1.2;
-                        ctxStamp.strokeRect(cx-16,cy-6,32,12);
-                        ctxStamp.font = metal ? '8px monospace' : '9px serif';
-                        ctxStamp.textAlign = 'center';
-                        ctxStamp.fillStyle = 'rgba(255,245,214,.75)';
-                        const serial = String(repo.origins.en.match(/\d{3,4}/)?.[0] || 'M•I');
-                        ctxStamp.fillText(serial,cx+1,cy+3);
-                        ctxStamp.fillStyle = 'rgba(35,28,23,.8)';
-                        ctxStamp.fillText(serial,cx,cy+2);
-
-                        if (currentRelicImg) {
-                            ctxStamp.globalCompositeOperation = 'destination-in';
-                            drawRelicImage(ctxStamp, currentRelicImg);
-                        }
+                        Art.draw(ctxStamp,fake?'fx.uv_resin':'fx.hallmark_decals',sp.x,sp.y,sp.w,sp.h,frame,fake?(activeTool==='uv'?1:.12):.8);
+                        if(currentRelicImg){ctxStamp.globalCompositeOperation='destination-in';drawRelicImage(ctxStamp,currentRelicImg);}
                         ctxStamp.restore();
                     }
 
-                    // Fine, repeatable mineral deposits rather than uniformly scattered circles.
                     function drawSurfaceDeposits(ctx,kind) {
-                        const layer=document.createElement('canvas');layer.width=layer.height=500;
-                        const lc=layer.getContext('2d'),pixels=lc.createImageData(500,500),data=pixels.data;
-                        let seed=kind==='mud'?173:971;
-                        for(const c of selectedUnitKey) seed=(seed*31+c.charCodeAt(0))|0;
-                        const hash=(x,y)=>{
-                            let n=Math.imul(x,374761393)^Math.imul(y,668265263)^seed;
-                            n=Math.imul(n^(n>>>13),1274126177);return ((n^(n>>>16))>>>0)/4294967295;
-                        };
-                        const noise=(x,y,scale)=>{
-                            x/=scale;y/=scale;const ix=Math.floor(x),iy=Math.floor(y);
-                            let u=x-ix,v=y-iy;u=u*u*(3-2*u);v=v*v*(3-2*v);
-                            return (hash(ix,iy)*(1-u)+hash(ix+1,iy)*u)*(1-v)+(hash(ix,iy+1)*(1-u)+hash(ix+1,iy+1)*u)*v;
-                        };
-                        const bronze=['antiquities','tribal'].includes(REPOSITORIES[selectedUnitKey]?.category);
-                        for(let y=35;y<465;y++) for(let x=35;x<465;x++) {
-                            const broad=noise(x,y,58),medium=noise(x,y,17),fine=noise(x,y,3.2),grain=hash(x+811,y+317);
-                            const density=broad*.48+medium*.32+fine*.20;
-                            const i=(y*500+x)*4;
-                            if(kind==='mud') {
-                                const tone=medium*30+grain*14;
-                                data[i]=85+tone;data[i+1]=71+tone*.84;data[i+2]=51+tone*.7;
-                                data[i+3]=Math.round(75+density*145+(grain-.5)*24);
-                            } else {
-                                const deposit=Math.max(0,(density-.28)/.72);
-                                data[i]=bronze?57+fine*24:111+fine*39;
-                                data[i+1]=bronze?77+fine*26:57+fine*23;
-                                data[i+2]=bronze?61+fine*20:31+fine*15;
-                                data[i+3]=Math.round(18+deposit*155+(grain-.5)*20);
-                            }
-                        }
-                        lc.putImageData(pixels,0,0);
-                        ctx.clearRect(0,0,500,500);ctx.save();ctx.drawImage(layer,0,0);
-                        if(currentRelicImg) {ctx.globalCompositeOperation='destination-in';drawRelicImage(ctx,currentRelicImg);}
-                        ctx.restore();
+                        ctx.clearRect(0,0,500,500);
+                        const clean=Art.images.get('relic.'+selectedUnitKey+'.clean');
+                        if(!clean)return;
+                        const rect=relicRect(clean);
+                        Art.draw(ctx,'relic.'+selectedUnitKey+'.'+(kind==='mud'?'mud':'corrosion'),...rect);
+                        ctx.save();ctx.globalCompositeOperation='destination-in';drawRelicImage(ctx,clean);ctx.restore();
+                    }
+
+                    function restoreGeneratedSurfaceFromGrid(ctx,grid) {
+                        drawSurfaceDeposits(ctx,ctx===ctxMud?'mud':'rust');
+                        const mask=document.createElement('canvas');mask.width=mask.height=DIRT_GRID_SIZE;
+                        const mc=mask.getContext('2d'),pixels=mc.createImageData(DIRT_GRID_SIZE,DIRT_GRID_SIZE);
+                        for(let i=0;i<DIRT_GRID_CELLS;i++)pixels.data[i*4+3]=Math.round(Math.max(0,Math.min(1,grid[i]))*255);
+                        mc.putImageData(pixels,0,0);
+                        ctx.save();ctx.globalCompositeOperation='destination-in';ctx.imageSmoothingEnabled=true;ctx.drawImage(mask,35,35,430,430);ctx.restore();
                     }
                     function drawRustLayer() {drawSurfaceDeposits(ctxRust,'rust');}
                     function drawMudLayer() {drawSurfaceDeposits(ctxMud,'mud');}
@@ -20536,184 +20519,21 @@
                         ensureWorkshopFXLoop();
                     }
 
-                    function spawnWorkshopParticles(x, y, toolKey) {
-                        if (wsParticles.length > 72) wsParticles.splice(0, wsParticles.length - 56);
-                        if (toolKey === 'sponge') {
-                            for (let i = 0; i < 2; i++) {
-                                wsParticles.push({
-                                    type: 'bubble',
-                                    x: x + (Math.random() - 0.5) * 34,
-                                    y: y + (Math.random() - 0.5) * 28,
-                                    vx: (Math.random() - 0.5) * 0.9,
-                                    vy: -0.65 - Math.random() * 1.1,
-                                    r: 3 + Math.random() * 4.5,
-                                    alpha: 0.9
-                                });
-                            }
-                        } else if (toolKey === 'wirebrush') {
-                            for (let i = 0; i < 3; i++) {
-                                const ang = -Math.PI * 0.85 + Math.random() * Math.PI * 0.7;
-                                const spd = 1.8 + Math.random() * 2.8;
-                                wsParticles.push({
-                                    type: 'spark',
-                                    x: x + (Math.random() - 0.5) * 18,
-                                    y: y + (Math.random() - 0.5) * 18,
-                                    vx: Math.cos(ang) * spd + (Math.random() - 0.5) * 1.6,
-                                    vy: Math.sin(ang) * spd,
-                                    r: 1.8 + Math.random() * 1.6,
-                                    alpha: 1.0
-                                });
-                            }
-                        } else if (toolKey === 'ultrasonic') {
-                            wsParticles.push({
-                                type: 'wave',
-                                x, y,
-                                r: 6,
-                                maxR: 42,
-                                alpha: 0.85
-                            });
-                            wsParticles.push({
-                                type: 'spark',
-                                x: x + (Math.random() - 0.5) * 14,
-                                y: y + (Math.random() - 0.5) * 14,
-                                vx: (Math.random() - 0.5) * 2.6,
-                                vy: (Math.random() - 0.5) * 2.6,
-                                r: 2.2,
-                                cyan: true,
-                                alpha: 0.95
-                            });
-                        } else if (toolKey === 'polish') {
-                            for (let i = 0; i < 2; i++) {
-                                wsParticles.push({
-                                    type: 'star',
-                                    x: x + (Math.random() - 0.5) * 36,
-                                    y: y + (Math.random() - 0.5) * 36,
-                                    vx: (Math.random() - 0.5) * 0.6,
-                                    vy: -0.35 - Math.random() * 0.6,
-                                    r: 4.5 + Math.random() * 4,
-                                    rot: Math.random() * Math.PI,
-                                    alpha: 0.95
-                                });
-                            }
-                        }
+                    function spawnWorkshopParticles(x,y,toolKey) {
+                        const now=performance.now();
+                        if(wsParticles.length>=32||now-(spawnWorkshopParticles.last||0)<45)return;
+                        spawnWorkshopParticles.last=now;
+                        const id={sponge:'fx.foam',wirebrush:'fx.brush_contact',ultrasonic:'fx.mist_jet',polish:'fx.polish',air:'fx.air_puff',kintsugi:'fx.kintsugi'}[toolKey];
+                        if(!id)return;
+                        wsParticles.push({id,x,y,start:now,size:toolKey==='ultrasonic'?110:90});
+                        if(toolKey==='wirebrush')wsParticles.push({id:'fx.rust_flakes',x,y,start:now,size:100});
                     }
 
-                    function drawHandheldToolCursor(ctx, x, y, toolKey, vx, vy, isDown) {
-                        const radiusMultiplier = ([1,1,1.2,1.4,1.5,1.7][workshopToolTier] || 1);
-                        const radius = Math.round(({ sponge: 48, wirebrush: 38, ultrasonic: 42, polish: 44 }[toolKey] || 40) * radiusMultiplier);
-                        const tilt = Math.max(-0.26, Math.min(0.26, vx * 0.022));
-                        const scale = isDown ? 0.93 : 1.0;
-
-                        ctx.save();
-                        ctx.translate(x, y);
-
-                        // Soft scrub radius ring
-                        ctx.strokeStyle = isDown ? 'rgba(253, 224, 71, 0.62)' : 'rgba(255, 255, 255, 0.34)';
-                        ctx.lineWidth = isDown ? 2.2 : 1.4;
-                        ctx.setLineDash([5, 4]);
-                        ctx.beginPath();
-                        ctx.arc(0, 0, radius * 0.84, 0, Math.PI * 2);
-                        ctx.stroke();
-                        ctx.setLineDash([]);
-
-                        ctx.rotate(tilt);
-                        ctx.scale(scale, scale);
-                        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
-                        ctx.shadowBlur = 10;
-                        ctx.shadowOffsetY = 4;
-
-                        if (toolKey === 'sponge') {
-                            if (isDown) {
-                                ctx.fillStyle = 'rgba(255, 255, 255, 0.68)';
-                                for (let i = 0; i < 6; i++) {
-                                    const a = (i / 6) * Math.PI * 2 + performance.now() * 0.004;
-                                    ctx.beginPath();
-                                    ctx.arc(Math.cos(a) * 20, Math.sin(a) * 14, 5.5, 0, Math.PI * 2);
-                                    ctx.fill();
-                                }
-                            }
-                            roundRect(ctx, -22, -15, 44, 30, 8);
-                            ctx.fillStyle = '#facc15';
-                            ctx.fill();
-                            ctx.lineWidth = 2;
-                            ctx.strokeStyle = '#ca8a04';
-                            ctx.stroke();
-
-                            roundRect(ctx, -22, -15, 44, 8, 5);
-                            ctx.fillStyle = '#16a34a';
-                            ctx.fill();
-
-                            ctx.fillStyle = '#a16207';
-                            [[-11, 2], [0, -1], [11, 4], [-5, 8], [7, -2]].forEach(([px, py]) => {
-                                ctx.beginPath();
-                                ctx.arc(px, py, 1.8, 0, Math.PI * 2);
-                                ctx.fill();
-                            });
-                        } else if (toolKey === 'wirebrush') {
-                            const jitter = isDown ? (Math.random() - 0.5) * 2.5 : 0;
-                            ctx.translate(jitter, -jitter);
-                            // Brass bristles block
-                            ctx.strokeStyle = '#fbbf24';
-                            ctx.lineWidth = 2;
-                            for (let bx = -16; bx <= 16; bx += 4) {
-                                ctx.beginPath();
-                                ctx.moveTo(bx, -2);
-                                ctx.lineTo(bx + (isDown ? -2 : 0), 14);
-                                ctx.stroke();
-                            }
-                            // Hardwood handle angled right
-                            roundRect(ctx, -20, -14, 52, 13, 6);
-                            ctx.fillStyle = '#92400e';
-                            ctx.fill();
-                            ctx.strokeStyle = '#f59e0b';
-                            ctx.lineWidth = 1.5;
-                            ctx.stroke();
-                        } else if (toolKey === 'ultrasonic') {
-                            const pulse = 0.5 + 0.5 * Math.sin(performance.now() * 0.016);
-                            ctx.strokeStyle = `rgba(56, 189, 248, ${0.45 + pulse * 0.45})`;
-                            ctx.lineWidth = 2.5;
-                            ctx.beginPath();
-                            ctx.arc(0, 0, 12 + pulse * 8, 0, Math.PI * 2);
-                            ctx.stroke();
-
-                            ctx.rotate(-0.45);
-                            roundRect(ctx, -8, -8, 42, 16, 7);
-                            ctx.fillStyle = '#1e293b';
-                            ctx.fill();
-                            ctx.strokeStyle = '#38bdf8';
-                            ctx.lineWidth = 2;
-                            ctx.stroke();
-
-                            ctx.fillStyle = '#7dd3fc';
-                            ctx.beginPath();
-                            ctx.arc(-8, 0, 5.5, 0, Math.PI * 2);
-                            ctx.fill();
-                        } else {
-                            // Rotary Polish Pad
-                            const spin = isDown ? performance.now() * 0.018 : performance.now() * 0.004;
-                            ctx.rotate(spin);
-                            ctx.fillStyle = '#fef3c7';
-                            ctx.beginPath();
-                            ctx.arc(0, 0, 22, 0, Math.PI * 2);
-                            ctx.fill();
-                            ctx.strokeStyle = '#f59e0b';
-                            ctx.lineWidth = 2.5;
-                            ctx.stroke();
-
-                            ctx.strokeStyle = 'rgba(217, 119, 6, 0.55)';
-                            ctx.lineWidth = 2;
-                            for (let i = 0; i < 4; i++) {
-                                const a = (i * Math.PI) / 2;
-                                ctx.beginPath();
-                                ctx.arc(0, 0, 13, a, a + 0.8);
-                                ctx.stroke();
-                            }
-                            ctx.fillStyle = '#d97706';
-                            ctx.beginPath();
-                            ctx.arc(0, 0, 6, 0, Math.PI * 2);
-                            ctx.fill();
-                        }
-                        ctx.restore();
+                    function drawHandheldToolCursor(ctx,x,y,toolKey,vx,vy,isDown) {
+                        const tool={laser:'ultrasonic',whetstone:'wirebrush'}[toolKey]||toolKey;
+                        if(!GENERATED_ART['tool.'+tool])return;
+                        ctx.save();ctx.translate(x+18,y+12);ctx.rotate(Math.max(-.25,Math.min(.25,vx*.015)));
+                        const size=isDown?78:84;Art.draw(ctx,'tool.'+tool,-size/2,-size/2,size,size);ctx.restore();
                     }
 
                     let surfaceOverlayCanvas=null,surfaceOverlayCtx=null;
@@ -20730,176 +20550,51 @@
                         target.drawImage(surfaceOverlayCanvas,0,0,500,500);
                     }
                     function drawPersistentPolishGloss(ctx) {
-                        if(!ctx || lusterAchieved<=.05) return;
-                        const k=Math.min(1,Math.max(0,(lusterAchieved-.05)/.95));
-                        drawObjectSurfaceOverlay(ctx,c=>{
-                            const g=c.createLinearGradient(80,30,420,470);
-                            g.addColorStop(0,'rgba(255,255,255,0)');
-                            g.addColorStop(.28,`rgba(255,250,231,${.08*k})`);
-                            g.addColorStop(.34,`rgba(255,255,255,${.16*k})`);
-                            g.addColorStop(.43,'rgba(255,255,255,0)');
-                            g.addColorStop(.72,`rgba(226,242,255,${.06*k})`);
-                            g.addColorStop(1,'rgba(255,255,255,0)');
-                            c.fillStyle=g;c.fillRect(0,0,500,500);
-                        });
+                        if(lusterAchieved<=.05)return;
+                        drawObjectSurfaceOverlay(ctx,c=>Art.draw(c,'fx.polish',35,35,430,430,3,Math.min(.42,lusterAchieved*.42)));
                     }
 
                     function ensureWorkshopFXLoop() {
-                        if (wsFxRafId) return;
-                        const step = () => {
-                            wsFxRafId = null;
-                            if (!ctxSpark) return;
-                            const wsActive = document.getElementById('screen-workshop')?.classList.contains('active');
-                            if (!wsActive) {
-                                wsParticles.length = 0;
-                                wsShineSweep = 0;
-                                ctxSpark.clearRect(0, 0, 500, 500);
-                                return;
+                        if(wsFxRafId)return;
+                        const step=now=>{
+                            wsFxRafId=null;
+                            if(!ctxSpark)return;
+                            ctxSpark.clearRect(0,0,500,500);
+                            if(!document.getElementById('screen-workshop').classList.contains('active')){wsParticles.length=0;wsShineSweep=0;return;}
+                            if(document.hidden||crazyGames.adPending){wsFxRafId=requestAnimationFrame(step);return;}
+                            drawPersistentPolishGloss(ctxSpark);
+                            if(wsShineSweep>0){
+                                drawObjectSurfaceOverlay(ctxSpark,c=>Art.draw(c,'fx.reveal',35,35,430,430,Math.min(7,Math.floor((1-wsShineSweep)*8))));
+                                wsShineSweep=Math.max(0,wsShineSweep-.024);
                             }
-                            ctxSpark.clearRect(0, 0, 500, 500);
-
-                            // 0. Persistent Specular Polish Gloss
-                            if (lusterAchieved > 0.05) {
-                                drawPersistentPolishGloss(ctxSpark);
-                            }
-
-                            // 1. Grade-S Diagonal Golden Specular Sweep
-                            if (wsShineSweep > 0) {
-                                drawObjectSurfaceOverlay(ctxSpark,c=>{
-                                    const sx=-160+(1-wsShineSweep)*820;
-                                    const grad=c.createLinearGradient(sx-65,0,sx+65,110);
-                                    grad.addColorStop(0,'rgba(255,255,255,0)');
-                                    grad.addColorStop(.5,'rgba(255,249,218,.46)');
-                                    grad.addColorStop(1,'rgba(255,255,255,0)');
-                                    c.fillStyle=grad;c.fillRect(0,0,500,500);
-                                });
-                                wsShineSweep = Math.max(0, wsShineSweep - 0.024);
-                            }
-
-                            // 2. Physics Particles
-                            for (let i = wsParticles.length - 1; i >= 0; i--) {
-                                const p = wsParticles[i];
-                                if (p.type === 'bubble') {
-                                    p.x += p.vx;
-                                    p.y += p.vy;
-                                    p.alpha -= 0.024;
-                                    if (p.alpha <= 0) { wsParticles.splice(i, 1); continue; }
-                                    ctxSpark.save();
-                                    ctxSpark.strokeStyle = `rgba(224, 242, 254, ${p.alpha})`;
-                                    ctxSpark.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.28})`;
-                                    ctxSpark.lineWidth = 1.4;
-                                    ctxSpark.beginPath();
-                                    ctxSpark.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                                    ctxSpark.fill();
-                                    ctxSpark.stroke();
-                                    ctxSpark.restore();
-                                } else if (p.type === 'spark') {
-                                    p.x += p.vx;
-                                    p.y += p.vy;
-                                    if (!p.cyan) p.vy += 0.22;
-                                    p.alpha -= 0.042;
-                                    if (p.alpha <= 0) { wsParticles.splice(i, 1); continue; }
-                                    ctxSpark.save();
-                                    ctxSpark.fillStyle = p.cyan
-                                        ? `rgba(125, 211, 252, ${p.alpha})`
-                                        : `rgba(251, 191, 36, ${p.alpha})`;
-                                    ctxSpark.beginPath();
-                                    ctxSpark.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                                    ctxSpark.fill();
-                                    ctxSpark.restore();
-                                } else if (p.type === 'wave') {
-                                    p.r += 2.6;
-                                    p.alpha -= 0.055;
-                                    if (p.alpha <= 0 || p.r >= p.maxR) { wsParticles.splice(i, 1); continue; }
-                                    ctxSpark.save();
-                                    ctxSpark.strokeStyle = `rgba(56, 189, 248, ${p.alpha})`;
-                                    ctxSpark.lineWidth = 2.2;
-                                    ctxSpark.beginPath();
-                                    ctxSpark.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                                    ctxSpark.stroke();
-                                    ctxSpark.restore();
-                                } else if (p.type === 'star') {
-                                    p.x += p.vx;
-                                    p.y += p.vy;
-                                    p.rot += 0.06;
-                                    p.alpha -= 0.026;
-                                    if (p.alpha <= 0) { wsParticles.splice(i, 1); continue; }
-                                    ctxSpark.save();
-                                    ctxSpark.translate(p.x, p.y);
-                                    ctxSpark.rotate(p.rot);
-                                    ctxSpark.fillStyle = `rgba(254, 240, 138, ${p.alpha})`;
-                                    ctxSpark.beginPath();
-                                    for (let k = 0; k < 8; k++) {
-                                        const rad = k % 2 === 0 ? p.r : p.r * 0.32;
-                                        const a = (k * Math.PI) / 4;
-                                        if (k === 0) ctxSpark.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
-                                        else ctxSpark.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
-                                    }
-                                    ctxSpark.closePath();
-                                    ctxSpark.fill();
+                            wsParticles=wsParticles.filter(p=>{
+                                const a=GENERATED_ART[p.id]?.atlas;if(!a)return false;
+                                const frame=Math.floor((now-p.start)*a.fps/1000);if(frame>=a.count)return false;
+                                if(p.id==='fx.polish'||p.id==='fx.brush_contact')drawObjectSurfaceOverlay(ctxSpark,c=>Art.draw(c,p.id,p.x-p.size/2,p.y-p.size/2,p.size,p.size,frame));
+                                else Art.draw(ctxSpark,p.id,p.x-p.size/2,p.y-p.size/2,p.size,p.size,frame);
+                                return true;
+                            });
+                            if(activeTool==='uv')drawStampSeal(selectedUnitKey);
+                            if(wsPointer.inside){
+                                if(activeTool==='loupe'){
+                                    // The lens magnifies the real stacked surfaces. Its circle is a clipping mask.
+                                    const r=40,x=wsPointer.x,y=wsPointer.y;
+                                    ctxSpark.save();ctxSpark.beginPath();ctxSpark.arc(x,y,r,0,Math.PI*2);ctxSpark.clip();
+                                    const sw=r*.9,sx=Math.max(0,Math.min(500-sw,x-sw/2)),sy=Math.max(0,Math.min(500-sw,y-sw/2));
+                                    for(const layer of [cClean,cStamp,cRust,cMud])if(layer){const scale=layer.width/500;ctxSpark.drawImage(layer,sx*scale,sy*scale,sw*scale,sw*scale,x-r,y-r,r*2,r*2);}
                                     ctxSpark.restore();
                                 }
+                                drawHandheldToolCursor(ctxSpark,wsPointer.x,wsPointer.y,activeTool,wsPointer.vx,wsPointer.vy,isPointerDown);
+                                wsPointer.vx*=.78;wsPointer.vy*=.78;
                             }
-
-                            // 3. Handheld Tool Sprite / Loupe Lens / UV Blacklight
-                            if (wsPointer.inside) {
-                                const toolKey = (activeTool === 'laser') ? 'ultrasonic' : (activeTool === 'whetstone') ? 'wirebrush' : activeTool;
-                                if (toolKey === 'loupe') {
-                                    const r = 46;
-                                    ctxSpark.save();
-                                    ctxSpark.beginPath();
-                                    ctxSpark.arc(wsPointer.x, wsPointer.y, r, 0, Math.PI * 2);
-                                    ctxSpark.clip();
-                                    ctxSpark.fillStyle = '#18120d';
-                                    ctxSpark.fillRect(wsPointer.x - r, wsPointer.y - r, r * 2, r * 2);
-                                    const sx = Math.max(0, Math.min(500 - r, wsPointer.x - r * 0.45));
-                                    const sy = Math.max(0, Math.min(500 - r, wsPointer.y - r * 0.45));
-                                    const sw = r * 0.9;
-                                    [cClean, cStamp, cRust, cMud].forEach(layer => {
-                                        if (layer && layer.width > 0) {
-                                            const scale = layer.width / 500;
-                                            ctxSpark.drawImage(layer, sx * scale, sy * scale, sw * scale, sw * scale, wsPointer.x - r, wsPointer.y - r, r * 2, r * 2);
-                                        }
-                                    });
-                                    ctxSpark.restore();
-                                    ctxSpark.save();
-                                    ctxSpark.strokeStyle = '#fbbf24';
-                                    ctxSpark.lineWidth = 4;
-                                    ctxSpark.beginPath();
-                                    ctxSpark.arc(wsPointer.x, wsPointer.y, r, 0, Math.PI * 2);
-                                    ctxSpark.stroke();
-                                    ctxSpark.restore();
-                                } else if (toolKey === 'uv') {
-                                    ctxSpark.save();
-                                    const uvGrad = ctxSpark.createRadialGradient(wsPointer.x, wsPointer.y, 4, wsPointer.x, wsPointer.y, 58);
-                                    uvGrad.addColorStop(0, 'rgba(168, 85, 247, 0.36)');
-                                    uvGrad.addColorStop(0.65, 'rgba(126, 34, 206, 0.20)');
-                                    uvGrad.addColorStop(1, 'rgba(88, 28, 135, 0)');
-                                    ctxSpark.fillStyle = uvGrad;
-                                    ctxSpark.beginPath();
-                                    ctxSpark.arc(wsPointer.x, wsPointer.y, 58, 0, Math.PI * 2);
-                                    ctxSpark.fill();
-                                    ctxSpark.strokeStyle = 'rgba(192, 132, 252, 0.8)';
-                                    ctxSpark.lineWidth = 1.8;
-                                    ctxSpark.stroke();
-                                    ctxSpark.restore();
-                                } else {
-                                    drawHandheldToolCursor(ctxSpark, wsPointer.x, wsPointer.y, toolKey, wsPointer.vx, wsPointer.vy, isPointerDown);
-                                }
-                                wsPointer.vx *= 0.78;
-                                wsPointer.vy *= 0.78;
+                            if(activeTool==='uv'&&playerRank>=6&&mudRemaining<=.5&&!workshopClueRevealed){
+                                const sp=REPOSITORIES[selectedUnitKey]?.[currentItemIsFake?'flawPos':'stampPos'];
+                                if(sp)Art.draw(ctxSpark,'fx.uv_resin',sp.x-8,sp.y-8,sp.w+16,sp.h+16,3,.5);
                             }
-
-                            if(activeTool==='uv' && playerRank>=6 && mudRemaining<=.5 && !workshopClueRevealed) {
-                                const spot=REPOSITORIES[selectedUnitKey]?.[currentItemIsFake?'flawPos':'stampPos'];
-                                if(spot){ctxSpark.save();ctxSpark.strokeStyle='rgba(180,153,255,.7)';ctxSpark.lineWidth=2;ctxSpark.setLineDash([4,5]);ctxSpark.strokeRect(spot.x-10,spot.y-10,spot.w+20,spot.h+20);ctxSpark.restore();}
-                            }
-                            if(isPointerDown && ['loupe','uv'].includes(activeTool)) inspectWorkshopAt(wsPointer.x,wsPointer.y);
-                            if (wsPointer.inside || wsParticles.length > 0 || wsShineSweep > 0) {
-                                wsFxRafId = requestAnimationFrame(step);
-                            }
+                            if(isPointerDown&&['loupe','uv'].includes(activeTool))inspectWorkshopAt(wsPointer.x,wsPointer.y);
+                            if(wsPointer.inside||wsParticles.length||wsShineSweep||activeTool==='uv')wsFxRafId=requestAnimationFrame(step);
                         };
-                        wsFxRafId = requestAnimationFrame(step);
+                        wsFxRafId=requestAnimationFrame(step);
                     }
 
                     function bindPointerEvents() {
@@ -21081,17 +20776,6 @@
                             ctxMud.arc(x, y, radius, 0, Math.PI * 2);
                             ctxMud.fill();
                             ctxMud.restore();
-                            if (wsParticles.length < 72) {
-                                wsParticles.push({
-                                    type: 'bubble',
-                                    x: x + (Math.random() - 0.5) * 28,
-                                    y: y + (Math.random() - 0.5) * 24,
-                                    vx: (Math.random() - 0.5) * 0.6,
-                                    vy: -0.4 - Math.random() * 0.6,
-                                    r: 6 + Math.random() * 8,
-                                    alpha: 0.72
-                                });
-                            }
                         } else if (toolKey === 'wirebrush') {
                             // 5 parallel fine metallic bristle strokes along drag vector
                             const dx = x - lastX;
@@ -21124,8 +20808,7 @@
 
                             if (scratchedThisPass && performance.now() - wsLastScratchAt > 220) {
                                 wsLastScratchAt = performance.now();
-                                ctxClean.save();ctxClean.strokeStyle="rgba(220,219,202,.5)";ctxClean.lineWidth=0.7;
-                                ctxClean.beginPath();ctxClean.moveTo(x-10,y-4);ctxClean.lineTo(x+13,y+2);ctxClean.stroke();ctxClean.restore();
+                                drawObjectSurfaceOverlay(ctxClean,c=>Art.draw(c,'fx.scratch_decals',x-25,y-25,50,50,scratchDamage%8,.65));
                                 scratchDamage++;
                                 audio.playScratchWarning();
                                 triggerScreenShake();
@@ -21145,18 +20828,9 @@
                             ctxRust.arc(x, y, radius * 0.9, 0, Math.PI * 2);
                             ctxRust.fill();
                             ctxRust.restore();
-                        } else if (toolKey === 'polish' && rustRemaining < 0.45 && mudRemaining < 0.45) {
-                            wsParticles.push({
-                                type: 'star',
-                                x: x + (Math.random() - 0.5) * 26,
-                                y: y + (Math.random() - 0.5) * 26,
-                                vx: (Math.random() - 0.5) * 0.8,
-                                vy: -0.6 - Math.random() * 0.6,
-                                r: turboActive ? 9 : 6,
-                                rot: Math.random() * Math.PI,
-                                alpha: 0.9
-                            });
                         }
+                        if(mudRemaining===0)ctxMud.clearRect(0,0,500,500);
+                        if(rustRemaining===0)ctxRust.clearRect(0,0,500,500);
                         wsPointer.x = x;
                         wsPointer.y = y;
                         spawnWorkshopParticles(x, y, toolKey);
@@ -21218,69 +20892,11 @@
                         drawStampSeal(selectedUnitKey);updateStampLayerOpacity();syncWorkshopClueUI();scheduleSave();
                     }
 
-                    function drawToolCursorFeedback(x, y, radius, strokeColor) {
-                        ctxSpark.save();
-                        ctxSpark.clearRect(0, 0, 500, 500);
-                        ctxSpark.strokeStyle = strokeColor;
-                        ctxSpark.lineWidth = 2.5;
-                        ctxSpark.beginPath();
-                        ctxSpark.arc(x, y, radius * 0.85, 0, Math.PI * 2);
-                        ctxSpark.stroke();
-                        for (let i = 0; i < 4; i++) {
-                            const ang = Math.random() * Math.PI * 2;
-                            const dist = Math.random() * radius * 0.7;
-                            ctxSpark.fillStyle = '#fff';
-                            ctxSpark.beginPath();
-                            ctxSpark.arc(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, 2, 0, Math.PI * 2);
-                            ctxSpark.fill();
-                        }
-                        ctxSpark.restore();
-                    }
+                    function drawToolCursorFeedback(x,y,radius) {spawnWorkshopParticles(x,y,activeTool);ensureWorkshopFXLoop();}
 
-                    function drawPolishSparkle(x, y, radius) {
-                        ctxSpark.save();
-                        ctxSpark.clearRect(0, 0, 500, 500);
-                        const g = ctxSpark.createRadialGradient(x, y, 2, x, y, radius);
-                        g.addColorStop(0, 'rgba(250, 204, 21, 0.45)');
-                        g.addColorStop(1, 'rgba(250, 204, 21, 0)');
-                        ctxSpark.fillStyle = g;
-                        ctxSpark.beginPath();
-                        ctxSpark.arc(x, y, radius, 0, Math.PI * 2);
-                        ctxSpark.fill();
+                    function drawPolishSparkle(x,y,radius) {spawnWorkshopParticles(x,y,'polish');ensureWorkshopFXLoop();}
 
-                        // 4-point vector star polygon
-                        ctxSpark.fillStyle = '#fef08a';
-                        ctxSpark.beginPath();
-                        const outerR = 9;
-                        const innerR = 2.6;
-                        for (let i = 0; i < 8; i++) {
-                            const r = i % 2 === 0 ? outerR : innerR;
-                            const a = (i * Math.PI) / 4 - Math.PI / 2;
-                            const px = x + Math.cos(a) * r;
-                            const py = y + Math.sin(a) * r;
-                            if (i === 0) ctxSpark.moveTo(px, py);
-                            else ctxSpark.lineTo(px, py);
-                        }
-                        ctxSpark.closePath();
-                        ctxSpark.fill();
-                        ctxSpark.restore();
-                    }
-
-                    function drawLaserSpark(x, y) {
-                        ctxSpark.save();
-                        ctxSpark.clearRect(0, 0, 500, 500);
-                        ctxSpark.strokeStyle = 'rgba(251, 191, 36, 0.85)';
-                        ctxSpark.lineWidth = 2.2;
-                        for (let i = 0; i < 6; i++) {
-                            ctxSpark.beginPath();
-                            ctxSpark.moveTo(x, y);
-                            const ang = Math.random() * Math.PI * 2;
-                            const dist = 10 + Math.random() * 25;
-                            ctxSpark.lineTo(x + Math.cos(ang) * dist, y + Math.sin(ang) * dist);
-                            ctxSpark.stroke();
-                        }
-                        ctxSpark.restore();
-                    }
+                    function drawLaserSpark(x,y) {spawnWorkshopParticles(x,y,'ultrasonic');ensureWorkshopFXLoop();}
 
                     function checkSealDiscovery(x, y, bypassLocalCheck = false) {
                         if (stampDiscovered || currentLockerOutcome !== 'authentic' || (!bypassLocalCheck && !workshopClueRevealed)) return;
@@ -21744,18 +21360,18 @@
                     }
 
                     // District-specific work remains on the same physical object and alpha mask.
-                    const PROCESS_TOOLS_HTML = `<button class="tool-card process-tool" data-tool="kintsugi" onclick="selectTool('kintsugi')" hidden><svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="m8 29 5-11L26 4l6 6-14 13Z" fill="#d6ad4c" stroke="#f9e4a9"/><path d="m8 29 7-3-4-4Z" fill="#fff3b0"/></svg><span class="tool-name" data-process-label="repair">Repair pen</span></button>
-                                <button class="tool-card process-tool" data-tool="air" onclick="selectTool('air')" hidden><svg viewBox="0 0 36 36" width="28" height="28" aria-hidden="true"><path d="M9 27c-8-8-3-18 5-18s11 10 5 18Z" fill="#35747c" stroke="#93ced1"/><path d="m15 9 4-7 4 2-3 7M24 14l8-3M25 19h9" stroke="#b7e6ef" stroke-width="2"/></svg><span class="tool-name" data-process-label="air">Air blower</span></button>`;
+                    const PROCESS_TOOLS_HTML = `<button class="tool-card process-tool" data-tool="kintsugi" onclick="selectTool('kintsugi')" hidden>${Art.tag('tool.kintsugi')}<span class="tool-name" data-process-label="repair">Repair pen</span></button><button class="tool-card process-tool" data-tool="air" onclick="selectTool('air')" hidden>${Art.tag('tool.air')}<span class="tool-name" data-process-label="air">Air blower</span></button>`;
                     let pendingRestorationRestore = null;
                     function processText(en,es,zh) { return ({en,es,zh})[currentLang] || en; }
                     function configureRestorationProcess() {
                         if(!objectAlphaPixels) return;
                         const kind=REPOSITORIES[selectedUnitKey]?.restorationProcess||'basic';
-                        const targets=kind==='fasteners'?[[.30,.65],[.70,.65],[.5,.78]]:kind==='kintsugi'?[[.33,.40],[.39,.45],[.44,.51],[.51,.48],[.57,.55],[.64,.60]]:[[.32,.42],[.64,.44],[.48,.68]];
+                        const targets=kind==='fasteners'?[[.30,.65],[.70,.65],[.5,.78]]:kind==='kintsugi'?[[.30,.67],[.37,.59],[.44,.52],[.51,.45],[.58,.37],[.65,.30]]:[[.32,.42],[.64,.44],[.48,.68]];
                         const points=kind==='basic'?[]:targets.map(([tx,ty])=>{
                             let best=Infinity,point={x:250,y:250};
                             for(let y=45;y<455;y+=3) for(let x=45;x<455;x+=3) {
-                                if(!isPointOnObject(x,y)) continue;
+                                // Keep targets inside the silhouette even after CSS-to-canvas rounding.
+                                if(!isPointOnObject(x,y)||![-3,0,3].every(dx=>[-3,0,3].every(dy=>isPointOnObject(x+dx,y+dy)))) continue;
                                 const d=(x-tx*500)**2+(y-ty*500)**2;
                                 if(d<best){best=d;point={x,y};}
                             }
@@ -21800,7 +21416,7 @@
                             if(!p.done[i] && (p.kind!=='kintsugi'||i===next) && Math.hypot(point.x-x,point.y-y)<32){p.done[i]=true;changed=true;}
                         });
                         if(activeTool==='air') {
-                            wsParticles.push({type:'bubble',x,y,vx:2,vy:-1,r:7,alpha:.5});ensureWorkshopFXLoop();
+                            spawnWorkshopParticles(x,y,'air');ensureWorkshopFXLoop();
                         }
                         if(changed){audio.playTone(p.kind==='kintsugi'?720:430,.055,'sine',.09);renderRestorationProcess();updateConditionUI();scheduleSave();}
                     }
@@ -21816,14 +21432,17 @@
                         if(p.kind==='basic'){layer.innerHTML='';return;}
                         let html='';
                         if(p.kind==='kintsugi') {
-                            html=`<svg class="repair-crack" viewBox="0 0 500 500" aria-hidden="true"><path d="${p.points.map((pt,i)=>(i?'L':'M')+pt.x+' '+pt.y).join(' ')}" class="crack-guide"/>${p.points.slice(1).map((pt,i)=>p.done[i+1]?`<path d="M${p.points[i].x} ${p.points[i].y}L${pt.x} ${pt.y}" class="crack-gold"/>`:'').join('')}</svg>`;
+                            // Use one registered crack frame throughout repair; reveal it with a mask.
+                            // This avoids the changing branches in the supplied temporal sequence.
+                            const pct=p.done.filter(Boolean).length/Math.max(1,p.done.length);
+                            html=`<span class="repair-raster-guide">${Art.sprite('fx.kintsugi',7)}</span><span class="repair-raster-gold" style="clip-path:inset(${(1-pct)*100}% 0 0 0)">${Art.sprite('fx.kintsugi',7)}</span>`;
                         }
                         p.points.forEach((pt,i)=>{
                             const pos=`left:${pt.x/5}%;top:${pt.y/5}%`;
-                            if(p.kind==='fasteners')html+=`<button type="button" class="process-screw ${p.done[i]?'loose':''}" style="${pos}" onclick="turnRestorationFastener(${i})" aria-label="${processText('Loosen screw','Aflojar tornillo','拧松螺丝')} ${i+1}" ${p.done[i]?'disabled':''}>×</button>`;
-                            else html+=`<span class="process-point ${p.kind} ${p.done[i]?'done':''} ${p.done.findIndex(v=>!v)===i?'next':''}" style="${pos}"></span>`;
+                            if(p.kind==='fasteners')html+=`<button type="button" class="process-screw ${p.done[i]?'loose':''}" style="${pos}" onclick="turnRestorationFastener(${i})" aria-label="${processText('Loosen screw','Aflojar tornillo','拧松螺丝')} ${i+1}" ${p.done[i]?'disabled':''}>${Art.sprite('fx.screw_states',p.done[i]?3:0)}</button>`;
+                            else html+=`<span class="process-point ${p.kind} ${p.done[i]?'done':''} ${p.done.findIndex(v=>!v)===i?'next':''}" style="${pos}">${p.kind==='precision'?Art.sprite('fx.power_contact',p.done[i]?7:2):''}</span>`;
                         });
-                        if(p.kind==='precision')html+=`<button type="button" id="btn-process-power" class="process-power ${p.powered?'powered':''}" ${p.done.every(Boolean)?'':'disabled'} onclick="powerRestoredObject()" aria-label="${processText('Power test','Prueba eléctrica','通电测试')}">${uiIcon('power')} ${p.powered?'ON':processText('Test','Probar','测试')}</button>`;
+                        if(p.kind==='precision')html+=`<button type="button" id="btn-process-power" class="process-power ${p.powered?'powered':''}" ${p.done.every(Boolean)?'':'disabled'} onclick="powerRestoredObject()" aria-label="${processText('Power test','Prueba eléctrica','通电测试')}">${Art.sprite('fx.power_contact',p.powered?7:0,'power-sprite')} ${p.powered?'ON':processText('Test','Probar','测试')}</button>`;
                         layer.innerHTML=html;
                         layer.querySelectorAll('button').forEach(btn=>btn.addEventListener('pointerdown',e=>e.stopPropagation()));
                     }
@@ -21844,7 +21463,7 @@
                             const owned=keys.filter(k=>unlockedRelics[k]||restoredRepositories[k]);
                             const key=owned.includes(featuredRelicKey)?featuredRelicKey:owned[0];
                             const title=key?(REPOSITORIES[key].titles[currentLang]||REPOSITORIES[key].titles.en):processText('Awaiting a discovery','Esperando un hallazgo','等待新发现');
-                            return `<button type="button" class="gallery-case ${key?'occupied':''} ${key===featuredRelicKey?'featured':''}" data-key="${key||''}" ${key?`onclick="featureMuseumRelic('${key}')"`:''} aria-label="${idx+1}: ${title.replace(/"/g,'&quot;')}"><span class="gallery-wing">${String(idx+1).padStart(2,'0')}</span><span class="gallery-spotlight"></span><span class="gallery-glass">${key?`<img src="${RELIC_TEXTURE_MAP[key]}" alt="${title.replace(/"/g,'&quot;')}">`:'<span class="gallery-empty">—</span>'}</span><span class="gallery-plinth"></span><span class="gallery-label">${title}</span></button>`;
+                            return `<button type="button" class="gallery-case ${key?'occupied':''} ${key===featuredRelicKey?'featured':''}" data-key="${key||''}" ${key?`onclick="featureMuseumRelic('${key}')"`:''} aria-label="${idx+1}: ${title.replace(/"/g,'&quot;')}"><span class="gallery-wing">${String(idx+1).padStart(2,'0')}</span><span class="gallery-case-back">${Art.tag('setpiece.case_back')}</span><span class="gallery-spotlight">${Art.sprite('fx.gallery_spotlight',idx%8)}</span><span class="gallery-glass">${key?`<img src="${RELIC_TEXTURE_MAP[key]}" alt="${title.replace(/"/g,'&quot;')}">`:'<span class="gallery-empty">—</span>'}</span><span class="gallery-case-glass">${Art.tag('setpiece.case_glass')}</span><span class="gallery-label">${title}</span></button>`;
                         }).join('');
                         const sets=getCompletedDistrictSets();
                         document.getElementById('museum-feature-banner').textContent=processText('TODAY IN THE GALLERY','HOY EN LA GALERÍA','今日展厅')+' · '+(featuredRelicKey?processText('Featured: ','Destacada: ','镇馆之宝：')+REPOSITORIES[featuredRelicKey].titles[currentLang]:processText('Tap an exhibit to feature it','Toca una pieza para destacarla','点击展品设为镇馆之宝'))+(sets?' · '+sets+' × +$200 '+processText('set bonus / round','colección / ronda','套装加成 / 场'):'');
@@ -21853,7 +21472,7 @@
                         const count=featuredRelicKey?(playerRank>=8?8:6):4;
                         if(museumVisitors.length!==count) {
                             museumVisitors=Array.from({length:count},(_,i)=>({x:60+i*180,target:Math.floor(Math.random()*8)*190+95,wait:0,photo:false}));
-                            document.getElementById('museum-visitors').innerHTML=museumVisitors.map((v,i)=>`<div class="museum-visitor" data-visitor="${i}" style="--coat:${['#bc805b','#658f8a','#8e829e','#bd9c56'][i%4]}"><svg viewBox="0 0 40 68" aria-hidden="true"><circle cx="20" cy="11" r="8" fill="#dca77e"/><path d="M12 10q0-15 15-6l2 9-7-6Z" fill="#302921"/><path d="M10 26q10-9 20 0l2 24H8Z" fill="var(--coat)"/><g class="visitor-legs" stroke="#2e3440" stroke-width="7"><path d="M15 48v17M25 48v17"/></g><path d="m10 28-7 15m26-15 7 15" stroke="#dca77e" stroke-width="5"/><rect class="visitor-camera" x="18" y="23" width="18" height="12" rx="2" fill="#282e32"/><circle class="visitor-flash" cx="29" cy="25" r="9" fill="white"/></svg><button class="visitor-ticket" type="button" onclick="collectMuseumTickets(event)" hidden></button></div>`).join('');
+                            document.getElementById('museum-visitors').innerHTML=museumVisitors.map((v,i)=>`<div class="museum-visitor" data-visitor="${i}">${Art.sprite('visitor.'+['ochre','teal','plum','sand'][i%4],4,'visitor-body')}${Art.sprite('fx.camera_flash',0,'visitor-flash')}<button class="visitor-ticket" type="button" onclick="collectMuseumTickets(event)" hidden></button></div>`).join('');
                         }
                         if(!museumAnimationFrame && document.getElementById('screen-museum').classList.contains('active')) {museumLastTime=0;museumAnimationFrame=requestAnimationFrame(animateMuseumVisitors);}
                     }
@@ -21869,6 +21488,11 @@
                                 else {v.photo=false;v.x+=Math.sign(v.target-v.x)*dt*(featuredRelicKey?38:30);}
                                 node.style.transform=`translateX(${v.x}px)`;
                                 node.classList.toggle('walking',v.wait<=0);node.classList.toggle('photographing',v.photo&&v.wait>0);
+                                const walking=v.wait<=0,photo=v.photo&&v.wait>0;
+                                const body=node.querySelector('.visitor-body');
+                                Art.frame(body,'visitor.'+['ochre','teal','plum','sand'][i%4],walking?Math.floor(time/125)%4:photo?(v.wait>1.8?6:7):4);
+                                body.style.transform=`scaleX(${walking&&v.target<v.x?-1:1})`;
+                                Art.frame(node.querySelector('.visitor-flash'),'fx.camera_flash',photo&&v.wait<1.8&&v.wait>1.6?1:0);
                                 const bubble=node.querySelector('.visitor-ticket');
                                 const available=pendingMuseumTickets>0&&v.wait>0&&museumVisitors.findIndex(visitor=>visitor.wait>0)===i;
                                 bubble.hidden=!available;
@@ -22850,7 +22474,7 @@
                             const img = card.querySelector('.unit-visual-banner img');
                             if (img) {
                                 img.src = (scanStatus === 'empty_junk')
-                                    ? 'assets/resources/items/generated/salvage_scrap_crate.jpg'
+                                    ? 'assets/resources/items/generated/art_v3_prop_salvage.webp'
                                     : RELIC_TEXTURE_MAP[key];
                                 img.alt = isRevealed ? repo.titles[currentLang] : repo.lockerTitles[currentLang];
                             }
@@ -23822,7 +23446,9 @@
                         const isLobbyOrMenu = screen === 'screen-auction' || screen === 'screen-sanctuary' || screen === 'screen-museum';
                         const effectiveScreen = wonModalOpen ? 'screen-unboxing' : (isLobbyOrMenu ? 'screen-warehouse' : screen);
                         const data = {
-                            version: 1, playerCash, playerRank, currentLang, selectedUnitKey,
+                            artRevision: 'generated-v3',
+                            version: 1,
+                            playerCash, playerRank, currentLang, selectedUnitKey,
                             unlockedRelics, relicRecords, scannedLockers, workshopToolTier, currentLockerOutcome, lockerOutcomes, totalEpisodesCompleted,
                             currentWaveIdx, activeWaveLockers, pendingMuseumTickets,
                             tutorialCompleted, tutorialDismissed, tutorialBonusClaimed, tutorialCompletedFirstHaul,
@@ -24049,10 +23675,17 @@
                                     workshopClueRevealed = data.workshopClueRevealed;
                                 }
                                 await Promise.all([[data.mud, ctxMud], [data.rust, ctxRust]].map(([src, ctx]) => new Promise(resolve => {
-                                    if (!src) { resolve(); return; }
+                                    if (data.artRevision!=='generated-v3' || !src) { restoreGeneratedSurfaceFromGrid(ctx,ctx===ctxMud?mudGrid:rustGrid); resolve(); return; }
                                     const image = new Image();
-                                    image.onload = () => { ctx.clearRect(0, 0, 500, 500); ctx.drawImage(image, 0, 0, 500, 500); resolve(); };
-                                    image.onerror = resolve;
+                                    image.onload = () => {
+                                        ctx.clearRect(0, 0, 500, 500);
+                                        ctx.drawImage(image, 0, 0, 500, 500);
+                                        // Resampling the saved mask can spread edge pixels into transparency.
+                                        ctx.save();ctx.globalCompositeOperation='destination-in';
+                                        drawRelicImage(ctx,currentRelicImg);ctx.restore();
+                                        resolve();
+                                    };
+                                    image.onerror = () => {restoreGeneratedSurfaceFromGrid(ctx,ctx===ctxMud?mudGrid:rustGrid);resolve();};
                                     image.src = src;
                                 })));
                                 syncWorkshopClueUI();

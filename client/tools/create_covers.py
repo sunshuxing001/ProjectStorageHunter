@@ -18,7 +18,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageFo
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'submission'
 ASSETS = ROOT / 'assets' / 'resources' / 'items' / 'generated'
-KEYART_PATH = ASSETS / 'cover_keyart_bg.jpg'
+KEYART_PATH = ASSETS / 'art_v3_scene_cover.jpg'
 
 FONT_CONDENSED_HEAVY = '/System/Library/Fonts/Avenir Next Condensed.ttc'
 FONT_SANS_PATH = '/System/Library/Fonts/Avenir Next.ttc'

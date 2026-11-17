@@ -1,0 +1,2 @@
+output/imagegen/storage-hunter/visitor_teal.png
+output/imagegen/storage-hunter/visitor_plum.png

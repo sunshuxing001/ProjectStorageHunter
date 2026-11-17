@@ -1,0 +1,148 @@
+{
+  "date": "2026-11-17",
+  "status": "PASS_LOCAL_INTEGRATION",
+  "bundle": {
+    "version": "1.1.0-basic",
+    "engine": "HTML5 / Canvas 2D",
+    "launchMode": "Basic Launch (ads disabled)",
+    "archive": "storage_hunter_crazygames_v1.1.0-basic.zip",
+    "districts": 8,
+    "relics": 24,
+    "archiveBytes": 12359022,
+    "uncompressedBytes": 17293027,
+    "fileCount": 1,
+    "entrySha256": "8f1d513796790f288c69d956be16a4053eb33764613178c1256740719474f944"
+  },
+  "masters": {
+    "count": 140,
+    "baseline": "delivery-review-round4/audit.json",
+    "baselineSha256": "42dff1e6735aa9bdac3d0794bb85a7b113577b8f6a0d18a69c71de349db35d7b",
+    "unchanged": true,
+    "deliveryReportSha256": "051f594697dcfd909734aae2665edd02795799c49db4d6e5ce66237cff4f0028"
+  },
+  "runtime": {
+    "assets": 139,
+    "imagesBytes": 11729951,
+    "coverExcludedFromGame": true,
+    "manifest": "runtime-assets.json",
+    "manifestSha256": "aa3ebeb89251fbee6da5893ea0ff0b5c030835502740394472f565a410f1eb8a"
+  },
+  "syntax": "PASS",
+  "browserChecksPassed": 22,
+  "browserChecks": [
+    "SDK initializes; locale respected; fresh boot lands directly in live auction gameplay",
+    "Platform audio settings apply before and after AudioContext creation",
+    "Ad request blocks input, starts mute only on playback, errors resume without reward",
+    "Duplicate completion cannot award twice; platform mute survives ad completion",
+    "SDK exceptions never simulate rewards; adsDisabled hides unavailable offers",
+    "Passing an auction stops gameplay events",
+    "Reload restores cash, claimed loot and debris without duplicate payouts",
+    "Workshop reload starts on home and can restore cleaning values and exact canvas mask",
+    "Home button suspends an episode; refresh preserves the Continue action without losing progress",
+    "Appraisal reachable at all ten official sizes plus mobile portrait and 844x390 landscape; square canvas preserved",
+    "Reward and settlement persist across reload; claiming twice cannot duplicate cash",
+    "A second auction/unboxing round still exposes the workshop button and remains playable",
+    "Full Launch ad compliance verified: synchronous pre-transition midgame ad, zero coin FX on scrap adError, and AdBlock anti-soft-lock bailout fallback",
+    "All 6 pre-wired Full Launch ad placements, anti-back-to-back rewarded/midgame cooldown, and legacy haggle odds helper verified (continuous counter covered in Check 22)",
+    "First Fortune 3-step end-to-end onboarding tutorial chains every game feature and awards +$1,500 graduation grant once without duplicate payout",
+    "Data-driven content catalog decoupling & boundary protection verified (dynamic relic/district registration, >3 wave slicing, default field normalization, and save-data fallback)",
+    "Browser event hygiene (contextmenu & scroll keys), milestone-only happytime(), IP/trademark cleanliness, and ?ads=1 QA preview toggle verified",
+    "CrazyGames 4-pillar quality upgrades verified: 24-relic hotspot schema, clean-then-inspect authentication & counterfeit early stop-loss, veteran-compact & shutter pointer hygiene, groove BGM/platform/ad mute compliance, and 5-viewport zero-overflow",
+    "Production Basic Launch passes P0/P1/P2 upgrades: no-spoiler mystery cards, real bidding & leading pass guard, basic-mode bailout, 16x16 dirt grid, progressive unboxing, museum dividend & best-grade vault, inline settlement, and dud traps",
+    "Check 20 P0/P1/P2 fixes verified: tutorial buyout path, 390x844 mobile Hub/Museum/Auction, 907x510 multi-line Workshop, 800x450 es Appraisal, #modal-museum suspend/resume, auction pause & buyoutTimer cancel, <320KB save, no auto-seal, single dividend payout, 20% liquidation fee, and es oddsText",
+    "Check 21 CrazyGames zero-violation quality gate verified: 0 emojis, 0 CJK in en/es, 0 IP leaks, unlocked Round-1 fallback, 7-viewport UI/tutorial/localization fit, mobile prompts, 0% seal opacity + HiDPI canvas, remuxed non-fragmented MP4 metadata, and >=9 decoded AAC buffers in dev & built bundle",
+    "Check 22: transparent background exact-state preservation; continuous counter accounting/refresh/duplicate protection; independent auction budgets and keyboard controls; 24 decoded relics and manual district processes; legacy saves, Lv.5 upgrades, animated museum and seven viewports; 139 generated images/atlases decoded, registered deposits, real pointer cleaning, new-art refresh and legacy surface migration"
+  ],
+  "surfaces": {
+    "relics": 24,
+    "alphaExteriorHighlights": "zero leaks for all 24 bundled relics",
+    "generatedDeposits": "registered clean-frame placement, clipped to relic alpha",
+    "realPointerCleaning": "PASS: surface pixels and progress decrease",
+    "newArtRefresh": "PASS: condition grids preserved, surface ink within 5% tolerance, no exterior alpha",
+    "legacySurfaceMigration": "PASS: obsolete opaque bitmap replaced; saved grids and cash preserved"
+  },
+  "playback": {
+    "kintsugi": "One fixed supplied frame (index 7), progressively revealed by clipping",
+    "visitors": "Walk cells 0-3, stable idle cell 4, photo cells 6-7",
+    "atlasDimensions": "All 139 images decoded at expected dimensions; atlas cells retain integer boundaries"
+  },
+  "scenes": [
+    "auction",
+    "workshop",
+    "unboxing",
+    "counter",
+    "warehouse",
+    "museum",
+    "fasteners",
+    "kintsugi",
+    "precision"
+  ],
+  "viewports": [
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      907,
+      510
+    ],
+    [
+      800,
+      450
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      360,
+      540
+    ]
+  ],
+  "screenshots": 63,
+  "media": [
+    {
+      "duration": 17.545,
+      "width": 1920,
+      "height": 1080,
+      "file": "preview_landscape_1920x1080.mp4",
+      "bytes": 8296824,
+      "sha256": "f924ee2eeedc960148dc08acc115ae6589547efab55f5f3f1252ff405ce160b9",
+      "moofCount": 0,
+      "sampleCounts": [
+        437
+      ]
+    },
+    {
+      "duration": 17.57,
+      "width": 1080,
+      "height": 1620,
+      "file": "preview_portrait_1080x1620.mp4",
+      "bytes": 8486682,
+      "sha256": "90791d8f29b2e1e570a3ead83c64f532ca862d88f0333a8d729e488df2df1f3e",
+      "moofCount": 0,
+      "sampleCounts": [
+        439
+      ]
+    }
+  ],
+  "checks": {
+    "nativeEmoji": 0,
+    "forbiddenIpTerms": 0,
+    "cjkLeaksEnEs": 0,
+    "entryBudgetBytes": 18874368,
+    "remainingBytes": 1581341,
+    "saveKey": "storage-hunter.progress.v1",
+    "releaseMode": "basic",
+    "externalScript": "official crazygames-sdk-v3.js only"
+  },
+  "scope": "Local standalone bundle and SDK stub; Developer Portal submission is not part of this validation"
+}

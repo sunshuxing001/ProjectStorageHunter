@@ -236,7 +236,7 @@
   ],
   "relics": {
     "mechanic": {
-      "texture": "assets/resources/items/generated/retro_boombox_1984_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_mechanic_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.25,
       "fakeTitle": {
@@ -299,7 +299,7 @@
           "es": "Caja Fuerte Industrial de Acero 1970",
           "zh": "1970年代工业重型铸钢保险柜"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 480,
         "loot": {
           "id": "chronograph_watch",
@@ -388,7 +388,7 @@
       "restorationProcess": "basic"
     },
     "mansion": {
-      "texture": "assets/resources/items/generated/antique_pocket_watch_1888.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_mansion_clean.webp",
       "category": "luxury",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -451,7 +451,7 @@
           "es": "Cofre Victoriano de Latón y Roble",
           "zh": "维多利亚镀金花丝古董木盒"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 620,
         "loot": {
           "id": "diamond_cameo_brooch",
@@ -540,7 +540,7 @@
       "restorationProcess": "fasteners"
     },
     "collector": {
-      "texture": "assets/resources/items/generated/crusader_helmet_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_collector_clean.webp",
       "category": "militaria",
       "counterfeitChance": 0,
       "titles": {
@@ -592,7 +592,7 @@
           "es": "Cofre Relicario Templario Siglo XII",
           "zh": "12世纪圣殿骑士团铁箍圣物铁匣"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 480,
         "loot": {
           "id": "damascus_dagger",
@@ -692,7 +692,7 @@
       "restorationProcess": "fasteners"
     },
     "gramophone": {
-      "texture": "assets/resources/items/generated/victrola_gramophone.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_gramophone_clean.webp",
       "category": "luxury",
       "counterfeitChance": 0,
       "titles": {
@@ -744,7 +744,7 @@
           "es": "Cofre Victoriano de Latón y Roble",
           "zh": "维多利亚镀金花丝古董木盒"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 540,
         "loot": {
           "id": "opera_glasses",
@@ -844,7 +844,7 @@
       "restorationProcess": "basic"
     },
     "leica": {
-      "texture": "assets/resources/items/generated/leica_m3_camera.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_leica_clean.webp",
       "category": "tech",
       "counterfeitChance": 0,
       "titles": {
@@ -896,7 +896,7 @@
           "es": "Caja Fuerte de Hierro Siglo XIX",
           "zh": "19世纪重型铸铁防盗保险箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 550,
         "loot": {
           "id": "zeiss_lens",
@@ -996,7 +996,7 @@
       "restorationProcess": "basic"
     },
     "diving": {
-      "texture": "assets/resources/items/generated/mark_v_diving_helmet.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_diving_clean.webp",
       "category": "militaria",
       "counterfeitChance": 0,
       "titles": {
@@ -1048,7 +1048,7 @@
           "es": "Cofre Victoriano de Latón y Roble",
           "zh": "维多利亚镀金花丝古董木盒"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 650,
         "loot": {
           "id": "sextant",
@@ -1148,7 +1148,7 @@
       "restorationProcess": "basic"
     },
     "faberge": {
-      "texture": "assets/resources/items/generated/faberge_imperial_egg.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_faberge_clean.webp",
       "category": "luxury",
       "counterfeitChance": 0,
       "titles": {
@@ -1200,7 +1200,7 @@
           "es": "Cofre Victoriano de Latón y Roble",
           "zh": "维多利亚镀金花丝古董木盒"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 780,
         "loot": {
           "id": "tiara_comb",
@@ -1300,7 +1300,7 @@
       "restorationProcess": "basic"
     },
     "arcade": {
-      "texture": "assets/resources/items/generated/arcade_motherboard_1978.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_arcade_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -1363,7 +1363,7 @@
           "es": "Caja Fuerte de Monedas de Hierro",
           "zh": "街机硬币重型铸铁防盗机箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 380,
         "loot": {
           "id": "gold_tokens_roll",
@@ -1452,7 +1452,7 @@
       "restorationProcess": "basic"
     },
     "sextant": {
-      "texture": "assets/resources/items/generated/spanish_gilded_sextant_1720.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_sextant_clean.webp",
       "category": "maritime",
       "counterfeitChance": 0.2,
       "fakeTitle": {
@@ -1515,7 +1515,7 @@
           "es": "Cofre Fuerte de Capitán con Herrajes",
           "zh": "加固黄铜箍大航海船长保密柜"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 580,
         "loot": {
           "id": "gold_astrolabe",
@@ -1604,7 +1604,7 @@
       "restorationProcess": "basic"
     },
     "sabre": {
-      "texture": "assets/resources/items/generated/napoleon_cavalry_sabre_1805.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_sabre_clean.webp",
       "category": "militaria",
       "counterfeitChance": 0.18,
       "fakeTitle": {
@@ -1667,7 +1667,7 @@
           "es": "Caja de Campaña Blindada Napoleónica",
           "zh": "拿破仑时期铁甲随军战地钱箱"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 850,
         "loot": {
           "id": "legion_honour_cross",
@@ -1756,7 +1756,7 @@
       "restorationProcess": "basic"
     },
     "apollo": {
-      "texture": "assets/resources/items/generated/apollo_chronograph_1969.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_apollo_clean.webp",
       "category": "space",
       "counterfeitChance": 0.15,
       "fakeTitle": {
@@ -1819,7 +1819,7 @@
           "es": "Caja de Vuelo de Titanio Blindada",
           "zh": "钛合金密封航空黑匣强固箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 920,
         "loot": {
           "id": "lunar_module_altimeter",
@@ -1908,7 +1908,7 @@
       "restorationProcess": "precision"
     },
     "ming_vase": {
-      "texture": "assets/resources/items/generated/ming_blue_dragon_meiping_1415.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_ming_vase_clean.webp",
       "category": "oriental",
       "counterfeitChance": 0.25,
       "fakeTitle": {
@@ -1971,7 +1971,7 @@
           "es": "Cofre Imperial de Palisandro Zitan",
           "zh": "明清宫廷紫檀包铜百宝匣"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 790,
         "loot": {
           "id": "chenghua_cup",
@@ -2060,7 +2060,7 @@
       "restorationProcess": "fasteners"
     },
     "jade_seal": {
-      "texture": "assets/resources/items/generated/yuanmingyuan_jade_seal_1790.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_jade_seal_clean.webp",
       "category": "oriental",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -2123,7 +2123,7 @@
           "es": "Cofre de Palacio en Esmalte Cloisonné Dorado",
           "zh": "清乾隆掐丝珐琅鎏金缠枝莲纹宝匣"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 890,
         "loot": {
           "id": "court_beads",
@@ -2212,7 +2212,7 @@
       "restorationProcess": "fasteners"
     },
     "bronze_ding": {
-      "texture": "assets/resources/items/generated/shang_bronze_taotie_ding_1100bc.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_bronze_ding_clean.webp",
       "category": "oriental",
       "counterfeitChance": 0.2,
       "fakeTitle": {
@@ -2275,7 +2275,7 @@
           "es": "Cofre Lacado con Cerradura de Bronce Han",
           "zh": "汉代青铜铺首衔环朱漆秘匣"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 860,
         "loot": {
           "id": "jade_bi_disc",
@@ -2364,7 +2364,7 @@
       "restorationProcess": "basic"
     },
     "rembrandt": {
-      "texture": "assets/resources/items/generated/dutch_golden_age_portrait_1655.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_rembrandt_clean.webp",
       "category": "fineart",
       "counterfeitChance": 0.3,
       "fakeTitle": {
@@ -2427,7 +2427,7 @@
           "es": "Cofre Holandés de Marquetería Siglo XVII",
           "zh": "17世纪荷兰郁金香木镶嵌细工秘柜"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 840,
         "loot": {
           "id": "etching_plate",
@@ -2516,7 +2516,7 @@
       "restorationProcess": "kintsugi"
     },
     "water_lilies": {
-      "texture": "assets/resources/items/generated/impressionist_water_lilies_1899.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_water_lilies_clean.webp",
       "category": "fineart",
       "counterfeitChance": 0.28,
       "fakeTitle": {
@@ -2579,7 +2579,7 @@
           "es": "Cofre Francés Boulle con Incrustaciones de Latón",
           "zh": "19世纪法国布尔工艺玳瑁镶铜首饰箱"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 810,
         "loot": {
           "id": "lalique_brooch",
@@ -2668,7 +2668,7 @@
       "restorationProcess": "kintsugi"
     },
     "benin_mask": {
-      "texture": "assets/resources/items/generated/benin_ivory_leopard_mask_1550_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_benin_mask_clean.webp",
       "category": "tribal",
       "counterfeitChance": 0.22,
       "fakeTitle": {
@@ -2731,7 +2731,7 @@
           "es": "Cofre Ritual Ashanti de Bronce Fundido (Kuduo)",
           "zh": "阿散蒂王室失蜡法精铸青铜藏金柜 (Kuduo)"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 760,
         "loot": {
           "id": "benin_leopard",
@@ -2820,7 +2820,7 @@
       "restorationProcess": "kintsugi"
     },
     "aztec_mask": {
-      "texture": "assets/resources/items/generated/aztec_turquoise_serpent_mask_1480_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_aztec_mask_clean.webp",
       "category": "tribal",
       "counterfeitChance": 0.24,
       "fakeTitle": {
@@ -2883,7 +2883,7 @@
           "es": "Cofre Maya de Piedra Caliza y Oro Tallado",
           "zh": "玛雅浮雕历法石刻镶金祭祀石匣"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 830,
         "loot": {
           "id": "mixtec_pectoral",
@@ -2972,7 +2972,7 @@
       "restorationProcess": "kintsugi"
     },
     "tiki_totem": {
-      "texture": "assets/resources/items/generated/polynesian_tiki_navigators_staff_1770_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_tiki_totem_clean.webp",
       "category": "tribal",
       "counterfeitChance": 0.2,
       "fakeTitle": {
@@ -3035,7 +3035,7 @@
           "es": "Cofre del Tesoro Polinesio Tallado (Wakahuia)",
           "zh": "毛利大酋长螺旋浮雕镶贝传家宝匣 (Wakahuia)"
         },
-        "img": "assets/resources/items/generated/antique_mystery_chest.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_mystery_chest.webp",
         "flipVal": 740,
         "loot": {
           "id": "hei_tiki_pounamu",
@@ -3124,7 +3124,7 @@
       "restorationProcess": "basic"
     },
     "scarab_amulet": {
-      "texture": "assets/resources/items/generated/pharaoh_gold_scarab_pectoral_1330bc_refined.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_scarab_amulet_clean.webp",
       "category": "ancient",
       "counterfeitChance": 0.25,
       "fakeTitle": {
@@ -3187,7 +3187,7 @@
           "es": "Cofre Canópico Egipcio de Alabastro y Oro",
           "zh": "古埃及雪花石膏镶金圣书体卡诺匹斯秘匣"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 960,
         "loot": {
           "id": "horus_eye_ring",
@@ -3276,7 +3276,7 @@
       "restorationProcess": "precision"
     },
     "genesis_vault": {
-      "texture": "assets/resources/items/generated/genesis_cold_storage_vault.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_genesis_vault_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.22,
       "fakeTier": "tier3",
@@ -3340,7 +3340,7 @@
           "es": "Caja Fuerte Biométrica con Teclado",
           "zh": "离线物理双重密钥机械装甲盒"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 1150,
         "loot": {
           "id": "satoshi_paper_wallet",
@@ -3429,7 +3429,7 @@
       "restorationProcess": "precision"
     },
     "intel_4004": {
-      "texture": "assets/resources/items/generated/intel_4004_wafer_1971.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_intel_4004_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.25,
       "fakeTier": "tier2",
@@ -3493,7 +3493,7 @@
           "es": "Caja de Prototipos de Ingeniería Vintage",
           "zh": "硅谷实验室重型机械密码箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 980,
         "loot": {
           "id": "busicom_141pf_chipset",
@@ -3582,7 +3582,7 @@
       "restorationProcess": "precision"
     },
     "apple_1": {
-      "texture": "assets/resources/items/generated/apple_1_prototype_1976.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_apple_1_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.2,
       "fakeTier": "tier4",
@@ -3646,7 +3646,7 @@
           "es": "Caja Fuerte de Cintas de Alta Seguridad",
           "zh": "加州银行早期数据磁带重型铸钢保密箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 1280,
         "loot": {
           "id": "apple1_cassette_basic",
@@ -3735,7 +3735,7 @@
       "restorationProcess": "precision"
     },
     "euv_wafer": {
-      "texture": "assets/resources/items/generated/euv_3nm_ai_wafer.webp",
+      "texture": "assets/resources/items/generated/art_v3_relic_euv_wafer_clean.webp",
       "category": "tech",
       "counterfeitChance": 0.18,
       "fakeTier": "tier3",
@@ -3799,7 +3799,7 @@
           "es": "Caja Hermética con Gas Inerte de Sala Blanca",
           "zh": "无尘室级充氩气全密封气压保险箱"
         },
-        "img": "assets/resources/items/generated/antique_heavy_safe.jpg",
+        "img": "assets/resources/items/generated/art_v3_prop_heavy_safe.webp",
         "flipVal": 1400,
         "loot": {
           "id": "euv_photomask_quartz",
@@ -3889,6 +3889,6 @@
     }
   },
   "textureAliases": {
-    "watch": "assets/resources/items/generated/antique_pocket_watch_1888.webp"
+    "watch": "assets/resources/items/generated/art_v3_relic_mansion_clean.webp"
   }
 }

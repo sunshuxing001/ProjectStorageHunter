@@ -1,10 +1,10 @@
 # 全量生成素材清单
 
-**状态：仅完成素材准备；尚未生成新图，未替换当前游戏画面。**
+**状态：140/140 张母图已交付并完成第四轮复查；139 项已接入游戏，封面单独用于提审媒体。**
 
-已覆盖当前 HTML 引用的全部 39 张图片，另包含封面、运行时代码绘制的工具、道具、游客和特效。
+已替换原 HTML 引用的全部 39 张图片，并接入工具、道具、游客、表面图层及特效。原始母图保存在 `output/imagegen/storage-hunter/`；运行时衍生文件为 `client/assets/resources/items/generated/art_v3_*`。
 
-生成任务共 140 项；`prompts.jsonl` 每行是一项独立任务，包含提示词、参考图角色、依赖和输出规格。它是与供应商无关的任务清单，不能直接视为已执行的 API 批处理。
+完整任务共 140 项；`prompts.jsonl` 每行是一项独立任务，包含提示词、参考图角色、依赖和输出规格。它是与供应商无关的任务清单，不能直接视为已执行的 API 批处理。
 
 | 类型 | 任务数 |
 | :--- | ---: |
@@ -22,7 +22,7 @@
 | small illustrated UI icon atlas | 1 |
 | loading emblem | 1 |
 
-## 当前图片覆盖
+## 原图片替换映射（接入前引用次数）
 
 | 当前文件 | 引用次数 | 替换任务 |
 | :--- | ---: | :--- |
@@ -81,12 +81,21 @@
 | `.unit-card` / 卷帘绘制 | 实拍质感卷帘与空白门牌图层 |
 | `UI_ICONS` / `GOLD_COIN_SVG` / 加载图标 | 生成图标图集、金币序列、拍卖锤图 |
 
-## 体积预算
+## 实测构建与复现
 
-- 全部拟入包图片、图集压缩上限合计：8,675,328 字节。封面原图不入游戏包。
-- 按每个素材只内联一次估算，连同当前代码及音频约 13,214,501 字节，工作预算 15 MiB，硬上限 18,874,368 字节。
-- 当前打包缓存避免了重复编码，但会把相同 data URI 再次写入 HTML；接入时必须改成共享素材表，避免保险箱等重复引用放大体积。
-- 以上为接入前预算，并非新构建实测结果。生成完成后以 build-manifest.json 为准。
+- 游戏内 139 项图片共 11,729,951 字节；封面不入游戏包。24 件藏品每件包含 clean / mud / corrosion 三层，完整归一化画框保持一致。
+- 最终单文件 HTML 为 17,293,027 字节（16.49 MiB），小于 18,874,368 字节硬上限，剩余 1,581,341 字节。原 15 MiB 工作预算未达成；以已通过校验的实际包体和硬上限为准。
+- `pack_generated_art.py` 保留母图，输出 WebP/JPEG 与逐项源/成品哈希；`build_crazygames.py` 用共享表只内联每张图片一次，完整保留图集网格尺寸。
+- 接入记录与当前验收：[`integration-review/REVIEW.md`](integration-review/REVIEW.md)、[`integration-validation.json`](integration-validation.json)。历史外包复查结论保留在各轮目录。
+
+```sh
+python3 client/tools/pack_generated_art.py
+python3 client/tools/check_js.py
+python3 client/tools/build_crazygames.py
+python3 client/tools/create_covers.py
+python3 client/tools/record_previews.py
+python3 client/tests/test_crazygames.py
+```
 
 ## 生成与接入顺序
 

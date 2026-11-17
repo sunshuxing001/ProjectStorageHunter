@@ -1,0 +1,4 @@
+output/imagegen/storage-hunter/ui_icons.png
+output/imagegen/storage-hunter/visitor_ochre.png
+output/imagegen/storage-hunter/visitor_sand.png
+output/imagegen/storage-hunter/fx_rust_flakes.png

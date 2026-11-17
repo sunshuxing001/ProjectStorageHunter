@@ -2,11 +2,11 @@
 
 ## Upload files
 
-- Game: `../crazygames_build/index.html` — 11,964,362 bytes (11.96 MB / 11.41 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
-- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 8,411,614 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
+- Game: `../crazygames_build/index.html` — 17,293,027 bytes (17.29 MB / 16.49 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
+- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,359,022 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
 - Covers: `cover_landscape_1920x1080.png`, `cover_800x450.png`, `cover_portrait_800x1200.png`, `cover_square_800x800.png`.
-- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.634 seconds, 8,159,274 bytes.
-- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.552 seconds, 8,484,822 bytes.
+- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.545 seconds, 8,296,824 bytes.
+- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.57 seconds, 8,486,682 bytes.
 
 Build outputs are ignored by git. Run the build command to regenerate the entry, ZIP and `build-manifest.json`; that manifest is authoritative for current sizes and SHA256. Submit as HTML5 / Canvas 2D. The abandoned Cocos project has been removed.
 
@@ -40,6 +40,7 @@ First-time players enter live auction gameplay immediately, with a non-blocking 
 Run from the project root:
 
 ```sh
+python3 client/tools/pack_generated_art.py
 python3 client/tools/check_js.py
 python3 client/tools/build_crazygames.py
 python3 client/tools/create_covers.py
@@ -47,9 +48,9 @@ python3 client/tools/record_previews.py
 python3 client/tests/test_crazygames.py
 ```
 
-Check 1–22 use isolated Chrome contexts and an SDK stub. They cover Basic mode with no ad requests, all six Full hooks, callback/mute behavior, exact accounting and duplicate protection, refresh/resume, all 24 bundled WebPs, manual district processes, alpha-exterior zero progress, legacy saves, upgrades, visitor animation, featured exhibits, and seven viewports: 1280×720, 1920×1080, 907×510, 800×450, 390×844, 844×390, 360×540. Build validation enforces native-emoji/IP/translation rules, one external SDK script, and an entry below 18 MiB.
+Check 1–22 use isolated Chrome contexts and an SDK stub. They cover Basic mode with no ad requests, all six Full hooks, callback/mute behavior, exact accounting and duplicate protection, refresh/resume, all 139 generated assets (including 24 relic triplets) and atlas dimensions, real pointer cleaning and surface persistence, manual district processes, alpha-exterior zero progress, legacy saves, upgrades, visitor animation, featured exhibits, and seven viewports: 1280×720, 1920×1080, 907×510, 800×450, 390×844, 844×390, 360×540. Build validation enforces native-emoji/IP/translation rules, one external SDK script, and an entry below 18 MiB.
 
-Workshop visuals use six curated cutouts with removed photographic stands, fine procedural grime, contact shadows, and highlights masked to the actual relic alpha. Regenerate these derivatives with `python3 client/tools/refine_visual_assets.py`; the automatic preparation script preserves them. Run `python3 client/tools/inspect_overhaul.py --visual-check --out docs/overhaul/visual-review` to inspect all 24 bundled highlight masks and capture dirty/clean checkpoints.
+Workshop visuals use the reviewed generated relics, registered mud/corrosion layers, tools and raster effect atlases. The same pipeline supplies all scenes, portraits, props, UI icon cells, museum visitors and exhibit layers. Source masters and the original delivery report remain untouched. `pack_generated_art.py` creates the runtime derivatives and records hashes in `../../docs/overhaul/generated-art/runtime-assets.json`; the builder embeds each image once through a shared table. Geometry controls clipping, tool physics, placement and playback. Old v1 saves retain their condition grids while outdated surface snapshots migrate to the new generated layers. Run `python3 client/tools/inspect_overhaul.py --visual-check --out docs/overhaul/generated-art/integration-review` to inspect all 24 bundled highlight masks and capture dirty/clean checkpoints. Integration evidence is in `../../docs/overhaul/generated-art/integration-review/REVIEW.md`.
 
 The videos begin with the corresponding cover for 0.8 seconds, then show scripted interactions on the actual bundled UI. Cleaning uses real pointer strokes without changing condition grids or granting a seal; the displayed grade is the grade achieved. Videos are silent, remuxed standard MP4s with nonempty sample tables and no `moof` fragments. Dimensions, durations and bytes are recorded in `../../docs/overhaul/media-validation.json`.
 

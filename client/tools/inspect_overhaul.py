@@ -12,7 +12,7 @@ spec=importlib.util.spec_from_file_location('regression',ROOT/'tests/test_crazyg
 regression=importlib.util.module_from_spec(spec);spec.loader.exec_module(regression)
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--out',default='/tmp/overhaul-review');parser.add_argument('--phase4-check',action='store_true');parser.add_argument('--media-check',action='store_true');parser.add_argument('--layout-check',action='store_true');parser.add_argument('--pace-check',action='store_true');parser.add_argument('--metrics-check',action='store_true');parser.add_argument('--visual-check',action='store_true');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--out',default='/tmp/overhaul-review');parser.add_argument('--phase4-check',action='store_true');parser.add_argument('--generated-check',action='store_true');parser.add_argument('--media-check',action='store_true');parser.add_argument('--layout-check',action='store_true');parser.add_argument('--pace-check',action='store_true');parser.add_argument('--metrics-check',action='store_true');parser.add_argument('--visual-check',action='store_true');parser.add_argument('--built',action='store_true',help='Capture the standalone bundle rather than the development entry');args=parser.parse_args()
     dest=Path(args.out);dest.mkdir(parents=True,exist_ok=True)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(regression.QuietHandler,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -21,7 +21,15 @@ def main():
             browser=pw.chromium.launch(headless=True,executable_path=regression.os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'))
             context=browser.new_context()
             context.route('https://sdk.crazygames.com/**',lambda r:r.fulfill(status=200,content_type='application/javascript',body=regression.SDK))
-            page=context.new_page();page.goto(f'http://127.0.0.1:{server.server_port}/restoration_demo.html');page.wait_for_function('progressReady')
+            entry='crazygames_build/index.html' if args.built else 'restoration_demo.html'
+            page=context.new_page();page.goto(f'http://127.0.0.1:{server.server_port}/{entry}');page.wait_for_function('progressReady')
+            if args.generated_check:
+                import sys
+                sys.path.insert(0,str(ROOT/'tests'))
+                from overhaul_checks import check_generated_art
+                check_generated_art(page,f'http://127.0.0.1:{server.server_port}/crazygames_build/index.html')
+                print('Generated art: 139 decoded images/atlases, pointer cleaning, refresh, legacy migration passed')
+                browser.close();return
             if args.visual_check:
                 import json
                 page.goto(f'http://127.0.0.1:{server.server_port}/crazygames_build/index.html');page.wait_for_function('progressReady')

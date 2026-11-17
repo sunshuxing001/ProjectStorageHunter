@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-17",
+  "expectedJobs": 140,
+  "delivered": 140,
+  "metadataPass": 140,
+  "missing": 0,
+  "changedSinceRound2": 56,
+  "unchangedSinceRound2": 84,
+  "categories": {
+    "rework": 18,
+    "postprocess": 4,
+    "playback-style-review": 4
+  },
+  "retentionCandidates": 114,
+  "revisionPrompts": 18,
+  "sourceHashesVerified": true,
+  "zipCrcAndHashesPass": true,
+  "feedbackFiles": 39,
+  "feedbackBytes": 6049911,
+  "bundleUnchanged": true,
+  "bundleSha256": "c67318ef8fb6124d291d7ff561165a755ea3b86df86dd95a3f27ee39239217cd",
+  "runtimeIntegration": false,
+  "scope": "Static, per-frame and composite review; runtime playback and gameplay acceptance pending"
+}

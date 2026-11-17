@@ -1,0 +1,50 @@
+[
+  {
+    "frame": 1,
+    "alphaMax": 0,
+    "alphaSum": 0,
+    "normalizedShapeMeanAbsoluteDifferenceFromPeak": null
+  },
+  {
+    "frame": 2,
+    "alphaMax": 20,
+    "alphaSum": 91091,
+    "normalizedShapeMeanAbsoluteDifferenceFromPeak": 0.1454
+  },
+  {
+    "frame": 3,
+    "alphaMax": 107,
+    "alphaSum": 494836,
+    "normalizedShapeMeanAbsoluteDifferenceFromPeak": 0.03487
+  },
+  {
+    "frame": 4,
+    "alphaMax": 255,
+    "alphaSum": 1181343,
+    "normalizedShapeMeanAbsoluteDifferenceFromPeak": 0.0
+  },
+  {
+    "frame": 5,
+    "alphaMax": 131,
+    "alphaSum": 607295,
+    "normalizedShapeMeanAbsoluteDifferenceFromPeak": 0.0293
+  },
+  {
+    "frame": 6,
+    "alphaMax": 51,
+    "alphaSum": 236003,
+    "normalizedShapeMeanAbsoluteDifferenceFromPeak": 0.06087
+  },
+  {
+    "frame": 7,
+    "alphaMax": 8,
+    "alphaSum": 36994,
+    "normalizedShapeMeanAbsoluteDifferenceFromPeak": 0.32124
+  },
+  {
+    "frame": 8,
+    "alphaMax": 0,
+    "alphaSum": 0,
+    "normalizedShapeMeanAbsoluteDifferenceFromPeak": null
+  }
+]

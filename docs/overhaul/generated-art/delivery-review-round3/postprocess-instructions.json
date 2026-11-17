@@ -1,0 +1,48 @@
+[
+  {
+    "id": "fx.power_contact",
+    "file": "output/imagegen/storage-hunter/fx_power_contact.png",
+    "category": "postprocess",
+    "issue": "第 4→5 帧光点中心从约 (256.5,376) 跳到 (255.5,137)，原图单格内上跳约 239px。文字和壳体已去除。",
+    "revisionInstruction": "Preserve the generated light artwork. Align every active frame to one constant contact pivot using per-frame translations. Frame 1 may remain off/empty. Frames 5-8 must hold the same contact position instead of moving to the upper part of the cell. No need to regenerate a switch or add code-drawn substitute light.",
+    "evidence": [
+      "fx-power_contact-frames.jpg",
+      "power-pivot-jump.jpg"
+    ],
+    "sourceSha256": "a9f25fb3890708c6302ff3f0d45836fc9a5d873e4c3ebdfe77135007ec2bbab8"
+  },
+  {
+    "id": "fx.kintsugi",
+    "file": "output/imagegen/storage-hunter/fx_kintsugi.png",
+    "category": "postprocess",
+    "issue": "黑色底板已去掉，但多个帧两侧仍有细长直线，纯色背景可见。",
+    "revisionInstruction": "Preserve the generated gold repair strokes. Remove only the unrelated straight crop/guide lines from alpha in each cell. Do not erase fine legitimate crack branches. Check against white, brown and dark blue. Also review the branch growth in playback at the intended display size before integrating.",
+    "evidence": [
+      "fx-kintsugi-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "7b59ab5866294e3db1e854aaefe2b4341fac0aa78d01c8c6ede08cc19c944705"
+  },
+  {
+    "id": "visitor.teal",
+    "file": "output/imagegen/storage-hunter/visitor_teal.png",
+    "category": "postprocess",
+    "issue": "文件 SHA256 与第二轮完全一致，人物周围的矩形边线仍可见；上轮清边尚未交付。",
+    "revisionInstruction": "Keep the existing person and eight-cell layout. Remove only stray rectangular crop lines from alpha, preserving hair, clothing and limbs. Recheck on white, brown and dark blue. Return modified PNGs and accurate status; the current all-ready note does not establish that cleanup was applied.",
+    "evidence": [
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "b6bfa61ec6217ad5cc4bac2d23a5a10cdabb9d7bc038c1f8ce123400cf2c85d9"
+  },
+  {
+    "id": "visitor.plum",
+    "file": "output/imagegen/storage-hunter/visitor_plum.png",
+    "category": "postprocess",
+    "issue": "文件 SHA256 与第二轮完全一致，人物周围的矩形边线仍可见；上轮清边尚未交付。",
+    "revisionInstruction": "Keep the existing person and eight-cell layout. Remove only stray rectangular crop lines from alpha, preserving hair, clothing and limbs. Recheck on white, brown and dark blue. Return modified PNGs and accurate status; the current all-ready note does not establish that cleanup was applied.",
+    "evidence": [
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "88e5a88abd576f34e469a4453c1908f2a2a01f5c0f4275b89303846d49ae2a09"
+  }
+]

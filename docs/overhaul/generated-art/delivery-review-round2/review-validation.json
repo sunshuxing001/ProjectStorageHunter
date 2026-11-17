@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-17",
+  "files": 140,
+  "metadataPass": 140,
+  "missing": 0,
+  "reviewCategories": {
+    "strengthen-deposits": 45,
+    "rework": 11,
+    "alpha-cleanup": 2,
+    "motion-style-review": 3
+  },
+  "retentionCandidates": 79,
+  "revisionPrompts": 56,
+  "feedbackZipFiles": 30,
+  "feedbackZipBytes": 6117755,
+  "sourceSha256Verified": true,
+  "bundleSha256": "c67318ef8fb6124d291d7ff561165a755ea3b86df86dd95a3f27ee39239217cd",
+  "bundleUnchanged": true,
+  "runtimeIntegration": false,
+  "scope": "PNG static, per-frame and composite review; no gameplay acceptance for new art"
+}

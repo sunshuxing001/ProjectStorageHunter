@@ -1,0 +1,362 @@
+[
+  {
+    "id": "relic.mechanic",
+    "mud": {
+      "areaAlphaAbove32": 0.01825,
+      "meanAlphaOnObject": 0.011776,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.0064,
+      "meanAlphaOnObject": 0.003613,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.015034,
+    "combinedAreaAbove32": 0.02327
+  },
+  {
+    "id": "relic.mansion",
+    "mud": {
+      "areaAlphaAbove32": 0.00736,
+      "meanAlphaOnObject": 0.004964,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00846,
+      "meanAlphaOnObject": 0.004309,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.009041,
+    "combinedAreaAbove32": 0.01524
+  },
+  {
+    "id": "relic.collector",
+    "mud": {
+      "areaAlphaAbove32": 0.02579,
+      "meanAlphaOnObject": 0.019081,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00227,
+      "meanAlphaOnObject": 0.001125,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.019907,
+    "combinedAreaAbove32": 0.02739
+  },
+  {
+    "id": "relic.gramophone",
+    "mud": {
+      "areaAlphaAbove32": 0.0197,
+      "meanAlphaOnObject": 0.013045,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00287,
+      "meanAlphaOnObject": 0.001366,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.014182,
+    "combinedAreaAbove32": 0.02198
+  },
+  {
+    "id": "relic.leica",
+    "mud": {
+      "areaAlphaAbove32": 0.01541,
+      "meanAlphaOnObject": 0.010877,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00966,
+      "meanAlphaOnObject": 0.006529,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.017007,
+    "combinedAreaAbove32": 0.02454
+  },
+  {
+    "id": "relic.diving",
+    "mud": {
+      "areaAlphaAbove32": 0.16568,
+      "meanAlphaOnObject": 0.105768,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00167,
+      "meanAlphaOnObject": 0.000731,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.106238,
+    "combinedAreaAbove32": 0.16666
+  },
+  {
+    "id": "relic.faberge",
+    "mud": {
+      "areaAlphaAbove32": 0.03606,
+      "meanAlphaOnObject": 0.023486,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.01867,
+      "meanAlphaOnObject": 0.009821,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.031841,
+    "combinedAreaAbove32": 0.0515
+  },
+  {
+    "id": "relic.arcade",
+    "mud": {
+      "areaAlphaAbove32": 0.01109,
+      "meanAlphaOnObject": 0.006897,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00344,
+      "meanAlphaOnObject": 0.002136,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.008964,
+    "combinedAreaAbove32": 0.01412
+  },
+  {
+    "id": "relic.sextant",
+    "mud": {
+      "areaAlphaAbove32": 0.0147,
+      "meanAlphaOnObject": 0.010537,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.01024,
+      "meanAlphaOnObject": 0.005749,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.015492,
+    "combinedAreaAbove32": 0.02361
+  },
+  {
+    "id": "relic.sabre",
+    "mud": {
+      "areaAlphaAbove32": 0.50735,
+      "meanAlphaOnObject": 0.369709,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.7102,
+      "meanAlphaOnObject": 0.562392,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.699813,
+    "combinedAreaAbove32": 0.83349
+  },
+  {
+    "id": "relic.apollo",
+    "mud": {
+      "areaAlphaAbove32": 0.00145,
+      "meanAlphaOnObject": 0.00076,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.0141,
+      "meanAlphaOnObject": 0.008579,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.009253,
+    "combinedAreaAbove32": 0.01531
+  },
+  {
+    "id": "relic.ming_vase",
+    "mud": {
+      "areaAlphaAbove32": 0.02639,
+      "meanAlphaOnObject": 0.014753,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.03155,
+      "meanAlphaOnObject": 0.019814,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.033416,
+    "combinedAreaAbove32": 0.0555
+  },
+  {
+    "id": "relic.jade_seal",
+    "mud": {
+      "areaAlphaAbove32": 0.0318,
+      "meanAlphaOnObject": 0.018173,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.0002,
+      "meanAlphaOnObject": 8.9e-05,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.018257,
+    "combinedAreaAbove32": 0.03198
+  },
+  {
+    "id": "relic.bronze_ding",
+    "mud": {
+      "areaAlphaAbove32": 0.01267,
+      "meanAlphaOnObject": 0.009271,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.01114,
+      "meanAlphaOnObject": 0.007793,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.015615,
+    "combinedAreaAbove32": 0.0214
+  },
+  {
+    "id": "relic.rembrandt",
+    "mud": {
+      "areaAlphaAbove32": 0.01159,
+      "meanAlphaOnObject": 0.008804,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00474,
+      "meanAlphaOnObject": 0.002997,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.010832,
+    "combinedAreaAbove32": 0.01473
+  },
+  {
+    "id": "relic.water_lilies",
+    "mud": {
+      "areaAlphaAbove32": 0.00338,
+      "meanAlphaOnObject": 0.002163,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00128,
+      "meanAlphaOnObject": 0.00068,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.002703,
+    "combinedAreaAbove32": 0.00445
+  },
+  {
+    "id": "relic.benin_mask",
+    "mud": {
+      "areaAlphaAbove32": 0.00699,
+      "meanAlphaOnObject": 0.004178,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00173,
+      "meanAlphaOnObject": 0.000778,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.004947,
+    "combinedAreaAbove32": 0.0087
+  },
+  {
+    "id": "relic.aztec_mask",
+    "mud": {
+      "areaAlphaAbove32": 0.03033,
+      "meanAlphaOnObject": 0.017194,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.02591,
+      "meanAlphaOnObject": 0.018261,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.034681,
+    "combinedAreaAbove32": 0.05463
+  },
+  {
+    "id": "relic.tiki_totem",
+    "mud": {
+      "areaAlphaAbove32": 0.05674,
+      "meanAlphaOnObject": 0.040972,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00836,
+      "meanAlphaOnObject": 0.005069,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.043278,
+    "combinedAreaAbove32": 0.06042
+  },
+  {
+    "id": "relic.scarab_amulet",
+    "mud": {
+      "areaAlphaAbove32": 0.04042,
+      "meanAlphaOnObject": 0.028805,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.03569,
+      "meanAlphaOnObject": 0.020848,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.046467,
+    "combinedAreaAbove32": 0.0698
+  },
+  {
+    "id": "relic.genesis_vault",
+    "mud": {
+      "areaAlphaAbove32": 0.00563,
+      "meanAlphaOnObject": 0.003654,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00916,
+      "meanAlphaOnObject": 0.005003,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.008101,
+    "combinedAreaAbove32": 0.01364
+  },
+  {
+    "id": "relic.intel_4004",
+    "mud": {
+      "areaAlphaAbove32": 0.01514,
+      "meanAlphaOnObject": 0.009071,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.00211,
+      "meanAlphaOnObject": 0.001132,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.010162,
+    "combinedAreaAbove32": 0.01715
+  },
+  {
+    "id": "relic.apple_1",
+    "mud": {
+      "areaAlphaAbove32": 0.01024,
+      "meanAlphaOnObject": 0.006591,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.0288,
+      "meanAlphaOnObject": 0.019267,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.025825,
+    "combinedAreaAbove32": 0.03896
+  },
+  {
+    "id": "relic.euv_wafer",
+    "mud": {
+      "areaAlphaAbove32": 0.0196,
+      "meanAlphaOnObject": 0.013071,
+      "maxAlpha": 255
+    },
+    "corrosion": {
+      "areaAlphaAbove32": 0.0078,
+      "meanAlphaOnObject": 0.004425,
+      "maxAlpha": 255
+    },
+    "combinedMeanAlpha": 0.016599,
+    "combinedAreaAbove32": 0.02593
+  }
+]

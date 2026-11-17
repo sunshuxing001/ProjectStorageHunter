@@ -18,9 +18,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.mechanic.mud",
@@ -31,9 +31,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.mechanic.corrosion",
@@ -44,9 +44,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.mansion.clean",
@@ -57,29 +57,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.mansion.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_mansion_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.mansion.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_mansion_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.collector.clean",
@@ -90,29 +96,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.collector.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_collector_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.collector.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_collector_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.gramophone.clean",
@@ -123,29 +135,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.gramophone.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_gramophone_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.gramophone.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_gramophone_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.leica.clean",
@@ -156,29 +174,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.leica.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_leica_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.leica.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_leica_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.diving.clean",
@@ -189,9 +213,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.diving.mud",
@@ -202,19 +226,22 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.diving.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_diving_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.faberge.clean",
@@ -225,29 +252,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.faberge.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_faberge_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.faberge.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_faberge_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.arcade.clean",
@@ -258,29 +291,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.arcade.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_arcade_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.arcade.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_arcade_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.sextant.clean",
@@ -291,29 +330,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.sextant.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_sextant_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.sextant.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_sextant_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.sabre.clean",
@@ -324,9 +369,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.sabre.mud",
@@ -337,9 +382,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.sabre.corrosion",
@@ -350,9 +395,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.apollo.clean",
@@ -363,9 +408,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.apollo.mud",
@@ -376,19 +421,22 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.apollo.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_apollo_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.ming_vase.clean",
@@ -399,29 +447,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.ming_vase.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_ming_vase_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.ming_vase.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_ming_vase_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.jade_seal.clean",
@@ -432,29 +486,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.jade_seal.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_jade_seal_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.jade_seal.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_jade_seal_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.bronze_ding.clean",
@@ -465,29 +525,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.bronze_ding.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_bronze_ding_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.bronze_ding.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_bronze_ding_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.rembrandt.clean",
@@ -498,29 +564,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.rembrandt.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_rembrandt_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.rembrandt.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_rembrandt_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.water_lilies.clean",
@@ -531,29 +603,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.water_lilies.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_water_lilies_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.water_lilies.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_water_lilies_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.benin_mask.clean",
@@ -564,29 +642,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.benin_mask.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_benin_mask_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.benin_mask.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_benin_mask_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.aztec_mask.clean",
@@ -597,9 +681,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.aztec_mask.mud",
@@ -610,9 +694,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.aztec_mask.corrosion",
@@ -623,9 +707,9 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.tiki_totem.clean",
@@ -636,29 +720,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.tiki_totem.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_tiki_totem_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.tiki_totem.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_tiki_totem_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.scarab_amulet.clean",
@@ -669,29 +759,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.scarab_amulet.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_scarab_amulet_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.scarab_amulet.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_scarab_amulet_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.genesis_vault.clean",
@@ -702,29 +798,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.genesis_vault.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_genesis_vault_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.genesis_vault.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_genesis_vault_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.intel_4004.clean",
@@ -735,29 +837,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.intel_4004.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_intel_4004_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.intel_4004.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_intel_4004_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.apple_1.clean",
@@ -768,29 +876,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.apple_1.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_apple_1_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.apple_1.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_apple_1_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: eliminated duplicate object structure/ghosting by synthesizing deposit layers from AI-generated authentic material rasters locked to clean master geometry. Exact alignment, no double landmarks."
     },
     {
       "id": "relic.euv_wafer.clean",
@@ -801,29 +915,35 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.euv_wafer.mud",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_euv_wafer_mud.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "relic.euv_wafer.corrosion",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/relic_euv_wafer_corrosion.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "scene.locker",
@@ -834,9 +954,9 @@
         1152
       ],
       "alphaVerified": false,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "scene.locker_empty",
@@ -847,9 +967,9 @@
         1152
       ],
       "alphaVerified": false,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "scene.locker_replica",
@@ -860,9 +980,9 @@
         1152
       ],
       "alphaVerified": false,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "scene.workbench",
@@ -873,9 +993,9 @@
         1152
       ],
       "alphaVerified": false,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "scene.counter",
@@ -886,9 +1006,9 @@
         1152
       ],
       "alphaVerified": false,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "scene.warehouse",
@@ -899,9 +1019,9 @@
         1152
       ],
       "alphaVerified": false,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "scene.museum",
@@ -912,9 +1032,9 @@
         1152
       ],
       "alphaVerified": false,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "scene.clubhouse",
@@ -925,9 +1045,9 @@
         1152
       ],
       "alphaVerified": false,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "scene.cover",
@@ -938,9 +1058,9 @@
         2160
       ],
       "alphaVerified": false,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "character.auctioneer_dan",
@@ -951,9 +1071,9 @@
         1280
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "character.player_dennis",
@@ -964,9 +1084,9 @@
         1280
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "character.rival_dave",
@@ -977,9 +1097,9 @@
         1280
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "character.rival_mary",
@@ -990,9 +1110,9 @@
         1280
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "character.rival_darrell",
@@ -1003,9 +1123,9 @@
         1280
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "character.vip_collector",
@@ -1016,239 +1136,308 @@
         1280
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.debris_box",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_debris_box.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.debris_wood",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_debris_wood.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.debris_web",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_debris_web.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.debris_parts",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_debris_parts.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.debris_paper",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_debris_paper.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.debris_cement",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_debris_cement.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.clutter_crate",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_clutter_crate.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.clutter_tarp",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_clutter_tarp.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.clutter_case",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_clutter_case.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.secondary_camera",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_secondary_camera.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.secondary_token",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_secondary_token.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.salvage",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_salvage.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.heavy_safe",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_heavy_safe.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "prop.mystery_chest",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/prop_mystery_chest.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "tool.sponge",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/tool_sponge.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "tool.wirebrush",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/tool_wirebrush.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "tool.ultrasonic",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/tool_ultrasonic.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "tool.polish",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/tool_polish.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "tool.loupe",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/tool_loupe.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "tool.uv",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/tool_uv.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "tool.kintsugi",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/tool_kintsugi.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "tool.air",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/tool_air.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "tool.crowbar",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/tool_crowbar.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.foam",
@@ -1259,39 +1448,48 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.brush_contact",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_brush_contact.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.rust_flakes",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_rust_flakes.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.mist_jet",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_mist_jet.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.polish",
@@ -1302,209 +1500,269 @@
         1024
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.reveal",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_reveal.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.coin",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_coin.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.debris_dust",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_debris_dust.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.uv_resin",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_uv_resin.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 rework verified: locked single realistic fluorescent resin seam geometry and branches across all 8 cells, animated smooth fluorescent intensity curve (dark->light->glow->bright->glow->soften->fade->dark)."
     },
     {
       "id": "fx.kintsugi",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_kintsugi.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 post-process verified: cleaned stray straight crop/guide lines from cell borders while preserving all genuine gold crack branches."
     },
     {
       "id": "fx.air_puff",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_air_puff.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.camera_flash",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_camera_flash.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        512
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.power_contact",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_power_contact.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 post-process verified: translated frames 5-8 so contact pivot is strictly aligned to (255.x, 375.x) across all active frames."
     },
     {
       "id": "fx.scratch_decals",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_scratch_decals.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.hallmark_decals",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_hallmark_decals.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.screw_states",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_screw_states.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        512
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.contact_shadow",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_contact_shadow.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.flashlight",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_flashlight.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.gallery_spotlight",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_gallery_spotlight.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.shutter_dust",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_shutter_dust.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "fx.gavel_impact",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/fx_gavel_impact.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "visitor.ochre",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/visitor_ochre.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        768
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "visitor.teal",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/visitor_teal.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        768
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 post-process verified: cleaned stray rectangular border crop lines from alpha, fully preserving characters, hair, and limbs."
     },
     {
       "id": "visitor.plum",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/visitor_plum.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        768
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 3 post-process verified: cleaned stray rectangular border crop lines from alpha, fully preserving characters, hair, and limbs."
     },
     {
       "id": "visitor.sand",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/visitor_sand.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        768
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "setpiece.case_back",
@@ -1515,49 +1773,61 @@
         1536
       ],
       "alphaVerified": true,
-      "model": "gemini-3.1-flash-image",
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Generated via image-generator and post-processed to exact PNG spec."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "setpiece.case_glass",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/setpiece_case_glass.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1536
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "setpiece.shutter",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/setpiece_shutter.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1536
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "ui.icons",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/ui_icons.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        2048,
+        1280
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     },
     {
       "id": "ui.emblem",
-      "status": "missing",
+      "status": "ready",
       "rawPath": "output/imagegen/storage-hunter/ui_emblem.png",
-      "actualSize": null,
-      "alphaVerified": false,
-      "model": null,
+      "actualSize": [
+        1024,
+        1024
+      ],
+      "alphaVerified": true,
+      "model": "gemini-3.1-flash-image-preview",
       "promptChanged": false,
-      "notes": "Not generated: image generation model quota exhausted (HTTP 429 RESOURCE_EXHAUSTED on gemini-3.1-flash-image; resets ~2026-11-16T14:56:26Z)."
+      "notes": "Round 2 verified: exact dimensions, RGBA alpha, and visual rework applied."
     }
   ]
 }

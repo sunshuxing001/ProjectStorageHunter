@@ -1,11 +1,11 @@
 {
-  "date": "2026-11-16",
+  "date": "2026-11-17",
   "phase": 4,
   "jsSyntax": "PASS",
   "singleFileBuild": "PASS",
   "browserChecksPassed": 22,
-  "entryBytes": 11964362,
-  "entrySha256": "c67318ef8fb6124d291d7ff561165a755ea3b86df86dd95a3f27ee39239217cd",
+  "entryBytes": 17293027,
+  "entrySha256": "8f1d513796790f288c69d956be16a4053eb33764613178c1256740719474f944",
   "entryBudgetBytes": 18874368,
   "sourceWebPs": 24,
   "bundledWebPsDecoded": 24,
@@ -40,13 +40,37 @@
       540
     ]
   ],
-  "media": "Two MP4s; verified non-fragmented, nonempty sample tables, dimensions and duration",
-  "pace": "Four representative processes, Lv.1 tools and Rank 1, real pointer sweeps; mean 21.2 seconds",
-  "assetException": "Narrow curved sabre retains 66.84% transparent pixels to preserve its silhouette; exceeds the 65% visual target by 1.84 percentage points.",
+  "media": [
+    {
+      "duration": 17.545,
+      "width": 1920,
+      "height": 1080,
+      "file": "preview_landscape_1920x1080.mp4",
+      "bytes": 8296824,
+      "sha256": "f924ee2eeedc960148dc08acc115ae6589547efab55f5f3f1252ff405ce160b9",
+      "moofCount": 0,
+      "sampleCounts": [
+        437
+      ]
+    },
+    {
+      "duration": 17.57,
+      "width": 1080,
+      "height": 1620,
+      "file": "preview_portrait_1080x1620.mp4",
+      "bytes": 8486682,
+      "sha256": "90791d8f29b2e1e570a3ead83c64f532ca862d88f0333a8d729e488df2df1f3e",
+      "moofCount": 0,
+      "sampleCounts": [
+        439
+      ]
+    }
+  ],
+  "pace": "Historical pre-art benchmark: mean 21.2s for four processes; not remeasured in this integration",
   "workshopMetrics": "PASS: seven viewports × en/es/zh × C/S; no label/value/grade overlap or clipping",
-  "visualRefinement": "Six curated relic derivatives, refined bench lighting, close contact shadows, fine procedural deposits and alpha-masked gloss/sweep",
+  "visualRefinement": "Reviewed generated raster scenes, relic triplets, tools, props, portraits, visitors, icons and FX; shared single-file image table",
   "surfaceHighlights": "PASS: all 24 bundled relics, zero exterior pixels for persistent gloss and live sweep",
-  "visualEvidence": "visual-review/cutouts-before-after.jpg; visual-review/workshop-dirty-1280x720.png; visual-review/workshop-clean-1280x720.png; matching 390x844 views",
+  "visualEvidence": "generated-art/integration-review/: 63 scene screenshots, desktop/mobile sheets, dirty/clean checkpoints and video frames",
   "prePushVerification": {
     "date": "2026-11-16",
     "jsSyntax": "PASS",
@@ -69,5 +93,8 @@
       }
     ],
     "generatedArtIntegration": "Not integrated; 50 of 140 masters delivered; missing and revision prompts included"
-  }
+  },
+  "runtimeGeneratedImages": 139,
+  "sourcePngMasters": 140,
+  "generatedArtIntegration": "PASS_LOCAL_INTEGRATION: see generated-art/integration-validation.json"
 }

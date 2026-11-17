@@ -1520,12 +1520,13 @@ def run():
                     }
                     return before===JSON.stringify([mudRemaining,rustRemaining,lusterAchieved,scratchDamage,lastGrade,Array.from(mudGrid),Array.from(rustGrid),Array.from(polishGrid)]) && mud===cMud.toDataURL() && rust===cRust.toDataURL();
                 })()"""),(width,height)
-            from overhaul_checks import check_counter, check_auction, check_phase4
+            from overhaul_checks import check_counter, check_auction, check_phase4, check_generated_art
             check_counter(alpha_page)
             check_auction(alpha_page)
             check_phase4(alpha_page,built_url)
+            check_generated_art(alpha_page,built_url)
             alpha_ctx.close()
-            results.append('Check 22: transparent background exact-state preservation; continuous counter accounting/refresh/duplicate protection; independent auction budgets and keyboard controls; 24 decoded relics and manual district processes; legacy saves, Lv.5 upgrades, animated museum and seven viewports')
+            results.append('Check 22: transparent background exact-state preservation; continuous counter accounting/refresh/duplicate protection; independent auction budgets and keyboard controls; 24 decoded relics and manual district processes; legacy saves, Lv.5 upgrades, animated museum and seven viewports; 139 generated images/atlases decoded, registered deposits, real pointer cleaning, new-art refresh and legacy surface migration')
             assert not errors, errors
             browser.close()
     finally:

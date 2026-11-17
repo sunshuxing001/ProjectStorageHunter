@@ -235,3 +235,87 @@ def check_workshop_metrics(page, screenshot_dir=None):
                 if screenshot_dir and lang=='en' and not polished:
                     page.screenshot(path=str(screenshot_dir/f'metrics-{w}x{h}.png'))
                 assert not check,(w,h,lang,polished,check)
+
+
+def check_generated_art(page, built_url):
+    """Exercise the packed raster pipeline and surface persistence through real brushing."""
+    page.goto(built_url);page.wait_for_function('progressReady && Art.ready')
+    decoded=page.evaluate("""() => Object.entries(GENERATED_ART).map(([id,a])=>{
+        const im=Art.images.get(id),atlas=a.atlas;
+        return {id,ok:im?.complete&&im.naturalWidth===a.size[0]&&im.naturalHeight===a.size[1]
+            &&(!atlas||(im.naturalWidth%atlas.columns===0&&im.naturalHeight%atlas.rows===0&&atlas.count<=atlas.columns*atlas.rows))};
+    })""")
+    assert len(decoded)==139 and all(a['ok'] for a in decoded),decoded
+    page.set_viewport_size({'width':1280,'height':720})
+    page.evaluate("""() => {
+        document.querySelectorAll('.modal-mask,.counter-ledger').forEach(e=>e.classList.remove('active'));
+        tutorialCompleted=true;tutorialBonusClaimed=true;hasSeenOnboarding=true;syncTutorialUI();
+        selectedUnitKey='mechanic';currentLockerOutcome='authentic';workshopToolTier=1;goToWorkshop();
+        window.surfaceStats=()=>{
+            const pixels=ctxMud.getImageData(0,0,500,500).data;
+            let ink=0,left=0,right=0,leaks=0,red=0;
+            for(let y=0;y<500;y++)for(let x=0;x<500;x++){
+                const i=(y*500+x)*4,a=pixels[i+3];ink+=a;
+                if(x<240)left+=a;if(x>260)right+=a;
+                if(!objectAlphaPixels[i+3]&&a)leaks++;
+                if(a>100&&pixels[i]>245&&pixels[i+1]<10&&pixels[i+2]<10)red++;
+            }
+            return {ink,left,right,leaks,red};
+        };
+    }""")
+    page.wait_for_function('currentRelicImg && objectAlphaPixels')
+    initial=page.evaluate('surfaceStats()')
+    assert initial['ink']>100000 and initial['leaks']==0,initial
+    point=page.evaluate("""() => {
+        const px=ctxMud.getImageData(0,0,500,500).data;
+        let best={x:250,y:250,score:0};
+        for(let y=100;y<400;y+=10)for(let x=100;x<400;x+=10){
+            const i=(y*500+x)*4,score=px[i+3]*(objectAlphaPixels[i+3]===255?1:0);
+            if(score>best.score)best={x,y,score};
+        }
+        return best;
+    }""")
+    assert point['score']>100
+    box=page.locator('#canvas-mud').bounding_box()
+    x=box['x']+point['x']/500*box['width'];y=box['y']+point['y']/500*box['height']
+    page.evaluate("selectTool('sponge')")
+    page.mouse.move(x,y);page.mouse.down()
+    for i in range(12):
+        page.mouse.move(x+(8 if i%2 else -8),y,steps=3)
+        page.wait_for_timeout(70)
+    page.mouse.up();page.wait_for_timeout(450)
+    cleaned=page.evaluate('surfaceStats()')
+    assert cleaned['ink']<initial['ink']*.99 and cleaned['leaks']==0,(initial,cleaned)
+    assert page.evaluate('mudRemaining<1 && mudRemaining>0')
+    grids=page.evaluate('[...mudGrid]')
+    page.evaluate('saveProgress()')
+    page.reload();page.wait_for_function('progressReady')
+    page.locator('#btn-resume').click();page.wait_for_function('progressReady')
+    # surfaceStats was a transient test helper; reconstruct it after reload.
+    resumed=page.evaluate("""() => {
+        const px=ctxMud.getImageData(0,0,500,500).data;let ink=0,leaks=0;
+        for(let i=3;i<px.length;i+=4){ink+=px[i];if(!objectAlphaPixels[i]&&px[i])leaks++;}
+        return {ink,leaks,grids:[...mudGrid]};
+    }""")
+    assert resumed['grids']==grids and resumed['leaks']==0,resumed
+    assert abs(resumed['ink']-cleaned['ink'])/cleaned['ink']<.05,(resumed['ink'],cleaned['ink'])
+    # An old opaque red bitmap must be discarded, while its progress and cash survive.
+    migrated=page.evaluate("""async () => {
+        const old=saveProgress();delete old.artRevision;
+        const c=document.createElement('canvas');c.width=c.height=250;
+        const ctx=c.getContext('2d');ctx.fillStyle='#ff0000';ctx.fillRect(0,0,250,250);
+        old.mud=old.rust=c.toDataURL();old.mudGrid=Array.from({length:256},(_,i)=>i%16<8?0:1);
+        old.mudRemaining=.5;old.modal=null;
+        const cash=playerCash;await restoreProgress(old,true);
+        const px=ctxMud.getImageData(0,0,500,500).data;
+        let left=0,right=0,leaks=0,red=0;
+        for(let y=0;y<500;y++)for(let x=0;x<500;x++){
+            const i=(y*500+x)*4,a=px[i+3];if(x<230)left+=a;if(x>270)right+=a;
+            if(!objectAlphaPixels[i+3]&&a)leaks++;
+            if(a>100&&px[i]>245&&px[i+1]<10&&px[i+2]<10)red++;
+        }
+        return {left,right,leaks,red,cash:playerCash===cash,grid:[...mudGrid]};
+    }""")
+    assert migrated['leaks']==0 and migrated['red']==0 and migrated['cash'],migrated
+    assert migrated['left']==0 and migrated['right']>100000,migrated
+    assert migrated['grid']==[0 if i%16<8 else 1 for i in range(256)]

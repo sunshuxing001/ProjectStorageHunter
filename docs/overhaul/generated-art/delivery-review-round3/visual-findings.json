@@ -1,0 +1,307 @@
+[
+  {
+    "id": "relic.mechanic.mud",
+    "file": "output/imagegen/storage-hunter/relic_mechanic_mud.png",
+    "category": "rework",
+    "issue": "层内残留整组音量旋钮、均衡器、扬声器边圈及卡座细节，叠加后出现重复和错位。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-mechanic-mud-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "d9875a4b42b9b8cec2b4b4200db1ad55405fd6daeb936f64e768339ca41e1a86"
+  },
+  {
+    "id": "relic.mechanic.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_mechanic_corrosion.png",
+    "category": "rework",
+    "issue": "层内残留整组音量旋钮、均衡器、扬声器边圈及卡座细节，叠加后出现重复和错位。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-mechanic-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "7b8264f881db3ead5a73d54303a5e71b17903adb9fbcf21f30dc4ef809ac3863"
+  },
+  {
+    "id": "relic.apollo.mud",
+    "file": "output/imagegen/storage-hunter/relic_apollo_mud.png",
+    "category": "rework",
+    "issue": "层内新增表圈/表盘边缘的刻度与文字状细节，叠加后表盘边界改变。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-apollo-mud-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "5ef63d6d950b9c5bf10324a10846a7a8f7b7951ed37d493ea85080958fc91c3a"
+  },
+  {
+    "id": "relic.apollo.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_apollo_corrosion.png",
+    "category": "rework",
+    "issue": "层内新增表圈/表盘边缘的刻度与文字状细节，叠加后表盘边界改变。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-apollo-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "23ea883640043a31dd298248f910287879252fbe7b5339b5be84708dd04f74bf"
+  },
+  {
+    "id": "relic.leica.mud",
+    "file": "output/imagegen/storage-hunter/relic_leica_mud.png",
+    "category": "rework",
+    "issue": "层内重画取景窗、镜头内外圈及机身边缘，叠加后镜头环和窗框出现第二套结构。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-leica-mud-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "1341a0fdcb7f8a8fff0ad0e573202e79f07800bb1a3a3973731ddda59e3ec39c"
+  },
+  {
+    "id": "relic.leica.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_leica_corrosion.png",
+    "category": "rework",
+    "issue": "层内重画取景窗、镜头内外圈及机身边缘，叠加后镜头环和窗框出现第二套结构。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-leica-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "ec61b7fa320827d003b5611712ef096033213d99cf0e0d7badc2a99ddc171db2"
+  },
+  {
+    "id": "relic.arcade.mud",
+    "file": "output/imagegen/storage-hunter/relic_arcade_mud.png",
+    "category": "rework",
+    "issue": "层内复制芯片、引脚和接线结构，局部边缘与母图不一致；不能作为纯表面沉积层。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-arcade-mud-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "99bb9b446bd191f5c7c8224b133f90b9918cf10ecc9bcccce407ef31a3bdb044"
+  },
+  {
+    "id": "relic.arcade.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_arcade_corrosion.png",
+    "category": "rework",
+    "issue": "层内复制芯片、引脚和接线结构，局部边缘与母图不一致；不能作为纯表面沉积层。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-arcade-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "13b9fafaf5471d9d297d8caa3de580954db1295e043d90a2772a0cc8ab64475f"
+  },
+  {
+    "id": "relic.apple_1.mud",
+    "file": "output/imagegen/storage-hunter/relic_apple_1_mud.png",
+    "category": "rework",
+    "issue": "层内保留重新渲染的电路板、电容、芯片和金手指；泥层尤其明显，整块板呈双轮廓。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-apple_1-mud-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "62bd8cb52a7c26720367e18d564b09902dc6b5d9d91772f6255b3ee1cc6f293c"
+  },
+  {
+    "id": "relic.apple_1.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_apple_1_corrosion.png",
+    "category": "rework",
+    "issue": "层内保留重新渲染的电路板、电容、芯片和金手指；泥层尤其明显，整块板呈双轮廓。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-apple_1-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "8b37d4b7da1c490c244319ec2f4bdb778880c9196de9863f38abfb146caeb782"
+  },
+  {
+    "id": "relic.aztec_mask.mud",
+    "file": "output/imagegen/storage-hunter/relic_aztec_mask_mud.png",
+    "category": "rework",
+    "issue": "泥层复制眼睛、面部和镶嵌线；腐蚀层复制金色眉饰/耳饰轮廓，叠加后眼部和装饰边界改变。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-aztec_mask-mud-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "59e07ea703e23da501b72dbf2af5102c39f3e9b75324e149b2518aec45ff834d"
+  },
+  {
+    "id": "relic.aztec_mask.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_aztec_mask_corrosion.png",
+    "category": "rework",
+    "issue": "泥层复制眼睛、面部和镶嵌线；腐蚀层复制金色眉饰/耳饰轮廓，叠加后眼部和装饰边界改变。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-aztec_mask-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "6f5a780fd424d006a75fce53bcf90c6b56acd68e62c661d245f177b86b5a5ef6"
+  },
+  {
+    "id": "relic.benin_mask.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_benin_mask_corrosion.png",
+    "category": "rework",
+    "issue": "腐蚀层复制整套眼睛、鼻、嘴与冠部细节，叠加后新增一张表情和五官轮廓。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-benin_mask-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "3a45cd2b77fe66a34d5ec6c8113badfe10fdf697d8744db9a9601b00859ade27"
+  },
+  {
+    "id": "relic.diving.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_diving_corrosion.png",
+    "category": "rework",
+    "issue": "正面观察窗的十字护条、边圈及螺栓被复制，叠加后护条和窗边重叠错位。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-diving-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "c67148d3d4c4d1a2b7e98c05d01e08a60adf6d84acf487b2e7201924239d0795"
+  },
+  {
+    "id": "relic.jade_seal.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_jade_seal_corrosion.png",
+    "category": "rework",
+    "issue": "把完整绳结和流苏以青绿色重新画进腐蚀层，覆盖了黄色纤维材质及其形状；不是局部物质沉积。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-jade_seal-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "6d0aa9fde5a4a206051369d93fcdb64e20e5bc9ff8922735c3de49a93e53d832"
+  },
+  {
+    "id": "relic.scarab_amulet.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_scarab_amulet_corrosion.png",
+    "category": "rework",
+    "issue": "层内重新描绘甲虫、翼片和吊坠结构，叠加后甲虫背部及翼片出现另一套装饰线。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-scarab_amulet-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "ff29495eeecf7b628f8c01d3b57755da5823e63de44e8cd49e8d3e0f6cc242a8"
+  },
+  {
+    "id": "relic.intel_4004.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_intel_4004_corrosion.png",
+    "category": "rework",
+    "issue": "层内包含整块芯片封装及引脚的第二次渲染，改变了白色封装、顶面和脚部细节。",
+    "revisionInstruction": "Keep the approved clean PNG unchanged. Preserve this round's visible, material-specific soiling; do not solve ghosting by returning to near-empty specks. Deliver ONLY generated dirt/tarnish deposits, not any re-rendered controls, chips, eyes, text, ticks, rings, fabric, or object-colored structural pixels. If an edited dirty composite changes the object, do not extract its RGB differences as a deposit layer. Instead generate independent material-deposit raster patches and place/trim them using the approved object mask and fixed coordinates; all actual dirt texture must come from image generation, never procedural noise. Show clean / deposit layer / clean+both layers at 100% and 500px. Toggle the layer off and partially erase it: the same structural landmarks must stay in exactly the same place. Begin with one radio layer, one circuit-board layer and one mask layer before expanding. Do not regenerate clean masters.",
+    "evidence": [
+      "relic-intel_4004-corrosion-alignment.jpg",
+      "rework-examples.jpg"
+    ],
+    "sourceSha256": "fb1b00780715b5bb8c2fbe7b286006d2ea068b26d7fbf3ffdb78b4467d6b7111"
+  },
+  {
+    "id": "fx.uv_resin",
+    "file": "output/imagegen/storage-hunter/fx_uv_resin.png",
+    "category": "rework",
+    "issue": "帧 1–7 分别变成蛛网、树枝、闪电、旋涡、另一树枝、网格和碎片；它们是不同图案，不是同一条胶缝的亮暗动画。",
+    "revisionInstruction": "Choose one small resin seam and lock its exact path, branches and pivot for all eight cells. Animate only fluorescence intensity and controlled local glow, following dark/light/glow/bright/glow/soften/fade/dark. No different seam topology, spiderweb, spiral, lattice or fragments in subsequent frames. Keep the clear transparency and absence of background/text achieved this round.",
+    "evidence": [
+      "fx-uv_resin-frames.jpg"
+    ],
+    "sourceSha256": "f84047d2ce61367bee823f86a793d0131ac3412edf574d5ed9a25894ce82ef22"
+  },
+  {
+    "id": "fx.power_contact",
+    "file": "output/imagegen/storage-hunter/fx_power_contact.png",
+    "category": "postprocess",
+    "issue": "第 4→5 帧光点中心从约 (256.5,376) 跳到 (255.5,137)，原图单格内上跳约 239px。文字和壳体已去除。",
+    "revisionInstruction": "Preserve the generated light artwork. Align every active frame to one constant contact pivot using per-frame translations. Frame 1 may remain off/empty. Frames 5-8 must hold the same contact position instead of moving to the upper part of the cell. No need to regenerate a switch or add code-drawn substitute light.",
+    "evidence": [
+      "fx-power_contact-frames.jpg",
+      "power-pivot-jump.jpg"
+    ],
+    "sourceSha256": "a9f25fb3890708c6302ff3f0d45836fc9a5d873e4c3ebdfe77135007ec2bbab8"
+  },
+  {
+    "id": "fx.kintsugi",
+    "file": "output/imagegen/storage-hunter/fx_kintsugi.png",
+    "category": "postprocess",
+    "issue": "黑色底板已去掉，但多个帧两侧仍有细长直线，纯色背景可见。",
+    "revisionInstruction": "Preserve the generated gold repair strokes. Remove only the unrelated straight crop/guide lines from alpha in each cell. Do not erase fine legitimate crack branches. Check against white, brown and dark blue. Also review the branch growth in playback at the intended display size before integrating.",
+    "evidence": [
+      "fx-kintsugi-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "7b59ab5866294e3db1e854aaefe2b4341fac0aa78d01c8c6ede08cc19c944705"
+  },
+  {
+    "id": "visitor.teal",
+    "file": "output/imagegen/storage-hunter/visitor_teal.png",
+    "category": "postprocess",
+    "issue": "文件 SHA256 与第二轮完全一致，人物周围的矩形边线仍可见；上轮清边尚未交付。",
+    "revisionInstruction": "Keep the existing person and eight-cell layout. Remove only stray rectangular crop lines from alpha, preserving hair, clothing and limbs. Recheck on white, brown and dark blue. Return modified PNGs and accurate status; the current all-ready note does not establish that cleanup was applied.",
+    "evidence": [
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "b6bfa61ec6217ad5cc4bac2d23a5a10cdabb9d7bc038c1f8ce123400cf2c85d9"
+  },
+  {
+    "id": "visitor.plum",
+    "file": "output/imagegen/storage-hunter/visitor_plum.png",
+    "category": "postprocess",
+    "issue": "文件 SHA256 与第二轮完全一致，人物周围的矩形边线仍可见；上轮清边尚未交付。",
+    "revisionInstruction": "Keep the existing person and eight-cell layout. Remove only stray rectangular crop lines from alpha, preserving hair, clothing and limbs. Recheck on white, brown and dark blue. Return modified PNGs and accurate status; the current all-ready note does not establish that cleanup was applied.",
+    "evidence": [
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "88e5a88abd576f34e469a4453c1908f2a2a01f5c0f4275b89303846d49ae2a09"
+  },
+  {
+    "id": "ui.icons",
+    "file": "output/imagegen/storage-hunter/ui_icons.png",
+    "category": "playback-style-review",
+    "issue": "第 18/32/33 格已修改，文字状装饰和重复表情改善；新格比其余图标更写实、更密集，需在 20px 下检查辨识度和统一感。",
+    "revisionInstruction": "Retain for targeted runtime-size/playback review. This is advisory; do not regenerate the full atlas preemptively.",
+    "evidence": [
+      "ui-icons-frames.jpg"
+    ],
+    "sourceSha256": "87b93d0c0318500823940d5c14d0f129356b17df13ec7045b61a6e0a0bdc3a20"
+  },
+  {
+    "id": "visitor.ochre",
+    "file": "output/imagegen/storage-hunter/visitor_ochre.png",
+    "category": "playback-style-review",
+    "issue": "沿用上轮第 6 格触脸动作；闲置循环需实际播放确认。",
+    "revisionInstruction": "Retain for targeted runtime-size/playback review. This is advisory; do not regenerate the full atlas preemptively.",
+    "evidence": [
+      "visitors.jpg"
+    ],
+    "sourceSha256": "f0c09eeb5cb02476b681339b58391d20fee5f82527a478763c08ce41d9fa5ffe"
+  },
+  {
+    "id": "visitor.sand",
+    "file": "output/imagegen/storage-hunter/visitor_sand.png",
+    "category": "playback-style-review",
+    "issue": "沿用上轮第 6 格低头弯腰动作；闲置循环需实际播放确认。",
+    "revisionInstruction": "Retain for targeted runtime-size/playback review. This is advisory; do not regenerate the full atlas preemptively.",
+    "evidence": [
+      "visitors.jpg"
+    ],
+    "sourceSha256": "09c143c1aeff9e4206d9fbeca4f90ebfd1685692edc1d850c0a115541f68bc5a"
+  },
+  {
+    "id": "fx.rust_flakes",
+    "file": "output/imagegen/storage-hunter/fx_rust_flakes.png",
+    "category": "playback-style-review",
+    "issue": "沿用上轮橙色强描边碎片，需缩小后与写实背景比较。",
+    "revisionInstruction": "Retain for targeted runtime-size/playback review. This is advisory; do not regenerate the full atlas preemptively.",
+    "evidence": [
+      "fx-rust_flakes-frames.jpg"
+    ],
+    "sourceSha256": "073c4bf6c9fe5004d4d98a1fc7bd21e34e8480d56c5773a52306f01ee5f6aa93"
+  }
+]

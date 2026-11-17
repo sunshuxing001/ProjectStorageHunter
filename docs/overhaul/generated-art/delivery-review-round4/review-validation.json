@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-17",
+  "expectedJobs": 140,
+  "delivered": 140,
+  "metadataPass": 140,
+  "transparentAssetsWithNonemptyAlpha": 131,
+  "missing": 0,
+  "changedSinceRound3": 22,
+  "unchangedSinceRound3": 118,
+  "cleanMastersUnchanged": true,
+  "previousMandatoryTasksUpdatedAndResolvedForStaticReview": 22,
+  "mandatoryRework": 0,
+  "mandatoryPostprocess": 0,
+  "categories": {
+    "retain-candidate": 136,
+    "playback-style-review": 4
+  },
+  "sourceHashesVerified": true,
+  "originalReportMatchesZip": true,
+  "originalReportSha256": "051f594697dcfd909734aae2665edd02795799c49db4d6e5ce66237cff4f0028",
+  "zipCrcAndHashesPass": true,
+  "zipEntries": 141,
+  "csvAndFindingEvidencePass": true,
+  "auditPythonSyntaxPass": true,
+  "bundleUnchanged": true,
+  "bundleBytes": 11964362,
+  "bundleSha256": "c67318ef8fb6124d291d7ff561165a755ea3b86df86dd95a3f27ee39239217cd",
+  "runtimeIntegration": false,
+  "gameAcceptanceRun": false,
+  "scope": "Static, native-pixel crops, per-frame, paired-layer composite and QA erase-mask review. Runtime playback, real brush and gameplay acceptance pending."
+}

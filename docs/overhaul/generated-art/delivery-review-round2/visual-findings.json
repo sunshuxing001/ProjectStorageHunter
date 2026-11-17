@@ -1,0 +1,865 @@
+[
+  {
+    "id": "relic.mechanic.mud",
+    "file": "output/imagegen/storage-hunter/relic_mechanic_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.82%，平均 alpha 为 1.18%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "7ef76b8a056f7ec31a8375d3b1309cd1f89b2137449dec488f0b5b6229689f57"
+  },
+  {
+    "id": "relic.mechanic.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_mechanic_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.64%，平均 alpha 为 0.36%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "718168108200bf447cc2d0042630679b6065707f4f8760731947ce6d9a88b709"
+  },
+  {
+    "id": "relic.mansion.mud",
+    "file": "output/imagegen/storage-hunter/relic_mansion_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.74%，平均 alpha 为 0.50%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "b615a0136ecb50d381a6e88040ba8d56b29053c9e35cb32f06697721e766f788"
+  },
+  {
+    "id": "relic.mansion.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_mansion_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.85%，平均 alpha 为 0.43%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "b51ae0b132d98ecefda98976cf45e85da5b2a01e20ed7741ba3caec57fee983a"
+  },
+  {
+    "id": "relic.collector.mud",
+    "file": "output/imagegen/storage-hunter/relic_collector_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 2.58%，平均 alpha 为 1.91%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "85cd3d119ae143eba43dd734d595b6b7b22ce308d44245c5f251485c83d3dfc4"
+  },
+  {
+    "id": "relic.collector.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_collector_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.23%，平均 alpha 为 0.11%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "34c57421ae50f543f2cb702a5f34412e901185e2e9194a0e762ea743f0c6ce36"
+  },
+  {
+    "id": "relic.gramophone.mud",
+    "file": "output/imagegen/storage-hunter/relic_gramophone_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.97%，平均 alpha 为 1.30%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "e9e65fcacef98a48401b02c7b72e9d7bf3d5fa4c1e09742acb7ebcbeb638879d"
+  },
+  {
+    "id": "relic.gramophone.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_gramophone_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.29%，平均 alpha 为 0.14%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "17c797c06e6dea4da178122ce3c46aa13866113b663570eb5ccbae4285f43acc"
+  },
+  {
+    "id": "relic.leica.mud",
+    "file": "output/imagegen/storage-hunter/relic_leica_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.54%，平均 alpha 为 1.09%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "54a05e29a8f222d3a70b3f268737bfb372d5869ff7749778774a6e722db3805b"
+  },
+  {
+    "id": "relic.leica.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_leica_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.97%，平均 alpha 为 0.65%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "a566f12bc682542dd992da8fca02b40da47cf40c6beb247d7e14513659be1853"
+  },
+  {
+    "id": "relic.diving.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_diving_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.17%，平均 alpha 为 0.07%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "653b27e4386f0d951ec507241a17a5b3898feab05e7f1bc891db5074db3babeb"
+  },
+  {
+    "id": "relic.faberge.mud",
+    "file": "output/imagegen/storage-hunter/relic_faberge_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.61%，平均 alpha 为 2.35%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "45b678d19a946b8de83856fe52c354525b470e753e6a6f2344e3470b568f1241"
+  },
+  {
+    "id": "relic.faberge.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_faberge_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.87%，平均 alpha 为 0.98%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "a04def59e10171cd7edfab445f81ef525ff819f8508d4011346121db1f6e4a83"
+  },
+  {
+    "id": "relic.arcade.mud",
+    "file": "output/imagegen/storage-hunter/relic_arcade_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.11%，平均 alpha 为 0.69%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "90a2a47a33534277bb119ea30c2145f1299e3159c5a78be5a79103642f9f1944"
+  },
+  {
+    "id": "relic.arcade.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_arcade_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.34%，平均 alpha 为 0.21%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "4eaa690da13232d8e5d6c0586f85e691f0707f4891cdc1ba70f541a04cd1b607"
+  },
+  {
+    "id": "relic.sextant.mud",
+    "file": "output/imagegen/storage-hunter/relic_sextant_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.47%，平均 alpha 为 1.05%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "4452e49cc9f3b483b717426f5b41031a695975f30c39c8445c2fc3c33528bf6a"
+  },
+  {
+    "id": "relic.sextant.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_sextant_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.02%，平均 alpha 为 0.57%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "7a8a54b76e28025dcbc12a924f7eb14d8e66b8846b481a4c8a60eedc741c8e01"
+  },
+  {
+    "id": "relic.apollo.mud",
+    "file": "output/imagegen/storage-hunter/relic_apollo_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.14%，平均 alpha 为 0.08%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "e7713d6c77260f366411792e6ca4d4f5c8b8398173e231dbd0f227436ddc288e"
+  },
+  {
+    "id": "relic.apollo.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_apollo_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.41%，平均 alpha 为 0.86%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "ebb94a3838b1e7f3791d03453fdeada52a0b73ee840c4c323cd0527e7afd7aa3"
+  },
+  {
+    "id": "relic.ming_vase.mud",
+    "file": "output/imagegen/storage-hunter/relic_ming_vase_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 2.64%，平均 alpha 为 1.48%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "6ec154cab84f82b23c41aaa60367815740502ee0c7fbc072b3033b2a8d8fddb0"
+  },
+  {
+    "id": "relic.ming_vase.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_ming_vase_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.16%，平均 alpha 为 1.98%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "51e7c1f65584a5dc406e754b00881423c7417e72e14434fc53d463038dbfc562"
+  },
+  {
+    "id": "relic.jade_seal.mud",
+    "file": "output/imagegen/storage-hunter/relic_jade_seal_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.18%，平均 alpha 为 1.82%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "1bd9acd8ab223d4badc0df4ea653ff522eed5093196770844ebae2959cbecf21"
+  },
+  {
+    "id": "relic.jade_seal.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_jade_seal_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.02%，平均 alpha 为 0.01%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。 近乎空层，但半透明 alpha 本身合法，不是 PNG 格式失败。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "6642c2c58f5eb2487d8ca9e5274b2073356d0bdede47410e38aaa53bbba73bf4"
+  },
+  {
+    "id": "relic.bronze_ding.mud",
+    "file": "output/imagegen/storage-hunter/relic_bronze_ding_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.27%，平均 alpha 为 0.93%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "355e7a64843f63cd5a459d8dbf587eacf8ede73b2cd85ffb0477aed3e735cc2c"
+  },
+  {
+    "id": "relic.bronze_ding.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_bronze_ding_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.11%，平均 alpha 为 0.78%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "ab0e392d4c8b36184337f72139e762cfea82c50ccd368759820e4570fce3fcaa"
+  },
+  {
+    "id": "relic.rembrandt.mud",
+    "file": "output/imagegen/storage-hunter/relic_rembrandt_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.16%，平均 alpha 为 0.88%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "774ea762b562e94baaaed8c9764ceb0926ec21989b2cc638f26bfe389fa4860d"
+  },
+  {
+    "id": "relic.rembrandt.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_rembrandt_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.47%，平均 alpha 为 0.30%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "d15c703f37ba6e63e116577fb981cb7cb3c751cf12b02a0e29a1d4743d60b47b"
+  },
+  {
+    "id": "relic.water_lilies.mud",
+    "file": "output/imagegen/storage-hunter/relic_water_lilies_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.34%，平均 alpha 为 0.22%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "0a2dce7fc92c4c2055b9eb0eaac84dae84b9e990ca3a5103af7663490c09f29a"
+  },
+  {
+    "id": "relic.water_lilies.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_water_lilies_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.13%，平均 alpha 为 0.07%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "8f31917072777e20924e9ffb458ce9c28e9996559847643f009cde031f963f95"
+  },
+  {
+    "id": "relic.benin_mask.mud",
+    "file": "output/imagegen/storage-hunter/relic_benin_mask_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.70%，平均 alpha 为 0.42%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "6c24160e2b0511a777c53d0941d093968902bd1af4c17c5aac18e5cef1009e7f"
+  },
+  {
+    "id": "relic.benin_mask.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_benin_mask_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.17%，平均 alpha 为 0.08%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "ed18f5576faeda7f2672dd3632d3461ee5eaae32bbaf3364c4f4c9dab2149340"
+  },
+  {
+    "id": "relic.aztec_mask.mud",
+    "file": "output/imagegen/storage-hunter/relic_aztec_mask_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.03%，平均 alpha 为 1.72%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "675466461e6a5b560310f558d740c43b8855e9a6f7596d5dadfa4c29ee4d0c67"
+  },
+  {
+    "id": "relic.aztec_mask.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_aztec_mask_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 2.59%，平均 alpha 为 1.83%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "6f30e0946591a73704a42b8c4833e108a0e322e03bafddd549769e54536d636f"
+  },
+  {
+    "id": "relic.tiki_totem.mud",
+    "file": "output/imagegen/storage-hunter/relic_tiki_totem_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 5.67%，平均 alpha 为 4.10%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "d8096df3bd1203d74aa061218d253ee23bca55bdf8bd67bef78f836b100ddabb"
+  },
+  {
+    "id": "relic.tiki_totem.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_tiki_totem_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.84%，平均 alpha 为 0.51%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "9dd39c41ba30048049efce8d60b20920c5df72be50992118d55d3fcf558ab46c"
+  },
+  {
+    "id": "relic.scarab_amulet.mud",
+    "file": "output/imagegen/storage-hunter/relic_scarab_amulet_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 4.04%，平均 alpha 为 2.88%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "0c4eeb5d411b4e02a316d62b7c0eb2186b96f1389237b02a9c82dbb813ebfd29"
+  },
+  {
+    "id": "relic.scarab_amulet.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_scarab_amulet_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.57%，平均 alpha 为 2.08%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "53ab60d99470310791b3d48daae1590752d6bc49f1c28461af2dd8c222024d70"
+  },
+  {
+    "id": "relic.genesis_vault.mud",
+    "file": "output/imagegen/storage-hunter/relic_genesis_vault_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.56%，平均 alpha 为 0.37%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "f741d3a63f28029989b9b04a7f3dcdd0d441e6e827bbf1de5ecda0b2b35084a8"
+  },
+  {
+    "id": "relic.genesis_vault.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_genesis_vault_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.92%，平均 alpha 为 0.50%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "c1bab6a4fa1f6afe447befcff6d11c5d5e572a36013a2d2d0ccca2ccbd41e60f"
+  },
+  {
+    "id": "relic.intel_4004.mud",
+    "file": "output/imagegen/storage-hunter/relic_intel_4004_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.51%，平均 alpha 为 0.91%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "98df7e63a9b6990deaf4d6267bb1fc2ee8641a2f4cf4a4494e941f1d88c838c0"
+  },
+  {
+    "id": "relic.intel_4004.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_intel_4004_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.21%，平均 alpha 为 0.11%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "d4a9e60474a93ec4e40911dedce261e40d8b94a742cde4c3a49c22408c470292"
+  },
+  {
+    "id": "relic.apple_1.mud",
+    "file": "output/imagegen/storage-hunter/relic_apple_1_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.02%，平均 alpha 为 0.66%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "eda0429f71ac1c9cdae0920e71dd848b6dc5aea46245b6f7767bd61cf26c72d4"
+  },
+  {
+    "id": "relic.apple_1.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_apple_1_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 2.88%，平均 alpha 为 1.93%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。 局部还包含一排浅色电容的结构复制。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "ca30301aadde90d0f948fadbb408c19022f37784759c1f878b2630f028d2055f"
+  },
+  {
+    "id": "relic.euv_wafer.mud",
+    "file": "output/imagegen/storage-hunter/relic_euv_wafer_mud.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.96%，平均 alpha 为 1.31%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "181f04e00dc1b6d8124e1703f259c1915cb18669c8896dea5269a862e60306d6"
+  },
+  {
+    "id": "relic.euv_wafer.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_euv_wafer_corrosion.png",
+    "category": "strengthen-deposits",
+    "issue": "污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.78%，平均 alpha 为 0.44%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。",
+    "revisionInstruction": "Keep the approved clean master pixel-for-pixel unchanged. Create a visibly soiled starting state using generated, material-specific deposits ONLY. Preserve geometry, internal holes and structural landmarks; do not redraw the object. Increase coherent dirt/tarnish coverage and local opacity so cleaning has a clearly visible before/after at a 500px object display and mobile sizes. This is an art-direction revision, not a newly imposed percentage gate: no uniform coverage target, no blanket solid fill, no procedural noise or repetitive dots. Mud and corrosion should occupy different meaningful areas and follow material and crevices. Provide clean / layer / clean+mud+corrosion comparisons. Start with mechanic, apollo and water_lilies examples for approval before applying the treatment to the remaining targets. Do not change or regenerate clean masters.",
+    "evidence": [
+      "surface-overview-1.jpg",
+      "surface-overview-2.jpg",
+      "surface-overview-3.jpg",
+      "surface-overview-4.jpg",
+      "surface-strength.json"
+    ],
+    "sourceSha256": "880fe98b656497e02d8fead044f8437e09badd946dbe64a23e925155fbeeb1f5"
+  },
+  {
+    "id": "fx.uv_resin",
+    "file": "output/imagegen/storage-hunter/fx_uv_resin.png",
+    "category": "rework",
+    "issue": "紫外胶缝图集残留材质方片、左上金色反光和底部帧数字，暗帧不干净。",
+    "revisionInstruction": "Only a thin resin seam and its UV fluorescence on transparent RGBA. No material tile, object surface, gold corner, numerals, frame labels or rectangular background. Keep identical seam geometry across frames; dark states retain only the intended faint seam and no surrounding patch.",
+    "evidence": [
+      "fx-uv_resin-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "b5924ce86e8b6ec0c65c40a858e5a9ad7aa505d0ffab4bc8ad8313e0a28d6ba3"
+  },
+  {
+    "id": "fx.kintsugi",
+    "file": "output/imagegen/storage-hunter/fx_kintsugi.png",
+    "category": "rework",
+    "issue": "金缮图集包含完整黑色材质底板；部分帧还有笔尖。放在不同藏品上会盖住原表面。",
+    "revisionInstruction": "Only generated gold repair lacquer/fill and restrained highlights, isolated on transparent RGBA. No porcelain/black material tile, tool, nib or rectangular surface. Keep the exact same crack path and pivot as it fills and cures. Alpha masking to a relic cannot remove an internal opaque material tile.",
+    "evidence": [
+      "fx-kintsugi-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "4d6c7e7b98b0fe2cf8ad3eee85726b063ea86f0b66a7bd5f0537d7445b87cd55"
+  },
+  {
+    "id": "fx.air_puff",
+    "file": "output/imagegen/storage-hunter/fx_air_puff.png",
+    "category": "rework",
+    "issue": "气吹图集混入固定黄铜器具/底座，最后一帧仍可见，不能作为纯气流灰尘特效。",
+    "revisionInstruction": "Only a directional puff and fine airborne dust, no gavel, brass object, stand, hand, tool or base. Stable jet origin, coherent dust release, settling and fully clear ending.",
+    "evidence": [
+      "fx-air_puff-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "c956bd354b7fea66b4ae5fa7f620ae45d048e0aa4024a990ff26edcdafc7845b"
+  },
+  {
+    "id": "fx.camera_flash",
+    "file": "output/imagegen/storage-hunter/fx_camera_flash.png",
+    "category": "rework",
+    "issue": "闪光图集含金色相机镜头实体，暗帧和末帧仍有镜头。",
+    "revisionInstruction": "Only emitted light/soft photographic flash, no camera or lens geometry. The visitor already holds the camera. Frame 1 dark, frame 2 peak, frame 3 fade, frame 4 fully clear.",
+    "evidence": [
+      "fx-camera_flash-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "3268f8cd3b64f9cd38cb72cccdb55e160266b12d4ccc39460aa066d1358c19c6"
+  },
+  {
+    "id": "fx.power_contact",
+    "file": "output/imagegen/storage-hunter/fx_power_contact.png",
+    "category": "rework",
+    "issue": "通电图集包含整块开关/表壳结构和 Off、Charge、Flicker、Stabilize、On 英文字样。",
+    "revisionInstruction": "Only electrical contact illumination and a small anonymous indicator response, no switch housing, watch case, brass fixture or rendered words. Never render Off/Charge/Flicker/Stabilize/On or any labels. Stable contact pivot and geometry, off/charging/flickering/stable-on sequence.",
+    "evidence": [
+      "fx-power_contact-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "a98509e76ec81e803df12d4aa1c009628e6e1dc21dde6ec7957bbb37472ae9c3"
+  },
+  {
+    "id": "fx.hallmark_decals",
+    "file": "output/imagegen/storage-hunter/fx_hallmark_decals.png",
+    "category": "rework",
+    "issue": "八格均画成带钢、瓷、玉、木等材质的完整方板，不是可贴回原藏品表面的微小刻痕。",
+    "revisionInstruction": "Isolate only small engraved/impressed fictional marks and minimal local relief. No square sample plates, boards, frame corners or replacement substrate textures. Preserve eight material-specific variants. Composite samples onto the approved relics to prove the base material remains visible.",
+    "evidence": [
+      "fx-hallmark_decals-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "eb8ecccf91907662907e06e772c2a5462b7dbca0bde868ca504e98759e00afbd"
+  },
+  {
+    "id": "fx.contact_shadow",
+    "file": "output/imagegen/storage-hunter/fx_contact_shadow.png",
+    "category": "rework",
+    "issue": "接触阴影烘焙了不透明灰色纹理地面，每格约 69% 像素完全不透明，使用会出现矩形贴片。",
+    "revisionInstruction": "Only neutral black/brown soft contact shadow with real alpha falloff to zero. No floor, texture tile or plate. Eight independent aspect-ratio variants, from compact to wide. Test over white, brown wood and blue backgrounds; only a soft shadow may remain.",
+    "evidence": [
+      "fx-contact_shadow-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "a0af06037a247104f22b44018fbc19659ff48715ff82e1c094b0ef8c1bf804fb"
+  },
+  {
+    "id": "fx.shutter_dust",
+    "file": "output/imagegen/storage-hunter/fx_shutter_dust.png",
+    "category": "rework",
+    "issue": "卷帘灰尘图集含金属横梁和灰色矩形背景；末帧灰尘消失后背景仍存在。",
+    "revisionInstruction": "Only falling dust and drifting fine debris on transparent RGBA. No shutter, rail, floor, wall or gray rectangle. Stable release origin and fully clear last frame.",
+    "evidence": [
+      "fx-shutter_dust-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "d9a38421c4ef2afc5dca7b0025089ad3f62d046f06329c1bbcb4f185361f001e"
+  },
+  {
+    "id": "fx.gavel_impact",
+    "file": "output/imagegen/storage-hunter/fx_gavel_impact.png",
+    "category": "rework",
+    "issue": "敲槌特效保留整把木槌和底座，还带 approach、contact、impact 等英文帧名。",
+    "revisionInstruction": "Only the impact dust and restrained contact flash, no gavel, base, handle or object geometry. No frame names, labels or text. The final clear frame must be empty; a gavel is a separate scene element.",
+    "evidence": [
+      "fx-gavel_impact-frames.jpg",
+      "flat-background-check.jpg"
+    ],
+    "sourceSha256": "dbcd6abbbf5415ba105118d47bb9b6dcf6dc4dd1595a28567cf57c221fbd7abd"
+  },
+  {
+    "id": "ui.icons",
+    "file": "output/imagegen/storage-hunter/ui_icons.png",
+    "category": "rework",
+    "issue": "第 32 格 skeptical 与第 33 格 curious 都是托腮疑惑脸，辨识区别不足；第 18 格金币带装饰字母状文字。",
+    "revisionInstruction": "Keep the correct 8x5 layout and the 38-item order. Revise only cell 18 coin to remove all lettering and numeral-like marks, and differentiate cell 32 skeptical (doubt/raised eyebrow) from cell 33 curious (attentive inquiry, no copied thinking-hand pose). Preserve transparent unused cells 39-40. Reduce dense detail for readability at 20px; no OS emoji glyphs. Generated faces are raster drawings, so this is not an OS-emoji compliance failure.",
+    "evidence": [
+      "ui-icons-frames.jpg"
+    ],
+    "sourceSha256": "81b56a7cc9386c50b2f56addb2088902a77b55eab3a11965aba933a1b5a235b3"
+  },
+  {
+    "id": "scene.locker_replica",
+    "file": "output/imagegen/storage-hunter/scene_locker_replica.png",
+    "category": "rework",
+    "issue": "巨型花瓶已去掉，中心留白恢复；但右侧道具仍未清楚表现塑料合模线或廉价涂层，不能完成视觉取证功能。",
+    "revisionInstruction": "Preserve the revised locker camera, lighting and clear center. Edit only the small partly covered prop at the right edge: add a clearly visible molded-plastic seam and a local cheap mismatched finish at a plausible place. No full centerpiece, no text or verdict. Supply a 100% detail crop and full-scene preview so the clue can be verified.",
+    "evidence": [
+      "replica-corner.png",
+      "scenes.jpg"
+    ],
+    "sourceSha256": "0c65bda1ee0ecd08354ad0cf71d0b0c056caaa3eb7c4dd3060af85725f199450"
+  },
+  {
+    "id": "visitor.teal",
+    "file": "output/imagegen/storage-hunter/visitor_teal.png",
+    "category": "alpha-cleanup",
+    "issue": "每格透明区域残留细矩形边框，纯白和棕色背景合成时可见。",
+    "revisionInstruction": "Preserve the generated person. Clean only the stray thin rectangular crop lines in alpha across all eight cells. Do not clip limbs or clothing. Check against white, dark blue and brown backgrounds; preserve consistent frame placement. This is allowed transparency cleanup, not a request to redraw all characters.",
+    "evidence": [
+      "flat-background-check.jpg",
+      "visitors.jpg"
+    ],
+    "sourceSha256": "b6bfa61ec6217ad5cc4bac2d23a5a10cdabb9d7bc038c1f8ce123400cf2c85d9"
+  },
+  {
+    "id": "visitor.plum",
+    "file": "output/imagegen/storage-hunter/visitor_plum.png",
+    "category": "alpha-cleanup",
+    "issue": "每格透明区域残留细矩形边框，纯白和棕色背景合成时可见。",
+    "revisionInstruction": "Preserve the generated person. Clean only the stray thin rectangular crop lines in alpha across all eight cells. Do not clip limbs or clothing. Check against white, dark blue and brown backgrounds; preserve consistent frame placement. This is allowed transparency cleanup, not a request to redraw all characters.",
+    "evidence": [
+      "flat-background-check.jpg",
+      "visitors.jpg"
+    ],
+    "sourceSha256": "88e5a88abd576f34e469a4453c1908f2a2a01f5c0f4275b89303846d49ae2a09"
+  },
+  {
+    "id": "visitor.ochre",
+    "file": "output/imagegen/storage-hunter/visitor_ochre.png",
+    "category": "motion-style-review",
+    "issue": "第 6 格为手触脸部，而非单纯站立呼吸；需确认闲置状态不会突然切成另一动作。",
+    "revisionInstruction": "Retain source artwork pending playback at intended display size. Check idle/walk state continuity, stable framing and material style; revise only if the visible transition/style fails. Do not regenerate all art preemptively.",
+    "evidence": [
+      "visitors.jpg"
+    ],
+    "sourceSha256": "f0c09eeb5cb02476b681339b58391d20fee5f82527a478763c08ce41d9fa5ffe"
+  },
+  {
+    "id": "visitor.sand",
+    "file": "output/imagegen/storage-hunter/visitor_sand.png",
+    "category": "motion-style-review",
+    "issue": "第 6 格明显弯腰低头，闲置循环时可能跳动。",
+    "revisionInstruction": "Retain source artwork pending playback at intended display size. Check idle/walk state continuity, stable framing and material style; revise only if the visible transition/style fails. Do not regenerate all art preemptively.",
+    "evidence": [
+      "visitors.jpg"
+    ],
+    "sourceSha256": "09c143c1aeff9e4206d9fbeca4f90ebfd1685692edc1d850c0a115541f68bc5a"
+  },
+  {
+    "id": "fx.rust_flakes",
+    "file": "output/imagegen/storage-hunter/fx_rust_flakes.png",
+    "category": "motion-style-review",
+    "issue": "碎锈片黑描边和饱和橙色较强，缩小后需检查是否偏漫画。",
+    "revisionInstruction": "Retain source artwork pending playback at intended display size. Check idle/walk state continuity, stable framing and material style; revise only if the visible transition/style fails. Do not regenerate all art preemptively.",
+    "evidence": [
+      "fx-rust_flakes-frames.jpg"
+    ],
+    "sourceSha256": "073c4bf6c9fe5004d4d98a1fc7bd21e34e8480d56c5773a52306f01ee5f6aa93"
+  }
+]

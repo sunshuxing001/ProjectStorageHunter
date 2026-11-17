@@ -5,6 +5,7 @@ python3 client/tools/audit_generated_art.py
 from __future__ import annotations
 
 import hashlib
+import argparse
 import io
 import json
 from collections import Counter
@@ -22,6 +23,7 @@ def coverage(alpha):
     histogram = alpha.histogram()
     total = alpha.width * alpha.height
     return dict(transparentFraction=round(histogram[0] / total, 5),
+                maxAlpha=alpha.getextrema()[1],
                 alphaBelow33Fraction=round(sum(histogram[:33]) / total, 5),
                 opaqueFraction=round(histogram[255] / total, 5),
                 partialAlphaFraction=round(sum(histogram[1:255]) / total, 5),
@@ -57,7 +59,12 @@ def sheet(entries, name, cols, tile=(360, 390)):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
+    global OUT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--out', type=Path, default=OUT, help='Review directory; use a new directory to preserve prior reviews')
+    args = parser.parse_args()
+    OUT = args.out
+    OUT.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((BRIEFS / 'manifest.json').read_text())
     delivery_path = ROOT / 'output/imagegen/storage-hunter/delivery-report.json'
     delivery = json.loads(delivery_path.read_text())
@@ -95,7 +102,8 @@ def main():
                 result['alphaError'] = 'Missing alpha channel'
             else:
                 result['alpha'] = coverage(im.getchannel('A'))
-                if result['alpha']['transparentFraction'] == 0 or result['alpha']['opaqueFraction'] == 0:
+                # Soft light, glass and deposits can be entirely semi-transparent.
+                if result['alpha']['transparentFraction'] == 0 or im.getchannel('A').getextrema()[1] == 0:
                     result['metadataPass'] = False
         atlas = job.get('atlas')
         if atlas:
@@ -147,6 +155,8 @@ def main():
         overlay = dict(id=result['id'], alphaIntersectionOverUnion=round(intersection / max(1, union), 5),
                        layerAlphaOutsideCleanFraction=round(outer / max(1, count(lb)), 5),
                        cleanAreaCoveredFraction=round(intersection / max(1, count(cb)), 5))
+        histogram = la.histogram(cb)
+        overlay['meanAlphaOnCleanObject'] = round(sum(i * n for i, n in enumerate(histogram)) / max(1, count(cb)) / 255, 6)
         overlays.append(overlay)
         composed = Image.alpha_composite(clean, layer)
         sheet([(clean_id, clean), (result['id'], layer), ('clean + layer', composed)],
@@ -155,7 +165,9 @@ def main():
     sheet(groups.get('environment artwork', []), 'scenes.jpg', 3, (560, 350))
     sheet(groups.get('character portrait', []), 'characters.jpg', 3, (400, 530))
     sheet(groups.get('scene layer', []), 'setpieces.jpg', 2, (450, 650))
-    report = dict(status='INCOMPLETE_DELIVERY', expectedJobs=len(manifest['jobs']), delivered=len(results), missingCount=len(missing),
+    for kind, name in [('tool cutout', 'tools.jpg'), ('interactive prop cutout', 'props.jpg'), ('loading emblem', 'emblem.jpg')]:
+        sheet(groups.get(kind, []), name, 4)
+    report = dict(status='INCOMPLETE_DELIVERY' if missing else 'FILES_COMPLETE_VISUAL_REVIEW_REQUIRED', expectedJobs=len(manifest['jobs']), delivered=len(results), missingCount=len(missing),
                   metadataPass=sum(r['metadataPass'] for r in results),
                   deliveredByKind=dict(Counter(r['kind'] for r in results)), missingByKind=dict(Counter(r['kind'] for r in missing)),
                   rawBytes=sum(r['bytes'] for r in results),

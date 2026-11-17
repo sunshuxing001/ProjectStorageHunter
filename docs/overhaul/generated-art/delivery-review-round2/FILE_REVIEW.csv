@@ -1,0 +1,141 @@
+﻿task_id,file,review_status,issue,sha256
+relic.mechanic.clean,output/imagegen/storage-hunter/relic_mechanic_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,7cd453b52e51148dd61b555532c6e5464c86fdc4a5101486bd299127415c444d
+relic.mechanic.mud,output/imagegen/storage-hunter/relic_mechanic_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.82%，平均 alpha 为 1.18%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,7ef76b8a056f7ec31a8375d3b1309cd1f89b2137449dec488f0b5b6229689f57
+relic.mechanic.corrosion,output/imagegen/storage-hunter/relic_mechanic_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.64%，平均 alpha 为 0.36%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,718168108200bf447cc2d0042630679b6065707f4f8760731947ce6d9a88b709
+relic.mansion.clean,output/imagegen/storage-hunter/relic_mansion_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,67c678819ec5cad5431a68a3e588b06e1fb3f28e13f4cc4a204ffaca70a8ef57
+relic.mansion.mud,output/imagegen/storage-hunter/relic_mansion_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.74%，平均 alpha 为 0.50%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,b615a0136ecb50d381a6e88040ba8d56b29053c9e35cb32f06697721e766f788
+relic.mansion.corrosion,output/imagegen/storage-hunter/relic_mansion_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.85%，平均 alpha 为 0.43%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,b51ae0b132d98ecefda98976cf45e85da5b2a01e20ed7741ba3caec57fee983a
+relic.collector.clean,output/imagegen/storage-hunter/relic_collector_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,ce2216a3cd26c2e96e2c29f599c2d260ee3cd365c2e27e49f0d998abd08eb8aa
+relic.collector.mud,output/imagegen/storage-hunter/relic_collector_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 2.58%，平均 alpha 为 1.91%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,85cd3d119ae143eba43dd734d595b6b7b22ce308d44245c5f251485c83d3dfc4
+relic.collector.corrosion,output/imagegen/storage-hunter/relic_collector_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.23%，平均 alpha 为 0.11%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,34c57421ae50f543f2cb702a5f34412e901185e2e9194a0e762ea743f0c6ce36
+relic.gramophone.clean,output/imagegen/storage-hunter/relic_gramophone_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,b956d05b6fdc289ea122c6862f638df0a0e36e3229efd0a88cad08bf2709cbf0
+relic.gramophone.mud,output/imagegen/storage-hunter/relic_gramophone_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.97%，平均 alpha 为 1.30%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,e9e65fcacef98a48401b02c7b72e9d7bf3d5fa4c1e09742acb7ebcbeb638879d
+relic.gramophone.corrosion,output/imagegen/storage-hunter/relic_gramophone_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.29%，平均 alpha 为 0.14%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,17c797c06e6dea4da178122ce3c46aa13866113b663570eb5ccbae4285f43acc
+relic.leica.clean,output/imagegen/storage-hunter/relic_leica_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,d20414346dd49fe93d175842f648b891e55cd461d94f84da6ee5442dd43a2b20
+relic.leica.mud,output/imagegen/storage-hunter/relic_leica_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.54%，平均 alpha 为 1.09%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,54a05e29a8f222d3a70b3f268737bfb372d5869ff7749778774a6e722db3805b
+relic.leica.corrosion,output/imagegen/storage-hunter/relic_leica_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.97%，平均 alpha 为 0.65%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,a566f12bc682542dd992da8fca02b40da47cf40c6beb247d7e14513659be1853
+relic.diving.clean,output/imagegen/storage-hunter/relic_diving_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,103b79f21736561d25925061bcae34699d0ee70ad629bd618f206c65fa2698fd
+relic.diving.mud,output/imagegen/storage-hunter/relic_diving_mud.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,ba8bd9c991bd4ccf326ff9883468339aeccf99cbc164458170659d4a3a53d4eb
+relic.diving.corrosion,output/imagegen/storage-hunter/relic_diving_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.17%，平均 alpha 为 0.07%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,653b27e4386f0d951ec507241a17a5b3898feab05e7f1bc891db5074db3babeb
+relic.faberge.clean,output/imagegen/storage-hunter/relic_faberge_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,9e31a632f3a1739b8a30a5076584b99ab7e8eda593b523175a1564cda42ef25a
+relic.faberge.mud,output/imagegen/storage-hunter/relic_faberge_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.61%，平均 alpha 为 2.35%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,45b678d19a946b8de83856fe52c354525b470e753e6a6f2344e3470b568f1241
+relic.faberge.corrosion,output/imagegen/storage-hunter/relic_faberge_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.87%，平均 alpha 为 0.98%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,a04def59e10171cd7edfab445f81ef525ff819f8508d4011346121db1f6e4a83
+relic.arcade.clean,output/imagegen/storage-hunter/relic_arcade_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,78782eef40ec260fb5a4a17faf8308e28452a4e19ffa808b88ae21d0b8ee7dc1
+relic.arcade.mud,output/imagegen/storage-hunter/relic_arcade_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.11%，平均 alpha 为 0.69%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,90a2a47a33534277bb119ea30c2145f1299e3159c5a78be5a79103642f9f1944
+relic.arcade.corrosion,output/imagegen/storage-hunter/relic_arcade_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.34%，平均 alpha 为 0.21%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,4eaa690da13232d8e5d6c0586f85e691f0707f4891cdc1ba70f541a04cd1b607
+relic.sextant.clean,output/imagegen/storage-hunter/relic_sextant_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,9ade090cded081c2f0a64e0d448efa1529c46d84db1b7717634aff240ad49c2a
+relic.sextant.mud,output/imagegen/storage-hunter/relic_sextant_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.47%，平均 alpha 为 1.05%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,4452e49cc9f3b483b717426f5b41031a695975f30c39c8445c2fc3c33528bf6a
+relic.sextant.corrosion,output/imagegen/storage-hunter/relic_sextant_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.02%，平均 alpha 为 0.57%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,7a8a54b76e28025dcbc12a924f7eb14d8e66b8846b481a4c8a60eedc741c8e01
+relic.sabre.clean,output/imagegen/storage-hunter/relic_sabre_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,212bc557ad5edbde9d181ffc16de855d81222330590ed48592fbc6c024bbda21
+relic.sabre.mud,output/imagegen/storage-hunter/relic_sabre_mud.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,de28bfcf752b370a5d57aadc00d85e9ca352c0b47e6a31f83dd2b1e6e1668aef
+relic.sabre.corrosion,output/imagegen/storage-hunter/relic_sabre_corrosion.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,6f65feac0357b8458aa64d730dc28f94ca27a845673bca029e3d15b2d68999f1
+relic.apollo.clean,output/imagegen/storage-hunter/relic_apollo_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,be7adb9a4092338066fe0f6e077969155f1c062dcec2a5c4109291ca93c1c973
+relic.apollo.mud,output/imagegen/storage-hunter/relic_apollo_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.14%，平均 alpha 为 0.08%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,e7713d6c77260f366411792e6ca4d4f5c8b8398173e231dbd0f227436ddc288e
+relic.apollo.corrosion,output/imagegen/storage-hunter/relic_apollo_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.41%，平均 alpha 为 0.86%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,ebb94a3838b1e7f3791d03453fdeada52a0b73ee840c4c323cd0527e7afd7aa3
+relic.ming_vase.clean,output/imagegen/storage-hunter/relic_ming_vase_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,7d0272aa2be39a73322f18c00dc1910a2ac7d57f1ddfe1d4071a531c3538cd18
+relic.ming_vase.mud,output/imagegen/storage-hunter/relic_ming_vase_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 2.64%，平均 alpha 为 1.48%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,6ec154cab84f82b23c41aaa60367815740502ee0c7fbc072b3033b2a8d8fddb0
+relic.ming_vase.corrosion,output/imagegen/storage-hunter/relic_ming_vase_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.16%，平均 alpha 为 1.98%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,51e7c1f65584a5dc406e754b00881423c7417e72e14434fc53d463038dbfc562
+relic.jade_seal.clean,output/imagegen/storage-hunter/relic_jade_seal_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,901a288adea2b798f0a0ad5da7132083280af6ba4bdf68c717f4bf0b27852463
+relic.jade_seal.mud,output/imagegen/storage-hunter/relic_jade_seal_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.18%，平均 alpha 为 1.82%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,1bd9acd8ab223d4badc0df4ea653ff522eed5093196770844ebae2959cbecf21
+relic.jade_seal.corrosion,output/imagegen/storage-hunter/relic_jade_seal_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.02%，平均 alpha 为 0.01%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。 近乎空层，但半透明 alpha 本身合法，不是 PNG 格式失败。,6642c2c58f5eb2487d8ca9e5274b2073356d0bdede47410e38aaa53bbba73bf4
+relic.bronze_ding.clean,output/imagegen/storage-hunter/relic_bronze_ding_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,96dc754f07b7b7803e02db33f5943a3208fa29d4e07455701487a65f665ddecb
+relic.bronze_ding.mud,output/imagegen/storage-hunter/relic_bronze_ding_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.27%，平均 alpha 为 0.93%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,355e7a64843f63cd5a459d8dbf587eacf8ede73b2cd85ffb0477aed3e735cc2c
+relic.bronze_ding.corrosion,output/imagegen/storage-hunter/relic_bronze_ding_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.11%，平均 alpha 为 0.78%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,ab0e392d4c8b36184337f72139e762cfea82c50ccd368759820e4570fce3fcaa
+relic.rembrandt.clean,output/imagegen/storage-hunter/relic_rembrandt_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,ec9723579d18add5d4ecec07ca6a4a46b35c7cb06e2ae10ef35617273b230fbd
+relic.rembrandt.mud,output/imagegen/storage-hunter/relic_rembrandt_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.16%，平均 alpha 为 0.88%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,774ea762b562e94baaaed8c9764ceb0926ec21989b2cc638f26bfe389fa4860d
+relic.rembrandt.corrosion,output/imagegen/storage-hunter/relic_rembrandt_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.47%，平均 alpha 为 0.30%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,d15c703f37ba6e63e116577fb981cb7cb3c751cf12b02a0e29a1d4743d60b47b
+relic.water_lilies.clean,output/imagegen/storage-hunter/relic_water_lilies_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,ae437571689778f9cc1d2195306d786a3b39623da0933865f8940005d0e4e470
+relic.water_lilies.mud,output/imagegen/storage-hunter/relic_water_lilies_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.34%，平均 alpha 为 0.22%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,0a2dce7fc92c4c2055b9eb0eaac84dae84b9e990ca3a5103af7663490c09f29a
+relic.water_lilies.corrosion,output/imagegen/storage-hunter/relic_water_lilies_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.13%，平均 alpha 为 0.07%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,8f31917072777e20924e9ffb458ce9c28e9996559847643f009cde031f963f95
+relic.benin_mask.clean,output/imagegen/storage-hunter/relic_benin_mask_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,facd731f021f38b7288725f815cab599d13a42ca43b4cb953912886a40b527e9
+relic.benin_mask.mud,output/imagegen/storage-hunter/relic_benin_mask_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.70%，平均 alpha 为 0.42%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,6c24160e2b0511a777c53d0941d093968902bd1af4c17c5aac18e5cef1009e7f
+relic.benin_mask.corrosion,output/imagegen/storage-hunter/relic_benin_mask_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.17%，平均 alpha 为 0.08%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,ed18f5576faeda7f2672dd3632d3461ee5eaae32bbaf3364c4f4c9dab2149340
+relic.aztec_mask.clean,output/imagegen/storage-hunter/relic_aztec_mask_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,e01d666e33aad487df1049b838bea0a12af68ea5efe3fbb8d3e84cfbc5fcd27f
+relic.aztec_mask.mud,output/imagegen/storage-hunter/relic_aztec_mask_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.03%，平均 alpha 为 1.72%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,675466461e6a5b560310f558d740c43b8855e9a6f7596d5dadfa4c29ee4d0c67
+relic.aztec_mask.corrosion,output/imagegen/storage-hunter/relic_aztec_mask_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 2.59%，平均 alpha 为 1.83%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,6f30e0946591a73704a42b8c4833e108a0e322e03bafddd549769e54536d636f
+relic.tiki_totem.clean,output/imagegen/storage-hunter/relic_tiki_totem_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,37ee6fc9401dfe28f097e59876a433bad1daa4c12ebce80e627657ba5d8be822
+relic.tiki_totem.mud,output/imagegen/storage-hunter/relic_tiki_totem_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 5.67%，平均 alpha 为 4.10%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,d8096df3bd1203d74aa061218d253ee23bca55bdf8bd67bef78f836b100ddabb
+relic.tiki_totem.corrosion,output/imagegen/storage-hunter/relic_tiki_totem_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.84%，平均 alpha 为 0.51%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,9dd39c41ba30048049efce8d60b20920c5df72be50992118d55d3fcf558ab46c
+relic.scarab_amulet.clean,output/imagegen/storage-hunter/relic_scarab_amulet_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,36ab20c523e32bdb1eaef597bfda01679431b61ed0494bc4d030fa8e92825318
+relic.scarab_amulet.mud,output/imagegen/storage-hunter/relic_scarab_amulet_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 4.04%，平均 alpha 为 2.88%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,0c4eeb5d411b4e02a316d62b7c0eb2186b96f1389237b02a9c82dbb813ebfd29
+relic.scarab_amulet.corrosion,output/imagegen/storage-hunter/relic_scarab_amulet_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 3.57%，平均 alpha 为 2.08%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,53ab60d99470310791b3d48daae1590752d6bc49f1c28461af2dd8c222024d70
+relic.genesis_vault.clean,output/imagegen/storage-hunter/relic_genesis_vault_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,8845f2b527fcba19a48adc802678a1c5391ec62a69bf833c405e49cea3e2d867
+relic.genesis_vault.mud,output/imagegen/storage-hunter/relic_genesis_vault_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.56%，平均 alpha 为 0.37%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,f741d3a63f28029989b9b04a7f3dcdd0d441e6e827bbf1de5ecda0b2b35084a8
+relic.genesis_vault.corrosion,output/imagegen/storage-hunter/relic_genesis_vault_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.92%，平均 alpha 为 0.50%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,c1bab6a4fa1f6afe447befcff6d11c5d5e572a36013a2d2d0ccca2ccbd41e60f
+relic.intel_4004.clean,output/imagegen/storage-hunter/relic_intel_4004_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,d98fcd43d476d315f0c6131afce585b0e7047154e5147b34bbaf7174e77f7cc7
+relic.intel_4004.mud,output/imagegen/storage-hunter/relic_intel_4004_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.51%，平均 alpha 为 0.91%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,98df7e63a9b6990deaf4d6267bb1fc2ee8641a2f4cf4a4494e941f1d88c838c0
+relic.intel_4004.corrosion,output/imagegen/storage-hunter/relic_intel_4004_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.21%，平均 alpha 为 0.11%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,d4a9e60474a93ec4e40911dedce261e40d8b94a742cde4c3a49c22408c470292
+relic.apple_1.clean,output/imagegen/storage-hunter/relic_apple_1_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,8b4cad1fd9c08a1f02624853042d86863c2325d204fc6782960351726c4f6217
+relic.apple_1.mud,output/imagegen/storage-hunter/relic_apple_1_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.02%，平均 alpha 为 0.66%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,eda0429f71ac1c9cdae0920e71dd848b6dc5aea46245b6f7767bd61cf26c72d4
+relic.apple_1.corrosion,output/imagegen/storage-hunter/relic_apple_1_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 2.88%，平均 alpha 为 1.93%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。 局部还包含一排浅色电容的结构复制。,ca30301aadde90d0f948fadbb408c19022f37784759c1f878b2630f028d2055f
+relic.euv_wafer.clean,output/imagegen/storage-hunter/relic_euv_wafer_clean.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,1fcee8c41ea225424f5395609cf1a6681d78c0e52a4ab1aa6b947aa31bc1b9ec
+relic.euv_wafer.mud,output/imagegen/storage-hunter/relic_euv_wafer_mud.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 1.96%，平均 alpha 为 1.31%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,181f04e00dc1b6d8124e1703f259c1915cb18669c8896dea5269a862e60306d6
+relic.euv_wafer.corrosion,output/imagegen/storage-hunter/relic_euv_wafer_corrosion.png,strengthen-deposits,污垢过少：物体有效轮廓内 alpha>32 的覆盖仅 0.78%，平均 alpha 为 0.44%。原尺寸和缩略叠加检查中大部分主体仍像干净母图。,880fe98b656497e02d8fead044f8437e09badd946dbe64a23e925155fbeeb1f5
+scene.locker,output/imagegen/storage-hunter/scene_locker.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,d6ee93047337fe774f6b837bb4fa2679529195e970c4a0c13bdf03e23c7e657d
+scene.locker_empty,output/imagegen/storage-hunter/scene_locker_empty.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,f5c52093e528fd36b8910b939b17556fef040cd9d6eef9630fa4bc1d06f2f951
+scene.locker_replica,output/imagegen/storage-hunter/scene_locker_replica.png,rework,巨型花瓶已去掉，中心留白恢复；但右侧道具仍未清楚表现塑料合模线或廉价涂层，不能完成视觉取证功能。,0c65bda1ee0ecd08354ad0cf71d0b0c056caaa3eb7c4dd3060af85725f199450
+scene.workbench,output/imagegen/storage-hunter/scene_workbench.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,ed9696ab3fbed087df581bf2f684148f8a8dd5a92865494dc04244fddad7285a
+scene.counter,output/imagegen/storage-hunter/scene_counter.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,bac019eaba312b28fcb6879695105a62b29876b2ecce9a8dc3a5cc9b04e4e19a
+scene.warehouse,output/imagegen/storage-hunter/scene_warehouse.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,ba769c86bc8f248c4773a802ebed4055e741c30278e9ef509c907ecffa3d59e4
+scene.museum,output/imagegen/storage-hunter/scene_museum.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,12082defb92f4fdbdda21d97477f3bee63f5e9d42c37389856a2f398ac167399
+scene.clubhouse,output/imagegen/storage-hunter/scene_clubhouse.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,90cdd36ec521adf8fda34f4c81cf83a24c06646847915efcd734d74ab5d74148
+scene.cover,output/imagegen/storage-hunter/scene_cover.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,83bc4cfbe30abe9f7acaa81bd8c9b5754ce1d8b8c45b5acd008fe0e6eb3c99f3
+character.auctioneer_dan,output/imagegen/storage-hunter/character_auctioneer_dan.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,8ef8910d15bcf42842bdc105f6dae1983457b9c5e443a497f45ec1ff723df657
+character.player_dennis,output/imagegen/storage-hunter/character_player_dennis.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,ce8182dd9ee89ec027897201f7de2b32ab2dca9d0cda813229979407cc0ebf80
+character.rival_dave,output/imagegen/storage-hunter/character_rival_dave.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,a5e298840219aacb30463b82dfa3abbcf51e97ee6bf391c5d8737678e18f8943
+character.rival_mary,output/imagegen/storage-hunter/character_rival_mary.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,1f577f8345bf080bc56cd047db2eb911609b268de152f225df18426f840230c8
+character.rival_darrell,output/imagegen/storage-hunter/character_rival_darrell.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,ce6910a50b349e797559dc2ee36bb4d908b5b54890b1ffdb349c052e8492da51
+character.vip_collector,output/imagegen/storage-hunter/character_vip_collector.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,3e636dba59b952111df92244e881f9ed31190b3dc09e68ffd75c98ef0884bc5b
+prop.debris_box,output/imagegen/storage-hunter/prop_debris_box.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,11ee0deac1c3d809a56e69a9e710053ef74bfa2ca2c0d9bb9aea546251bc72a1
+prop.debris_wood,output/imagegen/storage-hunter/prop_debris_wood.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,bfa66cc4916b5c1909ebb328a1cce4fd620a4a0da4fbc40125f069c4644dc23c
+prop.debris_web,output/imagegen/storage-hunter/prop_debris_web.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,d5545e816aa70a2d79bcffe5520bdf46eea66de073e8a6d98da5a0696ba3013a
+prop.debris_parts,output/imagegen/storage-hunter/prop_debris_parts.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,3e1b201aa99c04c8c5f1a0a72100a4b225b60e582f4b05967800a454f701c2d7
+prop.debris_paper,output/imagegen/storage-hunter/prop_debris_paper.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,7f26d15a39d29a3b3348ecdf6663ef27fabb3f1c22e02d6601e2a960d686f014
+prop.debris_cement,output/imagegen/storage-hunter/prop_debris_cement.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,a5fc6cb3c332dba47a265d577064352c5cc50d542c346bdfee4546da5622aaec
+prop.clutter_crate,output/imagegen/storage-hunter/prop_clutter_crate.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,f583baf39d481c02969e7c4e90e5e2be4044b7c0cbef0692aec0f7c94c3ddce5
+prop.clutter_tarp,output/imagegen/storage-hunter/prop_clutter_tarp.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,536e352cde91e4a0512527a085996698359ec3aa83eaeda947e512f6d5b469ad
+prop.clutter_case,output/imagegen/storage-hunter/prop_clutter_case.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,d3184d2b07f4919130edfa9301a5620d3f1700e4a22dcce3c5f151395672aabd
+prop.secondary_camera,output/imagegen/storage-hunter/prop_secondary_camera.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,3bc128292ad59113f787ab5c071fb159e4ce01c26a4b864f67db21019e560cc2
+prop.secondary_token,output/imagegen/storage-hunter/prop_secondary_token.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,d0724336ec7d779cbcdf7def04ee2b4df214b304e45760e8833f35f2cb12d413
+prop.salvage,output/imagegen/storage-hunter/prop_salvage.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,e3c58689f71cbce1369e1f42a23e65d19608348bd9632ff6cdcd73a267842e99
+prop.heavy_safe,output/imagegen/storage-hunter/prop_heavy_safe.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,ccb88139410120c6b4fcc26ecf745971dbad14e34105ae823416d8cb4c2187f0
+prop.mystery_chest,output/imagegen/storage-hunter/prop_mystery_chest.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,437f6c386b565d6cf4865e42fd469511a30c0130647c37c777bc938c651657df
+tool.sponge,output/imagegen/storage-hunter/tool_sponge.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,e6936c81a1a66633e2485a78d173ae43223e5a09d0091336e6056dea5dc3626f
+tool.wirebrush,output/imagegen/storage-hunter/tool_wirebrush.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,2912fa569fc990426763f219163f41c63774935294751cb92135dc1b8b2c8694
+tool.ultrasonic,output/imagegen/storage-hunter/tool_ultrasonic.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,39c863ff4ce165d216811fa01e3689441d5dfc7aaef91343419cb2e2a3bfc65d
+tool.polish,output/imagegen/storage-hunter/tool_polish.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,7df0701cc364bd9836fbf976000d8e6215e1436fe97bba26db6e01c9df71545e
+tool.loupe,output/imagegen/storage-hunter/tool_loupe.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,b7e601d49ac32631131aca93e750c19a4897cc523d340fb26f3a7e15931f2dd5
+tool.uv,output/imagegen/storage-hunter/tool_uv.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,3e889d5e36dc04372d2c10f86dfbfcbeb59130e0e9452f529b6c8b1c1111017c
+tool.kintsugi,output/imagegen/storage-hunter/tool_kintsugi.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,9d72220df423e5a51898d0da624a05dc3b08346168f4a92ced788e964e3be9bf
+tool.air,output/imagegen/storage-hunter/tool_air.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,f52a9d26f77c7a0a65e87d413dd23276858ea670a8eccd321374052d5b8a9149
+tool.crowbar,output/imagegen/storage-hunter/tool_crowbar.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,86c9fd5649245556a9edf07cf8b389e50a4145c8bcbd2db7bc1e22e0ea473704
+fx.foam,output/imagegen/storage-hunter/fx_foam.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,27be9a4bcabe68faa153b6b84695cb821e794763c1e24885a2484112670725b0
+fx.brush_contact,output/imagegen/storage-hunter/fx_brush_contact.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,8011c5dcf2ac06d006e678f28dcab761f7d92e9fe695ff3ae5051b4e5a0c3f51
+fx.rust_flakes,output/imagegen/storage-hunter/fx_rust_flakes.png,motion-style-review,碎锈片黑描边和饱和橙色较强，缩小后需检查是否偏漫画。,073c4bf6c9fe5004d4d98a1fc7bd21e34e8480d56c5773a52306f01ee5f6aa93
+fx.mist_jet,output/imagegen/storage-hunter/fx_mist_jet.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,6db438ecb914f715b7400d6e161cc9785bc3eafb213e9bd7994a6433961c4375
+fx.polish,output/imagegen/storage-hunter/fx_polish.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,83ebd18f2205bfd91bf214199f2b82ca6592ca5ebff67b40470908bc54dbcf0e
+fx.reveal,output/imagegen/storage-hunter/fx_reveal.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,62cfeab946c11980a56a44343f465af57ec162b667f911b6ad0716642cf1384d
+fx.coin,output/imagegen/storage-hunter/fx_coin.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,de56b54a3e705282c4ab38280736ae6390cf5cfbeeca08ccd8be7f125e0a3593
+fx.debris_dust,output/imagegen/storage-hunter/fx_debris_dust.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,085b86a484374c3c727dee3d790f15f19107b46ffddeccd38bfca8479bb3b636
+fx.uv_resin,output/imagegen/storage-hunter/fx_uv_resin.png,rework,紫外胶缝图集残留材质方片、左上金色反光和底部帧数字，暗帧不干净。,b5924ce86e8b6ec0c65c40a858e5a9ad7aa505d0ffab4bc8ad8313e0a28d6ba3
+fx.kintsugi,output/imagegen/storage-hunter/fx_kintsugi.png,rework,金缮图集包含完整黑色材质底板；部分帧还有笔尖。放在不同藏品上会盖住原表面。,4d6c7e7b98b0fe2cf8ad3eee85726b063ea86f0b66a7bd5f0537d7445b87cd55
+fx.air_puff,output/imagegen/storage-hunter/fx_air_puff.png,rework,气吹图集混入固定黄铜器具/底座，最后一帧仍可见，不能作为纯气流灰尘特效。,c956bd354b7fea66b4ae5fa7f620ae45d048e0aa4024a990ff26edcdafc7845b
+fx.camera_flash,output/imagegen/storage-hunter/fx_camera_flash.png,rework,闪光图集含金色相机镜头实体，暗帧和末帧仍有镜头。,3268f8cd3b64f9cd38cb72cccdb55e160266b12d4ccc39460aa066d1358c19c6
+fx.power_contact,output/imagegen/storage-hunter/fx_power_contact.png,rework,通电图集包含整块开关/表壳结构和 Off、Charge、Flicker、Stabilize、On 英文字样。,a98509e76ec81e803df12d4aa1c009628e6e1dc21dde6ec7957bbb37472ae9c3
+fx.scratch_decals,output/imagegen/storage-hunter/fx_scratch_decals.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,256b19100a1b8e1cd39152ba35a0e3222dfd0bd3685005c6c6819eb3e0b7019f
+fx.hallmark_decals,output/imagegen/storage-hunter/fx_hallmark_decals.png,rework,八格均画成带钢、瓷、玉、木等材质的完整方板，不是可贴回原藏品表面的微小刻痕。,eb8ecccf91907662907e06e772c2a5462b7dbca0bde868ca504e98759e00afbd
+fx.screw_states,output/imagegen/storage-hunter/fx_screw_states.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,5c791983711cc45c263f4a85252e59ce2e4e614e6afd9e7096488be031c8cef2
+fx.contact_shadow,output/imagegen/storage-hunter/fx_contact_shadow.png,rework,接触阴影烘焙了不透明灰色纹理地面，每格约 69% 像素完全不透明，使用会出现矩形贴片。,a0af06037a247104f22b44018fbc19659ff48715ff82e1c094b0ef8c1bf804fb
+fx.flashlight,output/imagegen/storage-hunter/fx_flashlight.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,94309ff5db7657102b6019ff9cf4397987c84280096993e7dafdb53063a2de2b
+fx.gallery_spotlight,output/imagegen/storage-hunter/fx_gallery_spotlight.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,f58fedfd2e39765cc4f905031d5344caf8e3a7c6ca04f1bfc76a0985401c7d7b
+fx.shutter_dust,output/imagegen/storage-hunter/fx_shutter_dust.png,rework,卷帘灰尘图集含金属横梁和灰色矩形背景；末帧灰尘消失后背景仍存在。,d9a38421c4ef2afc5dca7b0025089ad3f62d046f06329c1bbcb4f185361f001e
+fx.gavel_impact,output/imagegen/storage-hunter/fx_gavel_impact.png,rework,敲槌特效保留整把木槌和底座，还带 approach、contact、impact 等英文帧名。,dbcd6abbbf5415ba105118d47bb9b6dcf6dc4dd1595a28567cf57c221fbd7abd
+visitor.ochre,output/imagegen/storage-hunter/visitor_ochre.png,motion-style-review,第 6 格为手触脸部，而非单纯站立呼吸；需确认闲置状态不会突然切成另一动作。,f0c09eeb5cb02476b681339b58391d20fee5f82527a478763c08ce41d9fa5ffe
+visitor.teal,output/imagegen/storage-hunter/visitor_teal.png,alpha-cleanup,每格透明区域残留细矩形边框，纯白和棕色背景合成时可见。,b6bfa61ec6217ad5cc4bac2d23a5a10cdabb9d7bc038c1f8ce123400cf2c85d9
+visitor.plum,output/imagegen/storage-hunter/visitor_plum.png,alpha-cleanup,每格透明区域残留细矩形边框，纯白和棕色背景合成时可见。,88e5a88abd576f34e469a4453c1908f2a2a01f5c0f4275b89303846d49ae2a09
+visitor.sand,output/imagegen/storage-hunter/visitor_sand.png,motion-style-review,第 6 格明显弯腰低头，闲置循环时可能跳动。,09c143c1aeff9e4206d9fbeca4f90ebfd1685692edc1d850c0a115541f68bc5a
+setpiece.case_back,output/imagegen/storage-hunter/setpiece_case_back.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,eaa9183c0219a8ff489166f62a8b6326ee7e48f58e86274701a667b13cbcdbad
+setpiece.case_glass,output/imagegen/storage-hunter/setpiece_case_glass.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,07e9e41879ebe9b2fb08bd00e5f27c447ec4191f9d27e48a8341e2283061aa84
+setpiece.shutter,output/imagegen/storage-hunter/setpiece_shutter.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,20a0fb7d44c3dc72bd3b513f5ff09035f1ab23be96eee77a14dd19d662a9c10a
+ui.icons,output/imagegen/storage-hunter/ui_icons.png,rework,第 32 格 skeptical 与第 33 格 curious 都是托腮疑惑脸，辨识区别不足；第 18 格金币带装饰字母状文字。,81b56a7cc9386c50b2f56addb2088902a77b55eab3a11965aba933a1b5a235b3
+ui.emblem,output/imagegen/storage-hunter/ui_emblem.png,retain-candidate,可保留候选；仍需接入尺寸与实机检查,5cf5094eb4875148c4c7a172da91731102f42bac46c5616ff070c74ae770e6b8

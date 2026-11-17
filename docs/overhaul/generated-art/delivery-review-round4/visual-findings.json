@@ -1,0 +1,290 @@
+[
+  {
+    "id": "relic.mechanic.mud",
+    "file": "output/imagegen/storage-hunter/relic_mechanic_mud.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-mechanic-mud-alignment.jpg"
+    ],
+    "sourceSha256": "c889beb3902a03d6c5e35a2ee08b532c0f5bad10ceb089190fae9793a6601541"
+  },
+  {
+    "id": "relic.mechanic.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_mechanic_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-mechanic-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "e784d5c95530aa82c9a0d57d691c5ae1ebb9b9b1e9072eb3442bff6624a86021"
+  },
+  {
+    "id": "relic.leica.mud",
+    "file": "output/imagegen/storage-hunter/relic_leica_mud.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-leica-mud-alignment.jpg"
+    ],
+    "sourceSha256": "0fe937652b8976aeaead5d8be41ee1c9458160b75fc4272a164b47dba74cf135"
+  },
+  {
+    "id": "relic.leica.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_leica_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-leica-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "f8998e6af793360fd8cab85af6be724c93b02788fa3ca5be5fce02e2da8b8c7d"
+  },
+  {
+    "id": "relic.diving.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_diving_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-diving-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "47d20e2c87b3e5f12e4de5d3e37d5c2caebf4de73a9519b339cc5e6618c2c6b6"
+  },
+  {
+    "id": "relic.arcade.mud",
+    "file": "output/imagegen/storage-hunter/relic_arcade_mud.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-arcade-mud-alignment.jpg"
+    ],
+    "sourceSha256": "cddbaa1f1570036a7ed8ecd8fb9c11b811919267cd2f795830901d8888e086a1"
+  },
+  {
+    "id": "relic.arcade.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_arcade_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-arcade-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "9f571e636ff3bd0f73ed607ce73c2c151f4742603247961f3763fa3bb91268aa"
+  },
+  {
+    "id": "relic.apollo.mud",
+    "file": "output/imagegen/storage-hunter/relic_apollo_mud.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-apollo-mud-alignment.jpg"
+    ],
+    "sourceSha256": "637ad259dac152001a9a969c842988f1e0848318b638eaa1623253b3dd83762c"
+  },
+  {
+    "id": "relic.apollo.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_apollo_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-apollo-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "5468d9976a785c168fc3029341ef6bec763f01d0a41384f78839e6406a625f4f"
+  },
+  {
+    "id": "relic.jade_seal.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_jade_seal_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-jade_seal-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "edc361e0d28eb54a2a36a2a7241027bc326596a3e0ee4b49ef7e4a555f3a6258"
+  },
+  {
+    "id": "relic.benin_mask.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_benin_mask_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-benin_mask-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "8d61a7e3f29d719743eca2491cfa46c806df5f12e20b170051c163059185851a"
+  },
+  {
+    "id": "relic.aztec_mask.mud",
+    "file": "output/imagegen/storage-hunter/relic_aztec_mask_mud.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-aztec_mask-mud-alignment.jpg"
+    ],
+    "sourceSha256": "5ee2480d4e148e8fda80e6fa8b06f12ffd0e9d59ace1f621c533c1ec71cba821"
+  },
+  {
+    "id": "relic.aztec_mask.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_aztec_mask_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-aztec_mask-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "4c6aaa912cc45f6ecdf4c17c02c535cecf5ce191f33d478494a29a81844ca877"
+  },
+  {
+    "id": "relic.scarab_amulet.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_scarab_amulet_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-scarab_amulet-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "bced917c3d6e9e9d0ee6ad063b80cf6e343fce20b50a76982ed13da92d224e1c"
+  },
+  {
+    "id": "relic.intel_4004.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_intel_4004_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-intel_4004-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "ca6637279bb7334ea75e3697e5a7e188d51588cc1afea53888c8d5e6c669f14a"
+  },
+  {
+    "id": "relic.apple_1.mud",
+    "file": "output/imagegen/storage-hunter/relic_apple_1_mud.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-apple_1-mud-alignment.jpg"
+    ],
+    "sourceSha256": "e74f9a6b975a495de37b7e248be3ac17aa695058f649d0130ba6b0ed260f8073"
+  },
+  {
+    "id": "relic.apple_1.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_apple_1_corrosion.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "本轮叠加及局部擦除未再观察到上轮明显的结构错位重影；仍有较强的沿结构描边沉积，保留到真实笔刷及实际尺寸复查。",
+    "evidence": [
+      "relic-apple_1-corrosion-alignment.jpg"
+    ],
+    "sourceSha256": "15a7e4594aa008c0b44dd4e8697a4a81fe547d01122991178a2984afa77f9f2f"
+  },
+  {
+    "id": "fx.uv_resin",
+    "file": "output/imagegen/storage-hunter/fx_uv_resin.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "rework",
+    "resolution": "活跃帧锁定同一条胶缝，亮度升高后消退，首尾透明。",
+    "evidence": [
+      "fx-uv_resin-flat.jpg",
+      "uv-sequence-metrics.json"
+    ],
+    "sourceSha256": "a093e99ca28ab292cd00bbac3ca50d28c01c018751e050a6755728ee8ea54ada"
+  },
+  {
+    "id": "fx.kintsugi",
+    "file": "output/imagegen/storage-hunter/fx_kintsugi.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "postprocess",
+    "resolution": "三色底下未再见裁切直线；保留真实细枝，分支增减需播放确认。",
+    "evidence": [
+      "fx-kintsugi-flat.jpg"
+    ],
+    "sourceSha256": "d0879f4833b5fa6b730c3c4037a0f4fc6273e73e274f917637895b45664a19b4"
+  },
+  {
+    "id": "fx.power_contact",
+    "file": "output/imagegen/storage-hunter/fx_power_contact.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "postprocess",
+    "resolution": "第2–8帧alpha>32边界中心坐标范围各为1px，第4→5帧不再上移约239px；运行时按光点位置定位。",
+    "evidence": [
+      "fx-power_contact-flat.jpg",
+      "audit.json"
+    ],
+    "sourceSha256": "bfc7a0cbb87e1524b617fad02bf7e2be26b308d62695678785e9f81b1d17bcd0"
+  },
+  {
+    "id": "visitor.teal",
+    "file": "output/imagegen/storage-hunter/visitor_teal.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "postprocess",
+    "resolution": "三色底下未再见人物矩形边线，未见明显肢体或头发缺损；动作切换待实机播放。",
+    "evidence": [
+      "visitor-teal-flat.jpg"
+    ],
+    "sourceSha256": "b4d2ffea52e48871902c3fdb23c1848816c0582cbcf591f45f1f43d67f526e5f"
+  },
+  {
+    "id": "visitor.plum",
+    "file": "output/imagegen/storage-hunter/visitor_plum.png",
+    "category": "resolved-for-static-review",
+    "previousCategory": "postprocess",
+    "resolution": "三色底下未再见人物矩形边线，未见明显肢体或头发缺损；动作切换待实机播放。",
+    "evidence": [
+      "visitor-plum-flat.jpg"
+    ],
+    "sourceSha256": "96b9f59ba36fa8fda77387af8a0a664f014af8c4e0a4180e73c425fee890533d"
+  },
+  {
+    "id": "ui.icons",
+    "file": "output/imagegen/storage-hunter/ui_icons.png",
+    "category": "playback-style-review",
+    "issue": "沿用第三轮建议：第 18/32/33 格已修改，文字状装饰和重复表情改善；新格比其余图标更写实、更密集，需在 20px 下检查辨识度和统一感。",
+    "revisionInstruction": "Retain for targeted runtime-size/playback review. This is advisory; do not regenerate the full atlas preemptively.",
+    "evidence": [
+      "ui-icons-frames.jpg"
+    ],
+    "sourceSha256": "87b93d0c0318500823940d5c14d0f129356b17df13ec7045b61a6e0a0bdc3a20"
+  },
+  {
+    "id": "visitor.ochre",
+    "file": "output/imagegen/storage-hunter/visitor_ochre.png",
+    "category": "playback-style-review",
+    "issue": "沿用第三轮建议：沿用上轮第 6 格触脸动作；闲置循环需实际播放确认。",
+    "revisionInstruction": "Retain for targeted runtime-size/playback review. This is advisory; do not regenerate the full atlas preemptively.",
+    "evidence": [
+      "visitor-ochre-frames.jpg"
+    ],
+    "sourceSha256": "f0c09eeb5cb02476b681339b58391d20fee5f82527a478763c08ce41d9fa5ffe"
+  },
+  {
+    "id": "visitor.sand",
+    "file": "output/imagegen/storage-hunter/visitor_sand.png",
+    "category": "playback-style-review",
+    "issue": "沿用第三轮建议：沿用上轮第 6 格低头弯腰动作；闲置循环需实际播放确认。",
+    "revisionInstruction": "Retain for targeted runtime-size/playback review. This is advisory; do not regenerate the full atlas preemptively.",
+    "evidence": [
+      "visitor-sand-frames.jpg"
+    ],
+    "sourceSha256": "09c143c1aeff9e4206d9fbeca4f90ebfd1685692edc1d850c0a115541f68bc5a"
+  },
+  {
+    "id": "fx.rust_flakes",
+    "file": "output/imagegen/storage-hunter/fx_rust_flakes.png",
+    "category": "playback-style-review",
+    "issue": "沿用第三轮建议：沿用上轮橙色强描边碎片，需缩小后与写实背景比较。",
+    "revisionInstruction": "Retain for targeted runtime-size/playback review. This is advisory; do not regenerate the full atlas preemptively.",
+    "evidence": [
+      "fx-rust_flakes-frames.jpg"
+    ],
+    "sourceSha256": "073c4bf6c9fe5004d4d98a1fc7bd21e34e8480d56c5773a52306f01ee5f6aa93"
+  }
+]

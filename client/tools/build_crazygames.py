@@ -176,6 +176,11 @@ def _encode_generated_image(img_path: Path, filename: str) -> str:
     lower_name = filename.lower()
     if lower_name.endswith('.webp'):
         with Image.open(io.BytesIO(raw_bytes)) as im:
+            # Curated atlas dimensions must retain their cell boundaries. Runtime
+            # derivatives have already been sized/compressed by pack_generated_art.
+            if filename.startswith('art_v3_'):
+                assert im.format == 'WEBP'
+                return 'data:image/webp;base64,' + base64.b64encode(raw_bytes).decode('ascii')
             needs_resize = im.width > 768 or im.height > 768
             if not needs_resize and im.format == 'WEBP':
                 chosen_bytes = raw_bytes
@@ -203,6 +208,8 @@ def _encode_generated_image(img_path: Path, filename: str) -> str:
         b64 = base64.b64encode(chosen_bytes).decode('ascii')
         return f'data:image/png;base64,{b64}'
 
+    if filename.startswith('art_v3_'):
+        return 'data:image/jpeg;base64,' + base64.b64encode(raw_bytes).decode('ascii')
     wide_scenes = {'storage_locker_interior_scene.jpg', 'workbench_wood_bg.jpg', 'workbench_wood_refined.jpg', 'appraisal_counter_bg.jpg'}
     max_box = (1280, 720) if filename in wide_scenes else (768, 768)
     with Image.open(io.BytesIO(raw_bytes)) as im:
@@ -235,18 +242,23 @@ def _encode_audio_asset(audio_path: Path) -> str:
 
 
 def inline_local_assets(text: str) -> str:
-    """Inline generated .jpg/.png/.webp images and .m4a audio assets into standalone HTML."""
+    """Store each image once, resolving JS, CSS and parsed/dynamic image elements.
+
+    A shared data table avoids repeating large base64 strings in the catalog,
+    tool definitions and template literals. The observer also hydrates image
+    attributes inserted by later innerHTML updates, before the next paint.
+    """
     img_pattern = re.compile(r'assets/resources/items/generated/([a-zA-Z0-9_.-]+\.(?:jpg|png|webp))')
     audio_pattern = re.compile(r'assets/resources/audio/([a-zA-Z0-9_.-]+\.m4a)')
     cache = {}
 
-    def repl_img(match):
+    def register_img(match):
         filename = match.group(1)
         key = ('img', filename)
         if key not in cache:
             img_path = ROOT / 'assets' / 'resources' / 'items' / 'generated' / filename
             cache[key] = _encode_generated_image(img_path, filename)
-        return cache[key]
+        return filename
 
     def repl_audio(match):
         filename = match.group(1)
@@ -256,7 +268,42 @@ def inline_local_assets(text: str) -> str:
             cache[key] = _encode_audio_asset(audio_path)
         return cache[key]
 
-    text = img_pattern.sub(repl_img, text)
+    filenames = list(dict.fromkeys(img_pattern.findall(text)))
+    for filename in filenames:
+        register_img(img_pattern.search('assets/resources/items/generated/' + filename))
+    css_vars = {}
+    for index, filename in enumerate(filenames):
+        path = 'assets/resources/items/generated/' + filename
+        escaped = re.escape(path)
+        var = f'--packed-image-{index}'
+        css_vars[var] = filename
+        text = re.sub(r'url\([\"\']?' + escaped + r'[\"\']?\)', f'var({var})', text)
+        text = re.sub(r'\bsrc=([\"\'])' + escaped + r'\1', 'data-bundled-src="' + filename + '"', text)
+        text = re.sub(r'([\"\'])' + escaped + r'\1', lambda _: 'GAME_ASSETS[' + json.dumps(filename) + ']', text)
+    assert not img_pattern.search(text), 'Unsupported image-reference context'
+    image_table = {name: cache[('img', name)] for name in filenames}
+    bootstrap = '''<script>
+const GAME_ASSETS = __TABLE__;
+for (const [name, file] of Object.entries(__VARS__)) {
+    document.documentElement.style.setProperty(name, 'url("'+GAME_ASSETS[file]+'")');
+}
+function hydrateBundledImages(root) {
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    const nodes = root.matches?.('[data-bundled-src]') ? [root] : [];
+    nodes.push(...root.querySelectorAll('[data-bundled-src]'));
+    for (const node of nodes) {
+        const src = GAME_ASSETS[node.getAttribute('data-bundled-src')];
+        if (src) { node.src = src; node.removeAttribute('data-bundled-src'); }
+    }
+}
+new MutationObserver(records => {
+    for (const record of records) {
+        if (record.type === 'attributes') hydrateBundledImages(record.target);
+        else for (const node of record.addedNodes) hydrateBundledImages(node);
+    }
+}).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['data-bundled-src']});
+</script>'''.replace('__TABLE__', json.dumps(image_table, separators=(',', ':'))).replace('__VARS__', json.dumps(css_vars))
+    text = text.replace('<head>', '<head>\n' + bootstrap, 1)
     text = audio_pattern.sub(repl_audio, text)
     return text
 

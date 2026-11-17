@@ -1,0 +1,134 @@
+[
+  {
+    "id": "relic.mechanic.mud",
+    "file": "output/imagegen/storage-hunter/relic_mechanic_mud.png",
+    "previousSha256": "d9875a4b42b9b8cec2b4b4200db1ad55405fd6daeb936f64e768339ca41e1a86",
+    "sha256": "c889beb3902a03d6c5e35a2ee08b532c0f5bad10ceb089190fae9793a6601541"
+  },
+  {
+    "id": "relic.mechanic.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_mechanic_corrosion.png",
+    "previousSha256": "7b8264f881db3ead5a73d54303a5e71b17903adb9fbcf21f30dc4ef809ac3863",
+    "sha256": "e784d5c95530aa82c9a0d57d691c5ae1ebb9b9b1e9072eb3442bff6624a86021"
+  },
+  {
+    "id": "relic.leica.mud",
+    "file": "output/imagegen/storage-hunter/relic_leica_mud.png",
+    "previousSha256": "1341a0fdcb7f8a8fff0ad0e573202e79f07800bb1a3a3973731ddda59e3ec39c",
+    "sha256": "0fe937652b8976aeaead5d8be41ee1c9458160b75fc4272a164b47dba74cf135"
+  },
+  {
+    "id": "relic.leica.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_leica_corrosion.png",
+    "previousSha256": "ec61b7fa320827d003b5611712ef096033213d99cf0e0d7badc2a99ddc171db2",
+    "sha256": "f8998e6af793360fd8cab85af6be724c93b02788fa3ca5be5fce02e2da8b8c7d"
+  },
+  {
+    "id": "relic.diving.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_diving_corrosion.png",
+    "previousSha256": "c67148d3d4c4d1a2b7e98c05d01e08a60adf6d84acf487b2e7201924239d0795",
+    "sha256": "47d20e2c87b3e5f12e4de5d3e37d5c2caebf4de73a9519b339cc5e6618c2c6b6"
+  },
+  {
+    "id": "relic.arcade.mud",
+    "file": "output/imagegen/storage-hunter/relic_arcade_mud.png",
+    "previousSha256": "99bb9b446bd191f5c7c8224b133f90b9918cf10ecc9bcccce407ef31a3bdb044",
+    "sha256": "cddbaa1f1570036a7ed8ecd8fb9c11b811919267cd2f795830901d8888e086a1"
+  },
+  {
+    "id": "relic.arcade.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_arcade_corrosion.png",
+    "previousSha256": "13b9fafaf5471d9d297d8caa3de580954db1295e043d90a2772a0cc8ab64475f",
+    "sha256": "9f571e636ff3bd0f73ed607ce73c2c151f4742603247961f3763fa3bb91268aa"
+  },
+  {
+    "id": "relic.apollo.mud",
+    "file": "output/imagegen/storage-hunter/relic_apollo_mud.png",
+    "previousSha256": "5ef63d6d950b9c5bf10324a10846a7a8f7b7951ed37d493ea85080958fc91c3a",
+    "sha256": "637ad259dac152001a9a969c842988f1e0848318b638eaa1623253b3dd83762c"
+  },
+  {
+    "id": "relic.apollo.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_apollo_corrosion.png",
+    "previousSha256": "23ea883640043a31dd298248f910287879252fbe7b5339b5be84708dd04f74bf",
+    "sha256": "5468d9976a785c168fc3029341ef6bec763f01d0a41384f78839e6406a625f4f"
+  },
+  {
+    "id": "relic.jade_seal.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_jade_seal_corrosion.png",
+    "previousSha256": "6d0aa9fde5a4a206051369d93fcdb64e20e5bc9ff8922735c3de49a93e53d832",
+    "sha256": "edc361e0d28eb54a2a36a2a7241027bc326596a3e0ee4b49ef7e4a555f3a6258"
+  },
+  {
+    "id": "relic.benin_mask.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_benin_mask_corrosion.png",
+    "previousSha256": "3a45cd2b77fe66a34d5ec6c8113badfe10fdf697d8744db9a9601b00859ade27",
+    "sha256": "8d61a7e3f29d719743eca2491cfa46c806df5f12e20b170051c163059185851a"
+  },
+  {
+    "id": "relic.aztec_mask.mud",
+    "file": "output/imagegen/storage-hunter/relic_aztec_mask_mud.png",
+    "previousSha256": "59e07ea703e23da501b72dbf2af5102c39f3e9b75324e149b2518aec45ff834d",
+    "sha256": "5ee2480d4e148e8fda80e6fa8b06f12ffd0e9d59ace1f621c533c1ec71cba821"
+  },
+  {
+    "id": "relic.aztec_mask.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_aztec_mask_corrosion.png",
+    "previousSha256": "6f5a780fd424d006a75fce53bcf90c6b56acd68e62c661d245f177b86b5a5ef6",
+    "sha256": "4c6aaa912cc45f6ecdf4c17c02c535cecf5ce191f33d478494a29a81844ca877"
+  },
+  {
+    "id": "relic.scarab_amulet.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_scarab_amulet_corrosion.png",
+    "previousSha256": "ff29495eeecf7b628f8c01d3b57755da5823e63de44e8cd49e8d3e0f6cc242a8",
+    "sha256": "bced917c3d6e9e9d0ee6ad063b80cf6e343fce20b50a76982ed13da92d224e1c"
+  },
+  {
+    "id": "relic.intel_4004.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_intel_4004_corrosion.png",
+    "previousSha256": "fb1b00780715b5bb8c2fbe7b286006d2ea068b26d7fbf3ffdb78b4467d6b7111",
+    "sha256": "ca6637279bb7334ea75e3697e5a7e188d51588cc1afea53888c8d5e6c669f14a"
+  },
+  {
+    "id": "relic.apple_1.mud",
+    "file": "output/imagegen/storage-hunter/relic_apple_1_mud.png",
+    "previousSha256": "62bd8cb52a7c26720367e18d564b09902dc6b5d9d91772f6255b3ee1cc6f293c",
+    "sha256": "e74f9a6b975a495de37b7e248be3ac17aa695058f649d0130ba6b0ed260f8073"
+  },
+  {
+    "id": "relic.apple_1.corrosion",
+    "file": "output/imagegen/storage-hunter/relic_apple_1_corrosion.png",
+    "previousSha256": "8b37d4b7da1c490c244319ec2f4bdb778880c9196de9863f38abfb146caeb782",
+    "sha256": "15a7e4594aa008c0b44dd4e8697a4a81fe547d01122991178a2984afa77f9f2f"
+  },
+  {
+    "id": "fx.uv_resin",
+    "file": "output/imagegen/storage-hunter/fx_uv_resin.png",
+    "previousSha256": "f84047d2ce61367bee823f86a793d0131ac3412edf574d5ed9a25894ce82ef22",
+    "sha256": "a093e99ca28ab292cd00bbac3ca50d28c01c018751e050a6755728ee8ea54ada"
+  },
+  {
+    "id": "fx.kintsugi",
+    "file": "output/imagegen/storage-hunter/fx_kintsugi.png",
+    "previousSha256": "7b59ab5866294e3db1e854aaefe2b4341fac0aa78d01c8c6ede08cc19c944705",
+    "sha256": "d0879f4833b5fa6b730c3c4037a0f4fc6273e73e274f917637895b45664a19b4"
+  },
+  {
+    "id": "fx.power_contact",
+    "file": "output/imagegen/storage-hunter/fx_power_contact.png",
+    "previousSha256": "a9f25fb3890708c6302ff3f0d45836fc9a5d873e4c3ebdfe77135007ec2bbab8",
+    "sha256": "bfc7a0cbb87e1524b617fad02bf7e2be26b308d62695678785e9f81b1d17bcd0"
+  },
+  {
+    "id": "visitor.teal",
+    "file": "output/imagegen/storage-hunter/visitor_teal.png",
+    "previousSha256": "b6bfa61ec6217ad5cc4bac2d23a5a10cdabb9d7bc038c1f8ce123400cf2c85d9",
+    "sha256": "b4d2ffea52e48871902c3fdb23c1848816c0582cbcf591f45f1f43d67f526e5f"
+  },
+  {
+    "id": "visitor.plum",
+    "file": "output/imagegen/storage-hunter/visitor_plum.png",
+    "previousSha256": "88e5a88abd576f34e469a4453c1908f2a2a01f5c0f4275b89303846d49ae2a09",
+    "sha256": "96b9f59ba36fa8fda77387af8a0a664f014af8c4e0a4180e73c425fee890533d"
+  }
+]
