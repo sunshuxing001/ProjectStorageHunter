@@ -2,11 +2,11 @@
 
 ## Upload files
 
-- Game: `../crazygames_build/index.html` — 16,919,607 bytes (16.92 MB / 16.14 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
-- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,066,862 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
+- Game: `../crazygames_build/index.html` — 16,923,881 bytes (16.92 MB / 16.14 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
+- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,067,942 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
 - Covers: `cover_landscape_1920x1080.png`, `cover_800x450.png`, `cover_portrait_800x1200.png`, `cover_square_800x800.png`.
-- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.602 seconds, 9,792,701 bytes.
-- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.528 seconds, 8,277,368 bytes.
+- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.555 seconds, 9,897,783 bytes.
+- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.524 seconds, 8,574,879 bytes.
 
 Build outputs are ignored by git. Run the build command to regenerate the entry, ZIP and `build-manifest.json`; that manifest is authoritative for current sizes and SHA256. Submit as HTML5 / Canvas 2D. The abandoned Cocos project has been removed.
 
@@ -59,6 +59,8 @@ Toolbox Lv.4 collects the final 3% of residual dirt; Lv.5 expands tool coverage 
 The 2026-11-17 quality revision puts secondary navigation and language/music settings in Menu, fixes actual-buyer transaction feedback, and resamples pointer strokes by distance. Short screens scroll to preserve readable actions. See `../../docs/overhaul/quality-fixes/README.md` for verification and the six-image external art handoff and completed integration. The new deposits for the boombox, diving helmet and porcelain vase preserve the clean master geometry, carry sRGB profiles, and replace old generated-v3 surface snapshots through a progress-preserving migration. All 139 images still preload, so initial decode/memory optimization and physical low-memory-device testing remain pending.
 
 The locker props now share a bounded floor plane, use contact shadows aligned to each raster’s visible lower edge, and match the warehouse lighting. Narrow screens scroll to keep the safe and workshop controls reachable. Eight viewport checks (including 2560×1440) exercise all four debris center clicks and entering the workshop. See `../../docs/overhaul/unboxing-grounding/README.md` for screenshots and final verification.
+
+The subsequent shadow revision projects the existing prop alpha silhouettes onto a shared floor layer, away from the upper-left scene light. Cast shadows remain below props and UI, resize with the scene, and disappear with cleared debris. Eight viewport comparisons verify that enabling shadows actually darkens visible floor pixels. See `../../docs/overhaul/locker-shadows/README.md`.
 
 ## Account binding and submission status
 

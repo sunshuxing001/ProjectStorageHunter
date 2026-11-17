@@ -9743,6 +9743,11 @@
         #screen-unboxing .debris-ground-shadow,#screen-unboxing .debris-contact-shadow {position:absolute;filter:brightness(0);opacity:1;pointer-events:none;}
         #screen-unboxing .debris-ground-shadow {left:-35%;top:calc(var(--prop-foot) - 15%);width:170%;height:30%;}
         #screen-unboxing .debris-contact-shadow {left:-15%;top:calc(var(--prop-foot) - 7%);width:130%;height:14%;}
+        /* Project the reviewed object alpha onto the floor, away from the upper-left light. */
+        #locker-floor-shadows {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
+        #locker-floor-shadows .locker-cast-shadow {position:absolute;object-fit:contain;transform-origin:50% var(--shadow-foot,89%);
+            transform:matrix(1,0,-.68,-.28,0,0);filter:brightness(0) blur(2px);opacity:.62;pointer-events:none;}
+        #locker-floor-shadows .locker-cast-shadow.is-cleared {opacity:0;}
         #screen-unboxing #debris-container .debris-title,#screen-unboxing #debris-container .debris-action {font-size:12px;line-height:1.25;max-width:94%;padding:2px 5px;z-index:2;}
         #screen-unboxing #debris-container .debris-title {position:absolute;bottom:17%;left:50%;transform:translateX(-50%);width:max-content;max-width:160px;opacity:0;}
         #screen-unboxing #debris-container .debris-box:hover .debris-title {opacity:1;}
@@ -19210,9 +19215,61 @@ window.GeneratedArt = Art;
                             const labels={'debris-type-box':{en:'Packing box',es:'Caja de embalaje',zh:'旧包装纸箱'},'debris-type-wood':{en:'Wooden slats',es:'Tablas de madera',zh:'散落木板'},'debris-type-web':{en:'Cobwebs',es:'Telarañas',zh:'陈年蛛网'},'debris-type-parts':{en:'Metal parts tray',es:'Bandeja de piezas',zh:'生锈零件盒'},'debris-type-paper':{en:'Old wrapping paper',es:'Papel de embalaje',zh:'泛黄包装纸'},'debris-type-cement':{en:'Rubble',es:'Escombros',zh:'水泥碎块'}};
                             if (titleEl) titleEl.innerText = labels[item.cls]?.[currentLang] || labels[item.cls]?.en || item.en;
                         });
+                        syncLockerFloorShadows();
+                    }
+
+                    let lockerShadowObserver;
+                    function syncLockerFloorShadows() {
+                        const stage = document.getElementById('unboxing-scene-stage');
+                        if (!stage) return;
+                        let floor = document.getElementById('locker-floor-shadows');
+                        if (!floor) {
+                            floor = document.createElement('div');
+                            floor.id = 'locker-floor-shadows';
+                            floor.setAttribute('aria-hidden', 'true');
+                            stage.appendChild(floor);
+                            lockerShadowObserver = new ResizeObserver(syncLockerFloorShadows);
+                            lockerShadowObserver.observe(stage);
+                            lockerShadowObserver.observe(document.getElementById('unboxing-stage-box'));
+                        }
+                        const bounds = stage.getBoundingClientRect();
+                        const sources = [...document.querySelectorAll('#debris-container .debris-box')].map((el, i) => ({
+                            key: `debris-${i}`, el, art: el.querySelector('.art-cutout')?.dataset.art,
+                            foot: getComputedStyle(el).getPropertyValue('--prop-foot').trim(),
+                            hidden: el.classList.contains('cleared')
+                        }));
+                        sources.push(
+                            {key:'scrap', el:document.getElementById('btn-scrap-claim'), art:'prop.salvage', foot:'94%'},
+                            {key:'safe', el:document.querySelector('#unboxing-scene-stage .safe-img-wrap'), art:'prop.heavy_safe', foot:'94%',
+                                hidden:document.getElementById('safe-slot-wrap').classList.contains('is-concealed')}
+                        );
+                        for (const source of sources) {
+                            if (!source.el || !GENERATED_ART[source.art]) continue;
+                            let shadow = floor.querySelector(`[data-source="${source.key}"]`);
+                            if (!shadow) {
+                                floor.insertAdjacentHTML('beforeend', Art.tag(source.art, 'locker-cast-shadow'));
+                                shadow = floor.lastElementChild;
+                                shadow.dataset.source = source.key;
+                            }
+                            shadow.src = GENERATED_ART[source.art].src;
+                            shadow.dataset.art = source.art;
+                            const rect = source.el.getBoundingClientRect();
+                            const hidden = source.hidden || !rect.width || !rect.height || getComputedStyle(source.el).visibility === 'hidden';
+                            shadow.classList.toggle('is-cleared', !!hidden);
+                            if (hidden) continue;
+                            // Each source is a square cutout; safe/scrap wrappers can have letterboxing.
+                            const side = Math.min(rect.width, rect.height);
+                            shadow.style.left = `${rect.left - bounds.left + (rect.width-side)/2}px`;
+                            shadow.style.top = `${rect.top - bounds.top + (rect.height-side)/2}px`;
+                            shadow.style.width = `${side}px`;
+                            shadow.style.height = `${side}px`;
+                            shadow.style.setProperty('--shadow-foot', source.foot || '89%');
+                        }
                     }
 
                     function syncUnboxingConcealment() {
+                        // Safe visibility changes below; update its floor projection once the DOM settles.
+                        requestAnimationFrame(syncLockerFloorShadows);
                         const secWrap = document.getElementById('sec-finds-container');
                         const mask1 = document.getElementById('sec-conceal-mask');
                         const mask2 = document.getElementById('sec-conceal-mask-2');
