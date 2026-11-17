@@ -1,0 +1,94 @@
+{
+  "method": "Isolated desktop Chrome, local HTTP, official SDK stub. Throttled transfer is diagnostic and does not emulate CrazyGames CDN compression. CPU throttling is not a physical low-end-device test.",
+  "safeArea": {
+    "simulatedInsets": {
+      "top": 32,
+      "right": 44,
+      "bottom": 24,
+      "left": 44
+    },
+    "before": {
+      "top-nav": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 44
+      },
+      "btn-to-appraisal": {
+        "x": 671,
+        "y": 302.703125,
+        "width": 168,
+        "height": 25
+      },
+      "btn-bgm-toggle": {
+        "x": 636.390625,
+        "y": 3.5,
+        "width": 36,
+        "height": 36
+      },
+      "btn-groove-toggle": {
+        "x": 678.390625,
+        "y": 3.5,
+        "width": 36,
+        "height": 36
+      },
+      "workbench-box": {
+        "x": 210.5,
+        "y": 125.5,
+        "width": 245,
+        "height": 245
+      }
+    },
+    "after": {
+      "top-nav": {
+        "x": 0,
+        "y": 0,
+        "width": 844,
+        "height": 44
+      },
+      "btn-to-appraisal": {
+        "x": 671,
+        "y": 302.703125,
+        "width": 168,
+        "height": 25
+      },
+      "btn-bgm-toggle": {
+        "x": 636.390625,
+        "y": 3.5,
+        "width": 36,
+        "height": 36
+      },
+      "btn-groove-toggle": {
+        "x": 678.390625,
+        "y": 3.5,
+        "width": 36,
+        "height": 36
+      },
+      "workbench-box": {
+        "x": 210.5,
+        "y": 125.5,
+        "width": 245,
+        "height": 245
+      }
+    },
+    "layoutResponded": false
+  },
+  "coldBoot10Mbps": {
+    "secondsToProgressReady": 14.583,
+    "latencyMs": 80,
+    "downloadMbps": 10,
+    "encodedBodySize": 17293027,
+    "decodedBodySize": 17293027,
+    "transferSize": 17293327,
+    "responseEndMs": 13939,
+    "domContentLoadedMs": 14056.60000000894
+  },
+  "workshopCpu4x": {
+    "frames": 299,
+    "elapsedMs": 5006.799999999999,
+    "meanFrameMs": 16.72173913043478,
+    "p95FrameMs": 16.799999999999272,
+    "framesOver50ms": 0,
+    "p95ScrubCallMs": 0.9000000059604645
+  }
+}

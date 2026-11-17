@@ -1,0 +1,59 @@
+{
+  "localizedDealCases": 15,
+  "pointerSamples": [
+    12,
+    60,
+    144
+  ],
+  "maxCellDifference": 0,
+  "safeAreaBounds": {
+    "sound": {
+      "x": 437.515625,
+      "y": 36,
+      "width": 44,
+      "height": 44,
+      "top": 36,
+      "right": 481.515625,
+      "bottom": 80,
+      "left": 437.515625
+    },
+    "appraise": {
+      "x": 580,
+      "y": 322.421875,
+      "width": 220,
+      "height": 44,
+      "top": 322.421875,
+      "right": 800,
+      "bottom": 366.421875,
+      "left": 580
+    }
+  },
+  "safeAreaCoach": {
+    "x": 228.484375,
+    "y": 316,
+    "width": 387.03125,
+    "height": 44
+  },
+  "touchViewports": [
+    [
+      907,
+      510
+    ],
+    [
+      800,
+      450
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      360,
+      540
+    ]
+  ]
+}

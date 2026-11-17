@@ -1,0 +1,103 @@
+{
+  "date": "2026-11-17",
+  "verdict": "Fix before submission; local checks are not CrazyGames approval",
+  "bundle": {
+    "path": "client/crazygames_build/index.html",
+    "bytes": 17293027,
+    "sha256": "8f1d513796790f288c69d956be16a4053eb33764613178c1256740719474f944",
+    "commit": "e4456c0"
+  },
+  "checks": {
+    "javascriptSyntax": "pass",
+    "browserRegressionPasses": 22
+  },
+  "findings": [
+    {
+      "id": "Q01",
+      "priority": "P0",
+      "title": "Browser modifiers trigger auction actions",
+      "evidence": "observations.json"
+    },
+    {
+      "id": "Q02",
+      "priority": "P0",
+      "title": "Deal feedback misstates buyer and premium",
+      "evidence": "counter-observation.json"
+    },
+    {
+      "id": "Q03",
+      "priority": "P1",
+      "title": "Small text and touch targets",
+      "evidence": "observations.json"
+    },
+    {
+      "id": "Q04",
+      "priority": "P1",
+      "title": "SDK safe-area variables ignored",
+      "evidence": "supplement.json"
+    },
+    {
+      "id": "Q05",
+      "priority": "P1",
+      "title": "Cleaning depends on input sample count",
+      "evidence": "observations.json",
+      "limit": "Direct scrubAt diagnostic, not a measured physical refresh-rate failure"
+    },
+    {
+      "id": "Q06",
+      "priority": "P2",
+      "title": "Tool semantics, visual hierarchy and cleaning contrast need polish",
+      "evidence": "interface-sheet.jpg"
+    },
+    {
+      "id": "Q07",
+      "priority": "P2",
+      "title": "Preload and decoded-image memory risk",
+      "evidence": "supplement.json",
+      "limit": "Estimated pixel bytes and local uncompressed HTTP; no physical low-memory result"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.crazygames.com/requirements/quality/",
+      "snapshot": "sources/quality.txt",
+      "snapshotSha256": "6f660ed6d576010cb71b52d1fa61df61dfa90b101245e13a3816f4ae056a1c75"
+    },
+    {
+      "url": "https://docs.crazygames.com/requirements/gameplay/",
+      "snapshot": "sources/gameplay.txt",
+      "snapshotSha256": "dd70fb9ac61d51c38c5dc89db7b811d543a4b71d2c92bfce34b0c6aab7b0375a"
+    },
+    {
+      "url": "https://docs.crazygames.com/requirements/technical/",
+      "snapshot": "sources/technical.txt",
+      "snapshotSha256": "c35fe2af0e6b4635793e1d75ac9c2f1db39b78aa4f0c8f6286afb8ffd192fbac"
+    },
+    {
+      "url": "https://docs.crazygames.com/requirements/intro/",
+      "snapshot": "sources/intro.txt",
+      "snapshotSha256": "c6a91af350ae5e13a6b2aa2be1c7f82f9273723a0b60c3c5d6a01d6262934e54"
+    },
+    {
+      "url": "https://docs.crazygames.com/resources/crazygames-app/",
+      "snapshot": "sources/app.txt",
+      "snapshotSha256": "71e20552ba2f13453a2dff469f2f0f0bedc2cc7ab9ec38d6eaa4ec2797b0bbf7"
+    },
+    {
+      "url": "https://docs.crazygames.com/resources/basic-launch-metrics/",
+      "snapshot": "sources/basic.txt",
+      "snapshotSha256": "767fce5fa415af977ae50e329a0789009b893e2ae627b058f291db2dd26dc341"
+    }
+  ],
+  "unverified": [
+    "Real CrazyGames SDK/Portal",
+    "Edge",
+    "Safari",
+    "4GB Chromebook",
+    "Physical Android/iOS and App safe areas",
+    "Physical 144/165Hz hardware",
+    "Asset rights",
+    "Full audio quality review",
+    "Real Basic Launch metrics"
+  ]
+}

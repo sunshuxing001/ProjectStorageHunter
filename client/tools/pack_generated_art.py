@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageCms
 
 ROOT = Path(__file__).resolve().parents[2]
 BRIEFS = ROOT / 'docs/overhaul/generated-art'
@@ -15,6 +15,7 @@ END = '/* __GENERATED_ART_END__ */'
 
 
 def main():
+    srgb_profile = ImageCms.ImageCmsProfile(ImageCms.createProfile('sRGB')).tobytes()
     jobs = json.loads((BRIEFS / 'manifest.json').read_text())['jobs']
     previous_path = BRIEFS / 'runtime-assets.json'
     previous = {r['id']: r for r in json.loads(previous_path.read_text())['images']} if previous_path.exists() else {}
@@ -35,10 +36,12 @@ def main():
             dest.parent.mkdir(parents=True, exist_ok=True)
             cached = previous.get(job['id'], {})
             current = (cached.get('sourceSha256') == source_hash and cached.get('size') == list(size)
+                       and cached.get('runtimeColorSpace') == job.get('runtimeColorSpace')
                        and dest.is_file() and hashlib.sha256(dest.read_bytes()).hexdigest() == cached.get('sha256'))
             if not current:
                 if job['requiresAlpha']:
-                    im.save(dest, 'WEBP', quality=78, method=6, exact=True)
+                    color_options = {'icc_profile': srgb_profile} if job.get('runtimeColorSpace') == 'sRGB' else {}
+                    im.save(dest, 'WEBP', quality=78, method=6, exact=True, **color_options)
                 else:
                     im.save(dest, 'JPEG', quality=82, optimize=True)
         record = dict(id=job['id'], source=job['rawOutput'], file=job['productionOutput'],
@@ -47,6 +50,8 @@ def main():
                       size=list(size), bytes=dest.stat().st_size,
                       includeInGameBundle=job['includeInGameBundle'])
         records.append(record)
+        if job.get('runtimeColorSpace'):
+            record['runtimeColorSpace'] = job['runtimeColorSpace']
         local = job['productionOutput'].removeprefix('client/')
         for old in job['replaces']:
             replacements['assets/resources/items/generated/' + old] = local

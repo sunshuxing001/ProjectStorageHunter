@@ -1,0 +1,96 @@
+{
+  "bundleSha256": "7b62d268687a3a04c203845a3651f703f1c527b0d95c38f313734bab44e6b5e4",
+  "integratedImages": [
+    {
+      "id": "relic.mechanic.mud",
+      "source": "output/imagegen/storage-hunter-quality-pass1/relic_mechanic_mud.png",
+      "file": "client/assets/resources/items/generated/art_v3_relic_mechanic_mud.webp",
+      "sourceSha256": "126029eafcee65de1897e9c8aed1dc32f1d3704efff9318fc063ac286eecaa28",
+      "sha256": "e8e06edb0f24c8816551dce586594c65b01d37dec1fcbd0c53c7e5aba7d9ff3f",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 132530,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
+    },
+    {
+      "id": "relic.mechanic.corrosion",
+      "source": "output/imagegen/storage-hunter-quality-pass1/relic_mechanic_corrosion.png",
+      "file": "client/assets/resources/items/generated/art_v3_relic_mechanic_corrosion.webp",
+      "sourceSha256": "145407f26e1c0411005d2d128c82f17a9d75f8f90a60574e599aaab6c2e26420",
+      "sha256": "5f1956885a5e5bce6a4ebde073d44f6998e95aa8d9cc6eb5318dfaec7789db9d",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 83420,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
+    },
+    {
+      "id": "relic.diving.mud",
+      "source": "output/imagegen/storage-hunter-quality-pass1/relic_diving_mud.png",
+      "file": "client/assets/resources/items/generated/art_v3_relic_diving_mud.webp",
+      "sourceSha256": "8b204868a6c16a0b8df4894c06eddd926c8f22ed0ce0cce59782d1c372d6c593",
+      "sha256": "0ed1a30b9a644223d2318e7d4808716e98597396259965a8a0515fc93d38c726",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 118816,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
+    },
+    {
+      "id": "relic.diving.corrosion",
+      "source": "output/imagegen/storage-hunter-quality-pass1/relic_diving_corrosion.png",
+      "file": "client/assets/resources/items/generated/art_v3_relic_diving_corrosion.webp",
+      "sourceSha256": "287940462792dff571060723a9ddb8119e14d16b2e8d4310b59b563a49475a0e",
+      "sha256": "1818d07f840827fc34a483017f387dd8079ebc21f586f990dbc9c29027037059",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 103518,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
+    },
+    {
+      "id": "relic.ming_vase.mud",
+      "source": "output/imagegen/storage-hunter-quality-pass1/relic_ming_vase_mud.png",
+      "file": "client/assets/resources/items/generated/art_v3_relic_ming_vase_mud.webp",
+      "sourceSha256": "c13b6b30a302fd1facc959439e5a824eba11dd08536b62a2eb3f482b9c8b7918",
+      "sha256": "869805288ebebc556d65a8d0ba70d2b6fb2581358620aabbbf2f08d12f87c84e",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 96974,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
+    },
+    {
+      "id": "relic.ming_vase.corrosion",
+      "source": "output/imagegen/storage-hunter-quality-pass1/relic_ming_vase_corrosion.png",
+      "file": "client/assets/resources/items/generated/art_v3_relic_ming_vase_corrosion.webp",
+      "sourceSha256": "d2c30232a5d05ee4bdd97e88685d267fe8e2ae59e5a5d3103858483aa2263d65",
+      "sha256": "72a058415d186d461a341dd7ee28ba5cadda3ab21252bd069ff22a18021dc062",
+      "size": [
+        640,
+        640
+      ],
+      "bytes": 71458,
+      "includeInGameBundle": true,
+      "runtimeColorSpace": "sRGB"
+    }
+  ],
+  "runtimeBytes": 606716,
+  "checks": [
+    "accepted source hashes",
+    "embedded sRGB profiles",
+    "exact resized alpha",
+    "new WebP bytes embedded in bundle"
+  ]
+}

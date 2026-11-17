@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "hoard-sweeper",
+    "duration": 12.2,
+    "source": "https://videos.crazygames.com/hoard-sweeper/ecc03433-69f9-4398-bd3a-275a94e14381/hoard-sweeper-landscape-1024x576_30fps.mp4",
+    "sampleRatios": [
+      0.2,
+      0.7
+    ]
+  },
+  {
+    "slug": "house-renovate",
+    "duration": 10.066667,
+    "source": "https://videos.crazygames.com/house-renovate/4f0db7a3-02a0-4d71-85f2-71d7cc7d116c/house-renovate-landscape-1024x576_30fps.mp4",
+    "sampleRatios": [
+      0.2,
+      0.7
+    ]
+  },
+  {
+    "slug": "bring-back-the-lake",
+    "duration": 11.033333,
+    "source": "https://videos.crazygames.com/bring-back-the-lake/90f8edcd-3ddc-447f-b6e6-b70f08d88ac4/bring-back-the-lake-landscape-1024x576_30fps.mp4",
+    "sampleRatios": [
+      0.2,
+      0.7
+    ]
+  }
+]

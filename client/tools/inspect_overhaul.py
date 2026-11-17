@@ -12,7 +12,7 @@ spec=importlib.util.spec_from_file_location('regression',ROOT/'tests/test_crazyg
 regression=importlib.util.module_from_spec(spec);spec.loader.exec_module(regression)
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--out',default='/tmp/overhaul-review');parser.add_argument('--phase4-check',action='store_true');parser.add_argument('--generated-check',action='store_true');parser.add_argument('--media-check',action='store_true');parser.add_argument('--layout-check',action='store_true');parser.add_argument('--pace-check',action='store_true');parser.add_argument('--metrics-check',action='store_true');parser.add_argument('--visual-check',action='store_true');parser.add_argument('--built',action='store_true',help='Capture the standalone bundle rather than the development entry');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('--out',default='/tmp/overhaul-review');parser.add_argument('--quality-check',action='store_true');parser.add_argument('--phase4-check',action='store_true');parser.add_argument('--generated-check',action='store_true');parser.add_argument('--media-check',action='store_true');parser.add_argument('--layout-check',action='store_true');parser.add_argument('--pace-check',action='store_true');parser.add_argument('--metrics-check',action='store_true');parser.add_argument('--visual-check',action='store_true');parser.add_argument('--built',action='store_true',help='Capture the standalone bundle rather than the development entry');args=parser.parse_args()
     dest=Path(args.out);dest.mkdir(parents=True,exist_ok=True)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(regression.QuietHandler,directory=str(ROOT)))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -23,6 +23,15 @@ def main():
             context.route('https://sdk.crazygames.com/**',lambda r:r.fulfill(status=200,content_type='application/javascript',body=regression.SDK))
             entry='crazygames_build/index.html' if args.built else 'restoration_demo.html'
             page=context.new_page();page.goto(f'http://127.0.0.1:{server.server_port}/{entry}');page.wait_for_function('progressReady')
+            if args.quality_check:
+                import sys
+                sys.path.insert(0,str(ROOT/'tests'))
+                from quality_checks import check_quality
+                import json
+                quality=check_quality(page,f'http://127.0.0.1:{server.server_port}/crazygames_build/index.html')
+                (dest/'quality-validation.json').write_text(json.dumps(quality,indent=2)+'\n')
+                print('Quality fixes: shortcuts, menu pause, localized deals, buyer lock/restore, pointer sampling and safe areas passed')
+                browser.close();return
             if args.generated_check:
                 import sys
                 sys.path.insert(0,str(ROOT/'tests'))

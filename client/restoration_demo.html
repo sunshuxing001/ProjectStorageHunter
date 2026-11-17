@@ -9510,6 +9510,210 @@
         #screen-auction .interior-clutter-item {animation:none;}
         #unboxing-scene-stage #buried-container {background:none;border:0;box-shadow:none;border-radius:0;}
         #unboxing-scene-stage #relic-glow {display:none;}
+
+        /* Quality revision: object-first bench, readable actions and SDK safe areas. */
+        .tool-card,.btn-big,.btn-haggle-action {transition:background-color .12s,border-color .12s;}
+        :root {--bench-ink:#302319;--bench-brass:#c6a269;--bench-paper:#f5ead7;}
+        #top-nav {height:auto!important;min-height:52px;flex:none;flex-wrap:nowrap!important;gap:8px!important;
+            padding:calc(4px + var(--safe-area-inset-top,0px)) max(10px,var(--safe-area-inset-right,0px)) 4px max(10px,var(--safe-area-inset-left,0px))!important;
+            background:#211e1b;overflow:visible;z-index:110;}
+        #top-nav .logo-group {font-size:14px;max-width:260px;flex:1;}
+        #top-nav .hud-stats {width:auto!important;flex-wrap:nowrap!important;gap:8px;justify-content:flex-end;}
+        #top-nav .hud-pill {font-size:14px;padding:6px 9px;}
+        #top-nav #btn-home,#top-nav #btn-bgm-toggle {min-height:44px;height:44px;font-size:13px;}
+        #top-nav #btn-bgm-toggle {min-width:44px;width:44px;}
+        #game-menu {position:relative;flex:none;}
+        #game-menu summary {list-style:none;cursor:pointer;min-height:44px;min-width:58px;padding:12px 8px;color:var(--bench-paper);font-size:14px;text-align:center;border:1px solid #8a7354;border-radius:6px;}
+        #game-menu summary::-webkit-details-marker {display:none;}
+        #game-menu-panel {position:absolute;top:calc(100% + 6px);right:0;width:min(310px,calc(100vw - 28px - var(--safe-area-inset-left,0px) - var(--safe-area-inset-right,0px)));padding:12px;display:grid;gap:10px;background:#302319;border:1px solid var(--bench-brass);border-radius:8px;box-shadow:0 12px 28px #0009;max-height:calc(100dvh - 100px - var(--safe-area-inset-top,0px) - var(--safe-area-inset-bottom,0px));overflow:auto;}
+        #game-menu:not([open]) #game-menu-panel {display:none;}
+        #top-nav #game-menu-panel button,#top-nav #game-menu-panel .hud-pill {height:auto;min-height:44px;font-size:14px;max-width:100%;white-space:normal;}
+        #game-menu-panel .lang-switch {display:flex;justify-content:space-between;}
+        #game-menu-panel #hud-rank-val {max-width:none;white-space:normal;}
+        :is(button,summary,input):focus-visible {outline:3px solid #ffe2a1;outline-offset:3px;}
+        #game-frame {padding-bottom:var(--safe-area-inset-bottom,0px);}
+        #game-frame .screen {padding-left:max(12px,var(--safe-area-inset-left,0px))!important;padding-right:max(12px,var(--safe-area-inset-right,0px))!important;padding-bottom:12px!important;}
+        .modal-mask {z-index:120;padding:max(12px,var(--safe-area-inset-top,0px)) max(12px,var(--safe-area-inset-right,0px)) max(12px,var(--safe-area-inset-bottom,0px)) max(12px,var(--safe-area-inset-left,0px))!important;}
+        #tutorial-coach-dock {max-width:calc(100vw - 24px - var(--safe-area-inset-left,0px) - var(--safe-area-inset-right,0px));bottom:calc(10px + var(--safe-area-inset-bottom,0px));}
+        #screen-workshop.active {grid-template-columns:minmax(0,1fr) 220px;grid-template-rows:auto minmax(0,1fr);gap:10px;padding-top:10px;}
+        #screen-workshop .ws-sidebar-left {gap:12px;align-items:center;flex-wrap:nowrap;height:auto;max-height:none;padding:0;border:0;}
+        #screen-workshop .ws-sidebar-left .item-info-card {width:auto;flex:1;max-width:420px;background:#302319e8;padding:8px 12px;border:0;border-radius:4px;}
+        #screen-workshop .ws-sidebar-left .item-title {font-size:16px;line-height:1.3;}
+        #screen-workshop .ws-auth-status-pill {font-size:12px;line-height:1.35;white-space:normal;padding:3px 0;margin-top:3px;border:0;background:none;}
+        #screen-workshop .ws-sidebar-left .condition-meter {width:220px;flex:none;padding:8px 10px;border:0;background:#302319e8;}
+        #screen-workshop .ws-sidebar-left .condition-meter .meter-row {font-size:12px;line-height:1.25;}
+        #screen-workshop .ws-sidebar-left .condition-meter .progress-track {height:4px;margin:3px 0!important;}
+        #screen-workshop .ws-inspect-bar {gap:6px;}
+        #screen-workshop .ws-inspect-bar button {min-height:44px;padding:6px 9px;font-size:13px;border-color:#8a7354;background:#302319e8;}
+        #screen-workshop .ws-center-stage {min-height:0;align-self:stretch;}
+        #screen-workshop #workbench-box {width:min(100%,calc(100dvh - 182px - var(--safe-area-inset-top,0px) - var(--safe-area-inset-bottom,0px)),720px)!important;}
+        #screen-workshop .ws-center-stage>div:last-child {display:none!important;}
+        #screen-workshop .ws-sidebar-right {justify-content:center;gap:8px;height:auto;max-height:none;flex:none;padding:0;border:0;}
+        #screen-workshop .ws-toolbox-header {align-items:stretch;}
+        #screen-workshop .ws-toolbox-header .btn-upgrade-tools {font-size:12px;padding:8px;min-height:36px;}
+        #screen-workshop .tools-box {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:6px;background:#302319d9;border:1px solid #8a7354;box-shadow:none;}
+        #screen-workshop .tools-box .tool-card {min-height:74px;padding:6px 3px;gap:4px;transform:none;background:#302319;border:1px solid #8a7354;color:var(--bench-paper);box-shadow:none;}
+        #screen-workshop .tools-box .tool-card.active {background:#60452f;border:2px solid #e8c786;box-shadow:inset 0 -3px #c6a269;}
+        #screen-workshop .tools-box .tool-name {font-size:13px;line-height:1.2;font-weight:700;}
+        #screen-workshop .tool-ico,#screen-workshop .tool-ico .art-cutout,#screen-workshop .process-tool>.art-cutout {width:42px;height:34px;}
+        #ws-active-tool-hint {min-height:34px;font-size:12px;line-height:1.4;color:var(--bench-paper);margin:0;background:#302319d9;padding:6px 8px;border-radius:4px;}
+        #screen-workshop .btn-ws-action {display:flex;flex-direction:column;gap:6px;margin:0;}
+        #screen-workshop .btn-ws-action button {min-height:44px;padding:8px;font-size:14px;line-height:1.2;}
+        #screen-workshop #restoration-process-hint {font-size:13px;line-height:1.35;}
+        #screen-workshop .process-screw {min-width:44px;min-height:44px;}
+        #modal-appraisal .certificate-card {width:min(1000px,100%);max-height:calc(100dvh - 24px - var(--safe-area-inset-top,0px) - var(--safe-area-inset-bottom,0px));padding:20px;gap:12px 24px;overflow:auto;background:#302319eb;border-color:#8a7354;}
+        #modal-appraisal .cert-header {font-size:21px;padding-right:40px;text-align:left;}
+        #modal-appraisal .counter-close {width:44px;height:44px;right:4px;top:4px;}
+        #modal-appraisal #cert-relic-img {height:min(36dvh,280px);}
+        #modal-appraisal .cert-relic-name {font:700 17px/1.3 Georgia,serif;color:var(--bench-paper);}
+        #modal-appraisal .cert-grade-box {padding:8px;gap:10px;}
+        #modal-appraisal .cert-rows {font-size:12px;line-height:1.4;}
+        #modal-appraisal .price-title {font-size:12px;line-height:1.3;}
+        #modal-appraisal .price-num {font-size:24px;}
+        #modal-appraisal #counter-buyer-portrait {height:110px;max-width:100%;border-radius:0;box-shadow:none;animation:none;}
+        #modal-appraisal .buyer-desk-header {font-size:13px;flex-wrap:wrap;gap:6px;}
+        #modal-appraisal .buyer-cards-row {gap:6px;}
+        #modal-appraisal .buyer-offer-card {min-height:72px;padding:6px 3px;background:#211a14;color:var(--bench-paper);border-radius:5px;}
+        #modal-appraisal .buyer-offer-card.selected {background:#60452f;border-color:#e8c786;}
+        #modal-appraisal .buyer-offer-card:disabled {cursor:default;opacity:1;}
+        #modal-appraisal .buyer-avatar-sm {width:36px;height:36px;}
+        #modal-appraisal .buyer-name-sm {font-size:12px;line-height:1.2;}
+        #modal-appraisal .buyer-bid-sm {font-size:16px;}
+        #modal-appraisal .haggle-slider-row {padding:4px 0;gap:8px;flex-wrap:wrap;}
+        #modal-appraisal #haggle-offer-slider {min-width:100px;min-height:44px;flex:1;}
+        #modal-appraisal #haggle-slider-val {font-size:14px!important;min-width:90px!important;}
+        #modal-appraisal .buyer-haggle-bar {display:flex;flex-direction:column;align-items:stretch;padding:0;background:none;border:0;gap:8px;}
+        #modal-appraisal .buyer-quote-text {font-size:14px;line-height:1.4;min-height:38px;}
+        #modal-appraisal .btn-haggle-action,#modal-appraisal .btn-haggle-ad-retry {min-height:44px;font-size:14px;padding:10px;}
+        #modal-appraisal .cert-disposition-group {margin-top:8px;gap:8px;}
+        #modal-appraisal .cert-disposition-group button {min-height:44px;font-size:14px;padding:10px;line-height:1.3;}
+        #modal-tv-recap .ledger-row {font-size:13px;padding:5px 0;}
+        #modal-tv-recap .ledger-total {font-size:15px;}
+        #modal-tv-recap button {min-height:44px;font-size:14px;}
+        #screen-auction .auction-top-bar {padding:6px 10px;}
+        #screen-auction .auctioneer-quote {font-size:13px;line-height:1.3;}
+        #screen-auction .auctioneer-portrait {width:44px;height:44px;}
+        #screen-auction .shutter-viewport {height:clamp(140px,35dvh,360px)!important;min-height:140px!important;}
+        #screen-auction .bidders-stage {gap:8px;}
+        #screen-auction .bidder-card {padding:6px;}
+        #screen-auction .bidder-portrait-wrap {width:54px;height:54px;}
+        #screen-auction .bidder-name {font-size:12px;line-height:1.25;}
+        #screen-auction .bidder-speech {display:none;}
+        #screen-auction .auction-action-bar {gap:8px;}
+        #screen-auction .auction-buttons {gap:8px;}
+        #screen-auction .auction-buttons button {min-height:44px;font-size:14px;padding:8px 10px;}
+        #screen-auction .btn-bid-buyout {margin-left:10px;}
+        @media(max-width:900px) {
+            #top-nav .logo-group {display:none;}
+            #top-nav {justify-content:space-between;}
+            #screen-workshop.active {grid-template-columns:minmax(0,1fr) 200px;}
+            #screen-workshop .ws-sidebar-left .item-title {font-size:14px;}
+            #screen-workshop .ws-sidebar-left .condition-meter {width:190px;}
+            #screen-workshop .ws-inspect-bar button {font-size:12px;padding:4px;}
+            #screen-workshop .inspection-tool-art {width:26px;height:26px;}
+        }
+        @media(max-width:600px) {
+            #top-nav {gap:4px!important;}
+            #top-nav .hud-stats {gap:4px;}
+            #top-nav #btn-home {font-size:13px;padding:5px 8px;}
+            #top-nav .hud-pill {font-size:13px;padding:6px;}
+            #screen-workshop.active {grid-template-columns:minmax(0,1fr);grid-template-rows:max-content max-content max-content;align-content:start;gap:8px;padding-top:8px;}
+            #screen-workshop .ws-sidebar-left {display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:6px;}
+            #screen-workshop .ws-sidebar-left .item-info-card {width:auto;max-width:none;padding:7px;}
+            #screen-workshop .ws-sidebar-left .item-title {font-size:14px;}
+            #screen-workshop .ws-auth-status-pill {font-size:12px;}
+            #screen-workshop .ws-sidebar-left .condition-meter {width:auto;padding:5px;column-gap:5px;}
+            #screen-workshop .ws-sidebar-left .condition-meter .meter-row {font-size:11px;}
+            #screen-workshop .ws-sidebar-left .grade-badge {font-size:24px;width:30px;height:30px;}
+            #screen-workshop .ws-inspect-bar {grid-column:1/-1;margin:0;justify-content:flex-start;}
+            #screen-workshop .ws-inspect-bar button {min-height:44px;font-size:13px;padding:5px 10px;}
+            #screen-workshop .ws-center-stage {height:auto;min-height:230px;}
+            #screen-workshop #workbench-box {width:min(100%,420px)!important;}
+            #screen-workshop .ws-sidebar-right {display:flex;gap:6px;}
+            #screen-workshop .tools-box {grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;gap:4px;order:0;}
+            #screen-workshop .tools-box .tool-card {min-height:76px;padding:5px 2px;}
+            #screen-workshop .tools-box .tool-name {font-size:12px;}
+            #screen-workshop .process-tool:not([hidden]) {grid-column:span 2;min-height:44px;flex-direction:row;}
+            #screen-workshop #restoration-process-hint {order:-2;}
+            #screen-workshop .ws-toolbox-header {order:2;}
+            #screen-workshop .ws-toolbox-header .btn-upgrade-tools {min-height:44px;font-size:13px;}
+            #screen-workshop #ws-active-tool-hint {order:0;min-height:0;font-size:12px;}
+            #screen-workshop .btn-ws-action {order:1;display:grid;grid-template-columns:1fr 1fr;}
+            #screen-workshop #btn-to-appraisal {grid-column:1/-1;min-height:48px;}
+            #screen-workshop #btn-power-buffer {grid-column:1/-1;}
+            #modal-appraisal .certificate-card {display:flex;flex-direction:column;padding:14px;gap:12px;}
+            #modal-appraisal .cert-col-left {display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none;}
+            #modal-appraisal .cert-relic-showcase {grid-column:1;grid-row:1/span 2;}
+            #modal-appraisal #cert-relic-img {height:150px;}
+            #modal-appraisal .cert-relic-name {font-size:14px;}
+            #modal-appraisal .cert-grade-box {grid-column:2;padding:5px;}
+            #modal-appraisal .cert-pricing-grid {grid-column:2;display:grid;grid-template-columns:1fr;gap:5px;margin:0;}
+            #modal-appraisal .price-num {font-size:20px;}
+            #modal-appraisal .cert-rows {font-size:11px;}
+            #modal-appraisal #counter-buyer-portrait {height:110px;display:block!important;}
+            #modal-appraisal .buyer-offer-card {min-height:80px;}
+            #screen-auction {padding-top:6px;gap:6px;}
+            #screen-auction .auction-top-bar {gap:4px;}
+            #screen-auction .auction-venue-pill {display:none;}
+            #screen-auction .auctioneer-quote {font-size:12px;}
+            #screen-auction .shutter-viewport {height:180px!important;min-height:180px!important;}
+            #screen-auction .bidders-stage {grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;}
+            #screen-auction .bidder-card {padding:5px 2px;}
+            #screen-auction .bidder-portrait-wrap {width:42px;height:42px;}
+            #screen-auction .bidder-name {font-size:10px;}
+            #screen-auction .auction-buttons {display:grid;grid-template-columns:1fr 1fr;width:100%;}
+            #screen-auction .auction-buttons button {font-size:13px;padding:8px 3px;}
+            #screen-auction .btn-bid-buyout {margin-left:0;}
+        }
+        @media(max-height:620px) and (min-width:601px) {
+            #screen-workshop.active {grid-template-rows:auto minmax(0,1fr);padding-top:6px;gap:6px;}
+            #screen-workshop .ws-sidebar-left .item-title {font-size:14px;}
+            #screen-workshop .ws-sidebar-left .condition-meter {width:190px;padding:5px 8px;}
+            #screen-workshop .ws-sidebar-right {gap:5px;}
+            #screen-workshop .tools-box {grid-template-columns:repeat(3,minmax(0,1fr));}
+            #screen-workshop #ws-active-tool-hint {display:none;}
+            #screen-workshop .tools-box .tool-card {min-height:54px;gap:2px;}
+            #screen-workshop .tool-ico,#screen-workshop .tool-ico .art-cutout,#screen-workshop .process-tool>.art-cutout {width:32px;height:26px;}
+            #screen-workshop #ws-active-tool-hint {min-height:0;font-size:12px;padding:4px;}
+            #screen-workshop .btn-ws-action button {min-height:44px;font-size:13px;}
+            #screen-workshop #workbench-box {width:min(100%,calc(100dvh - 160px - var(--safe-area-inset-top,0px) - var(--safe-area-inset-bottom,0px)))!important;}
+            #modal-appraisal .certificate-card {padding:12px;gap:8px 16px;}
+            #modal-appraisal #counter-buyer-portrait {height:66px;}
+            #modal-appraisal #cert-relic-img {height:180px;}
+            #screen-auction .auction-top-bar {padding:4px 8px;}
+            #screen-auction .shutter-viewport {height:140px!important;min-height:140px!important;}
+            #screen-auction .bidder-portrait-wrap {width:38px;height:38px;}
+            #screen-auction .auctioneer-quote {font-size:12px;}
+        }
+        @media(prefers-reduced-motion:reduce) {
+            #screen-workshop .tool-card,#counter-buyer-portrait {animation:none!important;transition:none!important;}
+        }
+        @media(max-height:500px) and (min-width:601px) {
+            #screen-workshop.active {grid-template-columns:minmax(0,1fr) 220px;}
+            #screen-workshop .ws-sidebar-right {gap:4px;}
+            #screen-workshop .condition-meter>.progress-track {display:none;}
+            #screen-workshop .ws-sidebar-left .grade-badge-wrap {grid-row:1/span 3;}
+            #screen-workshop .tools-box {grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;gap:4px;}
+            #screen-workshop .tools-box .tool-card {min-height:44px;padding:2px;gap:0;}
+            #screen-workshop .tools-box .tool-name {font-size:12px;}
+            #screen-workshop .tool-ico,#screen-workshop .tool-ico .art-cutout,#screen-workshop .process-tool>.art-cutout {height:23px;width:30px;}
+            #screen-workshop .ws-toolbox-header .btn-upgrade-tools {min-height:32px;padding:5px;}
+            #screen-workshop #ws-active-tool-hint {display:none;}
+        }
+        #screen-workshop #btn-to-appraisal {background:#20594c;border-color:#9abfa3;box-shadow:none;color:#fff;}
+        #screen-workshop #btn-power-buffer {background:#302319;border-color:#b39668;color:#f5ead7;box-shadow:none;}
+        #modal-appraisal .btn-to-recap {background:#20594c;border-color:#9abfa3;box-shadow:none;color:#fff;}
+        #modal-appraisal .btn-keep-museum {background:#302319;border-color:#b39668;color:#f5ead7;box-shadow:none;}
+        @media(max-width:600px) and (max-height:650px) {
+            #screen-auction .auction-top-bar {flex-direction:row;flex-wrap:nowrap;gap:6px;padding:5px;}
+            #screen-auction .auctioneer-box {min-width:0;flex:1;gap:5px;}
+            #screen-auction .auctioneer-box [data-i18n="auction.auctioneers"] {display:none;}
+            #screen-auction .auctioneer-portrait {width:32px;height:32px;}
+            #screen-auction .auction-top-bar>div:last-child {width:auto;flex:none;}
+            #screen-auction #btn-auction-exit {display:none;}
+            #screen-auction .auction-timer {font-size:12px;padding:6px;}
+            #screen-auction .shutter-viewport {height:150px!important;min-height:150px!important;}
+        }
     </style>
 </head>
 
@@ -10610,6 +10814,7 @@ window.GeneratedArt = Art;
                                 </div>
                             </div>
 
+                            <p id="ws-active-tool-hint" role="status"></p>
                             <div class="btn-ws-action">
                                 <button type="button" class="btn-big btn-scrap-fake-early" id="btn-scrap-fake-early"
                                     style="display:none;" onclick="scrapCounterfeitEarly()">Confirmed Fake · Scrap Early (+$45) →</button>
@@ -10754,37 +10959,27 @@ window.GeneratedArt = Art;
                                     <span id="buyer-haggle-odds" style="color:#fbbf24;">1 Counter-Offer Chance</span>
                                 </div>
                                 <div class="buyer-cards-row">
-                                    <div class="buyer-offer-card" id="buyer-card-pawn"
-                                        onclick="selectBuyerOffer('pawn')">
-                                        <img class="buyer-avatar-sm"
-                                            src="assets/resources/items/generated/art_v3_character_rival_dave.webp" alt="Pawn Boss">
-                                        <div class="buyer-name-sm" id="buyer-name-pawn">Pawn Boss</div>
-                                        <div class="buyer-bid-sm" id="buyer-bid-pawn">$2,250</div>
-                                    </div>
-                                    <div class="buyer-offer-card selected" id="buyer-card-gallery"
-                                        onclick="selectBuyerOffer('gallery')">
-                                        <img class="buyer-avatar-sm"
-                                            src="assets/resources/items/generated/art_v3_character_rival_mary.webp"
-                                            alt="Gallery Curator">
-                                        <div class="buyer-name-sm" id="buyer-name-gallery">Boutique Gallery</div>
-                                        <div class="buyer-bid-sm" id="buyer-bid-vip-gal-unused" style="display:none;">
-                                        </div>
-                                        <div class="buyer-bid-sm" id="buyer-bid-gallery">$2,450</div>
-                                    </div>
-                                    <div class="buyer-offer-card" id="buyer-card-vip" onclick="selectBuyerOffer('vip')">
-                                        <img class="buyer-avatar-sm"
-                                            src="assets/resources/items/generated/art_v3_character_vip_collector.webp"
-                                            alt="VIP Collector">
-                                        <div class="buyer-name-sm" id="buyer-name-vip">Lord Sterling</div>
-                                        <div class="buyer-bid-sm" id="buyer-bid-vip">$2,450</div>
-                                    </div>
+                                    <button type="button" class="buyer-offer-card" id="buyer-card-pawn" onclick="selectBuyerOffer('pawn')">
+                                        <img class="buyer-avatar-sm" src="assets/resources/items/generated/art_v3_character_rival_dave.webp" alt="">
+                                        <span class="buyer-name-sm" id="buyer-name-pawn">Pawn Boss</span>
+                                        <span class="buyer-bid-sm" id="buyer-bid-pawn">$2250</span>
+                                    </button>
+                                    <button type="button" class="buyer-offer-card selected" id="buyer-card-gallery" onclick="selectBuyerOffer('gallery')">
+                                        <img class="buyer-avatar-sm" src="assets/resources/items/generated/art_v3_character_rival_mary.webp" alt="">
+                                        <span class="buyer-name-sm" id="buyer-name-gallery">Gallery</span>
+                                        <span class="buyer-bid-sm" id="buyer-bid-gallery">$2450</span>
+                                    </button>
+                                    <button type="button" class="buyer-offer-card" id="buyer-card-vip" onclick="selectBuyerOffer('vip')">
+                                        <img class="buyer-avatar-sm" src="assets/resources/items/generated/art_v3_character_vip_collector.webp" alt="">
+                                        <span class="buyer-name-sm" id="buyer-name-vip">Lord Sterling</span>
+                                        <span class="buyer-bid-sm" id="buyer-bid-vip">$2450</span>
+                                    </button>
                                 </div>
                                 <div class="haggle-slider-row" id="haggle-slider-row">
                                     <input type="range" id="haggle-offer-slider" aria-label="Offer multiplier" min="85" max="135" step="1" value="112"
                                         oninput="previewSliderOffer(this.value)">
                                     <span id="haggle-slider-val" style="font-size:11px;font-weight:900;color:#fde047;min-width:74px;text-align:right;">+12%</span>
-                                    <button type="button" class="btn-haggle-action" id="btn-slider-offer" style="padding:5px 9px;font-size:11px;"
-                                        onclick="submitSliderCounterOffer()">Offer</button>
+
                                 </div>
                                 <div class="buyer-haggle-bar">
                                     <div class="buyer-quote-text" id="buyer-quote-text">“Magnificent piece! Accept our
@@ -10944,7 +11139,8 @@ window.GeneratedArt = Art;
                     // 0. Complete Multi-Language (EN / ES / ZH) Categorized Dictionary
                     // ========================================================
                     const I18N_DICT = {
-                        'nav.home': { en: 'Back to lockers', es: 'Volver al almacén', zh: '返回仓库首页' },
+                        'nav.home': { en: 'Lockers', es: 'Almacén', zh: '返回仓库' },
+                        'nav.menu': { en: 'Menu', es: 'Menú', zh: '菜单' },
                         'nav.sanctuary': { en: 'Sanctuary Hall', es: 'Sala del Museo', zh: '博古珍藏馆' },
                         'nav.vault': { en: 'Relic Vault', es: 'Museo de Reliquias', zh: '典藏图鉴' },
                         'nav.resume': { en: 'Continue saved game', es: 'Continuar partida', zh: '继续上次进度' },
@@ -11054,8 +11250,8 @@ window.GeneratedArt = Art;
                         'ws.tool_rack': { en: 'PRO TOOLBOX (STRATEGIC USE)', es: 'CAJA DE HERRAMIENTAS (USO ESTRATÉGICO)', zh: '专业工具箱（选择针对性处理）' },
                         'ws.scrub_tip': { en: 'Drag across relic to scrub · Switch tools on the right', es: 'Arrastra sobre la reliquia · Cambia herramientas a la derecha', zh: '按住拖动擦拭古董 · 切换右侧工具处理' },
                         'alert.scratch': { en: 'WARNING: Wire brush scratching clean surface! Penalty applied!', es: '¡ADVERTENCIA: El cepillo está rayando la superficie limpia!', zh: '警告：钢刷过度磨擦，底漆产生划伤！' },
-                        'ws.btn_quick': { en: 'Turbo polish · 6 seconds (75%+)', es: 'Pulido Espejo Final (Limpia 75%+ Primero)', zh: '终极镜面精抛（需先手动清污达 75%）' },
-                        'ws.btn_submit': { en: 'Send to Workshop Appraisal →', es: 'Enviar a Tasación del Taller →', zh: '送至典当行出具鉴定 →' },
+                        'ws.btn_quick': { en: 'Turbo polish · 6s', es: 'Pulido turbo · 6s', zh: '高速抛光 · 6秒' },
+                        'ws.btn_submit': { en: 'Appraise relic', es: 'Enviar a Tasación del Taller →', zh: '送至典当行出具鉴定 →' },
 
                         // --- 7. Appraisal Certificate ---
                         'cert.title': { en: 'Collector trading counter', es: 'CERTIFICADO OFICIAL DE TASACIÓN DEL TALLER', zh: '典当行权威鉴定证书' },
@@ -11189,7 +11385,7 @@ window.GeneratedArt = Art;
                             if (speechEl && highestBidder === 'None') {
                                 if (typeof isTutorialFirstAuction === 'function' && isTutorialFirstAuction()) {
                                     speechEl.innerText = ({
-                                        en: '“Welcome! Shine your flashlight inside, then tap [Open Bid] to win your first locker!”',
+                                        en: '“Look inside, then tap Open Bid.”',
                                         es: '“¡Bienvenido! Mira con la linterna y pulsa [Oferta Inicial] para ganar tu primer depósito!”',
                                         zh: '“欢迎来到首场寻宝拍卖！移动手电可探照内部，点击下方【举牌开拍】即可直接成交！”'
                                     })[lang] || '“Welcome! Tap [Open Bid] to win your first locker!”';
@@ -16927,6 +17123,7 @@ window.GeneratedArt = Art;
                         setupWorkshopCanvasesHiDPI();
 
                         setLoadingProgress(20);
+                        bindGameMenu();
                         bindPointerEvents();
                         bindAuctionFlashlight();
                         crazyGames.refreshAdButtons();
@@ -17916,7 +18113,7 @@ window.GeneratedArt = Art;
                             auctionTimer = Math.min(auctionTimer, 1);
                             updateAuctionTimerDisplay();
                             clearTimeout(buyoutTimer);
-                            buyoutTimer=setTimeout(()=>{if(highestBidder==='Dennis' && document.getElementById('screen-auction').classList.contains('active') && !crazyGames.adPending && !document.querySelector('.modal-mask.active')) finishAuction();},600);
+                            buyoutTimer=setTimeout(()=>{if(highestBidder==='Dennis' && document.getElementById('screen-auction').classList.contains('active') && !crazyGames.adPending && !document.querySelector('.modal-mask.active, #game-menu[open]')) finishAuction();},600);
                         }
                     }
 
@@ -18045,7 +18242,7 @@ window.GeneratedArt = Art;
                         // Reset speech
                         document.getElementById('txt-auctioneer-speech').innerText = isTutorialFirstAuction()
                             ? ({
-                                en: '“Welcome! Shine your flashlight inside, then tap [Open Bid] to win your first locker!”',
+                                en: '“Look inside, then tap Open Bid.”',
                                 es: '“¡Bienvenido! Mira con la linterna y pulsa [Oferta Inicial] para ganar tu primer depósito!”',
                                 zh: '“欢迎来到首场寻宝拍卖！移动手电可探照内部，点击下方【举牌开拍】即可直接成交！”'
                             })[currentLang]
@@ -18055,7 +18252,7 @@ window.GeneratedArt = Art;
                         updateAuctionTimerDisplay();
 
                         auctionInterval = setInterval(() => {
-                            if (crazyGames.adPending || document.hidden || document.querySelector('.modal-mask.active')) return;
+                            if (crazyGames.adPending || document.hidden || document.querySelector('.modal-mask.active, #game-menu[open]')) return;
                             if (isTutorialFirstAuction()) return;
                             auctionTimer--;
                             updateAuctionTimerDisplay();
@@ -19323,7 +19520,7 @@ window.GeneratedArt = Art;
 
                         const tick = (ts) => {
                             if (!qteActive) return;
-                            const dt = Math.min(0.05, (ts - qteLastTs) / 1000);
+                            const dt = document.querySelector('#game-menu[open]') || document.hidden || crazyGames.adPending ? 0 : Math.min(0.05, (ts - qteLastTs) / 1000);
                             qteLastTs = ts;
                             qtePos += qteDir * 128 * dt;
                             if (qtePos >= 96) { qtePos = 96; qteDir = -1; }
@@ -19389,14 +19586,16 @@ window.GeneratedArt = Art;
                     });
 
                     document.addEventListener('keydown', e => {
+                        // Browser shortcuts and held keys must never spend cash or fold a bid.
+                        if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
                         const tag = e.target?.tagName;
                         const isEditable = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || !!e.target?.isContentEditable;
-                        if (qteActive && e.code === 'Space') {
+                        if (!isEditable && !document.querySelector('.modal-mask.active, #game-menu[open]') && qteActive && e.code === 'Space') {
                             e.preventDefault();
                             strikeCrowbarQTE();
                             return;
                         }
-                        if (!isEditable && !document.querySelector('.modal-mask.active')) {
+                        if (!isEditable && !document.querySelector('.modal-mask.active, #game-menu[open]')) {
                             const activeScr = document.querySelector('.screen.active')?.id;
                             if (activeScr === 'screen-auction' && !auctionClosing && !crazyGames.adPending) {
                                 if (e.code === 'Space' || e.code === 'Digit1') {
@@ -19998,222 +20197,34 @@ window.GeneratedArt = Art;
 
                     const TOOL_SVG_ICONS = Object.fromEntries(['sponge','wirebrush','ultrasonic','polish'].map(name=>[name,Art.tag('tool.'+name)]));
 
+                    const WORKSHOP_TOOLS = {
+                        sponge: {name:{en:'Sponge',es:'Esponja',zh:'海绵'}, hint:{en:'Wash away mud first.',es:'Lava primero el barro.',zh:'先洗去表面泥污。'}},
+                        wirebrush: {name:{en:'Wire brush',es:'Cepillo',zh:'钢丝刷'}, hint:{en:'Remove rust after washing. Brushing mud scratches the surface.',es:'Quita el óxido después del barro. Cepillar barro raya la pieza.',zh:'洗净泥污后除锈；带泥刷洗会划伤表面。'}},
+                        ultrasonic: {name:{en:'Pulse cleaner',es:'Limpiador',zh:'脉冲清洁'}, hint:{en:'Lift mud and rust together. Requires toolbox Lv.2.',es:'Quita barro y óxido. Requiere herramientas de nivel 2.',zh:'同时清除泥锈；工具箱 Lv.2 解锁。'}},
+                        polish: {name:{en:'Polish wheel',es:'Pulidora',zh:'抛光轮'}, hint:{en:'Polish the clean, rust-free surface.',es:'Pule la superficie limpia y sin óxido.',zh:'清除泥锈后，抛亮器物表面。'}}
+                    };
                     function updateToolRackForCategory(category) {
                         const toolsBox = document.querySelector('.tools-box');
                         if (!toolsBox) return;
-                        const stepPillHtml = `<span class="tool-step-pill">${uiIcon('sparkle')} ${currentLang === 'es' ? 'SIGUIENTE' : currentLang === 'zh' ? '推荐' : 'NEXT'}</span>`;
-
-                        if (category === 'militaria') {
-                            toolsBox.innerHTML = `
-                <div class="tool-card active" data-tool="sponge" onclick="selectTool('sponge')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.sponge}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-sponge">${currentLang === 'es' ? 'Desengrasante Nano' : currentLang === 'zh' ? '工业级重油污去除剂' : 'Nano Industrial Degreaser'}</div>
-                        <div class="tool-target" id="tool-desc-sponge">${currentLang === 'es' ? 'Elimina lodo pesado (Paso 1)' : currentLang === 'zh' ? '溶解顽固泥污软油垢 (第1步)' : 'Step 1: Dissolves heavy grease & caked mud'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="wirebrush" onclick="selectTool('wirebrush')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.wirebrush}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-wirebrush">${currentLang === 'es' ? 'Cepillo de Acero Forjado' : currentLang === 'zh' ? '军械级铜丝除锈刷' : 'Armorer Brass Wire Brush'}</div>
-                        <div class="tool-target" id="tool-desc-wirebrush">${currentLang === 'es' ? 'Desprende óxido de armadura (Paso 2)' : currentLang === 'zh' ? '剥离重甲铁锈 · 勿过度刮擦 (第2步)' : 'Step 2: Strips deep armor corrosion'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="ultrasonic" onclick="selectTool('ultrasonic')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.ultrasonic}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-ultrasonic">${currentLang === 'es' ? 'Láser de Desoxidación' : currentLang === 'zh' ? '手持脉冲激光除锈枪' : 'Pulse Laser Rust Cleaner'}</div>
-                        <div class="tool-target" id="tool-desc-ultrasonic">${currentLang === 'es' ? 'Vaporiza lodo y óxido con plasma' : currentLang === 'zh' ? '等离子瞬间气化泥垢与黑锈 · 0划伤' : 'Dual-action: Vaporizes mud & rust with 0 scratches'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="polish" onclick="selectTool('polish')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.polish}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-polish">${currentLang === 'es' ? 'Cera Real de Museo' : currentLang === 'zh' ? '皇家博物馆镜面封釉膏' : 'Royal Museum Mirror Wax'}</div>
-                        <div class="tool-target" id="tool-desc-polish">${currentLang === 'es' ? 'Protección espejo grado S (Paso 3)' : currentLang === 'zh' ? '镜面防腐固色 · 冲刺 S 级成色 (第3步)' : 'Step 3: Buffs steel & brass to Grade-S luster'}</div>
-                    </div>
-                </div>
-            `;
-                        } else if (category === 'luxury') {
-                            toolsBox.innerHTML = `
-                <div class="tool-card active" data-tool="sponge" onclick="selectTool('sponge')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.sponge}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-sponge">${currentLang === 'es' ? 'Espuma Relojera Suave' : currentLang === 'zh' ? '钟表级微米清洁海绵' : 'Horology Micro-Foam Sponge'}</div>
-                        <div class="tool-target" id="tool-desc-sponge">${currentLang === 'es' ? 'Retira polvo y lodo (Paso 1)' : currentLang === 'zh' ? '温和清除表面陈年积灰泥垢 (第1步)' : 'Step 1: Lifts surface grime & cellar dust'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="wirebrush" onclick="selectTool('wirebrush')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.wirebrush}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-wirebrush">${currentLang === 'es' ? 'Cepillo de Latón Fino' : currentLang === 'zh' ? '精密纯金丝去氧化刷' : 'Fine Jeweler Brass Brush'}</div>
-                        <div class="tool-target" id="tool-desc-wirebrush">${currentLang === 'es' ? 'Elimina pátina verde (Paso 2)' : currentLang === 'zh' ? '剔除表壳绿锈氧化层 (第2步)' : 'Step 2: Strips green verdigris & tarnish'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="ultrasonic" onclick="selectTool('ultrasonic')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.ultrasonic}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-ultrasonic">${currentLang === 'es' ? 'Cavitación Ultrasónica' : currentLang === 'zh' ? '高频超声波空化剥离仪' : 'Ultrasonic Cavitation Blaster'}</div>
-                        <div class="tool-target" id="tool-desc-ultrasonic">${currentLang === 'es' ? 'Desprende grasa y óxido sin rayar' : currentLang === 'zh' ? '声波空化同时剥离泥垢与锈斑' : 'Dual-action: Strips grime & tarnish safely'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="polish" onclick="selectTool('polish')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.polish}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-polish">${currentLang === 'es' ? 'Pasta de Diamante 24K' : currentLang === 'zh' ? '皇家珠宝镜面抛光红粉' : '24K Jeweler Rouge Paste'}</div>
-                        <div class="tool-target" id="tool-desc-polish">${currentLang === 'es' ? 'Brillo imperial grado S (Paso 3)' : currentLang === 'zh' ? '赋予贵金属帝国镜面光泽 (第3步)' : 'Step 3: Restores imperial mirror luster'}</div>
-                    </div>
-                </div>
-            `;
-                        } else if (category === 'fineart') {
-                            toolsBox.innerHTML = `
-                <div class="tool-card active" data-tool="sponge" onclick="selectTool('sponge')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.sponge}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-sponge">${currentLang === 'es' ? 'Hisopo Solvente de Museo' : currentLang === 'zh' ? '博物馆级画作脱漆溶剂棉' : 'Conservation Solvent Swab'}</div>
-                        <div class="tool-target" id="tool-desc-sponge">${currentLang === 'es' ? 'Disuelve hollín y humo (Paso 1)' : currentLang === 'zh' ? '温和溶解百年煤烟与表面浮垢 (第1步)' : 'Step 1: Dissolves gallery soot & surface grime'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="wirebrush" onclick="selectTool('wirebrush')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.wirebrush}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-wirebrush">${currentLang === 'es' ? 'Microbisturí de Restauración' : currentLang === 'zh' ? '显微手术级老清漆剥离刀' : 'Micro-Scalpel Overpaint Remover'}</div>
-                        <div class="tool-target" id="tool-desc-wirebrush">${currentLang === 'es' ? 'Retira barniz oxidado (Paso 2)' : currentLang === 'zh' ? '剥离发黄氧化亚麻仁老漆 (第2步)' : 'Step 2: Lifts yellowed oxidized varnish crust'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="ultrasonic" onclick="selectTool('ultrasonic')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.ultrasonic}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-ultrasonic">${currentLang === 'es' ? 'Escáner UV y Rayos X' : currentLang === 'zh' ? '紫外荧光与光谱无损清洗仪' : 'UV & X-Ray Authenticity Scanner'}</div>
-                        <div class="tool-target" id="tool-desc-ultrasonic">${currentLang === 'es' ? 'Limpia pigmentos sin dañar el lienzo' : currentLang === 'zh' ? '零损伤剥离深层霉斑并显影签名' : 'Dual-action: Safely lifts varnish & reveals signatures'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="polish" onclick="selectTool('polish')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.polish}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-polish">${currentLang === 'es' ? 'Barniz Dammar de Galería' : currentLang === 'zh' ? '皇家画廊达玛树脂亮光封护釉' : 'Museum Dammar Varnish'}</div>
-                        <div class="tool-target" id="tool-desc-polish">${currentLang === 'es' ? 'Realza impasto grado S (Paso 3)' : currentLang === 'zh' ? '唤醒厚涂油彩饱满光泽 · 冲刺S级 (第3步)' : 'Step 3: Revives rich impasto depth for Grade S'}</div>
-                    </div>
-                </div>
-            `;
-                        } else if (category === 'oriental') {
-                            toolsBox.innerHTML = `
-                <div class="tool-card active" data-tool="sponge" onclick="selectTool('sponge')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.sponge}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-sponge">${currentLang === 'es' ? 'Pincel Imperial de Pelo de Camello' : currentLang === 'zh' ? '故宫文保级软羊毛除尘刷' : 'Silk Camel-Hair Brush'}</div>
-                        <div class="tool-target" id="tool-desc-sponge">${currentLang === 'es' ? 'Limpia ceniza e incienso (Paso 1)' : currentLang === 'zh' ? '拂去百年香灰、黄土与朱砂浮泥 (第1步)' : 'Step 1: Sweeps palace ash, loess & tallow wax'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="wirebrush" onclick="selectTool('wirebrush')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.wirebrush}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-wirebrush">${currentLang === 'es' ? 'Buril de Bambú para Costras' : currentLang === 'zh' ? '金石竹签剔锈与玉器去沁刀' : 'Bamboo Encrustation Pick'}</div>
-                        <div class="tool-target" id="tool-desc-wirebrush">${currentLang === 'es' ? 'Desprende malaquita y cal (Paso 2)' : currentLang === 'zh' ? '剔除青铜硬钙化锈与瓷釉碱垢 (第2步)' : 'Step 2: Clears bronze encrustation & kiln scale'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="ultrasonic" onclick="selectTool('ultrasonic')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.ultrasonic}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-ultrasonic">${currentLang === 'es' ? 'Limpiador Ultrasónico de Esmalte' : currentLang === 'zh' ? '微频超声波官窑釉面剥离仪' : 'Ultrasonic Kiln-Glaze Cleaner'}</div>
-                        <div class="tool-target" id="tool-desc-ultrasonic">${currentLang === 'es' ? 'Purifica jade y porcelana sin rayar' : currentLang === 'zh' ? '无损震落青花釉面与玉玺深层老垢' : 'Dual-action: Purifies porcelain & jade with 0 scratches'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="polish" onclick="selectTool('polish')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.polish}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-polish">${currentLang === 'es' ? 'Cera Imperial y Oro Kintsugi' : currentLang === 'zh' ? '宫廷川白蜡与金缮宝光养护膏' : 'Imperial Beeswax & Kintsugi Gold Polish'}</div>
-                        <div class="tool-target" id="tool-desc-polish">${currentLang === 'es' ? 'Brillo de jade y porcelana S (Paso 3)' : currentLang === 'zh' ? '重现羊脂玉润与苏麻离青宝光 (第3步)' : 'Step 3: Restores mutton-fat jade & imperial glaze'}</div>
-                    </div>
-                </div>
-            `;
-                        } else if (category === 'tribal' || category === 'ancient') {
-                            toolsBox.innerHTML = `
-                <div class="tool-card active" data-tool="sponge" onclick="selectTool('sponge')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.sponge}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-sponge">${currentLang === 'es' ? 'Brocha de Excavación Arqueológica' : currentLang === 'zh' ? '皇家考古队软鬃毛探方清理刷' : 'Archaeological Excavation Brush'}</div>
-                        <div class="tool-target" id="tool-desc-sponge">${currentLang === 'es' ? 'Retira arena y ceniza volcánica (Paso 1)' : currentLang === 'zh' ? '扫除帝王谷黄沙与雨林火山灰垢 (第1步)' : 'Step 1: Clears tomb sand, clay & volcanic ash'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="wirebrush" onclick="selectTool('wirebrush')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.wirebrush}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-wirebrush">${currentLang === 'es' ? 'Púa Dental de Hueso y Ágata' : currentLang === 'zh' ? '象牙玛瑙剔槽针（去泡碱与松脂）' : 'Agate & Bone Conservation Pick'}</div>
-                        <div class="tool-target" id="tool-desc-wirebrush">${currentLang === 'es' ? 'Desprende sal de natrón y coral (Paso 2)' : currentLang === 'zh' ? '精细剔除千年泡碱盐晶与硬化松脂 (第2步)' : 'Step 2: Removes hardened natron salt & lime crust'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="ultrasonic" onclick="selectTool('ultrasonic')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.ultrasonic}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-ultrasonic">${currentLang === 'es' ? 'Micro-Abrasión por Aire Ionizado' : currentLang === 'zh' ? '博物馆微粒子气流剥离枪' : 'Micro-Air Abrasion Conservator'}</div>
-                        <div class="tool-target" id="tool-desc-ultrasonic">${currentLang === 'es' ? 'Limpia mosaicos y oro de 24k sin dañar' : currentLang === 'zh' ? '零损伤唤醒绿松石镶嵌片与法老纯金' : 'Dual-action: Cleans turquoise mosaic & 24K gold safely'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="polish" onclick="selectTool('polish')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.polish}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-polish">${currentLang === 'es' ? 'Bálsamo de Resina Real y Oro' : currentLang === 'zh' ? '大英博物馆微晶蜂蜡封护膏' : 'British Museum Micro-Crystalline Wax'}</div>
-                        <div class="tool-target" id="tool-desc-polish">${currentLang === 'es' ? 'Lustre sagrado grado S (Paso 3)' : currentLang === 'zh' ? '赋予象牙、青金石与纯金传世包浆 (第3步)' : 'Step 3: Seals ivory, lapis & gold to Grade-S luster'}</div>
-                    </div>
-                </div>
-            `;
-                        } else {
-                            toolsBox.innerHTML = `
-                <div class="tool-card active" data-tool="sponge" onclick="selectTool('sponge')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.sponge}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-sponge">${currentLang === 'es' ? 'Esponja Mágica Nano' : currentLang === 'zh' ? '纳米魔术海绵' : 'Magic Nano Sponge'}</div>
-                        <div class="tool-target" id="tool-desc-sponge">${currentLang === 'es' ? 'Limpia lodo y polvo (Paso 1)' : currentLang === 'zh' ? '去泥垢软污 · 柔和沙沙声 (第1步)' : 'Step 1: Clears surface mud & dust'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="wirebrush" onclick="selectTool('wirebrush')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.wirebrush}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-wirebrush">${currentLang === 'es' ? 'Cepillo de Alambre' : currentLang === 'zh' ? '硬质铜丝钢刷' : 'Brass Wire Brush'}</div>
-                        <div class="tool-target" id="tool-desc-wirebrush">${currentLang === 'es' ? 'Quita óxido · Sin lodo (Paso 2)' : currentLang === 'zh' ? '强力除硬锈 · 请先清泥再刷 (第2步)' : 'Step 2: Strips deep rust · Clear mud first'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="ultrasonic" onclick="selectTool('ultrasonic')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.ultrasonic}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-ultrasonic">${currentLang === 'es' ? 'Pistola Ultrasónica' : currentLang === 'zh' ? '超声波等离子剥离枪' : 'Ultrasonic Pulse Gun'}</div>
-                        <div class="tool-target" id="tool-desc-ultrasonic">${currentLang === 'es' ? 'Desprende lodo y óxido sin dañar' : currentLang === 'zh' ? '震荡同时击碎泥斑与铁锈 · 0划伤' : 'Dual-action: Blasts both mud & rust safely'}</div>
-                    </div>
-                </div>
-                <div class="tool-card" data-tool="polish" onclick="selectTool('polish')">
-                    ${stepPillHtml}
-                    <div class="tool-ico">${TOOL_SVG_ICONS.polish}</div>
-                    <div>
-                        <div class="tool-name" id="tool-name-polish">${currentLang === 'es' ? 'Pasta de Diamante' : currentLang === 'zh' ? '金刚石高光抛光膏' : 'Diamond Luster Paste'}</div>
-                        <div class="tool-target" id="tool-desc-polish">${currentLang === 'es' ? 'Pulido espejo grado S (Paso 3)' : currentLang === 'zh' ? '镜面精细抛光 · 冲刺 S 级 (第3步)' : 'Step 3: High-gloss buffing for Grade S'}</div>
-                    </div>
-                </div>
-            `;
-                        }
+                        toolsBox.innerHTML = Object.entries(WORKSHOP_TOOLS).map(([key,tool]) => `
+                            <button type="button" class="tool-card${activeTool===key?' active':''}" data-tool="${key}"
+                                aria-pressed="${activeTool===key}" onclick="selectTool('${key}')" title="${tool.hint[currentLang]}">
+                                <span class="tool-ico">${TOOL_SVG_ICONS[key]}</span>
+                                <span class="tool-name" id="tool-name-${key}">${tool.name[currentLang]}</span>
+                                <span class="tool-target" id="tool-desc-${key}">${tool.hint[currentLang]}</span>
+                            </button>`).join('');
+                        updateActiveToolHint();
+                    }
+                    function updateActiveToolHint() {
+                        const hint=document.getElementById('ws-active-tool-hint');
+                        if(hint) hint.textContent=WORKSHOP_TOOLS[activeTool]?.hint[currentLang] || ({
+                            air:{en:'Blow dust from the marked contacts, then test power.',es:'Limpia los contactos y prueba la corriente.',zh:'吹净标出的触点，再接通电源测试。'},
+                            kintsugi:{en:'Trace the marked crack with the repair pen.',es:'Sigue la grieta con el lápiz de oro.',zh:'用金缮笔沿标出的裂纹描合。'}
+                        })[activeTool]?.[currentLang] || ({
+                            en:'Hold the inspection tool over a clean mark.',
+                            es:'Mantén la lupa o luz UV sobre una marca limpia.',
+                            zh:'将鉴定工具停留在已清洁的印记上。'
+                        })[currentLang];
                     }
 
                     let wsScratchAdUsed = false;
@@ -20456,6 +20467,11 @@ window.GeneratedArt = Art;
                         ctxStamp.restore();
                     }
 
+                    function getSurfaceArtRevision() {
+                        return ['mechanic', 'diving', 'ming_vase'].includes(selectedUnitKey)
+                            ? 'generated-v3-quality-pass1' : 'generated-v3';
+                    }
+
                     function drawSurfaceDeposits(ctx,kind) {
                         ctx.clearRect(0,0,500,500);
                         const clean=Art.images.get('relic.'+selectedUnitKey+'.clean');
@@ -20508,8 +20524,11 @@ window.GeneratedArt = Art;
                         if(!['sponge','wirebrush','ultrasonic','polish','loupe','uv','laser','whetstone'].includes(tool) && !(tool==='air'&&restorationProcess.kind==='precision') && !(tool==='kintsugi'&&restorationProcess.kind==='kintsugi'))tool='sponge';
                         wsInspectStartedAt = 0;
                         activeTool = tool;
+                        resetWorkshopStroke();
+                        updateActiveToolHint();
                         document.querySelectorAll('.tool-card').forEach(c => {
                             c.classList.toggle('active', c.dataset.tool === tool);
+                            c.setAttribute('aria-pressed', String(c.dataset.tool === tool));
                         });
                         document.getElementById('btn-tool-loupe')?.classList.toggle('active', tool === 'loupe');
                         document.getElementById('btn-tool-uv')?.classList.toggle('active', tool === 'uv');
@@ -20597,11 +20616,36 @@ window.GeneratedArt = Art;
                         wsFxRafId=requestAnimationFrame(step);
                     }
 
+                    // Apply identical brush doses every 8 logical canvas pixels, independent
+                    // of pointer event frequency. Carry the remainder across event boundaries.
+                    const WORKSHOP_STROKE_SPACING = 8;
+                    let workshopStroke = null;
+                    function resetWorkshopStroke() { workshopStroke = null; }
+                    function applyWorkshopStroke(x, y, begin = false) {
+                        if (['loupe','uv'].includes(activeTool)) {scrubAt(x,y);return;}
+                        if (begin || !workshopStroke) {
+                            workshopStroke={x,y,remaining:WORKSHOP_STROKE_SPACING};
+                            lastX=x;lastY=y;scrubAt(x,y);return;
+                        }
+                        const stroke=workshopStroke, dx=x-stroke.x, dy=y-stroke.y;
+                        const length=Math.hypot(dx,dy);
+                        if (!length) return;
+                        let distance=stroke.remaining;
+                        while(distance<=length) {
+                            const sx=stroke.x+dx*distance/length, sy=stroke.y+dy*distance/length;
+                            scrubAt(sx,sy);
+                            lastX=sx;lastY=sy;
+                            distance+=WORKSHOP_STROKE_SPACING;
+                        }
+                        stroke.remaining=distance-length;stroke.x=x;stroke.y=y;
+                    }
+
                     function bindPointerEvents() {
                         const mat = document.getElementById('workbench-box');
                         const point = e => {
                             const rect = cMud.getBoundingClientRect();
-                            return [(e.clientX - rect.left) * 500 / rect.width, (e.clientY - rect.top) * 500 / rect.height];
+                            return [Math.max(-50,Math.min(550,(e.clientX - rect.left) * 500 / rect.width)),
+                                Math.max(-50,Math.min(550,(e.clientY - rect.top) * 500 / rect.height))];
                         };
                         mat.addEventListener('pointermove', e => {
                             const rect = mat.getBoundingClientRect();
@@ -20624,6 +20668,7 @@ window.GeneratedArt = Art;
                             ensureWorkshopFXLoop();
                         });
                         mat.addEventListener('pointerdown', e => {
+                            if (e.target.closest('button') || isPointerDown) return;
                             if (crazyGames.adPending || (e.pointerType === 'mouse' && e.button !== 0)) return;
                             e.preventDefault();
                             const wasOnboarding = !hasSeenOnboarding;
@@ -20638,17 +20683,21 @@ window.GeneratedArt = Art;
                             wsPointer.y = lastY;
                             wsPointer.inside = true;
                             audio.startScrub(activeTool, 1);
-                            scrubAt(lastX, lastY);
+                            applyWorkshopStroke(lastX, lastY, true);
                         });
                         mat.addEventListener('pointermove', e => {
                             if (!isPointerDown || crazyGames.adPending) return;
-                            const [x, y] = point(e);
-                            audio.startScrub(activeTool, Math.hypot(x - lastX, y - lastY));
-                            scrubAt(x, y);
-                            [lastX, lastY] = [x, y];
+                            // Coalesced points retain curved strokes on devices which batch input.
+                            const samples=e.getCoalescedEvents?.();
+                            for(const sample of samples?.length?samples:[e]) {
+                                const [x,y]=point(sample);
+                                audio.startScrub(activeTool, Math.hypot(x-lastX,y-lastY));
+                                applyWorkshopStroke(x,y);
+                            }
                         });
                         const stop = () => {
                             isPointerDown = false;
+                            resetWorkshopStroke();
                             wsInspectStartedAt = 0;
                             audio.stopScrub();
                             ensureWorkshopFXLoop();
@@ -20690,7 +20739,7 @@ window.GeneratedArt = Art;
                         if(activeTool==='kintsugi' || activeTool==='air') {workRestorationProcessAt(x,y);return;}
                         if(toolKey === 'sponge' && !foamReady) {
                             const epoch=workshopEpoch;
-                            wsParticles.push({type:'bubble',x,y,vx:0,vy:-.2,r:22,alpha:.8});
+                            spawnWorkshopParticles(x,y,'sponge');
                             ensureWorkshopFXLoop();
                             setTimeout(()=>{
                                 if(epoch!==workshopEpoch || !document.getElementById('screen-workshop').classList.contains('active')) return;
@@ -21084,9 +21133,9 @@ window.GeneratedArt = Art;
                             if (pillEl) {
                                 pillEl.className = 'ws-auth-status-pill';
                                 const txt = ({
-                                    en: 'Scrub surface to inspect hallmark / material seams',
-                                    es: 'Limpia la superficie para inspeccionar sellos o uniones',
-                                    zh: '擦拭表面泥垢，查验原厂底款或材质破绽'
+                                    en: 'Clean first, then inspect the mark',
+                                    es: 'Limpia y luego examina la marca',
+                                    zh: '先清洁，再查验印记'
                                 })[currentLang] || 'Scrub surface to inspect hallmark';
                                 pillEl.innerHTML = `${uiIcon('loupe')} ${txt}`;
                             }
@@ -21480,7 +21529,7 @@ window.GeneratedArt = Art;
                         museumAnimationFrame=null;
                         if(!document.getElementById('screen-museum').classList.contains('active'))return;
                         const dt=museumLastTime?Math.min(.06,(time-museumLastTime)/1000):0;museumLastTime=time;
-                        if(!document.hidden&&!crazyGames.adPending&&!document.querySelector('.modal-mask.active')) {
+                        if(!document.hidden&&!crazyGames.adPending&&!document.querySelector('.modal-mask.active, #game-menu[open]')) {
                             museumVisitors.forEach((v,i)=>{
                                 const node=document.querySelector(`[data-visitor="${i}"]`);if(!node)return;
                                 if(v.wait>0)v.wait-=dt;
@@ -21542,24 +21591,24 @@ window.GeneratedArt = Art;
                         }
                         pipsWrap.innerHTML = html;
                         const slider = document.getElementById('haggle-offer-slider');
-                        const btn = document.getElementById('btn-slider-offer');
+                        const btn = document.getElementById('btn-buyer-haggle');
                         const disabled = buyerPatience <= 0 || haggleAttempted;
                         if (slider) slider.disabled = disabled;
                         if (btn) btn.disabled = disabled;
                     }
 
                     function submitSliderCounterOffer() {
-                        if (haggleAttempted || buyerPatience <= 0 || crazyGames.adPending) return;
+                        if (haggleAttempted || counterSettlementReady || buyerPatience <= 0 || crazyGames.adPending) return;
                         const slider = document.getElementById('haggle-offer-slider');
                         const pct = Number(slider?.value || 110);
                         const ratio = pct / 100;
                         const targetOffer = Math.round(baseAppraisalValuation * Math.max(.85,Math.min(1.35,ratio)));
-                        const acceptCeiling = selectedBuyerKey === 'vip'
-                            ? 1.18 + (playerRank >= 8 ? 0.12 : 0)
-                            : selectedBuyerKey === 'gallery' ? 1.09 : 1.02;
+                        const acceptCeilingPct = selectedBuyerKey === 'vip'
+                            ? 118 + (playerRank >= 8 ? 12 : 0)
+                            : selectedBuyerKey === 'gallery' ? 109 : 102;
 
                         haggleRounds++;
-                        if (ratio <= acceptCeiling) {
+                        if (pct <= acceptCeilingPct) {
                             haggleAttempted = true;
                             haggleOutcome = 'win';
                             buyerOffers[selectedBuyerKey] = targetOffer;
@@ -21625,126 +21674,53 @@ window.GeneratedArt = Art;
                         return Math.max(0.12, Math.min(0.88, damped));
                     }
 
+                    function buyerName(key) {
+                        return ({pawn:{en:'Pawn Boss',es:'Prestamista',zh:'典当老板'},gallery:{en:'Gallery',es:'Galería',zh:'画廊'},vip:{en:'Lord Sterling',es:'Lord Sterling',zh:'斯特林爵士'}})[key]?.[currentLang] || key;
+                    }
+                    function dealPremium() {
+                        const pct=baseAppraisalValuation>0 ? Math.round((finalValuation/baseAppraisalValuation-1)*100) : 0;
+                        return `${pct>0?'+':''}${pct}%`;
+                    }
                     function renderBuyerHaggleDeskUI() {
                         const desk = document.getElementById('buyer-haggle-desk');
                         if (!desk || desk.style.display === 'none') return;
-
-                        const titleEl = document.getElementById('buyer-desk-title');
-                        if (titleEl) {
-                            const txt = ({
-                                en: 'COLLECTOR OFFERS & HAGGLE DESK',
-                                es: 'OFERTAS Y MESA DE REGATEO VIP',
-                                zh: '藏家竞价收购 · VIP 议价谈判台'
-                            })[currentLang];
-                            titleEl.innerHTML = `${uiIcon('coin')} ${txt}`;
-                        }
-                        const effProb = computeEffectiveHaggleProb();
-                        const winPct = Math.round(effProb * 100);
-                        const moodCue = haggleHeat >= 0.42 ? uiIcon('loupe') : uiIcon('chat');
-                        const oddsEl = document.getElementById('buyer-haggle-odds');
-                        if (oddsEl) {
-                            oddsEl.innerHTML = haggleAttempted
-                                ? `${uiIcon('lock')} ${({ en: 'Offer Finalized', es: 'Oferta Cerrada', zh: '议价已落槌定音' })[currentLang]}`
-                                : `${moodCue} ${({
-                                    en: `VIP Haggle Odds: ${winPct}%`,
-                                    es: `Éxito Regateo: ${winPct}%`,
-                                    zh: `VIP 溢价谈成率：${winPct}%`
-                                })[currentLang]}`;
-                        }
-
-                        const nPawn = document.getElementById('buyer-name-pawn');
-                        const nGal = document.getElementById('buyer-name-gallery');
-                        const nVip = document.getElementById('buyer-name-vip');
-                        if (nPawn) nPawn.innerText = ({ en: 'Pawn Boss', es: 'Casa Empeño', zh: '街角典当老板' })[currentLang];
-                        if (nGal) nGal.innerText = ({ en: 'Boutique Gallery', es: 'Galería Arte', zh: '精品古董画廊' })[currentLang];
-                        if (nVip) nVip.innerText = ({ en: 'Lord Sterling', es: 'Lord Sterling', zh: '斯特林爵士 (VIP)' })[currentLang];
-
-                        const bPawn = document.getElementById('buyer-bid-pawn');
-                        const bGal = document.getElementById('buyer-bid-gallery');
-                        const bVip = document.getElementById('buyer-bid-vip');
-                        if (bPawn) bPawn.innerText = `$${buyerOffers.pawn.toLocaleString()}`;
-                        if (bGal) bGal.innerText = `$${buyerOffers.gallery.toLocaleString()}`;
-                        if (bVip) bVip.innerText = `$${buyerOffers.vip.toLocaleString()}`;
-
-                        ['pawn', 'gallery', 'vip'].forEach(k => {
-                            document.getElementById(`buyer-card-${k}`)?.classList.toggle('selected', selectedBuyerKey === k);
+                        document.getElementById('buyer-desk-title').textContent=({en:'Choose a buyer',es:'Elige comprador',zh:'选择买家'})[currentLang];
+                        document.getElementById('buyer-haggle-odds').textContent=haggleAttempted
+                            ? ({en:'Offer finalized',es:'Oferta cerrada',zh:'报价已确定'})[currentLang]
+                            : ({en:`Round ${haggleRounds+1}`,es:`Ronda ${haggleRounds+1}`,zh:`第 ${haggleRounds+1} 轮`})[currentLang];
+                        ['pawn','gallery','vip'].forEach(key=>{
+                            document.getElementById(`buyer-name-${key}`).textContent=buyerName(key);
+                            document.getElementById(`buyer-bid-${key}`).textContent=`$${buyerOffers[key].toLocaleString()}`;
+                            const card=document.getElementById(`buyer-card-${key}`);
+                            card.classList.toggle('selected',selectedBuyerKey===key);
+                            card.setAttribute('aria-pressed',String(selectedBuyerKey===key));
+                            card.disabled=haggleAttempted;
                         });
-
-                        const quoteEl = document.getElementById('buyer-quote-text');
-                        if (quoteEl) {
-                            if (haggleOutcome === 'win') {
-                                quoteEl.innerText = haggleAdUsed
-                                    ? ({
-                                        en: '“Chief Appraiser authenticated the provenance! Lord Sterling signs +18% VIP premium!”',
-                                        es: '“¡El tasador jefe certificó la pieza! ¡Lord Sterling firma +18% de prima VIP!”',
-                                        zh: '“首席鉴定师出具权威背书！斯特林爵士欣然改签 +18% 顶格溢价成交！”'
-                                    })[currentLang]
-                                    : ({
-                                        en: '“Splendid craftsmanship! Lord Sterling gladly pays +18% top collector premium!”',
-                                        es: '“¡Espléndida restauración! ¡Lord Sterling acepta pagar +18% de prima VIP!”',
-                                        zh: '“斯特林爵士拍案叫绝：如此品相难得一见，当场加价 +18% 溢价成交！”'
-                                    })[currentLang];
-                            } else if (haggleOutcome === 'pushback') {
-                                quoteEl.innerText = ({
-                                    en: '“Hmm, minor micro-wear under my loupe... Best I can sign is 0.78x (-22%).”',
-                                    es: '“Veo microdesgaste con mi lupa... Mi oferta final baja a 0.78x (-22%).”',
-                                    zh: '“斯特林爵士拿着放大镜挑剔了一番：边角略显岁月痕迹，折按 0.78x (-22%) 成交。”'
-                                })[currentLang];
-                            } else if (selectedBuyerKey === 'pawn') {
-                                quoteEl.innerText = ({
-                                    en: '“Quick cash on the Barrelhead—though the Gallery or VIP pays higher!”',
-                                    es: '“Efectivo rápido en mano, ¡aunque la Galería o el VIP pagan más!”',
-                                    zh: '“典当行压价 8% 秒结现钞——建议选画廊公允价，或找斯特林爵士谈溢价！”'
-                                })[currentLang];
-                            } else if (haggleHeat >= 0.42) {
-                                quoteEl.innerText = ({
-                                    en: '“Lord Sterling looks extra scrutinizing after recent premium payouts... Haggle wisely!”',
-                                    es: '“Lord Sterling examina con lupa tras pagar primas recientes... ¡Negocia con cautela!”',
-                                    zh: '“爵士近期连付高额溢价，此刻正拿着放大镜审视细节……请权衡画廊稳妥价或继续博弈！”'
-                                })[currentLang];
-                            } else {
-                                quoteEl.innerText = ({
-                                    en: '“Fair appraisal locked! Sell now or try 1 VIP Haggle with Lord Sterling (+18%)!”',
-                                    es: '“¡Tasación justa lista! Vende ya o regatea +18% con Lord Sterling.”',
-                                    zh: '“画廊已给出 100% 公允估价！可直接交割，或向斯特林爵士发起 1 次溢价谈判 (+18%)！”'
-                                })[currentLang];
-                            }
-                        }
-
-                        const showAdRetry = !(crazyGames.adsDisabled || SUBMISSION_REVIEW_MODE)
-                            && haggleAttempted
-                            && haggleOutcome === 'pushback'
-                            && !haggleAdUsed;
-                        const btnHaggle = document.getElementById('btn-buyer-haggle');
-                        const btnRetry = document.getElementById('btn-haggle-ad-retry');
-                        if (btnRetry) {
-                            btnRetry.hidden = !showAdRetry;
-                            btnRetry.style.display = showAdRetry ? 'inline-flex' : 'none';
-                            if (showAdRetry) {
-                                const txt = ({
-                                    en: 'Appraiser Rescue +18%',
-                                    es: 'Rescate VIP +18%',
-                                    zh: '首席鉴定师复议 +18%'
-                                })[currentLang];
-                                btnRetry.innerHTML = `${uiIcon('video')} ${txt}`;
-                            }
-                        }
-                        if (btnHaggle) {
-                            btnHaggle.style.display = showAdRetry ? 'none' : '';
-                            btnHaggle.disabled = haggleAttempted;
-                            btnHaggle.style.opacity = haggleAttempted ? '0.55' : '1';
-                            btnHaggle.innerHTML = haggleAttempted
-                                ? (haggleOutcome === 'win'
-                                    ? `${uiIcon('check')} ${({ en: '+18% Deal Won!', es: '¡+18% Ganado!', zh: '溢价 +18% 谈成' })[currentLang]}`
-                                    : `${uiIcon('lock')} ${({ en: 'Deal Locked', es: 'Cerrado', zh: '已落槌锁定' })[currentLang]}`)
-                                : `${uiIcon('chat')} ${({ en: 'VIP Haggle +18%', es: 'Regatear +18%', zh: '找爵士谈溢价 +18%' })[currentLang]}`;
-                        }
+                        const name=buyerName(selectedBuyerKey),amount=`$${finalValuation.toLocaleString()}`,premium=dealPremium();
+                        const quote=document.getElementById('buyer-quote-text');
+                        quote.textContent=haggleAttempted
+                            ? (haggleOutcome==='win' ? {
+                                en:`${name} accepts ${amount} (${premium}). Ready to sell?`,
+                                es:`${name} acepta ${amount} (${premium}). ¿Vender?`,
+                                zh:`${name}接受 ${amount}（${premium}）。现在出售？`
+                            } : {
+                                en:`${name}'s final offer: ${amount} (${premium}).`,
+                                es:`Oferta final de ${name}: ${amount} (${premium}).`,
+                                zh:`${name}的最终报价：${amount}（${premium}）。`
+                            })[currentLang]
+                            : ({en:`${haggleRounds?'Too high. Lower your price.':'Set your asking price.'} ${buyerPatience} patience left.`,es:`${haggleRounds?'Muy caro. Baja tu precio.':'Elige tu precio.'} Quedan ${buyerPatience} intentos.`,zh:`${haggleRounds?'报价太高，请调低。':'调整你的报价。'}还剩 ${buyerPatience} 格耐心。`})[currentLang];
+                        const retry=document.getElementById('btn-haggle-ad-retry');
+                        const showRetry=!(crazyGames.adsDisabled||SUBMISSION_REVIEW_MODE)&&haggleAttempted&&haggleOutcome==='pushback'&&!haggleAdUsed;
+                        retry.hidden=!showRetry;retry.style.display=showRetry?'inline-flex':'none';
+                        retry.textContent=({en:'Appraiser rescue +18%',es:'Rescate del tasador +18%',zh:'鉴定师复议 +18%'})[currentLang];
+                        const action=document.getElementById('btn-buyer-haggle');
+                        action.disabled=haggleAttempted;
+                        action.style.display=showRetry?'none':'';
+                        action.textContent=haggleAttempted
+                            ? ({en:`Final offer ${premium}`,es:`Oferta final ${premium}`,zh:`最终报价 ${premium}`})[currentLang]
+                            : ({en:'Make offer',es:'Hacer oferta',zh:'提交报价'})[currentLang];
                         const portrait=document.getElementById('counter-buyer-portrait');
-                        if(portrait) portrait.src=document.querySelector(`#buyer-card-${selectedBuyerKey} img`).src;
-                        const dialogue=document.getElementById('buyer-quote-text');
-                        if(dialogue && !haggleAttempted) dialogue.innerText=({en:`Your offer? ${buyerPatience} patience remaining.`,es:`¿Tu oferta? Quedan ${buyerPatience} de paciencia.`,zh:`请出价，还剩 ${buyerPatience} 格耐心。`})[currentLang];
-                        if(oddsEl && !haggleAttempted) oddsEl.textContent=({en:`Round ${haggleRounds+1}`,es:`Ronda ${haggleRounds+1}`,zh:`第 ${haggleRounds+1} 轮还价`})[currentLang];
-                        if(btnHaggle && !haggleAttempted) btnHaggle.innerHTML=({en:'Make offer',es:'Hacer oferta',zh:'提交报价'})[currentLang];
+                        if(portrait) {portrait.src=document.querySelector(`#buyer-card-${selectedBuyerKey} img`).src;portrait.alt=name;}
                         updatePatiencePipsUI();
                     }
 
@@ -21776,15 +21752,8 @@ window.GeneratedArt = Art;
                     }
 
                     function selectBuyerOffer(buyerKey) {
-                        if (!buyerOffers[buyerKey] || crazyGames.adPending) return;
-                        if (haggleAttempted && buyerKey !== 'vip') {
-                            notice(
-                                'Handshake deal with Lord Sterling is already finalized!',
-                                '¡El trato con Lord Sterling ya está cerrado!',
-                                '已与斯特林爵士握手定音，不可临时毁约换买家哦！'
-                            );
-                            return;
-                        }
+                        if (!Object.hasOwn(buyerOffers,buyerKey) || !buyerOffers[buyerKey] || crazyGames.adPending) return;
+                        if (haggleAttempted || counterSettlementReady) return;
                         selectedBuyerKey = buyerKey;
                         finalValuation = buyerOffers[buyerKey];
                         appraisedKeepVal = finalValuation;
@@ -21838,9 +21807,9 @@ window.GeneratedArt = Art;
                         const isCounterfeit = currentLockerOutcome === 'counterfeit';
                         if (btnSell) {
                             const txt = ({
-                                en: `Sell to Buyer (+$${finalValuation.toLocaleString()}) →`,
-                                es: `Vender al Comprador (+$${finalValuation.toLocaleString()}) →`,
-                                zh: `当场出售给买家 (+$${finalValuation.toLocaleString()}) →`
+                                en: `Sell for $${finalValuation.toLocaleString()}`,
+                                es: `Vender por $${finalValuation.toLocaleString()}`,
+                                zh: `出售得 $${finalValuation.toLocaleString()}`
                             })[currentLang];
                             btnSell.innerHTML = `${uiIcon('coin')} ${txt}`;
                         }
@@ -21859,9 +21828,9 @@ window.GeneratedArt = Art;
                                 btnKeep.style.opacity = '1';
                                 const ticketBonus = lastAppraisedGrade === 'S' ? 140 : 80;
                                 const txt = ({
-                                    en: `Enshrine in Museum (+$${ticketBonus}/rd Ticket)`,
-                                    es: `Exponer en Museo (+$${ticketBonus}/ronda)`,
-                                    zh: `留存私人博物馆 (门票 +$${ticketBonus}/场)`
+                                    en: `Keep · $${ticketBonus}/round`,
+                                    es: `Exponer · $${ticketBonus}/ronda`,
+                                    zh: `留存 · 门票 $${ticketBonus}/场`
                                 })[currentLang];
                                 btnKeep.innerHTML = `${uiIcon('museum')} ${txt}`;
                             }
@@ -23174,6 +23143,9 @@ window.GeneratedArt = Art;
                         const screenId = document.querySelector('.screen.active')?.id || '';
                         const navBottom = document.getElementById('top-nav')?.getBoundingClientRect().bottom || 42;
                         const topSlot = `${Math.max(44, Math.round(navBottom + 4))}px`;
+                        const hand = document.getElementById('tutorial-hand-pointer');
+                        if (tagEl) tagEl.removeAttribute('style');
+                        if (hand) hand.removeAttribute('style');
 
                         let targetEl = null;
                         let rect = null;
@@ -23211,6 +23183,22 @@ window.GeneratedArt = Art;
                             ring.classList.toggle('hand-left', !isSwipe && right > window.innerWidth - 52);
                             if (tagEl) tagEl.innerText = info.tag || '';
                             ring.classList.add('active');
+                            // Keep the bid cue in its own action row, clear of rival portraits
+                            // and the second row of actions on narrow phones.
+                            if (screenId === 'screen-auction' && info.targetSelector.includes('#btn-bid')) {
+                                const scene = document.getElementById('auction-viewport')?.getBoundingClientRect();
+                                if (scene && tagEl) {
+                                    tagEl.style.position = 'fixed';
+                                    tagEl.style.left = `${scene.left + 12}px`;
+                                    tagEl.style.top = `${scene.top + 8}px`;
+                                    tagEl.style.bottom = 'auto';
+                                    tagEl.style.right = 'auto';
+                                }
+                                if (hand) {
+                                    hand.style.left = '-32px';
+                                    hand.style.top = '12px';
+                                }
+                            }
                         } else {
                             ring.classList.remove('active', 'is-swipe', 'is-claim-bonus', 'ring-emerald', 'hand-top', 'hand-left');
                         }
@@ -23243,8 +23231,9 @@ window.GeneratedArt = Art;
                                 dock.style.top = 'auto';
                                 dock.style.bottom = `${Math.max(6, Math.round(window.innerHeight - abRect.top + clearance))}px`;
                             } else {
-                                dock.style.top = 'auto';
-                                dock.style.bottom = '6px';
+                                const scene = document.getElementById('auction-viewport')?.getBoundingClientRect();
+                                dock.style.top = scene ? `${Math.round(scene.bottom - dockH - 8)}px` : topSlot;
+                                dock.style.bottom = 'auto';
                             }
                         } else if (screenId === 'screen-warehouse' || screenId === 'screen-sanctuary') {
                             dock.style.top = 'auto';
@@ -23290,6 +23279,15 @@ window.GeneratedArt = Art;
                         } else {
                             dock.style.top = 'auto';
                             dock.style.bottom = '8px';
+                        }
+                        // Inline placement must honor the SDK insets as well as the CSS layout.
+                        const safeStyle = getComputedStyle(document.documentElement);
+                        const safeLeft = parseFloat(safeStyle.getPropertyValue('--safe-area-inset-left')) || 0;
+                        const safeRight = parseFloat(safeStyle.getPropertyValue('--safe-area-inset-right')) || 0;
+                        const safeBottom = parseFloat(safeStyle.getPropertyValue('--safe-area-inset-bottom')) || 0;
+                        dock.style.left = `${(window.innerWidth + safeLeft - safeRight) / 2}px`;
+                        if (dock.style.bottom !== 'auto') {
+                            dock.style.bottom = `${Math.max(parseFloat(dock.style.bottom) || 0, safeBottom + 6)}px`;
                         }
                     }
 
@@ -23426,7 +23424,7 @@ window.GeneratedArt = Art;
                     }
                     function syncGameplay() {
                         const screen = document.querySelector('.screen.active')?.id;
-                        const modal = document.querySelector('.modal-mask.active');
+                        const modal = document.querySelector('.modal-mask.active, #game-menu[open]');
                         const isMenuScreen = screen === 'screen-warehouse' || screen === 'screen-sanctuary' || screen === 'screen-museum';
                         if (!document.hidden && !modal && !isMenuScreen && !crazyGames.adPending) crazyGames.gameplayStart();
                         else crazyGames.gameplayStop();
@@ -23446,7 +23444,7 @@ window.GeneratedArt = Art;
                         const isLobbyOrMenu = screen === 'screen-auction' || screen === 'screen-sanctuary' || screen === 'screen-museum';
                         const effectiveScreen = wonModalOpen ? 'screen-unboxing' : (isLobbyOrMenu ? 'screen-warehouse' : screen);
                         const data = {
-                            artRevision: 'generated-v3',
+                            artRevision: getSurfaceArtRevision(),
                             version: 1,
                             playerCash, playerRank, currentLang, selectedUnitKey,
                             unlockedRelics, relicRecords, scannedLockers, workshopToolTier, currentLockerOutcome, lockerOutcomes, totalEpisodesCompleted,
@@ -23479,6 +23477,22 @@ window.GeneratedArt = Art;
                         crazyGames.saveData(SAVE_KEY, JSON.stringify(data));
                         return data;
                     }
+                    function bindGameMenu() {
+                        const nav=document.getElementById('top-nav');
+                        const menu=document.createElement('details');menu.id='game-menu';
+                        menu.innerHTML='<summary data-i18n="nav.menu">Menu</summary><div id="game-menu-panel"></div>';
+                        const panel=menu.querySelector('div');
+                        for(const node of [document.getElementById('btn-sanctuary-nav'),document.getElementById('btn-museum'),document.getElementById('hud-rank-val').closest('.hud-pill'),document.getElementById('btn-groove-toggle'),document.querySelector('.lang-switch')])panel.appendChild(node);
+                        nav.appendChild(menu);
+                        menu.addEventListener('toggle',()=>{
+                            if(menu.open) {isPointerDown=false;resetWorkshopStroke();audio.stopScrub();}
+                            syncGameplay();
+                        });
+                        panel.addEventListener('click',e=>{if(e.target.closest('#btn-sanctuary-nav,#btn-museum'))menu.open=false;});
+                        document.addEventListener('pointerdown',e=>{if(menu.open&&!menu.contains(e.target))menu.open=false;});
+                        document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
+                    }
+
                     function updateNavigation() {
                         const activeId = document.querySelector('.screen.active')?.id;
                         const home = activeId === 'screen-warehouse' || activeId === 'screen-sanctuary' || activeId === 'screen-museum';
@@ -23675,7 +23689,7 @@ window.GeneratedArt = Art;
                                     workshopClueRevealed = data.workshopClueRevealed;
                                 }
                                 await Promise.all([[data.mud, ctxMud], [data.rust, ctxRust]].map(([src, ctx]) => new Promise(resolve => {
-                                    if (data.artRevision!=='generated-v3' || !src) { restoreGeneratedSurfaceFromGrid(ctx,ctx===ctxMud?mudGrid:rustGrid); resolve(); return; }
+                                    if (data.artRevision!==getSurfaceArtRevision() || !src) { restoreGeneratedSurfaceFromGrid(ctx,ctx===ctxMud?mudGrid:rustGrid); resolve(); return; }
                                     const image = new Image();
                                     image.onload = () => {
                                         ctx.clearRect(0, 0, 500, 500);

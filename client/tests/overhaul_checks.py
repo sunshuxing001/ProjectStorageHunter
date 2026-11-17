@@ -307,6 +307,8 @@ def check_generated_art(page, built_url):
         old.mud=old.rust=c.toDataURL();old.mudGrid=Array.from({length:256},(_,i)=>i%16<8?0:1);
         old.mudRemaining=.5;old.modal=null;
         const cash=playerCash;await restoreProgress(old,true);
+        // Previous generated-v3 bitmap saves must also migrate for the revised relic.
+        old.artRevision='generated-v3';await restoreProgress(old,true);
         const px=ctxMud.getImageData(0,0,500,500).data;
         let left=0,right=0,leaks=0,red=0;
         for(let y=0;y<500;y++)for(let x=0;x<500;x++){

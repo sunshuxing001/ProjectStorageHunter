@@ -1,0 +1,6348 @@
+{
+  "bundleSha256": "7b62d268687a3a04c203845a3651f703f1c527b0d95c38f313734bab44e6b5e4",
+  "scenes": [
+    {
+      "scene": "fresh",
+      "bootLocalSeconds": 1.855,
+      "screen": "screen-auction",
+      "viewport": [
+        907,
+        510
+      ],
+      "scrollWidth": 907,
+      "buttons": [
+        {
+          "id": "btn-tutorial-skip",
+          "cls": "btn-tut-ctrl",
+          "text": "Skip",
+          "width": 43.2,
+          "height": 32,
+          "top": 466,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-auction-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 73.2,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-low",
+          "cls": "btn-bid",
+          "text": "Open Bid ($280)",
+          "width": 149.4,
+          "height": 44,
+          "top": 354.6,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-high",
+          "cls": "btn-bid",
+          "text": "Jump +$30 ($310)",
+          "width": 159.9,
+          "height": 44,
+          "top": 354.6,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-buyout",
+          "cls": "btn-bid btn-bid-buyout",
+          "text": "Instant Buyout",
+          "width": 118,
+          "height": 44,
+          "top": 354.6,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-auction-pass",
+          "cls": "btn-pass",
+          "text": "Pass / Fold",
+          "width": 95.9,
+          "height": 44,
+          "top": 354.6,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "auction-venue-pill",
+          "cls": "auction-venue-pill",
+          "text": "SUBURBAN LOCKER YARD (USA)",
+          "width": 188.7,
+          "height": 18,
+          "top": 64,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "auction-flashlight-clue",
+          "cls": "flashlight-clue-tag",
+          "text": "Moisture along the door edge",
+          "width": 188.7,
+          "height": 21,
+          "top": 230.6,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Highest Bid:",
+          "width": 63.9,
+          "height": 13,
+          "top": 372.1,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "workshop",
+      "screen": "screen-workshop",
+      "viewport": [
+        907,
+        510
+      ],
+      "scrollWidth": 907,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 123.9,
+          "height": 46,
+          "top": 78.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 112.3,
+          "height": 46,
+          "top": 78.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 220,
+          "height": 36,
+          "top": 155,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active step-recommended",
+          "text": "Sponge",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 203,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 203,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 203,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 282.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s",
+          "width": 220,
+          "height": 44,
+          "top": 367.4,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 220,
+          "height": 44,
+          "top": 417.4,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 165.5,
+        "y": 149,
+        "width": 350,
+        "height": 350,
+        "top": 149,
+        "right": 515.5,
+        "bottom": 499,
+        "left": 165.5
+      }
+    },
+    {
+      "scene": "unboxing",
+      "screen": "screen-unboxing",
+      "viewport": [
+        907,
+        510
+      ],
+      "scrollWidth": 907,
+      "buttons": [
+        {
+          "id": "btn-scrap-claim",
+          "cls": "btn-scrap-liquidate",
+          "text": "Recycle Scrap (+ $52)",
+          "width": 195.1,
+          "height": 125,
+          "top": 258.1,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Locker Winning Cost:",
+          "width": 107.2,
+          "height": 12,
+          "top": 70,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "haul-cost-spent",
+          "cls": "",
+          "text": "-$280",
+          "width": 33.8,
+          "height": 12,
+          "top": 70,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Haul Cash Earned:",
+          "width": 92.7,
+          "height": 12,
+          "top": 70,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "haul-cash-earned",
+          "cls": "",
+          "text": "+$0",
+          "width": 21.6,
+          "height": 12,
+          "top": 70,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-relic-found-title",
+          "cls": "",
+          "text": "1984 Retro Dual-Deck Boombox",
+          "width": 195.7,
+          "height": 13,
+          "top": 357,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Packing box",
+          "width": 70.1,
+          "height": 24.9,
+          "top": 244.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Metal parts tray",
+          "width": 91.7,
+          "height": 31.8,
+          "top": 241.1,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Old wrapping paper",
+          "width": 112.8,
+          "height": 22.9,
+          "top": 326.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Metal parts tray",
+          "width": 91.9,
+          "height": 24.2,
+          "top": 331.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "debris-count",
+          "cls": "",
+          "text": "4",
+          "width": 7.1,
+          "height": 12,
+          "top": 386,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "counter",
+      "screen": "screen-workshop",
+      "viewport": [
+        907,
+        510
+      ],
+      "scrollWidth": 907,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 123.9,
+          "height": 46,
+          "top": 78.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 112.3,
+          "height": 46,
+          "top": 78.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 220,
+          "height": 36,
+          "top": 155,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active",
+          "text": "Sponge",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 203,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 203,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 203,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 282.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s · Free",
+          "width": 220,
+          "height": 44,
+          "top": 367.4,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 220,
+          "height": 44,
+          "top": 417.4,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-counter-exit",
+          "cls": "counter-close",
+          "text": "×",
+          "width": 44,
+          "height": 44,
+          "top": 26.8,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-pawn",
+          "cls": "buyer-offer-card",
+          "text": "Pawn Boss\n$1,091",
+          "width": 133.5,
+          "height": 88.4,
+          "top": 169.8,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-gallery",
+          "cls": "buyer-offer-card selected",
+          "text": "Gallery\n$1,186",
+          "width": 133.5,
+          "height": 88.4,
+          "top": 169.8,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-vip",
+          "cls": "buyer-offer-card",
+          "text": "Lord Sterling\n$1,186",
+          "width": 133.5,
+          "height": 88.4,
+          "top": 169.8,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-buyer-haggle",
+          "cls": "btn-haggle-action",
+          "text": "Make offer",
+          "width": 412.5,
+          "height": 44,
+          "top": 368.2,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-sell-relic",
+          "cls": "btn-to-recap",
+          "text": "Sell for $1,186",
+          "width": 206.3,
+          "height": 44,
+          "top": 431.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-keep-museum",
+          "cls": "btn-keep-museum",
+          "text": "Keep · $140/round",
+          "width": 206.3,
+          "height": 44,
+          "top": 431.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 165.5,
+        "y": 149,
+        "width": 350,
+        "height": 350,
+        "top": 149,
+        "right": 515.5,
+        "bottom": 499,
+        "left": 165.5
+      }
+    },
+    {
+      "scene": "warehouse",
+      "screen": "screen-warehouse",
+      "viewport": [
+        907,
+        510
+      ],
+      "scrollWidth": 907,
+      "buttons": [
+        {
+          "id": "btn-warehouse-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 61.4,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-rotate-wave",
+          "cls": "lang-btn",
+          "text": "Next District (24 Relics)",
+          "width": 149.5,
+          "height": 33,
+          "top": 60,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-mechanic",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 260.3,
+          "height": 34,
+          "top": 341.6,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-arcade",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 260.3,
+          "height": 34,
+          "top": 341.6,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-gramophone",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 260.3,
+          "height": 34,
+          "top": 341.6,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Next District (24 Relics)",
+          "width": 117.3,
+          "height": 12,
+          "top": 70.5,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "wh-district-badge",
+          "cls": "district-badge",
+          "text": "SUBURBAN LOCKER YARD (USA)",
+          "width": 181.1,
+          "height": 12,
+          "top": 103,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-mechanic",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 88.9,
+          "height": 16,
+          "top": 136,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "unit-mystery-question",
+          "text": "?",
+          "width": 20,
+          "height": 20,
+          "top": 162,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "cost-label",
+          "text": "Starting Bid",
+          "width": 56.9,
+          "height": 12,
+          "top": 322.6,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-mechanic",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 260.3,
+          "height": 34,
+          "top": 341.6,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-arcade",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 88.9,
+          "height": 16,
+          "top": 136,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "unit-mystery-question",
+          "text": "?",
+          "width": 20,
+          "height": 20,
+          "top": 162,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "cost-label",
+          "text": "Starting Bid",
+          "width": 56.9,
+          "height": 12,
+          "top": 322.6,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-arcade",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 260.3,
+          "height": 34,
+          "top": 341.6,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-gramophone",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 88.9,
+          "height": 16,
+          "top": 136,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "unit-mystery-question",
+          "text": "?",
+          "width": 20,
+          "height": 20,
+          "top": 162,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "cost-label",
+          "text": "Starting Bid",
+          "width": 56.9,
+          "height": 12,
+          "top": 322.6,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-gramophone",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 260.3,
+          "height": 34,
+          "top": 341.6,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "museum",
+      "screen": "screen-museum",
+      "viewport": [
+        907,
+        510
+      ],
+      "scrollWidth": 907,
+      "buttons": [
+        {
+          "id": "btn-museum-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 64,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-collect-museum-tickets",
+          "cls": "btn-collect-tickets collected",
+          "text": "Tickets Collected (Next Round: +$140)",
+          "width": 291.5,
+          "height": 35.5,
+          "top": 100.2,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-museum-full-catalog",
+          "cls": "btn-pedestal-inspect",
+          "text": "All 24 Relics Catalog (1/24)",
+          "width": 179.5,
+          "height": 26.8,
+          "top": 104.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip has-relics",
+          "text": "Retro Tech\n1/3",
+          "width": 107.5,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Maritime\n0/3",
+          "width": 97.7,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Militaria\n0/3",
+          "width": 94.5,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Imperial East\n0/3",
+          "width": 117.8,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Fine Art\n0/3",
+          "width": 94.1,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Expedition\n0/3",
+          "width": 107.2,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Royal Crown\n0/3",
+          "width": 116.7,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Digital Era\n0/3",
+          "width": 105.6,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case occupied ",
+          "text": "01\n1984 Retro Dual-Deck Boombox",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "02\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "03\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "04\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "05\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "06\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "07\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "08\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 79.6,
+          "height": 26.8,
+          "top": 644.2,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-pedestal-sell-mechanic",
+          "cls": "btn-pedestal-sell",
+          "text": "",
+          "width": 177.4,
+          "height": 26.8,
+          "top": 644.2,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 263,
+          "height": 26.8,
+          "top": 616.7,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 263,
+          "height": 26.8,
+          "top": 616.7,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "1/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "museum-feature-banner",
+          "cls": "",
+          "text": "TODAY IN THE GALLERY · Tap an exhibit to feature it",
+          "width": 298.7,
+          "height": 20,
+          "top": 177.7,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "1984 Retro Dual-Deck Boombox",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 158.4,
+          "height": 12,
+          "top": 555.3,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 245,
+          "height": 12,
+          "top": 594.7,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 158.4,
+          "height": 12,
+          "top": 555.3,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 245,
+          "height": 12,
+          "top": 594.7,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "kintsugi",
+      "screen": "screen-workshop",
+      "viewport": [
+        907,
+        510
+      ],
+      "scrollWidth": 907,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 123.9,
+          "height": 46,
+          "top": 78.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 112.3,
+          "height": 46,
+          "top": 78.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 220,
+          "height": 36,
+          "top": 172.5,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active",
+          "text": "Sponge",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 220.5,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 220.5,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 220.5,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 299.7,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card process-tool",
+          "text": "Repair pen",
+          "width": 64.7,
+          "height": 73.2,
+          "top": 299.7,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s · Free",
+          "width": 220,
+          "height": 44,
+          "top": 384.9,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 220,
+          "height": 44,
+          "top": 434.9,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 165.5,
+        "y": 149,
+        "width": 350,
+        "height": 350,
+        "top": 149,
+        "right": 515.5,
+        "bottom": 499,
+        "left": 165.5
+      }
+    },
+    {
+      "scene": "fresh",
+      "bootLocalSeconds": 1.732,
+      "screen": "screen-auction",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "buttons": [
+        {
+          "id": "btn-tutorial-skip",
+          "cls": "btn-tut-ctrl",
+          "text": "Skip",
+          "width": 40.2,
+          "height": 28,
+          "top": 786.3,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-auction-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 114,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-low",
+          "cls": "btn-bid",
+          "text": "Open Bid ($280)",
+          "width": 168,
+          "height": 44,
+          "top": 475.2,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-high",
+          "cls": "btn-bid",
+          "text": "Jump +$30 ($310)",
+          "width": 168,
+          "height": 44,
+          "top": 475.2,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-buyout",
+          "cls": "btn-bid btn-bid-buyout",
+          "text": "Instant Buyout",
+          "width": 168,
+          "height": 44,
+          "top": 527.2,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-auction-pass",
+          "cls": "btn-pass",
+          "text": "Pass / Fold",
+          "width": 168,
+          "height": 44,
+          "top": 527.2,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "auction-flashlight-clue",
+          "cls": "flashlight-clue-tag",
+          "text": "Moisture along the door edge",
+          "width": 342,
+          "height": 21,
+          "top": 304.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "name-bidder-player",
+          "cls": "bidder-name",
+          "text": "Dennis (You)",
+          "width": 80.5,
+          "height": 12.5,
+          "top": 394.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "name-bidder-dave",
+          "cls": "bidder-name",
+          "text": "Duke 'The Shark'",
+          "width": 80.5,
+          "height": 25,
+          "top": 394.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "name-bidder-mary",
+          "cls": "bidder-name",
+          "text": "Elena 'Curio Queen'",
+          "width": 80.5,
+          "height": 25,
+          "top": 394.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "name-bidder-darrell",
+          "cls": "bidder-name",
+          "text": "Tex 'The Wildcard'",
+          "width": 80.5,
+          "height": 25,
+          "top": 394.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "workshop",
+      "screen": "screen-workshop",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 119.9,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 108.3,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 366,
+          "height": 44,
+          "top": 852.3,
+          "font": 13,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active step-recommended",
+          "text": "Sponge",
+          "width": 86,
+          "height": 76,
+          "top": 626.5,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 86,
+          "height": 76,
+          "top": 626.5,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 86,
+          "height": 76,
+          "top": 626.5,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 86,
+          "height": 76,
+          "top": 626.5,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s",
+          "width": 366,
+          "height": 44,
+          "top": 748.3,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 373.3,
+          "height": 49,
+          "top": 797.8,
+          "font": 14,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mud Cleared",
+          "width": 60.5,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-mud-pct",
+          "cls": "",
+          "text": "0%",
+          "width": 18.5,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Rust Removed",
+          "width": 60.5,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-rust-pct",
+          "cls": "",
+          "text": "0%",
+          "width": 18.5,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mirror Polish",
+          "width": 60.5,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-luster-pct",
+          "cls": "",
+          "text": "0%",
+          "width": 18.5,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 12,
+        "y": 241.5,
+        "width": 366,
+        "height": 366,
+        "top": 241.5,
+        "right": 378,
+        "bottom": 607.5,
+        "left": 12
+      }
+    },
+    {
+      "scene": "unboxing",
+      "screen": "screen-unboxing",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "buttons": [
+        {
+          "id": "btn-scrap-claim",
+          "cls": "btn-scrap-liquidate",
+          "text": "Recycle Scrap (+ $52)",
+          "width": 116.4,
+          "height": 90,
+          "top": 574.1,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Locker Winning Cost:",
+          "width": 111.7,
+          "height": 13,
+          "top": 110,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "haul-cost-spent",
+          "cls": "",
+          "text": "-$280",
+          "width": 35.2,
+          "height": 13,
+          "top": 110,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Haul Cash Earned:",
+          "width": 96.5,
+          "height": 13,
+          "top": 110,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "haul-cash-earned",
+          "cls": "",
+          "text": "+$0",
+          "width": 22.5,
+          "height": 13,
+          "top": 110,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-relic-found-title",
+          "cls": "",
+          "text": "1984 Retro Dual-Deck Boombox",
+          "width": 195.7,
+          "height": 13,
+          "top": 430.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Packing box",
+          "width": 70.1,
+          "height": 24.9,
+          "top": 259.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-action",
+          "text": "TAP TO CLEAR",
+          "width": 86.8,
+          "height": 27.7,
+          "top": 273.6,
+          "font": 9,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Metal parts tray",
+          "width": 91.7,
+          "height": 31.8,
+          "top": 255.8,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-action",
+          "text": "TAP TO CLEAR",
+          "width": 86.7,
+          "height": 30.6,
+          "top": 272.2,
+          "font": 9,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Old wrapping paper",
+          "width": 112.8,
+          "height": 22.9,
+          "top": 451.4,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-action",
+          "text": "TAP TO CLEAR",
+          "width": 86.6,
+          "height": 20.4,
+          "top": 468.6,
+          "font": 9,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Metal parts tray",
+          "width": 89.9,
+          "height": 36.8,
+          "top": 458.4,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-action",
+          "text": "TAP TO CLEAR",
+          "width": 86.8,
+          "height": 23.4,
+          "top": 487.6,
+          "font": 9,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "counter",
+      "screen": "screen-workshop",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 119.9,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 108.3,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 366,
+          "height": 44,
+          "top": 852.3,
+          "font": 13,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active",
+          "text": "Sponge",
+          "width": 86,
+          "height": 76,
+          "top": 626.5,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 86,
+          "height": 76,
+          "top": 626.5,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 86,
+          "height": 76,
+          "top": 626.5,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 86,
+          "height": 76,
+          "top": 626.5,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s · Free",
+          "width": 366,
+          "height": 44,
+          "top": 748.3,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 366,
+          "height": 48,
+          "top": 798.3,
+          "font": 14,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-counter-exit",
+          "cls": "counter-close",
+          "text": "×",
+          "width": 44,
+          "height": 44,
+          "top": 47.8,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-pawn",
+          "cls": "buyer-offer-card",
+          "text": "Pawn Boss\n$1,091",
+          "width": 105.3,
+          "height": 80,
+          "top": 476.2,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-gallery",
+          "cls": "buyer-offer-card selected",
+          "text": "Gallery\n$1,186",
+          "width": 105.3,
+          "height": 80,
+          "top": 476.2,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-vip",
+          "cls": "buyer-offer-card",
+          "text": "Lord Sterling\n$1,186",
+          "width": 105.3,
+          "height": 80,
+          "top": 476.2,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-buyer-haggle",
+          "cls": "btn-haggle-action",
+          "text": "Make offer",
+          "width": 328,
+          "height": 44,
+          "top": 666.2,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-sell-relic",
+          "cls": "btn-to-recap",
+          "text": "Sell for $1,186",
+          "width": 164,
+          "height": 60,
+          "top": 726.2,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-keep-museum",
+          "cls": "btn-keep-museum",
+          "text": "Keep · $140/round",
+          "width": 164,
+          "height": 60,
+          "top": 726.2,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mud Cleared",
+          "width": 53,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-mud-pct",
+          "cls": "",
+          "text": "98%",
+          "width": 26,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Rust Removed",
+          "width": 53,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-rust-pct",
+          "cls": "",
+          "text": "98%",
+          "width": 26,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mirror Polish",
+          "width": 53.1,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-luster-pct",
+          "cls": "",
+          "text": "96%",
+          "width": 25.9,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Maker Seal:",
+          "width": 61.1,
+          "height": 13,
+          "top": 120.6,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "cert-stamp-status",
+          "cls": "",
+          "text": "Verified Authentic (+55%)",
+          "width": 54.4,
+          "height": 43.8,
+          "top": 136,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 12,
+        "y": 241.5,
+        "width": 366,
+        "height": 366,
+        "top": 241.5,
+        "right": 378,
+        "bottom": 607.5,
+        "left": 12
+      }
+    },
+    {
+      "scene": "warehouse",
+      "screen": "screen-warehouse",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "buttons": [
+        {
+          "id": "btn-warehouse-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 61,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-rotate-wave",
+          "cls": "lang-btn",
+          "text": "Next District (24 Relics)",
+          "width": 176.3,
+          "height": 34,
+          "top": 130.2,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-mechanic",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 336,
+          "height": 38,
+          "top": 442,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-arcade",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 336,
+          "height": 38,
+          "top": 735.8,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-gramophone",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 336,
+          "height": 38,
+          "top": 1025.6,
+          "font": 12,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "wh-district-badge",
+          "cls": "district-badge",
+          "text": "SUBURBAN LOCKER YARD (USA)",
+          "width": 196.5,
+          "height": 13,
+          "top": 176.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-mechanic",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 99.7,
+          "height": 19,
+          "top": 224.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-arcade",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 99.7,
+          "height": 19,
+          "top": 518,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-gramophone",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 99.7,
+          "height": 19,
+          "top": 807.8,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "museum",
+      "screen": "screen-museum",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "buttons": [
+        {
+          "id": "btn-museum-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 77.2,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-collect-museum-tickets",
+          "cls": "btn-collect-tickets collected",
+          "text": "Tickets Collected (Next Round: +$140)",
+          "width": 291.5,
+          "height": 35.5,
+          "top": 201.3,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-museum-full-catalog",
+          "cls": "btn-pedestal-inspect",
+          "text": "All 24 Relics Catalog (1/24)",
+          "width": 179.5,
+          "height": 26.8,
+          "top": 246.9,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip has-relics",
+          "text": "Retro Tech\n1/3",
+          "width": 118.7,
+          "height": 23.5,
+          "top": 298.8,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Maritime\n0/3",
+          "width": 108.3,
+          "height": 23.5,
+          "top": 298.8,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Militaria\n0/3",
+          "width": 105,
+          "height": 23.5,
+          "top": 298.8,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Imperial East\n0/3",
+          "width": 121.6,
+          "height": 23.5,
+          "top": 328.3,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Fine Art\n0/3",
+          "width": 100,
+          "height": 23.5,
+          "top": 328.3,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Expedition\n0/3",
+          "width": 110.4,
+          "height": 23.5,
+          "top": 328.3,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Royal Crown\n0/3",
+          "width": 174.8,
+          "height": 23.5,
+          "top": 357.8,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Digital Era\n0/3",
+          "width": 163.2,
+          "height": 23.5,
+          "top": 357.8,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case occupied ",
+          "text": "01\n1984 Retro Dual-Deck Boombox",
+          "width": 190,
+          "height": 267,
+          "top": 439.4,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "02\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 267,
+          "top": 439.4,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "03\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 267,
+          "top": 439.4,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "04\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 267,
+          "top": 439.4,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "05\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 267,
+          "top": 439.4,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "06\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 267,
+          "top": 439.4,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "07\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 267,
+          "top": 439.4,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "08\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 267,
+          "top": 439.4,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 79.6,
+          "height": 26.8,
+          "top": 1004.4,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-pedestal-sell-mechanic",
+          "cls": "btn-pedestal-sell",
+          "text": "",
+          "width": 225.8,
+          "height": 26.8,
+          "top": 1004.4,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 311.4,
+          "height": 26.8,
+          "top": 1073.5,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 311.4,
+          "height": 26.8,
+          "top": 1173,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-museum-bottom-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 759,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-sanctuary-auction",
+          "text": "Enter Storage Auction →",
+          "width": 214,
+          "height": 31,
+          "top": 758.6,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "museum-screen-sub",
+          "cls": "",
+          "text": "Ticket Production: +$140/round · Continental Sets: 0/8 · Tap [Collect Ticket Revenue] to claim ",
+          "width": 336,
+          "height": 26,
+          "top": 165.3,
+          "font": 11.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "1/3",
+          "width": 13.9,
+          "height": 11,
+          "top": 305.1,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.9,
+          "height": 11,
+          "top": 305.1,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.9,
+          "height": 11,
+          "top": 305.1,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.9,
+          "height": 11,
+          "top": 334.6,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.9,
+          "height": 11,
+          "top": 334.6,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.9,
+          "height": 11,
+          "top": 334.6,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.9,
+          "height": 11,
+          "top": 364.1,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.9,
+          "height": 11,
+          "top": 364.1,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "1984 Retro Dual-Deck Boombox",
+          "width": 159,
+          "height": 28,
+          "top": 664.4,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 28,
+          "top": 664.4,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 28,
+          "top": 664.4,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 28,
+          "top": 664.4,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 28,
+          "top": 664.4,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 28,
+          "top": 664.4,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 28,
+          "top": 664.4,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 28,
+          "top": 664.4,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 158.4,
+          "height": 12,
+          "top": 965.4,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 293.4,
+          "height": 12,
+          "top": 1048.5,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 158.4,
+          "height": 12,
+          "top": 1064.9,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 293.4,
+          "height": 12,
+          "top": 1148,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "kintsugi",
+      "screen": "screen-workshop",
+      "viewport": [
+        390,
+        844
+      ],
+      "scrollWidth": 390,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 119.9,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 108.3,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 366,
+          "height": 44,
+          "top": 919.8,
+          "font": 13,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active",
+          "text": "Sponge",
+          "width": 86,
+          "height": 76,
+          "top": 644,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 86,
+          "height": 76,
+          "top": 644,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 86,
+          "height": 76,
+          "top": 644,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 86,
+          "height": 76,
+          "top": 644,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card process-tool",
+          "text": "Repair pen",
+          "width": 176,
+          "height": 46,
+          "top": 724,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s · Free",
+          "width": 366,
+          "height": 44,
+          "top": 815.8,
+          "font": 14,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 366,
+          "height": 48,
+          "top": 865.8,
+          "font": 14,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mud Cleared",
+          "width": 53,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-mud-pct",
+          "cls": "",
+          "text": "98%",
+          "width": 26,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Rust Removed",
+          "width": 53,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-rust-pct",
+          "cls": "",
+          "text": "98%",
+          "width": 26,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mirror Polish",
+          "width": 53.1,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-luster-pct",
+          "cls": "",
+          "text": "96%",
+          "width": 25.9,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 12,
+        "y": 241.5,
+        "width": 366,
+        "height": 366,
+        "top": 241.5,
+        "right": 378,
+        "bottom": 607.5,
+        "left": 12
+      }
+    },
+    {
+      "scene": "fresh",
+      "bootLocalSeconds": 1.783,
+      "screen": "screen-auction",
+      "viewport": [
+        360,
+        540
+      ],
+      "scrollWidth": 360,
+      "buttons": [
+        {
+          "id": "btn-tutorial-skip",
+          "cls": "btn-tut-ctrl",
+          "text": "Skip",
+          "width": 40.2,
+          "height": 28,
+          "top": 196,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-low",
+          "cls": "btn-bid",
+          "text": "Open Bid ($280)",
+          "width": 156,
+          "height": 44,
+          "top": 376,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-high",
+          "cls": "btn-bid",
+          "text": "Jump +$30 ($310)",
+          "width": 156,
+          "height": 44,
+          "top": 376,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-buyout",
+          "cls": "btn-bid btn-bid-buyout",
+          "text": "Instant Buyout",
+          "width": 156,
+          "height": 44,
+          "top": 428,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-auction-pass",
+          "cls": "btn-pass",
+          "text": "Pass / Fold",
+          "width": 156,
+          "height": 44,
+          "top": 428,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "auction-flashlight-clue",
+          "cls": "flashlight-clue-tag",
+          "text": "Moisture along the door edge",
+          "width": 312,
+          "height": 21,
+          "top": 223,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "name-bidder-player",
+          "cls": "bidder-name",
+          "text": "Dennis (You)",
+          "width": 73,
+          "height": 12.5,
+          "top": 310,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "name-bidder-dave",
+          "cls": "bidder-name",
+          "text": "Duke 'The Shark'",
+          "width": 73,
+          "height": 25,
+          "top": 310,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "name-bidder-mary",
+          "cls": "bidder-name",
+          "text": "Elena 'Curio Queen'",
+          "width": 73,
+          "height": 25,
+          "top": 310,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "name-bidder-darrell",
+          "cls": "bidder-name",
+          "text": "Tex 'The Wildcard'",
+          "width": 73,
+          "height": 25,
+          "top": 310,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Highest Bid:",
+          "width": 61.4,
+          "height": 12,
+          "top": 355,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "workshop",
+      "screen": "screen-workshop",
+      "viewport": [
+        360,
+        540
+      ],
+      "scrollWidth": 360,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 119.9,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 108.3,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 336,
+          "height": 44,
+          "top": 806.3,
+          "font": 13,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active step-recommended",
+          "text": "Sponge",
+          "width": 78.5,
+          "height": 76,
+          "top": 596.5,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 78.5,
+          "height": 76,
+          "top": 596.5,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 78.5,
+          "height": 76,
+          "top": 596.5,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 78.5,
+          "height": 76,
+          "top": 596.5,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s",
+          "width": 336,
+          "height": 28,
+          "top": 718.3,
+          "font": 9.5,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 336,
+          "height": 48,
+          "top": 752.3,
+          "font": 9.5,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mud Cleared",
+          "width": 60.5,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-mud-pct",
+          "cls": "",
+          "text": "0%",
+          "width": 18.5,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Rust Removed",
+          "width": 60.5,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-rust-pct",
+          "cls": "",
+          "text": "0%",
+          "width": 18.5,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mirror Polish",
+          "width": 60.5,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-luster-pct",
+          "cls": "",
+          "text": "0%",
+          "width": 18.5,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 336,
+          "height": 48,
+          "top": 752.3,
+          "font": 9.5,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 12,
+        "y": 241.5,
+        "width": 336,
+        "height": 336,
+        "top": 241.5,
+        "right": 348,
+        "bottom": 577.5,
+        "left": 12
+      }
+    },
+    {
+      "scene": "unboxing",
+      "screen": "screen-unboxing",
+      "viewport": [
+        360,
+        540
+      ],
+      "scrollWidth": 360,
+      "buttons": [
+        {
+          "id": "btn-scrap-claim",
+          "cls": "btn-scrap-liquidate",
+          "text": "Recycle Scrap (+ $52)",
+          "width": 106.2,
+          "height": 90,
+          "top": 324.1,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Locker Winning Cost:",
+          "width": 111.7,
+          "height": 13,
+          "top": 112,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "haul-cost-spent",
+          "cls": "",
+          "text": "-$280",
+          "width": 35.2,
+          "height": 13,
+          "top": 112,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Haul Cash Earned:",
+          "width": 96.5,
+          "height": 13,
+          "top": 112,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "haul-cash-earned",
+          "cls": "",
+          "text": "+$0",
+          "width": 22.5,
+          "height": 13,
+          "top": 112,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-relic-found-title",
+          "cls": "",
+          "text": "1984 Retro Dual-Deck Boombox",
+          "width": 195.7,
+          "height": 13,
+          "top": 344,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Packing box",
+          "width": 70.1,
+          "height": 24.9,
+          "top": 210,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-action",
+          "text": "TAP TO CLEAR",
+          "width": 86.8,
+          "height": 27.7,
+          "top": 224.5,
+          "font": 9,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Metal parts tray",
+          "width": 91.7,
+          "height": 31.8,
+          "top": 206.7,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-action",
+          "text": "TAP TO CLEAR",
+          "width": 86.7,
+          "height": 30.6,
+          "top": 223,
+          "font": 9,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Old wrapping paper",
+          "width": 108.5,
+          "height": 35.6,
+          "top": 315,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-action",
+          "text": "TAP TO CLEAR",
+          "width": 86.6,
+          "height": 20.4,
+          "top": 345.2,
+          "font": 9,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Metal parts tray",
+          "width": 82.1,
+          "height": 35.9,
+          "top": 317.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-action",
+          "text": "TAP TO CLEAR",
+          "width": 81.8,
+          "height": 33.5,
+          "top": 346.7,
+          "font": 9,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "counter",
+      "screen": "screen-workshop",
+      "viewport": [
+        360,
+        540
+      ],
+      "scrollWidth": 360,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 119.9,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 108.3,
+          "height": 44,
+          "top": 189.5,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 336,
+          "height": 44,
+          "top": 806.3,
+          "font": 13,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active",
+          "text": "Sponge",
+          "width": 78.5,
+          "height": 76,
+          "top": 596.5,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 78.5,
+          "height": 76,
+          "top": 596.5,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 78.5,
+          "height": 76,
+          "top": 596.5,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 78.5,
+          "height": 76,
+          "top": 596.5,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s · Free",
+          "width": 336,
+          "height": 28,
+          "top": 718.3,
+          "font": 9.5,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 336,
+          "height": 48,
+          "top": 752.3,
+          "font": 9.5,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-counter-exit",
+          "cls": "counter-close",
+          "text": "×",
+          "width": 44,
+          "height": 44,
+          "top": 17,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-pawn",
+          "cls": "buyer-offer-card",
+          "text": "Pawn Boss\n$1,091",
+          "width": 95.3,
+          "height": 80,
+          "top": 447.4,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-gallery",
+          "cls": "buyer-offer-card selected",
+          "text": "Gallery\n$1,186",
+          "width": 95.3,
+          "height": 80,
+          "top": 447.4,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-vip",
+          "cls": "buyer-offer-card",
+          "text": "Lord Sterling\n$1,186",
+          "width": 95.3,
+          "height": 80,
+          "top": 447.4,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-buyer-haggle",
+          "cls": "btn-haggle-action",
+          "text": "Make offer",
+          "width": 298,
+          "height": 44,
+          "top": 637.4,
+          "font": 14,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-sell-relic",
+          "cls": "btn-to-recap",
+          "text": "Sell for $1,186",
+          "width": 149,
+          "height": 60,
+          "top": 697.4,
+          "font": 14,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-keep-museum",
+          "cls": "btn-keep-museum",
+          "text": "Keep · $140/round",
+          "width": 149,
+          "height": 60,
+          "top": 697.4,
+          "font": 14,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mud Cleared",
+          "width": 53,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-mud-pct",
+          "cls": "",
+          "text": "98%",
+          "width": 26,
+          "height": 27.5,
+          "top": 66,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Rust Removed",
+          "width": 53,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-rust-pct",
+          "cls": "",
+          "text": "98%",
+          "width": 26,
+          "height": 27.5,
+          "top": 103.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mirror Polish",
+          "width": 53.1,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-luster-pct",
+          "cls": "",
+          "text": "96%",
+          "width": 25.9,
+          "height": 27.5,
+          "top": 141,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 336,
+          "height": 48,
+          "top": 752.3,
+          "font": 9.5,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Maker Seal:",
+          "width": 61.1,
+          "height": 13,
+          "top": 103.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "cert-stamp-status",
+          "cls": "",
+          "text": "Verified Authentic (+55%)",
+          "width": 54.4,
+          "height": 43.8,
+          "top": 118.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 12,
+        "y": 241.5,
+        "width": 336,
+        "height": 336,
+        "top": 241.5,
+        "right": 348,
+        "bottom": 577.5,
+        "left": 12
+      }
+    },
+    {
+      "scene": "warehouse",
+      "screen": "screen-warehouse",
+      "viewport": [
+        360,
+        540
+      ],
+      "scrollWidth": 360,
+      "buttons": [
+        {
+          "id": "btn-warehouse-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 59,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-rotate-wave",
+          "cls": "lang-btn",
+          "text": "Next District (24 Relics)",
+          "width": 176.3,
+          "height": 34,
+          "top": 128.2,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-mechanic",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 310,
+          "height": 38,
+          "top": 392.7,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-arcade",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 310,
+          "height": 38,
+          "top": 654.3,
+          "font": 12,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-gramophone",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 310,
+          "height": 38,
+          "top": 911.8,
+          "font": 12,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "wh-district-badge",
+          "cls": "district-badge",
+          "text": "SUBURBAN LOCKER YARD (USA)",
+          "width": 196.5,
+          "height": 13,
+          "top": 172.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-mechanic",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 99.7,
+          "height": 19,
+          "top": 206.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-arcade",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 99.7,
+          "height": 19,
+          "top": 467.7,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-gramophone",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 99.7,
+          "height": 19,
+          "top": 725.3,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "museum",
+      "screen": "screen-museum",
+      "viewport": [
+        360,
+        540
+      ],
+      "scrollWidth": 360,
+      "buttons": [
+        {
+          "id": "btn-museum-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 65,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-collect-museum-tickets",
+          "cls": "btn-collect-tickets collected",
+          "text": "Tickets Collected (Next Round: +$140)",
+          "width": 291.5,
+          "height": 35.5,
+          "top": 178.8,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-museum-full-catalog",
+          "cls": "btn-pedestal-inspect",
+          "text": "All 24 Relics Catalog (1/24)",
+          "width": 179.5,
+          "height": 26.8,
+          "top": 224.4,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip has-relics",
+          "text": "Retro Tech\n1/3",
+          "width": 111,
+          "height": 18.9,
+          "top": 267.2,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Maritime\n0/3",
+          "width": 101.1,
+          "height": 18.9,
+          "top": 267.2,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Militaria\n0/3",
+          "width": 97.9,
+          "height": 18.9,
+          "top": 267.2,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Imperial East\n0/3",
+          "width": 114.7,
+          "height": 18.9,
+          "top": 290.1,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Fine Art\n0/3",
+          "width": 91.1,
+          "height": 18.9,
+          "top": 290.1,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Expedition\n0/3",
+          "width": 104.1,
+          "height": 18.9,
+          "top": 290.1,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Royal Crown\n0/3",
+          "width": 162.5,
+          "height": 18.9,
+          "top": 313.1,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Digital Era\n0/3",
+          "width": 151.5,
+          "height": 18.9,
+          "top": 313.1,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case occupied ",
+          "text": "01\n1984 Retro Dual-Deck Boombox",
+          "width": 190,
+          "height": 218.9,
+          "top": 369,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "02\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 369,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "03\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 369,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "04\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 369,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "05\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 369,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "06\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 369,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "07\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 369,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "08\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 369,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 79.6,
+          "height": 26.8,
+          "top": 830.5,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-pedestal-sell-mechanic",
+          "cls": "btn-pedestal-sell",
+          "text": "",
+          "width": 204.4,
+          "height": 26.8,
+          "top": 830.5,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 290,
+          "height": 26.8,
+          "top": 906.4,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 290,
+          "height": 26.8,
+          "top": 1009.7,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-museum-bottom-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 680,
+          "font": 12,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-sanctuary-auction",
+          "text": "Enter Storage Auction →",
+          "width": 194.4,
+          "height": 28,
+          "top": 722.2,
+          "font": 11.5,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "museum-screen-sub",
+          "cls": "",
+          "text": "Ticket Production: +$140/round · Continental Sets: 0/8 · Tap [Collect Ticket Revenue] to claim ",
+          "width": 314,
+          "height": 22,
+          "top": 146.8,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "1/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 271.2,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 271.2,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 271.2,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 294.1,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 294.1,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 294.1,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 317,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 317,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "museum-feature-banner",
+          "cls": "",
+          "text": "TODAY IN THE GALLERY · Tap an exhibit to feature it",
+          "width": 298.7,
+          "height": 20,
+          "top": 342,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "1984 Retro Dual-Deck Boombox",
+          "width": 159,
+          "height": 23,
+          "top": 553.5,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 553.5,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 553.5,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 553.5,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 553.5,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 553.5,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 553.5,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 553.5,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 158.4,
+          "height": 12,
+          "top": 844,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 272,
+          "height": 12,
+          "top": 884.4,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 158.4,
+          "height": 12,
+          "top": 947.3,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 272,
+          "height": 12,
+          "top": 987.7,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "txt-museum-to-auction",
+          "cls": "",
+          "text": "Enter Storage Auction →",
+          "width": 135.7,
+          "height": 12,
+          "top": 730.2,
+          "font": 11.5,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "kintsugi",
+      "screen": "screen-workshop",
+      "viewport": [
+        360,
+        540
+      ],
+      "scrollWidth": 360,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 119.9,
+          "height": 44,
+          "top": 199.8,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 108.3,
+          "height": 44,
+          "top": 199.8,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 336,
+          "height": 44,
+          "top": 884.1,
+          "font": 13,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active",
+          "text": "Sponge",
+          "width": 78.5,
+          "height": 76,
+          "top": 624.3,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 78.5,
+          "height": 76,
+          "top": 624.3,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 78.5,
+          "height": 76,
+          "top": 624.3,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 78.5,
+          "height": 76,
+          "top": 624.3,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card process-tool",
+          "text": "Repair pen",
+          "width": 161,
+          "height": 46,
+          "top": 704.3,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s · Free",
+          "width": 336,
+          "height": 28,
+          "top": 796.1,
+          "font": 9.5,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 336,
+          "height": 48,
+          "top": 830.1,
+          "font": 9.5,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mud Cleared",
+          "width": 53,
+          "height": 27.5,
+          "top": 71.1,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-mud-pct",
+          "cls": "",
+          "text": "98%",
+          "width": 26,
+          "height": 27.5,
+          "top": 71.1,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Rust Removed",
+          "width": 53,
+          "height": 27.5,
+          "top": 108.6,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-rust-pct",
+          "cls": "",
+          "text": "98%",
+          "width": 26,
+          "height": 27.5,
+          "top": 108.6,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Mirror Polish",
+          "width": 53.1,
+          "height": 27.5,
+          "top": 146.1,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-luster-pct",
+          "cls": "",
+          "text": "96%",
+          "width": 25.9,
+          "height": 27.5,
+          "top": 146.1,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 336,
+          "height": 48,
+          "top": 830.1,
+          "font": 9.5,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 12,
+        "y": 251.78125,
+        "width": 336,
+        "height": 336,
+        "top": 251.78125,
+        "right": 348,
+        "bottom": 587.78125,
+        "left": 12
+      }
+    },
+    {
+      "scene": "fresh",
+      "bootLocalSeconds": 1.75,
+      "screen": "screen-auction",
+      "viewport": [
+        844,
+        390
+      ],
+      "scrollWidth": 844,
+      "buttons": [
+        {
+          "id": "btn-tutorial-skip",
+          "cls": "btn-tut-ctrl",
+          "text": "Skip",
+          "width": 43.2,
+          "height": 32,
+          "top": 165,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-auction-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 67.9,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-low",
+          "cls": "btn-bid",
+          "text": "Open Bid ($280)",
+          "width": 145.9,
+          "height": 50.9,
+          "top": 297,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-high",
+          "cls": "btn-bid",
+          "text": "Jump +$30 ($310)",
+          "width": 156.2,
+          "height": 50.9,
+          "top": 297,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-bid-buyout",
+          "cls": "btn-bid btn-bid-buyout",
+          "text": "Instant Buyout",
+          "width": 115.4,
+          "height": 50.9,
+          "top": 297,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-auction-pass",
+          "cls": "btn-pass",
+          "text": "Pass / Fold",
+          "width": 94,
+          "height": 50.9,
+          "top": 297,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "auction-flashlight-clue",
+          "cls": "flashlight-clue-tag",
+          "text": "Moisture along the door edge",
+          "width": 188.7,
+          "height": 21,
+          "top": 178,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Highest Bid:",
+          "width": 62,
+          "height": 26,
+          "top": 310.4,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "workshop",
+      "screen": "screen-workshop",
+      "viewport": [
+        844,
+        390
+      ],
+      "scrollWidth": 844,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 102.7,
+          "height": 44,
+          "top": 68,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 92,
+          "height": 44,
+          "top": 68,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 220,
+          "height": 32,
+          "top": 131,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active step-recommended",
+          "text": "Sponge",
+          "width": 103,
+          "height": 45.4,
+          "top": 172,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 103,
+          "height": 45.4,
+          "top": 172,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 103,
+          "height": 44,
+          "top": 221.4,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 103,
+          "height": 44,
+          "top": 221.4,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s",
+          "width": 220,
+          "height": 44,
+          "top": 274.4,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 220,
+          "height": 44,
+          "top": 324.4,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 194,
+        "y": 137.515625,
+        "width": 230,
+        "height": 230,
+        "top": 137.515625,
+        "right": 424,
+        "bottom": 367.515625,
+        "left": 194
+      }
+    },
+    {
+      "scene": "unboxing",
+      "screen": "screen-unboxing",
+      "viewport": [
+        844,
+        390
+      ],
+      "scrollWidth": 844,
+      "buttons": [
+        {
+          "id": "btn-scrap-claim",
+          "cls": "btn-scrap-liquidate",
+          "text": "Recycle Scrap (+ $52)",
+          "width": 180.6,
+          "height": 75,
+          "top": 188.1,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Locker Winning Cost:",
+          "width": 107.2,
+          "height": 12,
+          "top": 70,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "haul-cost-spent",
+          "cls": "",
+          "text": "-$280",
+          "width": 33.8,
+          "height": 12,
+          "top": 70,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "Haul Cash Earned:",
+          "width": 92.7,
+          "height": 12,
+          "top": 70,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "haul-cash-earned",
+          "cls": "",
+          "text": "+$0",
+          "width": 21.6,
+          "height": 12,
+          "top": 70,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "txt-relic-found-title",
+          "cls": "",
+          "text": "1984 Retro Dual-Deck Boombox",
+          "width": 195.7,
+          "height": 13,
+          "top": 264.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Packing box",
+          "width": 70.1,
+          "height": 24.9,
+          "top": 184.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Metal parts tray",
+          "width": 91.7,
+          "height": 31.8,
+          "top": 181.1,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Old wrapping paper",
+          "width": 112.8,
+          "height": 22.9,
+          "top": 266.2,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "debris-title",
+          "text": "Metal parts tray",
+          "width": 91.9,
+          "height": 24.2,
+          "top": 271.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "debris-count",
+          "cls": "",
+          "text": "4",
+          "width": 7.1,
+          "height": 12,
+          "top": 326,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "counter",
+      "screen": "screen-workshop",
+      "viewport": [
+        844,
+        390
+      ],
+      "scrollWidth": 844,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 102.7,
+          "height": 44,
+          "top": 68,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 92,
+          "height": 44,
+          "top": 68,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 220,
+          "height": 32,
+          "top": 131,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active",
+          "text": "Sponge",
+          "width": 103,
+          "height": 45.4,
+          "top": 172,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 103,
+          "height": 45.4,
+          "top": 172,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 103,
+          "height": 44,
+          "top": 221.4,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 103,
+          "height": 44,
+          "top": 221.4,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s · Free",
+          "width": 220,
+          "height": 44,
+          "top": 274.4,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 220,
+          "height": 44,
+          "top": 324.4,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-counter-exit",
+          "cls": "counter-close",
+          "text": "×",
+          "width": 44,
+          "height": 44,
+          "top": 17,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-pawn",
+          "cls": "buyer-offer-card",
+          "text": "Pawn Boss\n$1,091",
+          "width": 123,
+          "height": 72,
+          "top": 160,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-gallery",
+          "cls": "buyer-offer-card selected",
+          "text": "Gallery\n$1,186",
+          "width": 123,
+          "height": 72,
+          "top": 159,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "buyer-card-vip",
+          "cls": "buyer-offer-card",
+          "text": "Lord Sterling\n$1,186",
+          "width": 123,
+          "height": 72,
+          "top": 160,
+          "font": 13.3,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-buyer-haggle",
+          "cls": "btn-haggle-action",
+          "text": "Make offer",
+          "width": 381,
+          "height": 44,
+          "top": 342,
+          "font": 14,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-sell-relic",
+          "cls": "btn-to-recap",
+          "text": "Sell for $1,186",
+          "width": 190.5,
+          "height": 44,
+          "top": 405,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-keep-museum",
+          "cls": "btn-keep-museum",
+          "text": "Keep · $140/round",
+          "width": 190.5,
+          "height": 44,
+          "top": 405,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 194,
+        "y": 137.515625,
+        "width": 230,
+        "height": 230,
+        "top": 137.515625,
+        "right": 424,
+        "bottom": 367.515625,
+        "left": 194
+      }
+    },
+    {
+      "scene": "warehouse",
+      "screen": "screen-warehouse",
+      "viewport": [
+        844,
+        390
+      ],
+      "scrollWidth": 844,
+      "buttons": [
+        {
+          "id": "btn-warehouse-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 57.4,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-rotate-wave",
+          "cls": "lang-btn",
+          "text": "Next District (24 Relics)",
+          "width": 149.5,
+          "height": 33,
+          "top": 56,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-mechanic",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 241.3,
+          "height": 34,
+          "top": 318.7,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-arcade",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 241.3,
+          "height": 34,
+          "top": 318.7,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-gramophone",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 241.3,
+          "height": 34,
+          "top": 314.7,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "Next District (24 Relics)",
+          "width": 117.3,
+          "height": 12,
+          "top": 66.5,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "wh-district-badge",
+          "cls": "district-badge",
+          "text": "SUBURBAN LOCKER YARD (USA)",
+          "width": 181.1,
+          "height": 12,
+          "top": 95,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-mechanic",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 88.9,
+          "height": 16,
+          "top": 127,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "unit-mystery-question",
+          "text": "?",
+          "width": 20,
+          "height": 20,
+          "top": 151,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "cost-label",
+          "text": "Starting Bid",
+          "width": 56.9,
+          "height": 12,
+          "top": 301.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-mechanic",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 241.3,
+          "height": 34,
+          "top": 318.7,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-arcade",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 88.9,
+          "height": 16,
+          "top": 127,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "unit-mystery-question",
+          "text": "?",
+          "width": 20,
+          "height": 20,
+          "top": 151,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "cost-label",
+          "text": "Starting Bid",
+          "width": 56.9,
+          "height": 12,
+          "top": 301.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-arcade",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 241.3,
+          "height": 34,
+          "top": 318.7,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "tag-unit-gramophone",
+          "cls": "unit-tag",
+          "text": "Sealed storage",
+          "width": 88.9,
+          "height": 16,
+          "top": 123,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "unit-mystery-question",
+          "text": "?",
+          "width": 20,
+          "height": 20,
+          "top": 147,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "cost-label",
+          "text": "Starting Bid",
+          "width": 56.9,
+          "height": 12,
+          "top": 297.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "enter-unit-gramophone",
+          "cls": "btn-enter-unit",
+          "text": "Enter Auction →",
+          "width": 241.3,
+          "height": 34,
+          "top": 314.7,
+          "font": 10.5,
+          "inViewport": true,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "museum",
+      "screen": "screen-museum",
+      "viewport": [
+        844,
+        390
+      ],
+      "scrollWidth": 844,
+      "buttons": [
+        {
+          "id": "btn-museum-exit",
+          "cls": "btn-exit-to-hub",
+          "text": "Back to Lobby",
+          "width": 131.9,
+          "height": 30.2,
+          "top": 64,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-collect-museum-tickets",
+          "cls": "btn-collect-tickets collected",
+          "text": "Tickets Collected (Next Round: +$140)",
+          "width": 291.5,
+          "height": 35.5,
+          "top": 100.2,
+          "font": 13,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-museum-full-catalog",
+          "cls": "btn-pedestal-inspect",
+          "text": "All 24 Relics Catalog (1/24)",
+          "width": 179.5,
+          "height": 26.8,
+          "top": 104.5,
+          "font": 11,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip has-relics",
+          "text": "Retro Tech\n1/3",
+          "width": 99.6,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Maritime\n0/3",
+          "width": 89.8,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Militaria\n0/3",
+          "width": 86.6,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Imperial East\n0/3",
+          "width": 109.9,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Fine Art\n0/3",
+          "width": 86.3,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Expedition\n0/3",
+          "width": 99.3,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Royal Crown\n0/3",
+          "width": 108.8,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "sanctuary-wing-chip",
+          "text": "Digital Era\n0/3",
+          "width": 97.7,
+          "height": 18.9,
+          "top": 149.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case occupied ",
+          "text": "01\n1984 Retro Dual-Deck Boombox",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "02\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "03\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "04\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "05\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "06\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "07\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-case  ",
+          "text": "08\n—\nAwaiting a discovery",
+          "width": 190,
+          "height": 218.9,
+          "top": 204.7,
+          "font": 13.3,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 79.6,
+          "height": 26.8,
+          "top": 644.2,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-pedestal-sell-mechanic",
+          "cls": "btn-pedestal-sell",
+          "text": "",
+          "width": 156.4,
+          "height": 26.8,
+          "top": 644.2,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 242,
+          "height": 26.8,
+          "top": 616.7,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "btn-pedestal-inspect",
+          "text": "",
+          "width": 242,
+          "height": 26.8,
+          "top": 616.7,
+          "font": 11,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [
+        {
+          "id": "",
+          "cls": "",
+          "text": "1/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "0/3",
+          "width": 13.2,
+          "height": 11,
+          "top": 153.7,
+          "font": 9.5,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "museum-feature-banner",
+          "cls": "",
+          "text": "TODAY IN THE GALLERY · Tap an exhibit to feature it",
+          "width": 298.7,
+          "height": 20,
+          "top": 177.7,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "1984 Retro Dual-Deck Boombox",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "gallery-label",
+          "text": "Awaiting a discovery",
+          "width": 159,
+          "height": 23,
+          "top": 389.2,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 158.4,
+          "height": 12,
+          "top": 555.3,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 224,
+          "height": 12,
+          "top": 594.7,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 158.4,
+          "height": 12,
+          "top": 555.3,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "",
+          "text": "",
+          "width": 224,
+          "height": 12,
+          "top": 594.7,
+          "font": 10,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0,
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0
+      }
+    },
+    {
+      "scene": "kintsugi",
+      "screen": "screen-workshop",
+      "viewport": [
+        844,
+        390
+      ],
+      "scrollWidth": 844,
+      "buttons": [
+        {
+          "id": "btn-tool-loupe",
+          "cls": "btn-inspect-tool loupe",
+          "text": "Loupe 2.2x",
+          "width": 102.7,
+          "height": 44,
+          "top": 76.1,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-tool-uv",
+          "cls": "btn-inspect-tool",
+          "text": "UV Lamp",
+          "width": 92,
+          "height": 44,
+          "top": 76.1,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-upgrade-tools",
+          "cls": "btn-upgrade-tools",
+          "text": "Upgrade Lv.2 ($500)",
+          "width": 220,
+          "height": 32,
+          "top": 164.8,
+          "font": 12,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card active",
+          "text": "Sponge",
+          "width": 103,
+          "height": 45.4,
+          "top": 205.8,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Wire brush",
+          "width": 103,
+          "height": 45.4,
+          "top": 205.8,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Pulse cleaner",
+          "width": 103,
+          "height": 44,
+          "top": 255.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card",
+          "text": "Polish wheel",
+          "width": 103,
+          "height": 44,
+          "top": 255.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "",
+          "cls": "tool-card process-tool",
+          "text": "Repair pen",
+          "width": 103,
+          "height": 44,
+          "top": 303.2,
+          "font": 10,
+          "inViewport": true,
+          "disabled": false
+        },
+        {
+          "id": "btn-power-buffer",
+          "cls": "btn-big btn-quick-auto",
+          "text": "Turbo polish · 6s · Free",
+          "width": 220,
+          "height": 44,
+          "top": 356.2,
+          "font": 13,
+          "inViewport": false,
+          "disabled": false
+        },
+        {
+          "id": "btn-to-appraisal",
+          "cls": "btn-big btn-submit-appraise",
+          "text": "Appraise relic",
+          "width": 220,
+          "height": 44,
+          "top": 406.2,
+          "font": 13,
+          "inViewport": false,
+          "disabled": false
+        }
+      ],
+      "smallText": [],
+      "bodyUserSelect": "none",
+      "headerHeight": 53,
+      "canvas": {
+        "x": 194,
+        "y": 145.609375,
+        "width": 230,
+        "height": 230,
+        "top": 145.609375,
+        "right": 424,
+        "bottom": 375.609375,
+        "left": 194
+      }
+    }
+  ],
+  "errors": [],
+  "skip": [
+    {
+      "viewport": [
+        907,
+        510
+      ],
+      "dismissed": true,
+      "dockHidden": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dismissed": true,
+      "dockHidden": true
+    },
+    {
+      "viewport": [
+        360,
+        540
+      ],
+      "dismissed": true,
+      "dockHidden": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "dismissed": true,
+      "dockHidden": true
+    }
+  ]
+}

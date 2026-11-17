@@ -2,11 +2,11 @@
 
 ## Upload files
 
-- Game: `../crazygames_build/index.html` — 17,293,027 bytes (17.29 MB / 16.49 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
-- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,359,022 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
+- Game: `../crazygames_build/index.html` — 16,911,548 bytes (16.91 MB / 16.13 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
+- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,065,284 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
 - Covers: `cover_landscape_1920x1080.png`, `cover_800x450.png`, `cover_portrait_800x1200.png`, `cover_square_800x800.png`.
-- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.545 seconds, 8,296,824 bytes.
-- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.57 seconds, 8,486,682 bytes.
+- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.502 seconds, 8,687,616 bytes.
+- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.605 seconds, 8,016,304 bytes.
 
 Build outputs are ignored by git. Run the build command to regenerate the entry, ZIP and `build-manifest.json`; that manifest is authoritative for current sizes and SHA256. Submit as HTML5 / Canvas 2D. The abandoned Cocos project has been removed.
 
@@ -22,7 +22,7 @@ Build outputs are ignored by git. Run the build command to regenerate the entry,
 
 **Controls:**
 
-- Move the mouse or drag to aim the flashlight. Bid with buttons or Space / 1 (+$30), 2 (+$60), B (buyout), P (pass). Hotkeys pause while a modal or editable control has focus.
+- Move the mouse or drag to aim the flashlight. Bid with buttons or Space / 1 (+$30), 2 (+$60), B (buyout), P (pass). Hotkeys pause while a modal, menu or editable control is active; browser modifier shortcuts and held-key repeats cannot bid or pass.
 - Click or tap physical debris and chests. Strike the safe's green torque zone with Space or the touch button.
 - Select a tool, then hold and drag on the object. Sponge foam removes mud after 300ms; brushing thick mud causes damage. Ultrasonic cleaning unlocks at Toolbox Lv.2. Turbo increases manual polishing for six seconds after 75% cleaning; it does not complete restoration automatically.
 - Hold a loupe or UV lamp over a cleaned mark for 500ms. Use the repair pen along the lit crack, tap screws, or blow three dusty contacts and press the power test, as appropriate to the district.
@@ -48,13 +48,15 @@ python3 client/tools/record_previews.py
 python3 client/tests/test_crazygames.py
 ```
 
-Check 1–22 use isolated Chrome contexts and an SDK stub. They cover Basic mode with no ad requests, all six Full hooks, callback/mute behavior, exact accounting and duplicate protection, refresh/resume, all 139 generated assets (including 24 relic triplets) and atlas dimensions, real pointer cleaning and surface persistence, manual district processes, alpha-exterior zero progress, legacy saves, upgrades, visitor animation, featured exhibits, and seven viewports: 1280×720, 1920×1080, 907×510, 800×450, 390×844, 844×390, 360×540. Build validation enforces native-emoji/IP/translation rules, one external SDK script, and an entry below 18 MiB.
+Check 1–23 use isolated Chrome contexts and an SDK stub. They cover Basic mode with no ad requests, all six Full hooks, callback/mute behavior, exact accounting and duplicate protection, refresh/resume, all 139 generated assets (including 24 relic triplets) and atlas dimensions, real pointer cleaning and surface persistence, manual district processes, alpha-exterior zero progress, legacy saves, upgrades, visitor animation, featured exhibits, and seven viewports: 1280×720, 1920×1080, 907×510, 800×450, 390×844, 844×390, 360×540. Check 23 covers browser shortcut protection, menu pause, localized buyer/premium feedback, accepted-deal locks and restore, real pointer sample invariance, safe areas and readable action targets. Build validation enforces native-emoji/IP/translation rules, one external SDK script, and an entry below 18 MiB.
 
 Workshop visuals use the reviewed generated relics, registered mud/corrosion layers, tools and raster effect atlases. The same pipeline supplies all scenes, portraits, props, UI icon cells, museum visitors and exhibit layers. Source masters and the original delivery report remain untouched. `pack_generated_art.py` creates the runtime derivatives and records hashes in `../../docs/overhaul/generated-art/runtime-assets.json`; the builder embeds each image once through a shared table. Geometry controls clipping, tool physics, placement and playback. Old v1 saves retain their condition grids while outdated surface snapshots migrate to the new generated layers. Run `python3 client/tools/inspect_overhaul.py --visual-check --out docs/overhaul/generated-art/integration-review` to inspect all 24 bundled highlight masks and capture dirty/clean checkpoints. Integration evidence is in `../../docs/overhaul/generated-art/integration-review/REVIEW.md`.
 
 The videos begin with the corresponding cover for 0.8 seconds, then show scripted interactions on the actual bundled UI. Cleaning uses real pointer strokes without changing condition grids or granting a seal; the displayed grade is the grade achieved. Videos are silent, remuxed standard MP4s with nonempty sample tables and no `moof` fragments. Dimensions, durations and bytes are recorded in `../../docs/overhaul/media-validation.json`.
 
 Toolbox Lv.4 collects the final 3% of residual dirt; Lv.5 expands tool coverage and speed. Rank 5 adds buyer patience, Rank 6 marks the UV inspection region, Rank 7 discounts reserves by 8%, and Rank 8 improves the VIP offer ceiling and featured-gallery attendance. Museum ticket production remains tied to earned round/disposition revenue; visitors visualize that same ledger.
+
+The 2026-11-17 quality revision puts secondary navigation and language/music settings in Menu, fixes actual-buyer transaction feedback, and resamples pointer strokes by distance. Short screens scroll to preserve readable actions. See `../../docs/overhaul/quality-fixes/README.md` for verification and the six-image external art handoff and completed integration. The new deposits for the boombox, diving helmet and porcelain vase preserve the clean master geometry, carry sRGB profiles, and replace old generated-v3 surface snapshots through a progress-preserving migration. All 139 images still preload, so initial decode/memory optimization and physical low-memory-device testing remain pending.
 
 ## Account binding and submission status
 

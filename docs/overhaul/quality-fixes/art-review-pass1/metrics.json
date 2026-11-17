@@ -1,0 +1,257 @@
+{
+  "files": [
+    {
+      "file": "relic_mechanic_corrosion.png",
+      "sha256": "145407f26e1c0411005d2d128c82f17a9d75f8f90a60574e599aaab6c2e26420",
+      "bytes": 595950,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "embeddedColorProfile": false,
+      "bitDepth": 8,
+      "zipMatchesDirectory": true,
+      "differsFromOld": true,
+      "trueTransparentFraction": 0.799129,
+      "alphaBounds": [
+        71,
+        290,
+        948,
+        850
+      ],
+      "cleanBounds": [
+        71,
+        163,
+        952,
+        860
+      ],
+      "objectCoverageByAlphaThreshold": {
+        "0": 0.463179,
+        "32": 0.43,
+        "128": 0.343983,
+        "192": 0.275173
+      },
+      "meanAlphaOnObject": 0.338066,
+      "outsideObjectVisiblePixels": 0,
+      "outsideObjectAlphaMassFraction": 0.0,
+      "outsideTwoPixelMarginVisiblePixels": 0,
+      "meanRgbDifferenceAt256px": 19.907,
+      "runtimeWebpEstimateBytes": 82824,
+      "runtimeAlphaUnchanged": true,
+      "existingRuntimeBytes": 136188
+    },
+    {
+      "file": "relic_mechanic_mud.png",
+      "sha256": "126029eafcee65de1897e9c8aed1dc32f1d3704efff9318fc063ac286eecaa28",
+      "bytes": 1043916,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "embeddedColorProfile": false,
+      "bitDepth": 8,
+      "zipMatchesDirectory": true,
+      "differsFromOld": true,
+      "trueTransparentFraction": 0.69031,
+      "alphaBounds": [
+        71,
+        209,
+        952,
+        859
+      ],
+      "cleanBounds": [
+        71,
+        163,
+        952,
+        860
+      ],
+      "objectCoverageByAlphaThreshold": {
+        "0": 0.714098,
+        "32": 0.680002,
+        "128": 0.573747,
+        "192": 0.485537
+      },
+      "meanAlphaOnObject": 0.565668,
+      "outsideObjectVisiblePixels": 0,
+      "outsideObjectAlphaMassFraction": 0.0,
+      "outsideTwoPixelMarginVisiblePixels": 0,
+      "meanRgbDifferenceAt256px": 36.418,
+      "runtimeWebpEstimateBytes": 131934,
+      "runtimeAlphaUnchanged": true,
+      "existingRuntimeBytes": 162960
+    },
+    {
+      "file": "relic_diving_corrosion.png",
+      "sha256": "287940462792dff571060723a9ddb8119e14d16b2e8d4310b59b563a49475a0e",
+      "bytes": 705310,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "embeddedColorProfile": false,
+      "bitDepth": 8,
+      "zipMatchesDirectory": true,
+      "differsFromOld": true,
+      "trueTransparentFraction": 0.81113,
+      "alphaBounds": [
+        204,
+        82,
+        814,
+        862
+      ],
+      "cleanBounds": [
+        183,
+        71,
+        840,
+        952
+      ],
+      "objectCoverageByAlphaThreshold": {
+        "0": 0.46313,
+        "32": 0.429998,
+        "128": 0.338242,
+        "192": 0.264605
+      },
+      "meanAlphaOnObject": 0.332576,
+      "outsideObjectVisiblePixels": 0,
+      "outsideObjectAlphaMassFraction": 0.0,
+      "outsideTwoPixelMarginVisiblePixels": 0,
+      "meanRgbDifferenceAt256px": 20.289,
+      "runtimeWebpEstimateBytes": 102922,
+      "runtimeAlphaUnchanged": true,
+      "existingRuntimeBytes": 179324
+    },
+    {
+      "file": "relic_diving_mud.png",
+      "sha256": "8b204868a6c16a0b8df4894c06eddd926c8f22ed0ce0cce59782d1c372d6c593",
+      "bytes": 1000316,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "embeddedColorProfile": false,
+      "bitDepth": 8,
+      "zipMatchesDirectory": true,
+      "differsFromOld": true,
+      "trueTransparentFraction": 0.70875,
+      "alphaBounds": [
+        189,
+        71,
+        839,
+        951
+      ],
+      "cleanBounds": [
+        183,
+        71,
+        840,
+        952
+      ],
+      "objectCoverageByAlphaThreshold": {
+        "0": 0.714176,
+        "32": 0.679999,
+        "128": 0.57419,
+        "192": 0.477315
+      },
+      "meanAlphaOnObject": 0.560981,
+      "outsideObjectVisiblePixels": 0,
+      "outsideObjectAlphaMassFraction": 0.0,
+      "outsideTwoPixelMarginVisiblePixels": 0,
+      "meanRgbDifferenceAt256px": 24.292,
+      "runtimeWebpEstimateBytes": 118220,
+      "runtimeAlphaUnchanged": true,
+      "existingRuntimeBytes": 137874
+    },
+    {
+      "file": "relic_ming_vase_corrosion.png",
+      "sha256": "d2c30232a5d05ee4bdd97e88685d267fe8e2ae59e5a5d3103858483aa2263d65",
+      "bytes": 472281,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "embeddedColorProfile": false,
+      "bitDepth": 8,
+      "zipMatchesDirectory": true,
+      "differsFromOld": true,
+      "trueTransparentFraction": 0.854007,
+      "alphaBounds": [
+        256,
+        79,
+        736,
+        918
+      ],
+      "cleanBounds": [
+        253,
+        71,
+        771,
+        952
+      ],
+      "objectCoverageByAlphaThreshold": {
+        "0": 0.454102,
+        "32": 0.419998,
+        "128": 0.315906,
+        "192": 0.235907
+      },
+      "meanAlphaOnObject": 0.311967,
+      "outsideObjectVisiblePixels": 0,
+      "outsideObjectAlphaMassFraction": 0.0,
+      "outsideTwoPixelMarginVisiblePixels": 0,
+      "meanRgbDifferenceAt256px": 19.272,
+      "runtimeWebpEstimateBytes": 70862,
+      "runtimeAlphaUnchanged": true,
+      "existingRuntimeBytes": 132824
+    },
+    {
+      "file": "relic_ming_vase_mud.png",
+      "sha256": "c13b6b30a302fd1facc959439e5a824eba11dd08536b62a2eb3f482b9c8b7918",
+      "bytes": 794722,
+      "size": [
+        1024,
+        1024
+      ],
+      "mode": "RGBA",
+      "format": "PNG",
+      "embeddedColorProfile": false,
+      "bitDepth": 8,
+      "zipMatchesDirectory": true,
+      "differsFromOld": true,
+      "trueTransparentFraction": 0.770397,
+      "alphaBounds": [
+        254,
+        72,
+        771,
+        940
+      ],
+      "cleanBounds": [
+        253,
+        71,
+        771,
+        952
+      ],
+      "objectCoverageByAlphaThreshold": {
+        "0": 0.714164,
+        "32": 0.68,
+        "128": 0.564441,
+        "192": 0.439697
+      },
+      "meanAlphaOnObject": 0.538554,
+      "outsideObjectVisiblePixels": 0,
+      "outsideObjectAlphaMassFraction": 0.0,
+      "outsideTwoPixelMarginVisiblePixels": 0,
+      "meanRgbDifferenceAt256px": 48.344,
+      "runtimeWebpEstimateBytes": 96378,
+      "runtimeAlphaUnchanged": true,
+      "existingRuntimeBytes": 145084
+    }
+  ],
+  "note": "Coverage is measured within clean alpha >32, not the full canvas. Alpha-mass spill and 2px margin distinguish edge antialiasing from registration errors. WebP sizes are in-memory estimates only. Visual acceptance is recorded separately."
+}

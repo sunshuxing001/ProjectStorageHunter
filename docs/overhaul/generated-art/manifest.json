@@ -425,7 +425,7 @@
     {
       "id": "relic.mechanic.mud",
       "kind": "registered surface layer",
-      "status": "awaiting_image_generation",
+      "status": "accepted_quality_pass1",
       "prompt": "Use case: stylized-concept\nAsset type: registered surface layer\nSubject: dry irregular cellar dirt, dust trapped in recesses, small caked deposits on 1980s silver dual-cassette portable radio, two circular speakers, equalizer and slim aerials\nStyle: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.\nBackground: genuine transparent RGBA; no floor plane or display stand. Preserve thin edges and internal openings. If the selected model cannot emit alpha, use a single flat #FF00FF key background for later extraction; never draw a checkerboard.\nConstraints: Create a surface-deposit-only RGBA overlay aligned exactly to the approved clean image. Same canvas, camera, object position, scale and silhouette. No additional object copy or background. Deposits follow crevices and material contours; avoid regular circles, radial blobs and uniform noise. If the provider requires generating a dirty composite first, return it with exact registration for a reviewed extraction pass; do not silently ship a shifted or doubled object. Texture content must be generated artwork, never procedural noise.\nDelivery: PNG master, 1024 x 1024 pixels, sRGB, true RGBA transparency. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.\n",
       "references": [
         {
@@ -441,7 +441,7 @@
         "drawMudLayer",
         "applyObjectSilhouetteMaskToDirtLayers"
       ],
-      "rawOutput": "output/imagegen/storage-hunter/relic_mechanic_mud.png",
+      "rawOutput": "output/imagegen/storage-hunter-quality-pass1/relic_mechanic_mud.png",
       "productionOutput": "client/assets/resources/items/generated/art_v3_relic_mechanic_mud.webp",
       "productionSize": [
         768,
@@ -456,12 +456,14 @@
       "rawColorSpace": "sRGB",
       "maxPackedBytes": 32768,
       "includeInGameBundle": true,
-      "atlas": null
+      "atlas": null,
+      "runtimeColorSpace": "sRGB",
+      "acceptanceReview": "docs/overhaul/quality-fixes/art-review-pass1/REVIEW.md"
     },
     {
       "id": "relic.mechanic.corrosion",
       "kind": "registered surface layer",
-      "status": "awaiting_image_generation",
+      "status": "accepted_quality_pass1",
       "prompt": "Use case: stylized-concept\nAsset type: registered surface layer\nSubject: material-appropriate oxidation, tarnish, stain or aged residue; no iron rust on porcelain, paper, jade or gold on 1980s silver dual-cassette portable radio, two circular speakers, equalizer and slim aerials\nStyle: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.\nBackground: genuine transparent RGBA; no floor plane or display stand. Preserve thin edges and internal openings. If the selected model cannot emit alpha, use a single flat #FF00FF key background for later extraction; never draw a checkerboard.\nConstraints: Create a surface-deposit-only RGBA overlay aligned exactly to the approved clean image. Same canvas, camera, object position, scale and silhouette. No additional object copy or background. Deposits follow crevices and material contours; avoid regular circles, radial blobs and uniform noise. If the provider requires generating a dirty composite first, return it with exact registration for a reviewed extraction pass; do not silently ship a shifted or doubled object. Texture content must be generated artwork, never procedural noise.\nDelivery: PNG master, 1024 x 1024 pixels, sRGB, true RGBA transparency. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.\n",
       "references": [
         {
@@ -477,7 +479,7 @@
         "drawRustLayer",
         "applyObjectSilhouetteMaskToDirtLayers"
       ],
-      "rawOutput": "output/imagegen/storage-hunter/relic_mechanic_corrosion.png",
+      "rawOutput": "output/imagegen/storage-hunter-quality-pass1/relic_mechanic_corrosion.png",
       "productionOutput": "client/assets/resources/items/generated/art_v3_relic_mechanic_corrosion.webp",
       "productionSize": [
         768,
@@ -492,7 +494,9 @@
       "rawColorSpace": "sRGB",
       "maxPackedBytes": 32768,
       "includeInGameBundle": true,
-      "atlas": null
+      "atlas": null,
+      "runtimeColorSpace": "sRGB",
+      "acceptanceReview": "docs/overhaul/quality-fixes/art-review-pass1/REVIEW.md"
     },
     {
       "id": "relic.mansion.clean",
@@ -976,7 +980,7 @@
     {
       "id": "relic.diving.mud",
       "kind": "registered surface layer",
-      "status": "awaiting_image_generation",
+      "status": "accepted_quality_pass1",
       "prompt": "Use case: stylized-concept\nAsset type: registered surface layer\nSubject: dry irregular cellar dirt, dust trapped in recesses, small caked deposits on early twentieth-century copper deep-sea diving helmet, round glass ports and brass fittings\nStyle: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.\nBackground: genuine transparent RGBA; no floor plane or display stand. Preserve thin edges and internal openings. If the selected model cannot emit alpha, use a single flat #FF00FF key background for later extraction; never draw a checkerboard.\nConstraints: Create a surface-deposit-only RGBA overlay aligned exactly to the approved clean image. Same canvas, camera, object position, scale and silhouette. No additional object copy or background. Deposits follow crevices and material contours; avoid regular circles, radial blobs and uniform noise. If the provider requires generating a dirty composite first, return it with exact registration for a reviewed extraction pass; do not silently ship a shifted or doubled object. Texture content must be generated artwork, never procedural noise.\nDelivery: PNG master, 1024 x 1024 pixels, sRGB, true RGBA transparency. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.\n",
       "references": [
         {
@@ -992,7 +996,7 @@
         "drawMudLayer",
         "applyObjectSilhouetteMaskToDirtLayers"
       ],
-      "rawOutput": "output/imagegen/storage-hunter/relic_diving_mud.png",
+      "rawOutput": "output/imagegen/storage-hunter-quality-pass1/relic_diving_mud.png",
       "productionOutput": "client/assets/resources/items/generated/art_v3_relic_diving_mud.webp",
       "productionSize": [
         768,
@@ -1007,12 +1011,14 @@
       "rawColorSpace": "sRGB",
       "maxPackedBytes": 32768,
       "includeInGameBundle": true,
-      "atlas": null
+      "atlas": null,
+      "runtimeColorSpace": "sRGB",
+      "acceptanceReview": "docs/overhaul/quality-fixes/art-review-pass1/REVIEW.md"
     },
     {
       "id": "relic.diving.corrosion",
       "kind": "registered surface layer",
-      "status": "awaiting_image_generation",
+      "status": "accepted_quality_pass1",
       "prompt": "Use case: stylized-concept\nAsset type: registered surface layer\nSubject: material-appropriate oxidation, tarnish, stain or aged residue; no iron rust on porcelain, paper, jade or gold on early twentieth-century copper deep-sea diving helmet, round glass ports and brass fittings\nStyle: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.\nBackground: genuine transparent RGBA; no floor plane or display stand. Preserve thin edges and internal openings. If the selected model cannot emit alpha, use a single flat #FF00FF key background for later extraction; never draw a checkerboard.\nConstraints: Create a surface-deposit-only RGBA overlay aligned exactly to the approved clean image. Same canvas, camera, object position, scale and silhouette. No additional object copy or background. Deposits follow crevices and material contours; avoid regular circles, radial blobs and uniform noise. If the provider requires generating a dirty composite first, return it with exact registration for a reviewed extraction pass; do not silently ship a shifted or doubled object. Texture content must be generated artwork, never procedural noise.\nDelivery: PNG master, 1024 x 1024 pixels, sRGB, true RGBA transparency. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.\n",
       "references": [
         {
@@ -1028,7 +1034,7 @@
         "drawRustLayer",
         "applyObjectSilhouetteMaskToDirtLayers"
       ],
-      "rawOutput": "output/imagegen/storage-hunter/relic_diving_corrosion.png",
+      "rawOutput": "output/imagegen/storage-hunter-quality-pass1/relic_diving_corrosion.png",
       "productionOutput": "client/assets/resources/items/generated/art_v3_relic_diving_corrosion.webp",
       "productionSize": [
         768,
@@ -1043,7 +1049,9 @@
       "rawColorSpace": "sRGB",
       "maxPackedBytes": 32768,
       "includeInGameBundle": true,
-      "atlas": null
+      "atlas": null,
+      "runtimeColorSpace": "sRGB",
+      "acceptanceReview": "docs/overhaul/quality-fixes/art-review-pass1/REVIEW.md"
     },
     {
       "id": "relic.faberge.clean",
@@ -1636,7 +1644,7 @@
     {
       "id": "relic.ming_vase.mud",
       "kind": "registered surface layer",
-      "status": "awaiting_image_generation",
+      "status": "accepted_quality_pass1",
       "prompt": "Use case: stylized-concept\nAsset type: registered surface layer\nSubject: dry irregular cellar dirt, dust trapped in recesses, small caked deposits on fifteenth-century blue-and-white porcelain meiping vase, original dragon-inspired decoration\nStyle: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.\nBackground: genuine transparent RGBA; no floor plane or display stand. Preserve thin edges and internal openings. If the selected model cannot emit alpha, use a single flat #FF00FF key background for later extraction; never draw a checkerboard.\nConstraints: Create a surface-deposit-only RGBA overlay aligned exactly to the approved clean image. Same canvas, camera, object position, scale and silhouette. No additional object copy or background. Deposits follow crevices and material contours; avoid regular circles, radial blobs and uniform noise. If the provider requires generating a dirty composite first, return it with exact registration for a reviewed extraction pass; do not silently ship a shifted or doubled object. Texture content must be generated artwork, never procedural noise.\nDelivery: PNG master, 1024 x 1024 pixels, sRGB, true RGBA transparency. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.\n",
       "references": [
         {
@@ -1652,7 +1660,7 @@
         "drawMudLayer",
         "applyObjectSilhouetteMaskToDirtLayers"
       ],
-      "rawOutput": "output/imagegen/storage-hunter/relic_ming_vase_mud.png",
+      "rawOutput": "output/imagegen/storage-hunter-quality-pass1/relic_ming_vase_mud.png",
       "productionOutput": "client/assets/resources/items/generated/art_v3_relic_ming_vase_mud.webp",
       "productionSize": [
         768,
@@ -1667,12 +1675,14 @@
       "rawColorSpace": "sRGB",
       "maxPackedBytes": 32768,
       "includeInGameBundle": true,
-      "atlas": null
+      "atlas": null,
+      "runtimeColorSpace": "sRGB",
+      "acceptanceReview": "docs/overhaul/quality-fixes/art-review-pass1/REVIEW.md"
     },
     {
       "id": "relic.ming_vase.corrosion",
       "kind": "registered surface layer",
-      "status": "awaiting_image_generation",
+      "status": "accepted_quality_pass1",
       "prompt": "Use case: stylized-concept\nAsset type: registered surface layer\nSubject: material-appropriate oxidation, tarnish, stain or aged residue; no iron rust on porcelain, paper, jade or gold on fifteenth-century blue-and-white porcelain meiping vase, original dragon-inspired decoration\nStyle: Premium antique-restoration game art, tactile realistic materials with deliberately readable forms. Warm soft key light from upper left, restrained cool fill, coherent exposure and neutral material color. Fine scratches, believable metal, wood and cloth; crisp silhouette, controlled detail, no plastic filter. No brand names, logos, watermarks, readable lettering, numerals, screenshots, UI chrome, presentation borders or baked text. Do not imitate a named artist or an existing game. This is production raster artwork, not an SVG or code mockup.\nBackground: genuine transparent RGBA; no floor plane or display stand. Preserve thin edges and internal openings. If the selected model cannot emit alpha, use a single flat #FF00FF key background for later extraction; never draw a checkerboard.\nConstraints: Create a surface-deposit-only RGBA overlay aligned exactly to the approved clean image. Same canvas, camera, object position, scale and silhouette. No additional object copy or background. Deposits follow crevices and material contours; avoid regular circles, radial blobs and uniform noise. If the provider requires generating a dirty composite first, return it with exact registration for a reviewed extraction pass; do not silently ship a shifted or doubled object. Texture content must be generated artwork, never procedural noise.\nDelivery: PNG master, 1024 x 1024 pixels, sRGB, true RGBA transparency. This is the master resolution; do not apply the runtime WebP/JPEG byte budget to this master.\n",
       "references": [
         {
@@ -1688,7 +1698,7 @@
         "drawRustLayer",
         "applyObjectSilhouetteMaskToDirtLayers"
       ],
-      "rawOutput": "output/imagegen/storage-hunter/relic_ming_vase_corrosion.png",
+      "rawOutput": "output/imagegen/storage-hunter-quality-pass1/relic_ming_vase_corrosion.png",
       "productionOutput": "client/assets/resources/items/generated/art_v3_relic_ming_vase_corrosion.webp",
       "productionSize": [
         768,
@@ -1703,7 +1713,9 @@
       "rawColorSpace": "sRGB",
       "maxPackedBytes": 32768,
       "includeInGameBundle": true,
-      "atlas": null
+      "atlas": null,
+      "runtimeColorSpace": "sRGB",
+      "acceptanceReview": "docs/overhaul/quality-fixes/art-review-pass1/REVIEW.md"
     },
     {
       "id": "relic.jade_seal.clean",

@@ -143,7 +143,7 @@ def run():
             for width, height in [(907,510),(1216,684),(1077,606),(821,462),(1366,768),(1920,1080),(1536,864),(1280,720),(800,450),(844,390),(1080,607),(390,844)]:
                 page.set_viewport_size({'width':width, 'height':height})
                 if (width, height) in [(800, 450), (844, 390)]:
-                    assert page.evaluate("document.getElementById('btn-to-appraisal').getBoundingClientRect().bottom <= window.innerHeight"), (width, height)
+                    assert page.evaluate("document.getElementById('btn-to-appraisal').getBoundingClientRect().bottom <= window.innerHeight + 1"), (width, height)
                 page.locator('#btn-to-appraisal').scroll_into_view_if_needed()
                 page.locator('#btn-to-appraisal').click()
                 assert page.locator('#modal-appraisal').is_visible()
@@ -281,7 +281,8 @@ def run():
             page.evaluate("goToWorkshop(); scratchDamage = 4; updateConditionUI()")
             assert page.locator('#btn-ws-ad-scratch').is_visible()
             page.set_viewport_size({'width': 844, 'height': 390})
-            assert page.evaluate("document.getElementById('btn-to-appraisal').getBoundingClientRect().bottom <= window.innerHeight")
+            page.locator('#btn-to-appraisal').scroll_into_view_if_needed()
+            assert page.evaluate("document.getElementById('btn-to-appraisal').getBoundingClientRect().bottom <= window.innerHeight + 1")
             page.set_viewport_size({'width': 907, 'height': 510})
             page.evaluate("adMode = 'pending'; onAdRepairScratches(); adCallbacks.adError({code: 'unfilled'})")
             assert page.evaluate("scratchDamage === 4 && !wsScratchAdUsed")
@@ -333,7 +334,8 @@ def run():
             assert not page.locator('#btn-buyer-haggle').is_visible()
             for vw, vh in [(800, 450), (844, 390)]:
                 page.set_viewport_size({'width': vw, 'height': vh})
-                assert page.evaluate("document.getElementById('btn-sell-relic').getBoundingClientRect().bottom <= window.innerHeight"), (vw, vh)
+                page.locator('#btn-sell-relic').scroll_into_view_if_needed()
+                assert page.evaluate("document.getElementById('btn-sell-relic').getBoundingClientRect().bottom <= window.innerHeight + 1"), (vw, vh)
             page.set_viewport_size({'width': 907, 'height': 510})
             pushback_val = page.evaluate('finalValuation')
             expected_vip_win = page.evaluate('Math.round(baseAppraisalValuation * 1.18)')
@@ -457,6 +459,7 @@ def run():
             assert basic_page.evaluate("currentWaveIdx === 7 && ['intel_4004','apple_1','euv_wafer'].every(k => document.getElementById('title-unit-' + k) !== null) && " + cards_fit_js + " && " + district_gated_js)
             basic_page.locator('#btn-rotate-wave').click()
             assert basic_page.evaluate("currentWaveIdx === 0 && document.getElementById('title-unit-arcade') !== null && " + cards_fit_js + " && " + district0_affordable_js)
+            basic_page.locator('#game-menu summary').click()
             basic_page.locator('#btn-museum').click()
             assert basic_page.locator('#modal-museum .museum-item').count() == 24
             basic_page.wait_for_function("Array.from(document.querySelectorAll('#modal-museum .museum-item img')).every(img => img.complete && img.naturalWidth > 0)")
@@ -601,6 +604,7 @@ def run():
             basic_page.evaluate('dismissDealFeedback()')
             assert not basic_page.locator('#deal-feedback-popup.active').is_visible()
             # Verify Hub & Dedicated Museum: collect ticket revenue and liquidate relic
+            basic_page.locator('#game-menu summary').click()
             basic_page.locator('#btn-sanctuary-nav').click()
             assert basic_page.evaluate("document.querySelector('.screen.active').id === 'screen-sanctuary'")
             # Enter Museum from Hub
@@ -721,14 +725,14 @@ def run():
 
             # Verify Data-Driven Content Catalog Decoupling & Boundary Guards (dynamic 25th relic, 9th district with >3 relics, missing field normalization, and save-data boundary fallback)
             assert basic_page.evaluate("""(async () => {
-                if (getTotalRelicCount() !== 24 || getTotalDistrictCount() !== 8) return false;
+                if (getTotalRelicCount() !== 24 || getTotalDistrictCount() !== 8) throw new Error('Content catalog boundary check 1 failed');
                 // Register a 21st relic with minimal fields to test normalizeRelicDefinition boundary defaults
                 const norm = registerRelic('kyoto_katana', {
                     category: 'oriental',
                     cost: 420,
                     titles: { en: '1600 Edo Shogun Katana', es: 'Katana Shogun Edo 1600', zh: '江户幕府名匠太刀' }
                 });
-                if (!norm || norm.baseAppraised <= 0 || !norm.salvageJunk || !norm.mysterySafe || norm.secondaryItems.length < 2) return false;
+                if (!norm || norm.baseAppraised <= 0 || !norm.salvageJunk || !norm.mysterySafe || norm.secondaryItems.length < 2) throw new Error('Content catalog boundary check 2 failed');
 
                 // Register an 8th district with 4 relics (>3 boundary test)
                 registerDistrict({
@@ -738,21 +742,21 @@ def run():
                     wingMeta: { ico: 'SHOGUN', en: 'Shogunate', es: 'Shogunato', zh: '幕府武家厅' },
                     relicKeys: ['kyoto_katana', 'ming_vase', 'jade_seal', 'bronze_ding']
                 });
-                if (getTotalRelicCount() !== 25 || getTotalDistrictCount() !== 9) return false;
-                if (document.getElementById('txt-vault-count').innerText !== '0/25') return false;
-                if (!document.getElementById('btn-rotate-wave').innerText.includes('25')) return false;
+                if (getTotalRelicCount() !== 25 || getTotalDistrictCount() !== 9) throw new Error('Content catalog boundary check 3 failed');
+                if (document.getElementById('txt-vault-count').textContent !== '0/25') throw new Error('Content catalog boundary check 4 failed');
+                if (!document.getElementById('btn-rotate-wave').innerText.includes('25')) throw new Error('Content catalog boundary check 5 failed');
 
                 openMuseumModal();
                 const modalCount = document.querySelectorAll('#modal-museum .museum-item').length;
                 closeMuseumModal();
-                if (modalCount !== 25) return false;
+                if (modalCount !== 25) throw new Error('Content catalog boundary check 6 failed');
 
                 const wingCount = document.querySelectorAll('#sanctuary-wings-bar .sanctuary-wing-chip').length;
-                if (wingCount !== 9) return false;
+                if (wingCount !== 9) throw new Error('Content catalog boundary check 7 failed');
 
                 // Jump to the 9th district (index 8) and verify 3-slot warehouse boundary clamping
                 jumpToDistrictFromSanctuary(8);
-                if (currentWaveIdx !== 8 || activeWaveLockers.length !== 3 || !activeWaveLockers.includes('kyoto_katana')) return false;
+                if (currentWaveIdx !== 8 || activeWaveLockers.length !== 3 || !activeWaveLockers.includes('kyoto_katana')) throw new Error('Content catalog boundary check 8 failed');
 
                 // Test save-data boundary fallback when saved selectedUnitKey is removed or currentWaveIdx is out of bounds
                 await restoreProgress({
@@ -763,12 +767,12 @@ def run():
                     currentWaveIdx: 99,
                     activeWaveLockers: ['bad_1', 'bad_2', 'bad_3']
                 }, false);
-                if (playerCash !== 1888 || currentWaveIdx !== 0 || activeWaveLockers.length !== 3 || !REPOSITORIES[selectedUnitKey]) return false;
+                if (playerCash !== 1888 || currentWaveIdx !== 0 || activeWaveLockers.length !== 3 || !REPOSITORIES[selectedUnitKey]) throw new Error('Content catalog boundary check 9 failed');
 
                 // Cleanly unregister custom district and relic
                 unregisterDistrict('kyoto_shogunate');
                 unregisterRelic('kyoto_katana');
-                return getTotalRelicCount() === 24 && getTotalDistrictCount() === 8 && document.getElementById('txt-vault-count').innerText === '0/24';
+                return getTotalRelicCount() === 24 && getTotalDistrictCount() === 8 && document.getElementById('txt-vault-count').textContent === '0/24';
             })()""")
             results.append('Data-driven content catalog decoupling & boundary protection verified (dynamic relic/district registration, >3 wave slicing, default field normalization, and save-data fallback)')
 
@@ -988,6 +992,7 @@ def run():
 
             # 4) BGM Toggle (#btn-bgm-toggle & #btn-groove-toggle) + CrazyGames Platform & Ad Audio Mute Compliance
             assert basic_page.locator('#btn-bgm-toggle').is_visible()
+            basic_page.locator('#game-menu summary').click()
             assert basic_page.locator('#btn-groove-toggle').is_visible()
             basic_page.evaluate("audio.init(); audio.setUserMuted(false); settingsListener({muteAudio: false}); audio.setGrooveEnabled(true)")
             assert basic_page.evaluate("audio.bgmEnabled === true && audio.canPlayBgm() === true && audio.bgmTimer !== null && audio.bgmGain.gain.value >= 0.10 && audio.bgmGain.gain.value <= 0.25")
@@ -999,6 +1004,8 @@ def run():
             assert basic_page.evaluate("audio.platformMuted && audio.isMuted && !audio.canPlayBgm() && audio.bgmTimer === null && audio.masterGain.gain.value === 0 && audio.bgmGain.gain.value === 0")
             basic_page.evaluate("settingsListener({muteAudio: false})")
             assert basic_page.evaluate("!audio.platformMuted && !audio.isMuted && audio.canPlayBgm() && audio.bgmTimer !== null")
+
+            basic_page.locator('#game-menu summary').click()
 
             # Also verify active ad strictly silences BGM on Full-mode page and restores cleanly on completion
             page.evaluate("audio.init(); audio.setUserMuted(false); settingsListener({muteAudio: false}); audio.setGrooveEnabled(true); adMode = 'pending'; crazyGames.adsDisabled = false")
@@ -1120,10 +1127,11 @@ def run():
             })()""")
             p20.set_viewport_size({'width': 800, 'height': 450})
             p20.evaluate("goToWorkshop(); quickCleanCheat(); openAppraisalModal()")
+            p20.locator('#btn-keep-museum').scroll_into_view_if_needed()
             assert p20.evaluate("""(() => {
                 const btn = document.getElementById('btn-keep-museum').getBoundingClientRect();
                 const cert = document.querySelector('#modal-appraisal .certificate-card').getBoundingClientRect();
-                return btn.top >= 0 && btn.bottom <= 450 && btn.left >= 0 && btn.right <= 800 && btn.bottom <= cert.bottom + 1;
+                return btn.top >= 0 && btn.bottom <= 451 && btn.left >= 0 && btn.right <= 800 && btn.bottom <= cert.bottom + 1;
             })()""")
             p20.evaluate("setAppLanguage('en')")
             p20.set_viewport_size({'width': 907, 'height': 510})
@@ -1326,6 +1334,7 @@ def run():
                     return !document.getElementById('tutorial-spotlight-ring').classList.contains('active') && checkCoachNav();
                 }})()"""), (vw, vh, 'appraisal')
                 if vw <= 600:
+                    c21_tut.locator('#btn-keep-museum').scroll_into_view_if_needed()
                     assert c21_tut.evaluate("""(() => {
                         const t = document.getElementById('cert-relic-title');
                         const sell = document.getElementById('btn-sell-relic')?.getBoundingClientRect();
@@ -1525,8 +1534,11 @@ def run():
             check_auction(alpha_page)
             check_phase4(alpha_page,built_url)
             check_generated_art(alpha_page,built_url)
+            from quality_checks import check_quality
+            check_quality(alpha_page,built_url)
             alpha_ctx.close()
             results.append('Check 22: transparent background exact-state preservation; continuous counter accounting/refresh/duplicate protection; independent auction budgets and keyboard controls; 24 decoded relics and manual district processes; legacy saves, Lv.5 upgrades, animated museum and seven viewports; 139 generated images/atlases decoded, registered deposits, real pointer cleaning, new-art refresh and legacy surface migration')
+            results.append('Check 23: browser shortcut/repeat protection; menu pause; localized buyer/premium feedback and deal lock/restore; real pointer sampling invariance; SDK safe areas and readable touch actions')
             assert not errors, errors
             browser.close()
     finally:

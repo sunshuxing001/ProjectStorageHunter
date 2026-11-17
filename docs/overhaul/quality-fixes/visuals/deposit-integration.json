@@ -1,0 +1,114 @@
+{
+  "bundleSha256": "7b62d268687a3a04c203845a3651f703f1c527b0d95c38f313734bab44e6b5e4",
+  "samples": [
+    {
+      "key": "mechanic",
+      "viewport": [
+        907,
+        510
+      ],
+      "before": {
+        "ink": 18436360,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "afterRealPointer": {
+        "ink": 7486762,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "cleanScreenshot": "QA checkpoint"
+    },
+    {
+      "key": "diving",
+      "viewport": [
+        907,
+        510
+      ],
+      "before": {
+        "ink": 17139461,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "afterRealPointer": {
+        "ink": 6349008,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "cleanScreenshot": "QA checkpoint"
+    },
+    {
+      "key": "ming_vase",
+      "viewport": [
+        907,
+        510
+      ],
+      "before": {
+        "ink": 12852884,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "afterRealPointer": {
+        "ink": 3172277,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "cleanScreenshot": "QA checkpoint"
+    },
+    {
+      "key": "mechanic",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "ink": 18436360,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "afterRealPointer": {
+        "ink": 7486762,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "cleanScreenshot": "QA checkpoint"
+    },
+    {
+      "key": "diving",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "ink": 17139461,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "afterRealPointer": {
+        "ink": 6349008,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "cleanScreenshot": "QA checkpoint"
+    },
+    {
+      "key": "ming_vase",
+      "viewport": [
+        390,
+        844
+      ],
+      "before": {
+        "ink": 12852884,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "afterRealPointer": {
+        "ink": 3172277,
+        "leaks": 0,
+        "revision": "generated-v3-quality-pass1"
+      },
+      "cleanScreenshot": "QA checkpoint"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,39 @@
+{
+  "listUrl": "https://www.crazygames.com/new",
+  "reviewExtent": "Official preview samples and public controls only; no full gameplay or physical mobile test",
+  "games": [
+    {
+      "name": "Hoard Sweeper",
+      "slug": "hoard-sweeper",
+      "status": "PUBLISHED",
+      "categoryName": "Arcade",
+      "mobileFriendly": true,
+      "androidFriendly": true,
+      "iosFriendly": false,
+      "detailUrl": "https://www.crazygames.com/game/hoard-sweeper",
+      "controlsHtml": "<h2>Controls</h2>\n<ul><li><span contenteditable=\"false\"></span>Move: WASD / arrow keys</li><li><span contenteditable=\"false\"></span>Look: mouse</li><li><span contenteditable=\"false\"></span>Vacuum: hold LEFT CLICK</li><li><span contenteditable=\"false\"></span>Jump: SPACE</li><li><span contenteditable=\"false\"></span>Buy bridges and chutes: E</li><li><span contenteditable=\"false\"></span>Upgrades: TAB · Relic museum: C</li><li><span contenteditable=\"false\"></span>Pocket portal: Q · Dragon breath: R</li><li><span contenteditable=\"false\"></span>Double gold (watch an ad): B</li><li><span contenteditable=\"false\"></span>Pause: ESC</li><li><span contenteditable=\"false\"></span>Mobile: left thumb moves, drag to look, hold the fan button to vacuum (or turn on AUTO)</li></ul>"
+    },
+    {
+      "name": "House Renovate",
+      "slug": "house-renovate",
+      "status": "PUBLISHED",
+      "categoryName": "Simulation",
+      "mobileFriendly": true,
+      "androidFriendly": true,
+      "iosFriendly": false,
+      "detailUrl": "https://www.crazygames.com/game/house-renovate",
+      "controlsHtml": "<h2>Controls</h2><h3>Desktop</h3><ul><li><span></span>WASD / arrow keys: move</li><li><span></span>Mouse: look (click the game to capture the mouse)</li><li><span></span>Left mouse: use tool</li><li><span></span>Right mouse: spray/options</li><li><span></span>E / F: interact</li><li><span></span>1–0 or mouse wheel: choose tool</li><li><span></span>T / B: furniture tablet</li><li><span></span>V: paint colour/floor</li><li><span></span>R / Q: rotate furniture</li><li><span></span>X / Delete: sell furniture</li><li><span></span>Shift: sprint</li><li><span></span>C: crouch</li><li><span></span>P: pause</li></ul><h3>Mobile (landscape)</h3><ul><li><span></span>Left thumb: move (floating joystick)</li><li><span></span>Drag on the right side: look</li><li><span></span>Big round button: use tool</li><li><span></span>Small buttons: interact, furniture tablet, color, crouch, previous/next tool</li></ul>"
+    },
+    {
+      "name": "Bring Back the Lake",
+      "slug": "bring-back-the-lake",
+      "status": "PUBLISHED",
+      "categoryName": "Simulation",
+      "mobileFriendly": true,
+      "androidFriendly": true,
+      "iosFriendly": true,
+      "detailUrl": "https://www.crazygames.com/game/bring-back-the-lake",
+      "controlsHtml": "<h2>Controls</h2><h3><strong>Desktop</strong></h3><ul><li><span contenteditable=\"false\"></span>Hold the left mouse button to walk toward the cursor, or click a spot to walk there</li><li><span contenteditable=\"false\"></span>WASD / Arrow keys: move</li><li><span contenteditable=\"false\"></span>Mouse wheel: tilt the camera</li><li><span contenteditable=\"false\"></span>P: pause</li><li><span contenteditable=\"false\"></span>M: sound on/off</li><li><span contenteditable=\"false\"></span>Stand on wells, piers, pads and stations to fill, pour, build and upgrade automatically</li></ul><h3><strong>Mobile</strong></h3><ul><li><span contenteditable=\"false\"></span>Drag anywhere on the screen to move</li><li><span contenteditable=\"false\"></span>Stand on wells, piers, pads and stations to interact</li></ul>"
+    }
+  ]
+}

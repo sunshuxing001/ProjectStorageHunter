@@ -248,6 +248,8 @@ def record(browser, base_url, portrait):
             if t >= 15.25 and not haggle_clicked:
                 haggle_clicked = True
                 game.evaluate("document.getElementById('haggle-offer-slider').value=110;submitSliderCounterOffer()")
+                if portrait:
+                    game.locator('#btn-sell-relic').scroll_into_view_if_needed()
 
         data = base64.b64encode(game.screenshot(type='jpeg', quality=78)).decode()
         encoder.evaluate('''async data => {

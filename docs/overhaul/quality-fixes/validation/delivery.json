@@ -1,0 +1,47 @@
+{
+  "bundle": {
+    "version": "1.1.0-basic",
+    "engine": "HTML5 / Canvas 2D",
+    "launchMode": "Basic Launch (ads disabled)",
+    "archive": "storage_hunter_crazygames_v1.1.0-basic.zip",
+    "districts": 8,
+    "relics": 24,
+    "archiveBytes": 12065284,
+    "uncompressedBytes": 16911548,
+    "fileCount": 1,
+    "entrySha256": "7b62d268687a3a04c203845a3651f703f1c527b0d95c38f313734bab44e6b5e4"
+  },
+  "regressionChecks": 23,
+  "exitCodes": {
+    "syntax": 0,
+    "build": 0,
+    "recordPreviews": 0,
+    "browserRegression": 0,
+    "qualityCheck": 0,
+    "mediaCheck": 0,
+    "visualCapture": 0,
+    "gitDiffCheck": 0,
+    "depositIntegration": 0
+  },
+  "sceneSnapshots": 28,
+  "runtimeErrors": [],
+  "artHandoff": {
+    "file": "docs/overhaul/quality-fixes/art-handoff-quality-pass1.zip",
+    "sha256": "27ccc5b64be63c1c3e493c9aa70129245a2a8f2d2d8ab2f595cd454a7a80a9f6",
+    "referencePngs": 9,
+    "requestedPngs": 6,
+    "destination": "output/imagegen/storage-hunter-quality-pass1/"
+  },
+  "pending": [
+    "Initial image decode/memory optimization",
+    "Real Portal SDK/cloud tests and physical cross-device validation"
+  ],
+  "artReview": {
+    "status": "ACCEPTED_ALL_SIX",
+    "report": "docs/overhaul/quality-fixes/art-review-pass1/REVIEW.md",
+    "metrics": "docs/overhaul/quality-fixes/art-review-pass1/metrics.json",
+    "runtimeIntegrated": true,
+    "integrationReport": "docs/overhaul/quality-fixes/art-review-pass1/INTEGRATION.md",
+    "realPointerChecks": 6
+  }
+}
