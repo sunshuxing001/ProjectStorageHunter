@@ -1,77 +1,126 @@
-# 博物馆行走帧返工：3 张
+# 人物行走返工：更新为 4 张、每张 8 帧
 
-当前三套素材的上排四帧腿部姿势几乎相同，切帧也会滑行。代码已暂时让这三类游客原地观展；新图通过审核接入后，再启用行走。无需重做棕色人物、展厅背景、展柜或其他 136 张素材。
+2026-11-17 实录复核：棕衣人物也没有合格的左右腿交替，上一轮“3 张返工、棕衣可用”的判断撤回。此文件取代之前的四帧提示词。当前交付目录尚无新图。
 
-交付目录：`output/imagegen/storage-hunter-museum-walk-rework/`。只交付以下三个文件，各为 **1024×768、sRGB、RGBA PNG、4 列×2 行、每格 256×384**：
+交付目录仍为 `output/imagegen/storage-hunter-museum-walk-rework/`，使用新的 `_walk` 文件名，避免覆盖现有站立/拍照图集：
 
-- `visitor_teal.png`
-- `visitor_plum.png`
-- `visitor_sand.png`
+- `visitor_ochre_walk.png`
+- `visitor_teal_walk.png`
+- `visitor_plum_walk.png`
+- `visitor_sand_walk.png`
 
-原参考图在 `output/imagegen/storage-hunter/` 同名文件，不能覆盖原件。请将参考图和对应提示词一起交给绘图 AI。先逐格检查左右腿交替，不能只看 PNG 数量、尺寸或透明通道。下排四张保留原有站立/拍照动作。
+规格：每张 **1024×768、sRGB、RGBA PNG、4列×2行、每格256×384**。八格全部是连续行走帧。现有站立/拍照图保留，不混入这次的行走图。把对应参考 PNG 和下面的提示词一起交给绘图 AI。
 
-## visitor_teal.png
+四张交付后需先播放一整轮、逐格检查支撑腿与摆动腿，再接入游戏并按支撑脚轨迹校准位移和帧速。仅验证帧号变化不算动作通过。当前游戏中的棕衣行走仍是旧图，本次没有宣称已经修好。
+
+## visitor_ochre_walk.png
 
 ```text
-Character to preserve: Woman with tied-back dark hair, a knee-length dark teal coat, dark trousers and dark shoes.
+Character: Man with short dark hair, an ochre/golden-brown jacket, light shirt, dark trousers and brown shoes.
+Reference: output/imagegen/storage-hunter/visitor_ochre.png
+Output: output/imagegen/storage-hunter-museum-walk-rework/visitor_ochre_walk.png
+
+Create an eight-frame IN-PLACE walking cycle for the character in the attached reference sheet. Preserve the reference identity, face, hair, clothing, proportions, materials, lighting and right-facing slightly oblique side view. This is a new WALK-ONLY sheet; the game will retain the original idle/photo sheet separately.
+
+Deliver one PNG, exactly 1024 x 768 pixels, sRGB, true RGBA transparency. Exactly 4 columns x 2 rows; each cell is 256 x 384 pixels. All 8 cells are WALK frames, in row-major order. No idle or camera poses. No grid lines, labels, text, watermark, floor, checkerboard, baked shadows or opaque background.
+
+Use these eight distinct phases of ONE continuous gait:
+0. Right-foot contact: right heel forward, left leg behind, left arm forward.
+1. Right loading/down: weight settles onto the right foot; right knee flexes; left heel lifts and toes begin to leave the floor.
+2. Right stance/left passing: right leg supports the body; left knee bends and passes the stance leg; left foot clearly clears the floor.
+3. Right terminal stance/up: right heel rises; left leg swings forward and begins extending toward the next contact.
+4. Left-foot contact: left heel forward, right leg behind, RIGHT arm forward. Near/far legs must exchange roles; do not redraw frame 0 with tiny clothing changes.
+5. Left loading/down: weight settles onto the left foot; left knee flexes; right heel lifts.
+6. Left stance/right passing: left leg supports the body; right knee bends and passes the stance leg; right foot clearly clears the floor.
+7. Left terminal stance/up: left heel rises; right leg swings forward, ready to reconnect seamlessly to frame 0.
+
+The pelvis stays near x=128 in every cell. Keep the body scale stable: head near y=82 and planted shoe sole at y=314. Ground-contact soles stay within 2 pixels of that baseline; airborne feet must rise above it. Allow only 2-4 pixels of natural pelvis/head bob. During each stance, the supporting foot travels backward relative to the centered body; during swing it bends and advances. Arms counter-swing with the legs. Keep both shoes visible, with the near leg's shading and identity consistent across the entire cycle. Do not slide the whole person across cells.
+
+Preserve at least 12 transparent pixels at every cell boundary. Do not resize, re-center, change perspective, swap anatomy or change the face between frames. The last frame must lead into the first frame without a pose jump.
+
+Acceptance: inspect the eight LOWER-BODY silhouettes side by side and preview them as a loop. All eight phases must read as consecutive locomotion. Frames 0 and 4 must visibly exchange the leading leg; frames 2 and 6 must exchange the supporting leg. Reject duplicated contact poses, almost identical extended-stride figures, moving wrinkles without joint motion, knee snapping, floating planted feet and a stance-to-contact jump. Return the finished raster art only.
+```
+
+## visitor_teal_walk.png
+
+```text
+Character: Woman with tied-back dark hair, a knee-length dark teal coat, dark trousers and dark shoes.
 Reference: output/imagegen/storage-hunter/visitor_teal.png
-Output: output/imagegen/storage-hunter-museum-walk-rework/visitor_teal.png
+Output: output/imagegen/storage-hunter-museum-walk-rework/visitor_teal_walk.png
 
-Edit the supplied reference sprite sheet. Preserve the character's identity, clothing, proportions, materials, camera angle, lighting and the entire lower row (idle, idle variation, camera raised, photo). Replace only the four WALK frames in the top row.
+Create an eight-frame IN-PLACE walking cycle for the character in the attached reference sheet. Preserve the reference identity, face, hair, clothing, proportions, materials, lighting and right-facing slightly oblique side view. This is a new WALK-ONLY sheet; the game will retain the original idle/photo sheet separately.
 
-Deliver one 1024 x 768 PNG, sRGB, genuine RGBA transparency. Exactly four columns and two rows: 256 x 384 pixels per cell, row-major order. No grid lines, labels, frame numbers, text, watermark, floor, baked shadows, checkerboard or opaque background. All poses face RIGHT; the game mirrors them for leftward travel. Use the reference's slightly oblique side view consistently.
+Deliver one PNG, exactly 1024 x 768 pixels, sRGB, true RGBA transparency. Exactly 4 columns x 2 rows; each cell is 256 x 384 pixels. All 8 cells are WALK frames, in row-major order. No idle or camera poses. No grid lines, labels, text, watermark, floor, checkerboard, baked shadows or opaque background.
 
-The top row MUST be a real four-pose locomotion cycle:
-1. RIGHT foot forward on the floor, LEFT foot clearly behind; arms counter-swing.
-2. Passing pose: RIGHT leg supports the body, LEFT knee bends and passes forward; the airborne foot clears the floor.
-3. LEFT foot forward on the floor, RIGHT foot clearly behind; opposite arm swing from frame 1. Do not reuse frame 1 with only a hand or jacket change: near and far legs must exchange roles.
-4. Passing pose: LEFT leg supports the body, RIGHT knee bends and passes forward; clearly distinct from frame 2.
+Use these eight distinct phases of ONE continuous gait:
+0. Right-foot contact: right heel forward, left leg behind, left arm forward.
+1. Right loading/down: weight settles onto the right foot; right knee flexes; left heel lifts and toes begin to leave the floor.
+2. Right stance/left passing: right leg supports the body; left knee bends and passes the stance leg; left foot clearly clears the floor.
+3. Right terminal stance/up: right heel rises; left leg swings forward and begins extending toward the next contact.
+4. Left-foot contact: left heel forward, right leg behind, RIGHT arm forward. Near/far legs must exchange roles; do not redraw frame 0 with tiny clothing changes.
+5. Left loading/down: weight settles onto the left foot; left knee flexes; right heel lifts.
+6. Left stance/right passing: left leg supports the body; right knee bends and passes the stance leg; right foot clearly clears the floor.
+7. Left terminal stance/up: left heel rises; right leg swings forward, ready to reconnect seamlessly to frame 0.
 
-Keep the pelvis near cell center x=128. The planted foot must meet y=314 in all four WALK cells, with no more than 2 pixels vertical variation. Keep head scale and torso height consistent; no more than 3 pixels of natural head bob. Match the reference's subject scale: head near y=82, foot near y=314, leaving ample transparent gutter. Feet and hands must never cross cell boundaries. Preserve the other row's original placement rather than resizing the entire character.
+The pelvis stays near x=128 in every cell. Keep the body scale stable: head near y=82 and planted shoe sole at y=314. Ground-contact soles stay within 2 pixels of that baseline; airborne feet must rise above it. Allow only 2-4 pixels of natural pelvis/head bob. During each stance, the supporting foot travels backward relative to the centered body; during swing it bends and advances. Arms counter-swing with the legs. Keep both shoes visible, with the near leg's shading and identity consistent across the entire cycle. Do not slide the whole person across cells.
 
-Frame-to-frame acceptance: compare the lower body alone. The leg silhouettes must show contact / passing / opposite contact / opposite passing. Four almost identical extended-stride figures are a rejection, even if the hands, wrinkles or hair change. No code, bone deformation or procedural substitute art; deliver the finished raster sheet.
+Preserve at least 12 transparent pixels at every cell boundary. Do not resize, re-center, change perspective, swap anatomy or change the face between frames. The last frame must lead into the first frame without a pose jump.
+
+Acceptance: inspect the eight LOWER-BODY silhouettes side by side and preview them as a loop. All eight phases must read as consecutive locomotion. Frames 0 and 4 must visibly exchange the leading leg; frames 2 and 6 must exchange the supporting leg. Reject duplicated contact poses, almost identical extended-stride figures, moving wrinkles without joint motion, knee snapping, floating planted feet and a stance-to-contact jump. Return the finished raster art only.
 ```
 
-## visitor_plum.png
+## visitor_plum_walk.png
 
 ```text
-Character to preserve: Older woman with short grey hair, glasses, a muted plum/charcoal jacket, dark trousers and low shoes.
+Character: Older woman with short grey hair, glasses, a muted plum/charcoal jacket, dark trousers and low shoes.
 Reference: output/imagegen/storage-hunter/visitor_plum.png
-Output: output/imagegen/storage-hunter-museum-walk-rework/visitor_plum.png
+Output: output/imagegen/storage-hunter-museum-walk-rework/visitor_plum_walk.png
 
-Edit the supplied reference sprite sheet. Preserve the character's identity, clothing, proportions, materials, camera angle, lighting and the entire lower row (idle, idle variation, camera raised, photo). Replace only the four WALK frames in the top row.
+Create an eight-frame IN-PLACE walking cycle for the character in the attached reference sheet. Preserve the reference identity, face, hair, clothing, proportions, materials, lighting and right-facing slightly oblique side view. This is a new WALK-ONLY sheet; the game will retain the original idle/photo sheet separately.
 
-Deliver one 1024 x 768 PNG, sRGB, genuine RGBA transparency. Exactly four columns and two rows: 256 x 384 pixels per cell, row-major order. No grid lines, labels, frame numbers, text, watermark, floor, baked shadows, checkerboard or opaque background. All poses face RIGHT; the game mirrors them for leftward travel. Use the reference's slightly oblique side view consistently.
+Deliver one PNG, exactly 1024 x 768 pixels, sRGB, true RGBA transparency. Exactly 4 columns x 2 rows; each cell is 256 x 384 pixels. All 8 cells are WALK frames, in row-major order. No idle or camera poses. No grid lines, labels, text, watermark, floor, checkerboard, baked shadows or opaque background.
 
-The top row MUST be a real four-pose locomotion cycle:
-1. RIGHT foot forward on the floor, LEFT foot clearly behind; arms counter-swing.
-2. Passing pose: RIGHT leg supports the body, LEFT knee bends and passes forward; the airborne foot clears the floor.
-3. LEFT foot forward on the floor, RIGHT foot clearly behind; opposite arm swing from frame 1. Do not reuse frame 1 with only a hand or jacket change: near and far legs must exchange roles.
-4. Passing pose: LEFT leg supports the body, RIGHT knee bends and passes forward; clearly distinct from frame 2.
+Use these eight distinct phases of ONE continuous gait:
+0. Right-foot contact: right heel forward, left leg behind, left arm forward.
+1. Right loading/down: weight settles onto the right foot; right knee flexes; left heel lifts and toes begin to leave the floor.
+2. Right stance/left passing: right leg supports the body; left knee bends and passes the stance leg; left foot clearly clears the floor.
+3. Right terminal stance/up: right heel rises; left leg swings forward and begins extending toward the next contact.
+4. Left-foot contact: left heel forward, right leg behind, RIGHT arm forward. Near/far legs must exchange roles; do not redraw frame 0 with tiny clothing changes.
+5. Left loading/down: weight settles onto the left foot; left knee flexes; right heel lifts.
+6. Left stance/right passing: left leg supports the body; right knee bends and passes the stance leg; right foot clearly clears the floor.
+7. Left terminal stance/up: left heel rises; right leg swings forward, ready to reconnect seamlessly to frame 0.
 
-Keep the pelvis near cell center x=128. The planted foot must meet y=314 in all four WALK cells, with no more than 2 pixels vertical variation. Keep head scale and torso height consistent; no more than 3 pixels of natural head bob. Match the reference's subject scale: head near y=82, foot near y=314, leaving ample transparent gutter. Feet and hands must never cross cell boundaries. Preserve the other row's original placement rather than resizing the entire character.
+The pelvis stays near x=128 in every cell. Keep the body scale stable: head near y=82 and planted shoe sole at y=314. Ground-contact soles stay within 2 pixels of that baseline; airborne feet must rise above it. Allow only 2-4 pixels of natural pelvis/head bob. During each stance, the supporting foot travels backward relative to the centered body; during swing it bends and advances. Arms counter-swing with the legs. Keep both shoes visible, with the near leg's shading and identity consistent across the entire cycle. Do not slide the whole person across cells.
 
-Frame-to-frame acceptance: compare the lower body alone. The leg silhouettes must show contact / passing / opposite contact / opposite passing. Four almost identical extended-stride figures are a rejection, even if the hands, wrinkles or hair change. No code, bone deformation or procedural substitute art; deliver the finished raster sheet.
+Preserve at least 12 transparent pixels at every cell boundary. Do not resize, re-center, change perspective, swap anatomy or change the face between frames. The last frame must lead into the first frame without a pose jump.
+
+Acceptance: inspect the eight LOWER-BODY silhouettes side by side and preview them as a loop. All eight phases must read as consecutive locomotion. Frames 0 and 4 must visibly exchange the leading leg; frames 2 and 6 must exchange the supporting leg. Reject duplicated contact poses, almost identical extended-stride figures, moving wrinkles without joint motion, knee snapping, floating planted feet and a stance-to-contact jump. Return the finished raster art only.
 ```
 
-## visitor_sand.png
+## visitor_sand_walk.png
 
 ```text
-Character to preserve: Man with dark hair, a long sand/tan coat over dark clothing, dark trousers and dark shoes.
+Character: Man with dark hair, a long sand/tan coat over dark clothing, dark trousers and dark shoes.
 Reference: output/imagegen/storage-hunter/visitor_sand.png
-Output: output/imagegen/storage-hunter-museum-walk-rework/visitor_sand.png
+Output: output/imagegen/storage-hunter-museum-walk-rework/visitor_sand_walk.png
 
-Edit the supplied reference sprite sheet. Preserve the character's identity, clothing, proportions, materials, camera angle, lighting and the entire lower row (idle, idle variation, camera raised, photo). Replace only the four WALK frames in the top row.
+Create an eight-frame IN-PLACE walking cycle for the character in the attached reference sheet. Preserve the reference identity, face, hair, clothing, proportions, materials, lighting and right-facing slightly oblique side view. This is a new WALK-ONLY sheet; the game will retain the original idle/photo sheet separately.
 
-Deliver one 1024 x 768 PNG, sRGB, genuine RGBA transparency. Exactly four columns and two rows: 256 x 384 pixels per cell, row-major order. No grid lines, labels, frame numbers, text, watermark, floor, baked shadows, checkerboard or opaque background. All poses face RIGHT; the game mirrors them for leftward travel. Use the reference's slightly oblique side view consistently.
+Deliver one PNG, exactly 1024 x 768 pixels, sRGB, true RGBA transparency. Exactly 4 columns x 2 rows; each cell is 256 x 384 pixels. All 8 cells are WALK frames, in row-major order. No idle or camera poses. No grid lines, labels, text, watermark, floor, checkerboard, baked shadows or opaque background.
 
-The top row MUST be a real four-pose locomotion cycle:
-1. RIGHT foot forward on the floor, LEFT foot clearly behind; arms counter-swing.
-2. Passing pose: RIGHT leg supports the body, LEFT knee bends and passes forward; the airborne foot clears the floor.
-3. LEFT foot forward on the floor, RIGHT foot clearly behind; opposite arm swing from frame 1. Do not reuse frame 1 with only a hand or jacket change: near and far legs must exchange roles.
-4. Passing pose: LEFT leg supports the body, RIGHT knee bends and passes forward; clearly distinct from frame 2.
+Use these eight distinct phases of ONE continuous gait:
+0. Right-foot contact: right heel forward, left leg behind, left arm forward.
+1. Right loading/down: weight settles onto the right foot; right knee flexes; left heel lifts and toes begin to leave the floor.
+2. Right stance/left passing: right leg supports the body; left knee bends and passes the stance leg; left foot clearly clears the floor.
+3. Right terminal stance/up: right heel rises; left leg swings forward and begins extending toward the next contact.
+4. Left-foot contact: left heel forward, right leg behind, RIGHT arm forward. Near/far legs must exchange roles; do not redraw frame 0 with tiny clothing changes.
+5. Left loading/down: weight settles onto the left foot; left knee flexes; right heel lifts.
+6. Left stance/right passing: left leg supports the body; right knee bends and passes the stance leg; right foot clearly clears the floor.
+7. Left terminal stance/up: left heel rises; right leg swings forward, ready to reconnect seamlessly to frame 0.
 
-Keep the pelvis near cell center x=128. The planted foot must meet y=314 in all four WALK cells, with no more than 2 pixels vertical variation. Keep head scale and torso height consistent; no more than 3 pixels of natural head bob. Match the reference's subject scale: head near y=82, foot near y=314, leaving ample transparent gutter. Feet and hands must never cross cell boundaries. Preserve the other row's original placement rather than resizing the entire character.
+The pelvis stays near x=128 in every cell. Keep the body scale stable: head near y=82 and planted shoe sole at y=314. Ground-contact soles stay within 2 pixels of that baseline; airborne feet must rise above it. Allow only 2-4 pixels of natural pelvis/head bob. During each stance, the supporting foot travels backward relative to the centered body; during swing it bends and advances. Arms counter-swing with the legs. Keep both shoes visible, with the near leg's shading and identity consistent across the entire cycle. Do not slide the whole person across cells.
 
-Frame-to-frame acceptance: compare the lower body alone. The leg silhouettes must show contact / passing / opposite contact / opposite passing. Four almost identical extended-stride figures are a rejection, even if the hands, wrinkles or hair change. No code, bone deformation or procedural substitute art; deliver the finished raster sheet.
+Preserve at least 12 transparent pixels at every cell boundary. Do not resize, re-center, change perspective, swap anatomy or change the face between frames. The last frame must lead into the first frame without a pose jump.
+
+Acceptance: inspect the eight LOWER-BODY silhouettes side by side and preview them as a loop. All eight phases must read as consecutive locomotion. Frames 0 and 4 must visibly exchange the leading leg; frames 2 and 6 must exchange the supporting leg. Reject duplicated contact poses, almost identical extended-stride figures, moving wrinkles without joint motion, knee snapping, floating planted feet and a stance-to-contact jump. Return the finished raster art only.
 ```

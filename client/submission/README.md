@@ -62,7 +62,7 @@ The locker props now share a bounded floor plane, use contact shadows aligned to
 
 The subsequent shadow revision projects the existing prop alpha silhouettes onto a shared floor layer, away from the upper-left scene light. Cast shadows remain below props and UI, resize with the scene, and disappear with cleared debris. Eight viewport comparisons verify that enabling shadows actually darkens visible floor pixels. See `../../docs/overhaul/locker-shadows/README.md`.
 
-The museum now uses a continuous floor from the existing scene raster. Cabinet bases and alpha-derived visitor foot pivots align to that floor; gait advances by distance and preserves facing when a visitor stops. The teal, plum and sand sheets have almost identical leg poses in their walk rows, so those visitors inspect exhibits in place until three replacement atlases arrive. Ochre visitors continue walking. Replacement prompts and checks are in `../../docs/overhaul/museum-grounding/README.md`; this art limitation remains open.
+The museum uses a continuous floor from the existing scene raster, with cabinet bases and alpha-derived visitor foot pivots aligned to that floor. Gait advances by distance and preserves facing when a visitor stops. Visual review rejected all four walk cycles: teal, plum and sand visitors inspect exhibits in place, while the old ochre cycle remains active and visibly needs replacement. Four new eight-frame walk-only sheets are required; the original idle/photo sheets remain available. See `../../docs/overhaul/museum-gait-review/README.md` for recorded evidence and the current handoff. This art limitation remains open.
 
 ## Account binding and submission status
 
