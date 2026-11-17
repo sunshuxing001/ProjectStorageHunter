@@ -166,6 +166,8 @@ def record(browser, base_url, portrait):
                     if (!isUnbox) throw new Error("Locker transition did not finish");
                 }""")
                 phase = 'unboxing'
+                if portrait:
+                    game.locator('#unboxing-stage-box').scroll_into_view_if_needed()
 
         # Spatial excavation and the real moving safe torque needle.
         elif phase == 'unboxing':

@@ -9714,6 +9714,75 @@
             #screen-auction .auction-timer {font-size:12px;padding:6px;}
             #screen-auction .shutter-viewport {height:150px!important;min-height:150px!important;}
         }
+
+        /* Locker props share a floor plane. A tall room must not stretch the pile. */
+        #screen-unboxing {background:#191b18;}
+        #screen-unboxing #unboxing-scene-stage {--haul-floor:18%;min-height:380px;
+            background:linear-gradient(#10121330,#08080655),url('assets/resources/items/generated/art_v3_scene_locker.jpg') center bottom/cover no-repeat;}
+        #screen-unboxing #unboxing-scene-stage .excavation-center-box {position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;pointer-events:none;}
+        #screen-unboxing #unboxing-stage-box {position:absolute;left:50%;bottom:var(--haul-floor);transform:translateX(-50%);
+            width:min(55%,65dvh,680px);height:auto;aspect-ratio:1.65;min-height:0;max-height:none;flex:none;padding:0;margin:0;pointer-events:auto;z-index:4;}
+        #screen-unboxing.debris-cleared #unboxing-stage-box {z-index:1;}
+        #screen-unboxing #buried-container {position:absolute;inset:0;width:100%;height:100%;min-height:0;}
+        #screen-unboxing #buried-relic-img {position:relative;top:10%;max-height:100%;height:100%;object-fit:contain;object-position:center bottom;filter:none;}
+        #screen-unboxing #debris-container {inset:0;width:100%;height:100%;}
+        #screen-unboxing #debris-container .debris-box {--prop-foot:89%;top:auto;width:48%;height:auto;aspect-ratio:1;transform:none;border:0;padding:0;
+            justify-content:flex-end;gap:2px;background:none;box-shadow:none;transition:opacity .25s,filter .12s;isolation:isolate;}
+        #screen-unboxing #debris-container .debris-box:nth-child(1) {left:0;right:auto;bottom:5%;width:53%;z-index:2;}
+        #screen-unboxing #debris-container .debris-box:nth-child(2) {left:auto;right:11%;bottom:16%;width:39%;z-index:1;}
+        #screen-unboxing #debris-container .debris-box:nth-child(3) {left:27%;right:auto;bottom:-14%;width:39%;z-index:3;}
+        #screen-unboxing #debris-container .debris-box:nth-child(4) {left:auto;right:5%;bottom:-13%;width:34%;z-index:4;}
+        #screen-unboxing #debris-container .debris-type-wood,#screen-unboxing #debris-container .debris-type-parts {--prop-foot:86%;}
+        #screen-unboxing #debris-container .debris-type-web {--prop-foot:92%;}
+        #screen-unboxing #debris-container .debris-type-cement {--prop-foot:91%;}
+        #screen-unboxing #debris-container .debris-box:hover {transform:none;filter:brightness(1.1);z-index:10;}
+        #screen-unboxing #debris-container .debris-box:active {transform:none;filter:brightness(.9);}
+        #screen-unboxing #debris-container .debris-icon {inset:0;filter:none;pointer-events:none;}
+        #screen-unboxing #debris-container .debris-icon>.art-cutout {position:relative;width:100%;height:100%;object-fit:contain;z-index:1;filter:brightness(.76) saturate(.82) contrast(.96);}
+        /* Alpha foot positions differ by prop; both raster shadows meet the visible foot. */
+        #screen-unboxing .debris-ground-shadow,#screen-unboxing .debris-contact-shadow {position:absolute;filter:brightness(0);opacity:1;pointer-events:none;}
+        #screen-unboxing .debris-ground-shadow {left:-35%;top:calc(var(--prop-foot) - 15%);width:170%;height:30%;}
+        #screen-unboxing .debris-contact-shadow {left:-15%;top:calc(var(--prop-foot) - 7%);width:130%;height:14%;}
+        #screen-unboxing #debris-container .debris-title,#screen-unboxing #debris-container .debris-action {font-size:12px;line-height:1.25;max-width:94%;padding:2px 5px;z-index:2;}
+        #screen-unboxing #debris-container .debris-title {position:absolute;bottom:17%;left:50%;transform:translateX(-50%);width:max-content;max-width:160px;opacity:0;}
+        #screen-unboxing #debris-container .debris-box:hover .debris-title {opacity:1;}
+        #screen-unboxing #debris-container .debris-action {display:none;}
+        #screen-unboxing #unboxing-scene-stage .salvage-zone {left:6%;bottom:calc(var(--haul-floor) - 9%);width:clamp(100px,17%,220px);height:clamp(100px,25dvh,220px);padding:0;}
+        #screen-unboxing #btn-scrap-claim {position:relative;height:100%;min-height:0;font-size:13px;line-height:1.3;isolation:isolate;filter:brightness(.78) saturate(.84);}
+        #screen-unboxing #unboxing-scene-stage .sec-finds-mini {position:absolute;top:100%;left:0;width:230px;max-width:76vw;max-height:150px;z-index:6;}
+        #screen-unboxing #sec-finds-container.is-concealed {visibility:hidden;pointer-events:none;}
+        #screen-unboxing #unboxing-scene-stage .safe-zone {left:auto;right:6%;top:auto;bottom:var(--haul-floor);width:clamp(100px,16%,210px);height:clamp(100px,25dvh,210px);padding:0;}
+        #screen-unboxing #safe-slot-wrap,#screen-unboxing #mystery-safe-container {height:100%;}
+        #screen-unboxing #unboxing-scene-stage .safe-img-wrap {position:relative;width:100%;height:100%;flex:0 0 100%;filter:none;isolation:isolate;overflow:visible;border:0;border-radius:0;}
+        #screen-unboxing #safe-conceal-mask {display:none!important;}
+        #screen-unboxing #unboxing-scene-stage .safe-img-wrap img {width:100%;height:100%;object-fit:contain;position:relative;z-index:1;filter:brightness(.8) saturate(.85);}
+        #screen-unboxing #btn-scrap-claim::before,#screen-unboxing .safe-img-wrap::before {content:'';position:absolute;left:-35%;bottom:-7%;width:170%;height:28%;z-index:-1;pointer-events:none;
+            background:url('assets/resources/items/generated/art_v3_fx_contact_shadow.webp') 100% 0/400% 200% no-repeat;opacity:1;filter:brightness(0);}
+        #screen-unboxing #unboxing-scene-stage .safe-actions-grid {position:absolute;top:100%;left:0;width:100%;gap:4px;}
+        #screen-unboxing #unboxing-scene-stage .btn-safe-opt {min-height:40px;font-size:12px;line-height:1.25;padding:6px 3px;}
+        #screen-unboxing #unboxing-hint {position:absolute;bottom:7%;left:27%;width:46%;margin:0;text-align:center;pointer-events:none;}
+        #screen-unboxing #unboxing-scene-stage #btn-enter-workshop {position:absolute;left:28%;bottom:8px;width:44%;min-height:44px;pointer-events:auto;}
+        #screen-unboxing #btn-heavy-ad-scan {position:absolute;left:32%;bottom:58px;width:36%;pointer-events:auto;}
+        #screen-unboxing #heavy-crates-rule-tip {position:absolute;left:27%;bottom:71%;width:46%;pointer-events:none;}
+        #screen-unboxing #unboxing-stage-box.multi-crates-active {bottom:var(--haul-floor);height:auto!important;aspect-ratio:auto;max-height:none;gap:6px;}
+        #screen-unboxing .multi-crates-active #buried-container {position:relative;inset:auto;}
+        #screen-unboxing .multi-crates-active #buried-relic-img {top:0;}
+        #screen-unboxing .multi-crates-active #heavy-crates-grid {margin:0;}
+        @media(max-width:600px) {
+            #screen-unboxing #unboxing-scene-stage {--haul-floor:17%;min-height:580px;}
+            #screen-unboxing #unboxing-stage-box {width:92%;max-width:480px;}
+            #screen-unboxing #unboxing-scene-stage .salvage-zone {left:2%;bottom:6%;width:28%;height:110px;}
+            #screen-unboxing #unboxing-scene-stage .safe-zone {right:2%;bottom:7%;width:28%;height:110px;}
+            #screen-unboxing #btn-scrap-claim {font-size:11px;}
+            #screen-unboxing #unboxing-scene-stage .safe-actions-grid {grid-template-columns:1fr 1fr;left:-60%;width:160%;}
+            #screen-unboxing #unboxing-scene-stage .btn-safe-opt {min-height:40px;font-size:11px;}
+            #screen-unboxing #unboxing-hint {left:5%;width:90%;top:14px;bottom:auto;}
+            #screen-unboxing #unboxing-scene-stage #btn-enter-workshop {position:relative;left:auto;bottom:auto;width:100%;margin-top:auto;}
+            #screen-unboxing #unboxing-scene-stage .sec-finds-mini {top:100%;width:180px;}
+            #screen-unboxing #heavy-crates-rule-tip {left:4%;width:92%;bottom:72%;}
+            #screen-unboxing #btn-heavy-ad-scan {left:16%;width:68%;bottom:25%;}
+            #screen-unboxing.debris-cleared #unboxing-scene-stage {min-height:820px;--haul-floor:18%;}
+        }
     </style>
 </head>
 
@@ -19135,7 +19204,9 @@ window.GeneratedArt = Art;
                             if (b.dataset.cleared) b.classList.add('cleared');
                             const icoEl = b.querySelector('.debris-icon');
                             const titleEl = b.querySelector('.debris-title');
-                            if (icoEl) icoEl.innerHTML = CUSTOM_PROP_SVGS[item.cls] || CUSTOM_PROP_SVGS['debris-type-box'];
+                            if (icoEl) icoEl.innerHTML = Art.sprite('fx.contact_shadow', 5, 'debris-ground-shadow')
+                                + Art.sprite('fx.contact_shadow', 5, 'debris-contact-shadow')
+                                + (CUSTOM_PROP_SVGS[item.cls] || CUSTOM_PROP_SVGS['debris-type-box']);
                             const labels={'debris-type-box':{en:'Packing box',es:'Caja de embalaje',zh:'旧包装纸箱'},'debris-type-wood':{en:'Wooden slats',es:'Tablas de madera',zh:'散落木板'},'debris-type-web':{en:'Cobwebs',es:'Telarañas',zh:'陈年蛛网'},'debris-type-parts':{en:'Metal parts tray',es:'Bandeja de piezas',zh:'生锈零件盒'},'debris-type-paper':{en:'Old wrapping paper',es:'Papel de embalaje',zh:'泛黄包装纸'},'debris-type-cement':{en:'Rubble',es:'Escombros',zh:'水泥碎块'}};
                             if (titleEl) titleEl.innerText = labels[item.cls]?.[currentLang] || labels[item.cls]?.en || item.en;
                         });
