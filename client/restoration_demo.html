@@ -9423,9 +9423,7 @@
         .visitor-camera,.visitor-flash {opacity:0;}
         .photographing .visitor-camera {opacity:1;}
         .photographing .visitor-flash {animation:visitor-flash 2s infinite;}
-        .walking .visitor-legs {transform-origin:20px 48px;animation:visitor-step .5s infinite alternate;}
         .visitor-ticket {position:absolute;bottom:70px;left:-10px;white-space:nowrap;pointer-events:auto;background:#e3b851;color:#2a281c;border:1px solid #fff1a3;border-radius:15px;padding:5px;font:bold 11px system-ui;box-shadow:0 2px 7px #0007;cursor:pointer;}
-        @keyframes visitor-step {to{transform:skewX(15deg);}}
         @keyframes visitor-flash {0%,8%,100%{opacity:0}4%{opacity:1}}
         #museum-catalog {flex:none;min-width:0;width:100%;color:#d7c39e;}
         #museum-catalog summary {padding:9px;background:#202c29;cursor:pointer;font-size:12px;}
@@ -9788,6 +9786,23 @@
             #screen-unboxing #btn-heavy-ad-scan {left:16%;width:68%;bottom:25%;}
             #screen-unboxing.debris-cleared #unboxing-scene-stage {min-height:820px;--haul-floor:18%;}
         }
+        /* A side-view gallery needs a continuous floor, rather than a cover-cropped wall. */
+        #museum-gallery-world {width:max(100%,1520px);height:360px;
+            background:url('assets/resources/items/generated/art_v3_scene_museum.jpg') left -200px/1520px 855px repeat-x;isolation:isolate;}
+        #museum-gallery-world::before {content:'';position:absolute;left:0;right:0;bottom:0;height:128px;z-index:0;pointer-events:none;
+            background:url('assets/resources/items/generated/art_v3_scene_museum.jpg') left bottom/1520px 855px repeat-x;}
+        #museum-gallery-cases {z-index:1;}
+        #museum-gallery-cases .gallery-case {flex:1 0 190px;height:275px;transform:none;}
+        #museum-gallery-cases .gallery-case-back,#museum-gallery-cases .gallery-case-glass {top:12px;height:240px;}
+        #museum-gallery-cases .gallery-glass {top:72px;height:130px;}
+        #museum-gallery-cases .gallery-label {top:250px;}
+        #museum-visitors {z-index:2;}
+        #museum-visitors .museum-visitor {--visitor-height:216px;left:-48px;bottom:18px;width:96px;height:156px;filter:none;}
+        #museum-visitors .visitor-body {position:absolute;left:50%;margin-left:calc(var(--visitor-height) / -3);width:calc(var(--visitor-height) * 2 / 3);height:var(--visitor-height);
+            bottom:calc(var(--visitor-height) * (var(--visitor-foot,.8) - 1));z-index:1;}
+        #museum-visitors .visitor-ground-shadow {position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:110px;height:24px;filter:brightness(0);opacity:1;}
+        #museum-visitors .visitor-ticket {bottom:145px;left:-10px;z-index:3;}
+        #museum-visitors .visitor-flash {left:46px;top:28px;z-index:2;opacity:0;}
     </style>
 </head>
 
@@ -21628,7 +21643,35 @@ window.GeneratedArt = Art;
                     let featuredRelicKey = null;
                     let museumAnimationFrame = null;
                     let museumVisitors = [];
+                    let museumVisitorsPositioned = false;
                     let museumLastTime = 0;
+                    // Only the ochre delivery currently contains readable passing poses.
+                    // Other visitors inspect exhibits until their walk atlases are replaced.
+                    const MUSEUM_VISITOR_ART = [
+                        {id:'visitor.ochre',canWalk:true}, {id:'visitor.teal',canWalk:false},
+                        {id:'visitor.plum',canWalk:false}, {id:'visitor.sand',canWalk:false}
+                    ];
+                    const museumVisitorFeet = new Map();
+                    function getMuseumVisitorFoot(id, frame) {
+                        if (!museumVisitorFeet.has(id)) {
+                            const image = Art.images.get(id), atlas = GENERATED_ART[id].atlas;
+                            if (!image) return .8;
+                            const canvas = document.createElement('canvas');
+                            canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
+                            const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
+                            const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+                            const cw=canvas.width/atlas.columns,ch=canvas.height/atlas.rows;
+                            const feet=Array.from({length:atlas.count},(_,n)=>{
+                                const left=n%atlas.columns*cw,top=Math.floor(n/atlas.columns)*ch;
+                                for(let y=ch-1;y>=0;y--)for(let x=0;x<cw;x++) {
+                                    if(pixels[((top+y)*canvas.width+left+x)*4+3]>32)return (y+1)/ch;
+                                }
+                                return .8;
+                            });
+                            museumVisitorFeet.set(id,feet);
+                        }
+                        return museumVisitorFeet.get(id)[frame];
+                    }
                     function featureMuseumRelic(key) {
                         if(crazyGames.adPending||!(unlockedRelics[key]||restoredRepositories[key]))return;
                         featuredRelicKey=key;renderMuseumGallery();scheduleSave();
@@ -21647,9 +21690,15 @@ window.GeneratedArt = Art;
                         document.getElementById('museum-catalog-summary').textContent=processText('Collection inventory · display / sell','Inventario · exponer / vender','藏品图鉴 · 布展 / 寄售');
                         document.getElementById('museum-corridor').setAttribute('aria-label',processText('Museum gallery; scroll to explore eight wings','Galería; desplázate por las ocho salas','博物馆画廊；横向滚动探索八个分区'));
                         const count=featuredRelicKey?(playerRank>=8?8:6):4;
-                        if(museumVisitors.length!==count) {
-                            museumVisitors=Array.from({length:count},(_,i)=>({x:60+i*180,target:Math.floor(Math.random()*8)*190+95,wait:0,photo:false}));
-                            document.getElementById('museum-visitors').innerHTML=museumVisitors.map((v,i)=>`<div class="museum-visitor" data-visitor="${i}">${Art.sprite('visitor.'+['ochre','teal','plum','sand'][i%4],4,'visitor-body')}${Art.sprite('fx.camera_flash',0,'visitor-flash')}<button class="visitor-ticket" type="button" onclick="collectMuseumTickets(event)" hidden></button></div>`).join('');
+                        const positionsReady=cases.getBoundingClientRect().width>0;
+                        if(museumVisitors.length!==count || (!museumVisitorsPositioned && positionsReady)) {
+                            const centers=[...cases.children].map(el=>el.offsetLeft+el.offsetWidth/2);
+                            museumVisitors=Array.from({length:count},(_,i)=>{
+                                const anchor=Math.floor(i*8/count),walk=MUSEUM_VISITOR_ART[i%4].canWalk;
+                                return {x:centers[anchor],target:centers[walk?(anchor+1)%8:anchor],anchor,wait:0,photo:false,walkDistance:i*7,facing:1};
+                            });
+                            museumVisitorsPositioned=positionsReady;
+                            document.getElementById('museum-visitors').innerHTML=museumVisitors.map((v,i)=>`<div class="museum-visitor" data-visitor="${i}">${Art.sprite('fx.contact_shadow',5,'visitor-ground-shadow')}${Art.sprite(MUSEUM_VISITOR_ART[i%4].id,4,'visitor-body')}${Art.sprite('fx.camera_flash',0,'visitor-flash')}<button class="visitor-ticket" type="button" onclick="collectMuseumTickets(event)" hidden></button></div>`).join('');
                         }
                         if(!museumAnimationFrame && document.getElementById('screen-museum').classList.contains('active')) {museumLastTime=0;museumAnimationFrame=requestAnimationFrame(animateMuseumVisitors);}
                     }
@@ -21658,18 +21707,40 @@ window.GeneratedArt = Art;
                         if(!document.getElementById('screen-museum').classList.contains('active'))return;
                         const dt=museumLastTime?Math.min(.06,(time-museumLastTime)/1000):0;museumLastTime=time;
                         if(!document.hidden&&!crazyGames.adPending&&!document.querySelector('.modal-mask.active, #game-menu[open]')) {
+                            const cases=[...document.querySelectorAll('.gallery-case')];
+                            const centers=cases.map(el=>el.offsetLeft+el.offsetWidth/2);
                             museumVisitors.forEach((v,i)=>{
                                 const node=document.querySelector(`[data-visitor="${i}"]`);if(!node)return;
-                                if(v.wait>0)v.wait-=dt;
-                                else if(Math.abs(v.target-v.x)<5){v.wait=2.5+i*.25;v.photo=!!document.querySelectorAll('.gallery-case')[Math.min(7,Math.floor(v.target/190))]?.classList.contains('occupied');v.target=Math.floor(Math.random()*8)*190+95;}
-                                else {v.photo=false;v.x+=Math.sign(v.target-v.x)*dt*(featuredRelicKey?38:30);}
+                                const profile=MUSEUM_VISITOR_ART[i%4];
+                                if(!profile.canWalk)v.x=v.target=centers[v.anchor];
+                                v.x=Math.max(centers[0],Math.min(centers[7],v.x));
+                                v.target=Math.max(centers[0],Math.min(centers[7],v.target));
+                                let moved=0;
+                                if(v.wait>0)v.wait=Math.max(0,v.wait-dt);
+                                else if(Math.abs(v.target-v.x)<.5){
+                                    v.x=v.target;v.wait=2.5+i*.25;
+                                    const at=centers.reduce((best,x,j)=>Math.abs(x-v.x)<Math.abs(centers[best]-v.x)?j:best,0);
+                                    v.photo=cases[at].classList.contains('occupied');
+                                    if(profile.canWalk)v.target=centers[(at+1+Math.floor(Math.random()*7))%8];
+                                } else if(profile.canWalk){
+                                    v.photo=false;v.facing=Math.sign(v.target-v.x);
+                                    moved=Math.min(Math.abs(v.target-v.x),dt*(featuredRelicKey?54:44));
+                                    v.x+=v.facing*moved;v.walkDistance+=moved;
+                                }
                                 node.style.transform=`translateX(${v.x}px)`;
-                                node.classList.toggle('walking',v.wait<=0);node.classList.toggle('photographing',v.photo&&v.wait>0);
-                                const walking=v.wait<=0,photo=v.photo&&v.wait>0;
+                                const walking=moved>0,photo=v.photo&&v.wait>0;
+                                node.classList.toggle('walking',walking);node.classList.toggle('photographing',photo);
                                 const body=node.querySelector('.visitor-body');
-                                Art.frame(body,'visitor.'+['ochre','teal','plum','sand'][i%4],walking?Math.floor(time/125)%4:photo?(v.wait>1.8?6:7):4);
-                                body.style.transform=`scaleX(${walking&&v.target<v.x?-1:1})`;
-                                Art.frame(node.querySelector('.visitor-flash'),'fx.camera_flash',photo&&v.wait<1.8&&v.wait>1.6?1:0);
+                                // A cycle advances with distance, so paused/stationary visitors never tread or skate.
+                                const cycleLength=body.offsetHeight*.3;
+                                const frame=walking?Math.floor(v.walkDistance/cycleLength*4)%4:photo?(v.wait>1.8?6:7):(v.wait>1.2?4:5);
+                                Art.frame(body,profile.id,frame);
+                                body.style.setProperty('--visitor-foot',getMuseumVisitorFoot(profile.id,frame));
+                                body.style.transform=`scaleX(${v.facing})`;
+                                const flash=node.querySelector('.visitor-flash'),flashing=photo&&v.wait<1.8&&v.wait>1.6;
+                                flash.style.opacity=flashing?1:0;
+                                flash.style.left=v.facing<0?'-2px':'46px';
+                                Art.frame(flash,'fx.camera_flash',flashing?1:0);
                                 const bubble=node.querySelector('.visitor-ticket');
                                 const available=pendingMuseumTickets>0&&v.wait>0&&museumVisitors.findIndex(visitor=>visitor.wait>0)===i;
                                 bubble.hidden=!available;

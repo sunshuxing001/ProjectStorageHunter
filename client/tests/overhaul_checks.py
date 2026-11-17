@@ -160,6 +160,19 @@ def check_phase4(page, built_url):
     feature=page.evaluate('featuredRelicKey');page.evaluate('saveProgress()')
     before=page.locator('.museum-visitor').first.get_attribute('style');page.wait_for_timeout(250)
     assert page.locator('.museum-visitor').first.get_attribute('style')!=before
+    # Actual gait frames must advance while the visitor moves; incomplete atlases must not slide.
+    gait=[]
+    stationary=page.evaluate('museumVisitors.slice(1,4).map(v=>v.x)')
+    for _ in range(8):
+        gait.append(page.locator('.visitor-body').first.get_attribute('data-frame'))
+        page.wait_for_timeout(180)
+    assert len(set(gait))>=3,gait
+    assert page.evaluate('museumVisitors.slice(1,4).map(v=>v.x)')==stationary
+    page.evaluate("document.getElementById('game-menu').open=true")
+    paused=page.evaluate('museumVisitors.map(v=>[v.x,v.walkDistance])')
+    page.wait_for_timeout(250)
+    assert page.evaluate('museumVisitors.map(v=>[v.x,v.walkDistance])')==paused
+    page.evaluate("document.getElementById('game-menu').open=false")
     # Set a visitor at a case to make arrival deterministic without adding any tickets.
     page.evaluate("museumVisitors[0].x=museumVisitors[0].target=95;museumVisitors[0].wait=0")
     page.wait_for_timeout(80)

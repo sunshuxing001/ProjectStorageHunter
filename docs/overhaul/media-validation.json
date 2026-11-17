@@ -1,26 +1,26 @@
 [
   {
-    "duration": 17.555,
+    "duration": 17.587,
     "width": 1920,
     "height": 1080,
     "file": "preview_landscape_1920x1080.mp4",
-    "bytes": 9897783,
-    "sha256": "926671bacda102fd05abdd9274c52d2fae84cb11a333de9f0b9cc803d7ac802f",
+    "bytes": 9568868,
+    "sha256": "319d88a8f7aa8dc62742c250ab0987759e686d6a2b592ded2b0233be8ec464b8",
     "moofCount": 0,
     "sampleCounts": [
-      500
+      480
     ]
   },
   {
-    "duration": 17.524,
+    "duration": 17.548,
     "width": 1080,
     "height": 1620,
     "file": "preview_portrait_1080x1620.mp4",
-    "bytes": 8574879,
-    "sha256": "d66ca56a8c4ee29ffdaf21ff8274556b3382bb36288a567f284117c8211e279e",
+    "bytes": 7885062,
+    "sha256": "598ec7687123b02ad825f40a4365f3fdb2283e9958acd09b7e54b6f565f47c0b",
     "moofCount": 0,
     "sampleCounts": [
-      452
+      420
     ]
   }
 ]

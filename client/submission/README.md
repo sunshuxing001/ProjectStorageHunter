@@ -2,11 +2,11 @@
 
 ## Upload files
 
-- Game: `../crazygames_build/index.html` — 16,923,881 bytes (16.92 MB / 16.14 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
-- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,067,942 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
+- Game: `../crazygames_build/index.html` — 16,929,396 bytes (16.93 MB / 16.15 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
+- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,069,266 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
 - Covers: `cover_landscape_1920x1080.png`, `cover_800x450.png`, `cover_portrait_800x1200.png`, `cover_square_800x800.png`.
-- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.555 seconds, 9,897,783 bytes.
-- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.524 seconds, 8,574,879 bytes.
+- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.587 seconds, 9,568,868 bytes.
+- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.548 seconds, 7,885,062 bytes.
 
 Build outputs are ignored by git. Run the build command to regenerate the entry, ZIP and `build-manifest.json`; that manifest is authoritative for current sizes and SHA256. Submit as HTML5 / Canvas 2D. The abandoned Cocos project has been removed.
 
@@ -61,6 +61,8 @@ The 2026-11-17 quality revision puts secondary navigation and language/music set
 The locker props now share a bounded floor plane, use contact shadows aligned to each raster’s visible lower edge, and match the warehouse lighting. Narrow screens scroll to keep the safe and workshop controls reachable. Eight viewport checks (including 2560×1440) exercise all four debris center clicks and entering the workshop. See `../../docs/overhaul/unboxing-grounding/README.md` for screenshots and final verification.
 
 The subsequent shadow revision projects the existing prop alpha silhouettes onto a shared floor layer, away from the upper-left scene light. Cast shadows remain below props and UI, resize with the scene, and disappear with cleared debris. Eight viewport comparisons verify that enabling shadows actually darkens visible floor pixels. See `../../docs/overhaul/locker-shadows/README.md`.
+
+The museum now uses a continuous floor from the existing scene raster. Cabinet bases and alpha-derived visitor foot pivots align to that floor; gait advances by distance and preserves facing when a visitor stops. The teal, plum and sand sheets have almost identical leg poses in their walk rows, so those visitors inspect exhibits in place until three replacement atlases arrive. Ochre visitors continue walking. Replacement prompts and checks are in `../../docs/overhaul/museum-grounding/README.md`; this art limitation remains open.
 
 ## Account binding and submission status
 

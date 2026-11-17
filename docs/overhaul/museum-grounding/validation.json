@@ -1,0 +1,350 @@
+{
+  "bundleSha256": "e84a3920b39412c8a2dfe7d0446eaa78d6eb871abfcf82c7f39eb6c4a9abd050",
+  "cases": [
+    {
+      "viewport": [
+        1280,
+        720
+      ],
+      "layout": {
+        "height": 360,
+        "floorHeight": 128,
+        "feet": [
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          }
+        ],
+        "overflow": false,
+        "unusedCorridor": -266
+      },
+      "walkFrames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "distance": 64.53040000000006,
+      "stationaryFallback": true,
+      "pauseAndFacing": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "layout": {
+        "height": 360,
+        "floorHeight": 128,
+        "feet": [
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          }
+        ],
+        "overflow": false,
+        "unusedCorridor": 0
+      },
+      "walkFrames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "distance": 64.53040000000001,
+      "stationaryFallback": true,
+      "pauseAndFacing": true
+    },
+    {
+      "viewport": [
+        907,
+        510
+      ],
+      "layout": {
+        "height": 360,
+        "floorHeight": 128,
+        "feet": [
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          }
+        ],
+        "overflow": false,
+        "unusedCorridor": -639
+      },
+      "walkFrames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "distance": 75.53040000000001,
+      "stationaryFallback": true,
+      "pauseAndFacing": true
+    },
+    {
+      "viewport": [
+        800,
+        450
+      ],
+      "layout": {
+        "height": 360,
+        "floorHeight": 128,
+        "feet": [
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          }
+        ],
+        "overflow": false,
+        "unusedCorridor": -746
+      },
+      "walkFrames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "distance": 65.2608,
+      "stationaryFallback": true,
+      "pauseAndFacing": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "layout": {
+        "height": 360,
+        "floorHeight": 128,
+        "feet": [
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          }
+        ],
+        "overflow": false,
+        "unusedCorridor": -1156
+      },
+      "walkFrames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "distance": 64.53040000000001,
+      "stationaryFallback": true,
+      "pauseAndFacing": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "layout": {
+        "height": 360,
+        "floorHeight": 128,
+        "feet": [
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          }
+        ],
+        "overflow": false,
+        "unusedCorridor": -702
+      },
+      "walkFrames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "distance": 65.2652,
+      "stationaryFallback": true,
+      "pauseAndFacing": true
+    },
+    {
+      "viewport": [
+        360,
+        540
+      ],
+      "layout": {
+        "height": 360,
+        "floorHeight": 128,
+        "feet": [
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          }
+        ],
+        "overflow": false,
+        "unusedCorridor": -1186
+      },
+      "walkFrames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "distance": 64.52600000000002,
+      "stationaryFallback": true,
+      "pauseAndFacing": true
+    },
+    {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "layout": {
+        "height": 360,
+        "floorHeight": 128,
+        "feet": [
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          },
+          {
+            "foot": 342,
+            "anchor": 342,
+            "shadow": true
+          }
+        ],
+        "overflow": false,
+        "unusedCorridor": 0
+      },
+      "walkFrames": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "distance": 64.52600000000008,
+      "stationaryFallback": true,
+      "pauseAndFacing": true
+    }
+  ],
+  "errors": []
+}
