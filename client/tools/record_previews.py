@@ -249,7 +249,11 @@ def record(browser, base_url, portrait):
         elif phase == 'appraisal':
             if t >= 15.25 and not haggle_clicked:
                 haggle_clicked = True
-                game.evaluate("document.getElementById('haggle-offer-slider').value=110;submitSliderCounterOffer()")
+                # The unsealed practical find suits the pawn buyer. Use the visible
+                # controls so the slider text and submitted asking price agree.
+                game.locator('#buyer-card-pawn').click()
+                game.locator('#haggle-offer-slider').fill('118')
+                game.locator('#btn-buyer-haggle').click()
                 if portrait:
                     game.locator('#btn-sell-relic').scroll_into_view_if_needed()
 

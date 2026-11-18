@@ -9805,6 +9805,79 @@
         #museum-visitors .visitor-ground-shadow {position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:110px;height:24px;filter:brightness(0);opacity:1;}
         #museum-visitors .visitor-ticket {bottom:145px;left:-10px;z-index:3;}
         #museum-visitors .visitor-flash {left:46px;top:28px;z-index:2;opacity:0;}
+
+        /* Review fixes: readable trading actions and a continuous short-screen workbench. */
+        #modal-appraisal #btn-sell-relic,#modal-appraisal #btn-keep-museum {font-size:14px!important;min-height:44px;}
+        #modal-appraisal .buyer-preference {display:none;}
+        #buyer-terms-hint {font-size:13px;line-height:1.35;color:#f5ead7;margin:2px 0;}
+        #screen-workshop #btn-to-appraisal,#screen-workshop #btn-power-buffer {font-size:14px!important;min-height:44px!important;}
+        #ws-options {color:#f5ead7;background:#302319e8;border:1px solid #8a7354;border-radius:6px;}
+        #ws-options summary {padding:12px 8px;min-height:44px;font-size:13px;cursor:pointer;box-sizing:border-box;}
+        #ws-options[open] {padding-bottom:6px;}
+        #ws-options>button,#ws-options .btn-upgrade-tools {width:100%;min-height:44px!important;font-size:14px!important;}
+        #ws-options .section-label {display:none;}
+        #ws-options #ws-active-tool-hint {display:block!important;}
+        #screen-museum .sanctuary-wings-bar {display:flex!important;overflow-x:auto;flex-wrap:nowrap;gap:8px;justify-content:flex-start;min-height:52px;flex-shrink:0;}
+        #screen-museum .sanctuary-wing-chip {flex:0 0 auto;min-width:110px;min-height:44px;font-size:13px!important;padding:8px 12px;}
+        #screen-museum #btn-museum-full-catalog,#screen-museum #btn-collect-museum-tickets {min-height:44px;font-size:13px;}
+        @media(max-width:600px) {
+            #screen-workshop.active {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(200px,1fr) auto;}
+            #screen-workshop .ws-sidebar-right {position:relative;}
+            #screen-workshop .btn-ws-action {display:flex;flex-direction:column;}
+            #screen-workshop .tools-box {display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;gap:4px;}
+            #screen-workshop .tools-box .tool-card {flex:1 0 72px;min-height:58px;}
+            #screen-workshop .tools-box .process-tool:not([hidden]) {flex:1 0 86px;}
+            #screen-workshop #ws-options {order:3;}
+        }
+        @media(max-width:600px) and (max-height:700px) {
+            #screen-workshop.active {height:calc(100dvh - 54px - var(--safe-area-inset-top,0px) - var(--safe-area-inset-bottom,0px));min-height:0!important;
+                grid-template-columns:minmax(0,1fr) 148px;grid-template-rows:68px minmax(100px,1fr) 44px 150px;gap:4px;padding-top:4px!important;padding-bottom:4px!important;}
+            #screen-workshop .ws-sidebar-left {display:contents!important;}
+            #screen-workshop .item-info-card {grid-row:1;grid-column:1;padding:4px!important;overflow:auto;}
+            #screen-workshop .item-title {font-size:12px!important;line-height:1.2!important;}
+            #screen-workshop .ws-auth-status-pill {font-size:11px;margin:0;padding:0;}
+            #screen-workshop .condition-meter {grid-row:1;grid-column:2;margin:0!important;display:grid;grid-template-columns:minmax(0,1fr) 30px;grid-template-rows:repeat(3,minmax(0,1fr));padding:2px 4px!important;}
+            #screen-workshop .ws-sidebar-left .grade-badge-wrap {grid-row:1/span 3;}
+            #screen-workshop .condition-meter .meter-row {font-size:10px!important;line-height:1!important;}
+            #screen-workshop .condition-meter .progress-track {display:none;}
+            #screen-workshop .ws-inspect-bar {grid-row:3;grid-column:1/-1;display:flex;justify-content:center;gap:6px;}
+            #screen-workshop .ws-inspect-bar button {flex:1;min-height:44px;font-size:13px;}
+            #screen-workshop .ws-center-stage {grid-row:2;grid-column:1/-1;min-height:0!important;height:100%;overflow:hidden;}
+            #screen-workshop #workbench-box {width:min(100%,calc(100dvh - 340px - var(--safe-area-inset-top,0px) - var(--safe-area-inset-bottom,0px)))!important;min-width:100px;max-height:100%;margin:auto;}
+            #screen-workshop .ws-sidebar-right {grid-row:4;grid-column:1/-1;display:flex;flex-direction:column;gap:3px;height:auto;}
+            #screen-workshop .tools-box {padding:2px;margin:0;min-height:54px;}
+            #screen-workshop .tools-box .tool-card {min-height:48px;padding:2px;font-size:12px;gap:2px;}
+            #screen-workshop .tool-ico,#screen-workshop .tool-ico .art-cutout,#screen-workshop .process-tool>.art-cutout {width:28px;height:24px;}
+            #screen-workshop .tool-name {font-size:12px!important;}
+            #screen-workshop #restoration-process-hint {position:absolute;bottom:calc(100% + 48px);left:0;right:0;background:#302319ed;font-size:12px;pointer-events:none;}
+            #screen-workshop #restoration-process-hint:empty {display:none;}
+            #screen-workshop .btn-ws-action {margin:0;gap:2px;}
+            #screen-workshop #btn-to-appraisal {min-height:44px!important;}
+            #screen-workshop #ws-options {position:relative;z-index:20;}
+            #screen-workshop #ws-options[open] {position:absolute;bottom:0;left:0;right:0;max-height:calc(100dvh - 130px);overflow:auto;box-shadow:0 -10px 25px #0008;}
+            #modal-appraisal .certificate-card {padding:10px;gap:6px;}
+            #modal-appraisal .cert-header {font-size:17px;}
+            #modal-appraisal .cert-col-left {grid-template-columns:96px minmax(0,1fr);gap:4px;}
+            #modal-appraisal #cert-relic-img {height:80px;}
+            #modal-appraisal .cert-relic-name {font-size:12px;}
+            #modal-appraisal .cert-grade-box {padding:3px;gap:5px;}
+            #modal-appraisal .cert-pricing-grid {grid-template-columns:1fr 1fr;gap:3px;}
+            #modal-appraisal .price-num {font-size:18px;}
+            #modal-appraisal .price-title {font-size:11px;}
+            #modal-appraisal #counter-buyer-portrait {display:none!important;}
+            #modal-appraisal .buyer-offer-card {min-height:52px;}
+            #modal-appraisal .buyer-haggle-desk {padding:2px;gap:4px;}
+            #modal-appraisal .buyer-haggle-bar {gap:4px;}
+            #modal-appraisal .buyer-quote-text {font-size:13px;min-height:32px;}
+            #modal-appraisal .cert-disposition-group {position:sticky;bottom:-10px;background:#302319;padding:4px 0;margin-top:4px;}
+        }
+        /* On a narrow auction, reserve real space for the coach instead of covering clues. */
+        @media(max-width:600px) {
+            body.auction-coached #screen-auction {padding-bottom:86px!important;}
+            body.auction-coached #tutorial-coach-dock {position:fixed;top:auto!important;bottom:calc(4px + var(--safe-area-inset-bottom,0px))!important;}
+        }
+        #ws-loading-surface {position:absolute;inset:35% 8%;z-index:35;background:#302319f2;color:#f5ead7;border:1px solid #e8c786;border-radius:8px;font-size:14px;}
+        #ws-loading-surface[hidden] {display:none;}
     </style>
 </head>
 
@@ -9819,23 +9892,41 @@
         <div class="loading-status" id="loading-status-text">Initializing Workshop... 12%</div>
         <script>
 /* __GENERATED_ART_START__ */
-const GENERATED_ART = {"relic.mechanic.clean":{"src":"assets/resources/items/generated/art_v3_relic_mechanic_clean.webp","size":[768,768],"atlas":null},"relic.mechanic.mud":{"src":"assets/resources/items/generated/art_v3_relic_mechanic_mud.webp","size":[640,640],"atlas":null},"relic.mechanic.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_mechanic_corrosion.webp","size":[640,640],"atlas":null},"relic.mansion.clean":{"src":"assets/resources/items/generated/art_v3_relic_mansion_clean.webp","size":[768,768],"atlas":null},"relic.mansion.mud":{"src":"assets/resources/items/generated/art_v3_relic_mansion_mud.webp","size":[640,640],"atlas":null},"relic.mansion.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_mansion_corrosion.webp","size":[640,640],"atlas":null},"relic.collector.clean":{"src":"assets/resources/items/generated/art_v3_relic_collector_clean.webp","size":[768,768],"atlas":null},"relic.collector.mud":{"src":"assets/resources/items/generated/art_v3_relic_collector_mud.webp","size":[640,640],"atlas":null},"relic.collector.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_collector_corrosion.webp","size":[640,640],"atlas":null},"relic.gramophone.clean":{"src":"assets/resources/items/generated/art_v3_relic_gramophone_clean.webp","size":[768,768],"atlas":null},"relic.gramophone.mud":{"src":"assets/resources/items/generated/art_v3_relic_gramophone_mud.webp","size":[640,640],"atlas":null},"relic.gramophone.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_gramophone_corrosion.webp","size":[640,640],"atlas":null},"relic.leica.clean":{"src":"assets/resources/items/generated/art_v3_relic_leica_clean.webp","size":[768,768],"atlas":null},"relic.leica.mud":{"src":"assets/resources/items/generated/art_v3_relic_leica_mud.webp","size":[640,640],"atlas":null},"relic.leica.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_leica_corrosion.webp","size":[640,640],"atlas":null},"relic.diving.clean":{"src":"assets/resources/items/generated/art_v3_relic_diving_clean.webp","size":[768,768],"atlas":null},"relic.diving.mud":{"src":"assets/resources/items/generated/art_v3_relic_diving_mud.webp","size":[640,640],"atlas":null},"relic.diving.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_diving_corrosion.webp","size":[640,640],"atlas":null},"relic.faberge.clean":{"src":"assets/resources/items/generated/art_v3_relic_faberge_clean.webp","size":[768,768],"atlas":null},"relic.faberge.mud":{"src":"assets/resources/items/generated/art_v3_relic_faberge_mud.webp","size":[640,640],"atlas":null},"relic.faberge.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_faberge_corrosion.webp","size":[640,640],"atlas":null},"relic.arcade.clean":{"src":"assets/resources/items/generated/art_v3_relic_arcade_clean.webp","size":[768,768],"atlas":null},"relic.arcade.mud":{"src":"assets/resources/items/generated/art_v3_relic_arcade_mud.webp","size":[640,640],"atlas":null},"relic.arcade.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_arcade_corrosion.webp","size":[640,640],"atlas":null},"relic.sextant.clean":{"src":"assets/resources/items/generated/art_v3_relic_sextant_clean.webp","size":[768,768],"atlas":null},"relic.sextant.mud":{"src":"assets/resources/items/generated/art_v3_relic_sextant_mud.webp","size":[640,640],"atlas":null},"relic.sextant.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_sextant_corrosion.webp","size":[640,640],"atlas":null},"relic.sabre.clean":{"src":"assets/resources/items/generated/art_v3_relic_sabre_clean.webp","size":[768,768],"atlas":null},"relic.sabre.mud":{"src":"assets/resources/items/generated/art_v3_relic_sabre_mud.webp","size":[640,640],"atlas":null},"relic.sabre.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_sabre_corrosion.webp","size":[640,640],"atlas":null},"relic.apollo.clean":{"src":"assets/resources/items/generated/art_v3_relic_apollo_clean.webp","size":[768,768],"atlas":null},"relic.apollo.mud":{"src":"assets/resources/items/generated/art_v3_relic_apollo_mud.webp","size":[640,640],"atlas":null},"relic.apollo.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_apollo_corrosion.webp","size":[640,640],"atlas":null},"relic.ming_vase.clean":{"src":"assets/resources/items/generated/art_v3_relic_ming_vase_clean.webp","size":[768,768],"atlas":null},"relic.ming_vase.mud":{"src":"assets/resources/items/generated/art_v3_relic_ming_vase_mud.webp","size":[640,640],"atlas":null},"relic.ming_vase.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_ming_vase_corrosion.webp","size":[640,640],"atlas":null},"relic.jade_seal.clean":{"src":"assets/resources/items/generated/art_v3_relic_jade_seal_clean.webp","size":[768,768],"atlas":null},"relic.jade_seal.mud":{"src":"assets/resources/items/generated/art_v3_relic_jade_seal_mud.webp","size":[640,640],"atlas":null},"relic.jade_seal.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_jade_seal_corrosion.webp","size":[640,640],"atlas":null},"relic.bronze_ding.clean":{"src":"assets/resources/items/generated/art_v3_relic_bronze_ding_clean.webp","size":[768,768],"atlas":null},"relic.bronze_ding.mud":{"src":"assets/resources/items/generated/art_v3_relic_bronze_ding_mud.webp","size":[640,640],"atlas":null},"relic.bronze_ding.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_bronze_ding_corrosion.webp","size":[640,640],"atlas":null},"relic.rembrandt.clean":{"src":"assets/resources/items/generated/art_v3_relic_rembrandt_clean.webp","size":[768,768],"atlas":null},"relic.rembrandt.mud":{"src":"assets/resources/items/generated/art_v3_relic_rembrandt_mud.webp","size":[640,640],"atlas":null},"relic.rembrandt.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_rembrandt_corrosion.webp","size":[640,640],"atlas":null},"relic.water_lilies.clean":{"src":"assets/resources/items/generated/art_v3_relic_water_lilies_clean.webp","size":[768,768],"atlas":null},"relic.water_lilies.mud":{"src":"assets/resources/items/generated/art_v3_relic_water_lilies_mud.webp","size":[640,640],"atlas":null},"relic.water_lilies.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_water_lilies_corrosion.webp","size":[640,640],"atlas":null},"relic.benin_mask.clean":{"src":"assets/resources/items/generated/art_v3_relic_benin_mask_clean.webp","size":[768,768],"atlas":null},"relic.benin_mask.mud":{"src":"assets/resources/items/generated/art_v3_relic_benin_mask_mud.webp","size":[640,640],"atlas":null},"relic.benin_mask.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_benin_mask_corrosion.webp","size":[640,640],"atlas":null},"relic.aztec_mask.clean":{"src":"assets/resources/items/generated/art_v3_relic_aztec_mask_clean.webp","size":[768,768],"atlas":null},"relic.aztec_mask.mud":{"src":"assets/resources/items/generated/art_v3_relic_aztec_mask_mud.webp","size":[640,640],"atlas":null},"relic.aztec_mask.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_aztec_mask_corrosion.webp","size":[640,640],"atlas":null},"relic.tiki_totem.clean":{"src":"assets/resources/items/generated/art_v3_relic_tiki_totem_clean.webp","size":[768,768],"atlas":null},"relic.tiki_totem.mud":{"src":"assets/resources/items/generated/art_v3_relic_tiki_totem_mud.webp","size":[640,640],"atlas":null},"relic.tiki_totem.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_tiki_totem_corrosion.webp","size":[640,640],"atlas":null},"relic.scarab_amulet.clean":{"src":"assets/resources/items/generated/art_v3_relic_scarab_amulet_clean.webp","size":[768,768],"atlas":null},"relic.scarab_amulet.mud":{"src":"assets/resources/items/generated/art_v3_relic_scarab_amulet_mud.webp","size":[640,640],"atlas":null},"relic.scarab_amulet.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_scarab_amulet_corrosion.webp","size":[640,640],"atlas":null},"relic.genesis_vault.clean":{"src":"assets/resources/items/generated/art_v3_relic_genesis_vault_clean.webp","size":[768,768],"atlas":null},"relic.genesis_vault.mud":{"src":"assets/resources/items/generated/art_v3_relic_genesis_vault_mud.webp","size":[640,640],"atlas":null},"relic.genesis_vault.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_genesis_vault_corrosion.webp","size":[640,640],"atlas":null},"relic.intel_4004.clean":{"src":"assets/resources/items/generated/art_v3_relic_intel_4004_clean.webp","size":[768,768],"atlas":null},"relic.intel_4004.mud":{"src":"assets/resources/items/generated/art_v3_relic_intel_4004_mud.webp","size":[640,640],"atlas":null},"relic.intel_4004.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_intel_4004_corrosion.webp","size":[640,640],"atlas":null},"relic.apple_1.clean":{"src":"assets/resources/items/generated/art_v3_relic_apple_1_clean.webp","size":[768,768],"atlas":null},"relic.apple_1.mud":{"src":"assets/resources/items/generated/art_v3_relic_apple_1_mud.webp","size":[640,640],"atlas":null},"relic.apple_1.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_apple_1_corrosion.webp","size":[640,640],"atlas":null},"relic.euv_wafer.clean":{"src":"assets/resources/items/generated/art_v3_relic_euv_wafer_clean.webp","size":[768,768],"atlas":null},"relic.euv_wafer.mud":{"src":"assets/resources/items/generated/art_v3_relic_euv_wafer_mud.webp","size":[640,640],"atlas":null},"relic.euv_wafer.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_euv_wafer_corrosion.webp","size":[640,640],"atlas":null},"scene.locker":{"src":"assets/resources/items/generated/art_v3_scene_locker.jpg","size":[1280,720],"atlas":null},"scene.locker_empty":{"src":"assets/resources/items/generated/art_v3_scene_locker_empty.jpg","size":[1280,720],"atlas":null},"scene.locker_replica":{"src":"assets/resources/items/generated/art_v3_scene_locker_replica.jpg","size":[1280,720],"atlas":null},"scene.workbench":{"src":"assets/resources/items/generated/art_v3_scene_workbench.jpg","size":[1280,720],"atlas":null},"scene.counter":{"src":"assets/resources/items/generated/art_v3_scene_counter.jpg","size":[1280,720],"atlas":null},"scene.warehouse":{"src":"assets/resources/items/generated/art_v3_scene_warehouse.jpg","size":[1280,720],"atlas":null},"scene.museum":{"src":"assets/resources/items/generated/art_v3_scene_museum.jpg","size":[1280,720],"atlas":null},"scene.clubhouse":{"src":"assets/resources/items/generated/art_v3_scene_clubhouse.jpg","size":[1280,720],"atlas":null},"character.auctioneer_dan":{"src":"assets/resources/items/generated/art_v3_character_auctioneer_dan.webp","size":[512,640],"atlas":null},"character.player_dennis":{"src":"assets/resources/items/generated/art_v3_character_player_dennis.webp","size":[512,640],"atlas":null},"character.rival_dave":{"src":"assets/resources/items/generated/art_v3_character_rival_dave.webp","size":[512,640],"atlas":null},"character.rival_mary":{"src":"assets/resources/items/generated/art_v3_character_rival_mary.webp","size":[512,640],"atlas":null},"character.rival_darrell":{"src":"assets/resources/items/generated/art_v3_character_rival_darrell.webp","size":[512,640],"atlas":null},"character.vip_collector":{"src":"assets/resources/items/generated/art_v3_character_vip_collector.webp","size":[512,640],"atlas":null},"prop.debris_box":{"src":"assets/resources/items/generated/art_v3_prop_debris_box.webp","size":[512,512],"atlas":null},"prop.debris_wood":{"src":"assets/resources/items/generated/art_v3_prop_debris_wood.webp","size":[512,512],"atlas":null},"prop.debris_web":{"src":"assets/resources/items/generated/art_v3_prop_debris_web.webp","size":[512,512],"atlas":null},"prop.debris_parts":{"src":"assets/resources/items/generated/art_v3_prop_debris_parts.webp","size":[512,512],"atlas":null},"prop.debris_paper":{"src":"assets/resources/items/generated/art_v3_prop_debris_paper.webp","size":[512,512],"atlas":null},"prop.debris_cement":{"src":"assets/resources/items/generated/art_v3_prop_debris_cement.webp","size":[512,512],"atlas":null},"prop.clutter_crate":{"src":"assets/resources/items/generated/art_v3_prop_clutter_crate.webp","size":[512,512],"atlas":null},"prop.clutter_tarp":{"src":"assets/resources/items/generated/art_v3_prop_clutter_tarp.webp","size":[512,512],"atlas":null},"prop.clutter_case":{"src":"assets/resources/items/generated/art_v3_prop_clutter_case.webp","size":[512,512],"atlas":null},"prop.secondary_camera":{"src":"assets/resources/items/generated/art_v3_prop_secondary_camera.webp","size":[512,512],"atlas":null},"prop.secondary_token":{"src":"assets/resources/items/generated/art_v3_prop_secondary_token.webp","size":[512,512],"atlas":null},"prop.salvage":{"src":"assets/resources/items/generated/art_v3_prop_salvage.webp","size":[512,512],"atlas":null},"prop.heavy_safe":{"src":"assets/resources/items/generated/art_v3_prop_heavy_safe.webp","size":[512,512],"atlas":null},"prop.mystery_chest":{"src":"assets/resources/items/generated/art_v3_prop_mystery_chest.webp","size":[512,512],"atlas":null},"tool.sponge":{"src":"assets/resources/items/generated/art_v3_tool_sponge.webp","size":[256,256],"atlas":null},"tool.wirebrush":{"src":"assets/resources/items/generated/art_v3_tool_wirebrush.webp","size":[256,256],"atlas":null},"tool.ultrasonic":{"src":"assets/resources/items/generated/art_v3_tool_ultrasonic.webp","size":[256,256],"atlas":null},"tool.polish":{"src":"assets/resources/items/generated/art_v3_tool_polish.webp","size":[256,256],"atlas":null},"tool.loupe":{"src":"assets/resources/items/generated/art_v3_tool_loupe.webp","size":[256,256],"atlas":null},"tool.uv":{"src":"assets/resources/items/generated/art_v3_tool_uv.webp","size":[256,256],"atlas":null},"tool.kintsugi":{"src":"assets/resources/items/generated/art_v3_tool_kintsugi.webp","size":[256,256],"atlas":null},"tool.air":{"src":"assets/resources/items/generated/art_v3_tool_air.webp","size":[256,256],"atlas":null},"tool.crowbar":{"src":"assets/resources/items/generated/art_v3_tool_crowbar.webp","size":[256,256],"atlas":null},"fx.foam":{"src":"assets/resources/items/generated/art_v3_fx_foam.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"gather, spread, crest, thin, pop, dissolve, dissipate, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.brush_contact":{"src":"assets/resources/items/generated/art_v3_fx_brush_contact.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"touch, flex, scrape, shed dust, trail, release, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.rust_flakes":{"src":"assets/resources/items/generated/art_v3_fx_rust_flakes.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"lift, split, scatter, spread, drift, fall, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.mist_jet":{"src":"assets/resources/items/generated/art_v3_fx_mist_jet.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"begin, gather, jet, peak, spread, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.polish":{"src":"assets/resources/items/generated/art_v3_fx_polish.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"begin, grow, sweep, crest, pass, soften, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.reveal":{"src":"assets/resources/items/generated/art_v3_fx_reveal.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"begin, grow, reveal, peak, scatter, settle, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.coin":{"src":"assets/resources/items/generated/art_v3_fx_coin.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"loop","sequence":"front, quarter turn, edge, rear quarter, back, rear quarter, edge, front quarter","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.debris_dust":{"src":"assets/resources/items/generated/art_v3_fx_debris_dust.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"impact, expand, scatter, spread, settle, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.uv_resin":{"src":"assets/resources/items/generated/art_v3_fx_uv_resin.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"dark, light, glow, bright, glow, soften, fade, dark","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.kintsugi":{"src":"assets/resources/items/generated/art_v3_fx_kintsugi.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"start, deposit, bridge, settle, bind, brighten, cure, cured","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.air_puff":{"src":"assets/resources/items/generated/art_v3_fx_air_puff.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"start, jet, lift, scatter, thin, settle, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.camera_flash":{"src":"assets/resources/items/generated/art_v3_fx_camera_flash.webp","size":[1024,256],"atlas":{"columns":4,"rows":1,"count":4,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"dark, bright, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.power_contact":{"src":"assets/resources/items/generated/art_v3_fx_power_contact.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"off, charge, flicker, stabilize, on, on, on, on","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.scratch_decals":{"src":"assets/resources/items/generated/art_v3_fx_scratch_decals.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent scratch variations, not temporal frames","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.hallmark_decals":{"src":"assets/resources/items/generated/art_v3_fx_hallmark_decals.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"steel, brass, copper, porcelain, jade, wood, gilded frame, circuit substrate; independent variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.screw_states":{"src":"assets/resources/items/generated/art_v3_fx_screw_states.webp","size":[1024,256],"atlas":{"columns":4,"rows":1,"count":4,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"seated, turning, lifted, removed","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.contact_shadow":{"src":"assets/resources/items/generated/art_v3_fx_contact_shadow.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent aspect-ratio variations from compact to wide; static variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.flashlight":{"src":"assets/resources/items/generated/art_v3_fx_flashlight.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent beam variations, stable direction and origin; static variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.gallery_spotlight":{"src":"assets/resources/items/generated/art_v3_fx_gallery_spotlight.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent light variations; static variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.shutter_dust":{"src":"assets/resources/items/generated/art_v3_fx_shutter_dust.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"start, fall, scatter, drift, settle, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.gavel_impact":{"src":"assets/resources/items/generated/art_v3_fx_gavel_impact.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"approach, contact, impact, spread, settle, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"visitor.ochre":{"src":"assets/resources/items/generated/art_v3_visitor_ochre.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"visitor.teal":{"src":"assets/resources/items/generated/art_v3_visitor_teal.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"visitor.plum":{"src":"assets/resources/items/generated/art_v3_visitor_plum.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"visitor.sand":{"src":"assets/resources/items/generated/art_v3_visitor_sand.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"setpiece.case_back":{"src":"assets/resources/items/generated/art_v3_setpiece_case_back.webp","size":[512,768],"atlas":null},"setpiece.case_glass":{"src":"assets/resources/items/generated/art_v3_setpiece_case_glass.webp","size":[512,768],"atlas":null},"setpiece.shutter":{"src":"assets/resources/items/generated/art_v3_setpiece_shutter.webp","size":[512,768],"atlas":null},"ui.icons":{"src":"assets/resources/items/generated/art_v3_ui_icons.webp","size":[1024,640],"atlas":{"columns":8,"rows":5,"count":38,"cellSize":[128,128],"fps":0,"playback":"variants","sequence":"Each cell depicts this semantic item in exact order: gavel, museum, vault, ticket, flashlight, loupe, tag, crown, box, trash, lock, unlock, warning, check, sparkle, trophy, chat, coin, video, arrowLeft, refresh, globe, radar, wrench, dice, ledger, scroll, key, shield, pin, mood-confident, mood-skeptical, mood-curious, mood-folded, mood-shocked, mood-annoyed, mood-excited, mood-crowned. Unused cells are transparent.","gutterPixels":12,"pivot":[0.5,0.5]}},"ui.emblem":{"src":"assets/resources/items/generated/art_v3_ui_emblem.webp","size":[128,128],"atlas":null},"visitor.ochre.walk":{"src":"assets/resources/items/generated/art_v3_visitor_ochre_walk.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"loop","sequence":"8-frame in-place walk cycle: R contact, R down, R stance/L pass, R up, L contact, L down, L stance/R pass, L up","gutterPixels":12,"pivot":[0.5,0.8177]}},"visitor.teal.walk":{"src":"assets/resources/items/generated/art_v3_visitor_teal_walk.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"loop","sequence":"8-frame in-place walk cycle: R contact, R down, R stance/L pass, R up, L contact, L down, L stance/R pass, L up","gutterPixels":12,"pivot":[0.5,0.8177]}},"visitor.plum.walk":{"src":"assets/resources/items/generated/art_v3_visitor_plum_walk.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"loop","sequence":"8-frame in-place walk cycle: R contact, R down, R stance/L pass, R up, L contact, L down, L stance/R pass, L up","gutterPixels":12,"pivot":[0.5,0.8177]}},"visitor.sand.walk":{"src":"assets/resources/items/generated/art_v3_visitor_sand_walk.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"loop","sequence":"8-frame in-place walk cycle: R contact, R down, R stance/L pass, R up, L contact, L down, L stance/R pass, L up","gutterPixels":12,"pivot":[0.5,0.8177]}}};
+const GENERATED_ART = {"relic.mechanic.clean":{"src":"assets/resources/items/generated/art_v3_relic_mechanic_clean.webp","size":[768,768],"atlas":null},"relic.mechanic.mud":{"src":"assets/resources/items/generated/art_v3_relic_mechanic_mud.webp","size":[512,512],"atlas":null},"relic.mechanic.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_mechanic_corrosion.webp","size":[512,512],"atlas":null},"relic.mansion.clean":{"src":"assets/resources/items/generated/art_v3_relic_mansion_clean.webp","size":[768,768],"atlas":null},"relic.mansion.mud":{"src":"assets/resources/items/generated/art_v3_relic_mansion_mud.webp","size":[512,512],"atlas":null},"relic.mansion.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_mansion_corrosion.webp","size":[512,512],"atlas":null},"relic.collector.clean":{"src":"assets/resources/items/generated/art_v3_relic_collector_clean.webp","size":[768,768],"atlas":null},"relic.collector.mud":{"src":"assets/resources/items/generated/art_v3_relic_collector_mud.webp","size":[512,512],"atlas":null},"relic.collector.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_collector_corrosion.webp","size":[512,512],"atlas":null},"relic.gramophone.clean":{"src":"assets/resources/items/generated/art_v3_relic_gramophone_clean.webp","size":[768,768],"atlas":null},"relic.gramophone.mud":{"src":"assets/resources/items/generated/art_v3_relic_gramophone_mud.webp","size":[512,512],"atlas":null},"relic.gramophone.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_gramophone_corrosion.webp","size":[512,512],"atlas":null},"relic.leica.clean":{"src":"assets/resources/items/generated/art_v3_relic_leica_clean.webp","size":[768,768],"atlas":null},"relic.leica.mud":{"src":"assets/resources/items/generated/art_v3_relic_leica_mud.webp","size":[512,512],"atlas":null},"relic.leica.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_leica_corrosion.webp","size":[512,512],"atlas":null},"relic.diving.clean":{"src":"assets/resources/items/generated/art_v3_relic_diving_clean.webp","size":[768,768],"atlas":null},"relic.diving.mud":{"src":"assets/resources/items/generated/art_v3_relic_diving_mud.webp","size":[512,512],"atlas":null},"relic.diving.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_diving_corrosion.webp","size":[512,512],"atlas":null},"relic.faberge.clean":{"src":"assets/resources/items/generated/art_v3_relic_faberge_clean.webp","size":[768,768],"atlas":null},"relic.faberge.mud":{"src":"assets/resources/items/generated/art_v3_relic_faberge_mud.webp","size":[512,512],"atlas":null},"relic.faberge.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_faberge_corrosion.webp","size":[512,512],"atlas":null},"relic.arcade.clean":{"src":"assets/resources/items/generated/art_v3_relic_arcade_clean.webp","size":[768,768],"atlas":null},"relic.arcade.mud":{"src":"assets/resources/items/generated/art_v3_relic_arcade_mud.webp","size":[512,512],"atlas":null},"relic.arcade.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_arcade_corrosion.webp","size":[512,512],"atlas":null},"relic.sextant.clean":{"src":"assets/resources/items/generated/art_v3_relic_sextant_clean.webp","size":[768,768],"atlas":null},"relic.sextant.mud":{"src":"assets/resources/items/generated/art_v3_relic_sextant_mud.webp","size":[512,512],"atlas":null},"relic.sextant.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_sextant_corrosion.webp","size":[512,512],"atlas":null},"relic.sabre.clean":{"src":"assets/resources/items/generated/art_v3_relic_sabre_clean.webp","size":[768,768],"atlas":null},"relic.sabre.mud":{"src":"assets/resources/items/generated/art_v3_relic_sabre_mud.webp","size":[512,512],"atlas":null},"relic.sabre.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_sabre_corrosion.webp","size":[512,512],"atlas":null},"relic.apollo.clean":{"src":"assets/resources/items/generated/art_v3_relic_apollo_clean.webp","size":[768,768],"atlas":null},"relic.apollo.mud":{"src":"assets/resources/items/generated/art_v3_relic_apollo_mud.webp","size":[512,512],"atlas":null},"relic.apollo.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_apollo_corrosion.webp","size":[512,512],"atlas":null},"relic.ming_vase.clean":{"src":"assets/resources/items/generated/art_v3_relic_ming_vase_clean.webp","size":[768,768],"atlas":null},"relic.ming_vase.mud":{"src":"assets/resources/items/generated/art_v3_relic_ming_vase_mud.webp","size":[512,512],"atlas":null},"relic.ming_vase.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_ming_vase_corrosion.webp","size":[512,512],"atlas":null},"relic.jade_seal.clean":{"src":"assets/resources/items/generated/art_v3_relic_jade_seal_clean.webp","size":[768,768],"atlas":null},"relic.jade_seal.mud":{"src":"assets/resources/items/generated/art_v3_relic_jade_seal_mud.webp","size":[512,512],"atlas":null},"relic.jade_seal.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_jade_seal_corrosion.webp","size":[512,512],"atlas":null},"relic.bronze_ding.clean":{"src":"assets/resources/items/generated/art_v3_relic_bronze_ding_clean.webp","size":[768,768],"atlas":null},"relic.bronze_ding.mud":{"src":"assets/resources/items/generated/art_v3_relic_bronze_ding_mud.webp","size":[512,512],"atlas":null},"relic.bronze_ding.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_bronze_ding_corrosion.webp","size":[512,512],"atlas":null},"relic.rembrandt.clean":{"src":"assets/resources/items/generated/art_v3_relic_rembrandt_clean.webp","size":[768,768],"atlas":null},"relic.rembrandt.mud":{"src":"assets/resources/items/generated/art_v3_relic_rembrandt_mud.webp","size":[512,512],"atlas":null},"relic.rembrandt.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_rembrandt_corrosion.webp","size":[512,512],"atlas":null},"relic.water_lilies.clean":{"src":"assets/resources/items/generated/art_v3_relic_water_lilies_clean.webp","size":[768,768],"atlas":null},"relic.water_lilies.mud":{"src":"assets/resources/items/generated/art_v3_relic_water_lilies_mud.webp","size":[512,512],"atlas":null},"relic.water_lilies.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_water_lilies_corrosion.webp","size":[512,512],"atlas":null},"relic.benin_mask.clean":{"src":"assets/resources/items/generated/art_v3_relic_benin_mask_clean.webp","size":[768,768],"atlas":null},"relic.benin_mask.mud":{"src":"assets/resources/items/generated/art_v3_relic_benin_mask_mud.webp","size":[512,512],"atlas":null},"relic.benin_mask.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_benin_mask_corrosion.webp","size":[512,512],"atlas":null},"relic.aztec_mask.clean":{"src":"assets/resources/items/generated/art_v3_relic_aztec_mask_clean.webp","size":[768,768],"atlas":null},"relic.aztec_mask.mud":{"src":"assets/resources/items/generated/art_v3_relic_aztec_mask_mud.webp","size":[512,512],"atlas":null},"relic.aztec_mask.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_aztec_mask_corrosion.webp","size":[512,512],"atlas":null},"relic.tiki_totem.clean":{"src":"assets/resources/items/generated/art_v3_relic_tiki_totem_clean.webp","size":[768,768],"atlas":null},"relic.tiki_totem.mud":{"src":"assets/resources/items/generated/art_v3_relic_tiki_totem_mud.webp","size":[512,512],"atlas":null},"relic.tiki_totem.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_tiki_totem_corrosion.webp","size":[512,512],"atlas":null},"relic.scarab_amulet.clean":{"src":"assets/resources/items/generated/art_v3_relic_scarab_amulet_clean.webp","size":[768,768],"atlas":null},"relic.scarab_amulet.mud":{"src":"assets/resources/items/generated/art_v3_relic_scarab_amulet_mud.webp","size":[512,512],"atlas":null},"relic.scarab_amulet.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_scarab_amulet_corrosion.webp","size":[512,512],"atlas":null},"relic.genesis_vault.clean":{"src":"assets/resources/items/generated/art_v3_relic_genesis_vault_clean.webp","size":[768,768],"atlas":null},"relic.genesis_vault.mud":{"src":"assets/resources/items/generated/art_v3_relic_genesis_vault_mud.webp","size":[512,512],"atlas":null},"relic.genesis_vault.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_genesis_vault_corrosion.webp","size":[512,512],"atlas":null},"relic.intel_4004.clean":{"src":"assets/resources/items/generated/art_v3_relic_intel_4004_clean.webp","size":[768,768],"atlas":null},"relic.intel_4004.mud":{"src":"assets/resources/items/generated/art_v3_relic_intel_4004_mud.webp","size":[512,512],"atlas":null},"relic.intel_4004.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_intel_4004_corrosion.webp","size":[512,512],"atlas":null},"relic.apple_1.clean":{"src":"assets/resources/items/generated/art_v3_relic_apple_1_clean.webp","size":[768,768],"atlas":null},"relic.apple_1.mud":{"src":"assets/resources/items/generated/art_v3_relic_apple_1_mud.webp","size":[512,512],"atlas":null},"relic.apple_1.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_apple_1_corrosion.webp","size":[512,512],"atlas":null},"relic.euv_wafer.clean":{"src":"assets/resources/items/generated/art_v3_relic_euv_wafer_clean.webp","size":[768,768],"atlas":null},"relic.euv_wafer.mud":{"src":"assets/resources/items/generated/art_v3_relic_euv_wafer_mud.webp","size":[512,512],"atlas":null},"relic.euv_wafer.corrosion":{"src":"assets/resources/items/generated/art_v3_relic_euv_wafer_corrosion.webp","size":[512,512],"atlas":null},"scene.locker":{"src":"assets/resources/items/generated/art_v3_scene_locker.jpg","size":[1280,720],"atlas":null},"scene.locker_empty":{"src":"assets/resources/items/generated/art_v3_scene_locker_empty.jpg","size":[1280,720],"atlas":null},"scene.locker_replica":{"src":"assets/resources/items/generated/art_v3_scene_locker_replica.jpg","size":[1280,720],"atlas":null},"scene.workbench":{"src":"assets/resources/items/generated/art_v3_scene_workbench.jpg","size":[1280,720],"atlas":null},"scene.counter":{"src":"assets/resources/items/generated/art_v3_scene_counter.jpg","size":[1280,720],"atlas":null},"scene.warehouse":{"src":"assets/resources/items/generated/art_v3_scene_warehouse.jpg","size":[1280,720],"atlas":null},"scene.museum":{"src":"assets/resources/items/generated/art_v3_scene_museum.jpg","size":[1280,720],"atlas":null},"scene.clubhouse":{"src":"assets/resources/items/generated/art_v3_scene_clubhouse.jpg","size":[1280,720],"atlas":null},"character.auctioneer_dan":{"src":"assets/resources/items/generated/art_v3_character_auctioneer_dan.webp","size":[512,640],"atlas":null},"character.player_dennis":{"src":"assets/resources/items/generated/art_v3_character_player_dennis.webp","size":[512,640],"atlas":null},"character.rival_dave":{"src":"assets/resources/items/generated/art_v3_character_rival_dave.webp","size":[512,640],"atlas":null},"character.rival_mary":{"src":"assets/resources/items/generated/art_v3_character_rival_mary.webp","size":[512,640],"atlas":null},"character.rival_darrell":{"src":"assets/resources/items/generated/art_v3_character_rival_darrell.webp","size":[512,640],"atlas":null},"character.vip_collector":{"src":"assets/resources/items/generated/art_v3_character_vip_collector.webp","size":[512,640],"atlas":null},"prop.debris_box":{"src":"assets/resources/items/generated/art_v3_prop_debris_box.webp","size":[512,512],"atlas":null},"prop.debris_wood":{"src":"assets/resources/items/generated/art_v3_prop_debris_wood.webp","size":[512,512],"atlas":null},"prop.debris_web":{"src":"assets/resources/items/generated/art_v3_prop_debris_web.webp","size":[512,512],"atlas":null},"prop.debris_parts":{"src":"assets/resources/items/generated/art_v3_prop_debris_parts.webp","size":[512,512],"atlas":null},"prop.debris_paper":{"src":"assets/resources/items/generated/art_v3_prop_debris_paper.webp","size":[512,512],"atlas":null},"prop.debris_cement":{"src":"assets/resources/items/generated/art_v3_prop_debris_cement.webp","size":[512,512],"atlas":null},"prop.clutter_crate":{"src":"assets/resources/items/generated/art_v3_prop_clutter_crate.webp","size":[512,512],"atlas":null},"prop.clutter_tarp":{"src":"assets/resources/items/generated/art_v3_prop_clutter_tarp.webp","size":[512,512],"atlas":null},"prop.clutter_case":{"src":"assets/resources/items/generated/art_v3_prop_clutter_case.webp","size":[512,512],"atlas":null},"prop.secondary_camera":{"src":"assets/resources/items/generated/art_v3_prop_secondary_camera.webp","size":[512,512],"atlas":null},"prop.secondary_token":{"src":"assets/resources/items/generated/art_v3_prop_secondary_token.webp","size":[512,512],"atlas":null},"prop.salvage":{"src":"assets/resources/items/generated/art_v3_prop_salvage.webp","size":[512,512],"atlas":null},"prop.heavy_safe":{"src":"assets/resources/items/generated/art_v3_prop_heavy_safe.webp","size":[512,512],"atlas":null},"prop.mystery_chest":{"src":"assets/resources/items/generated/art_v3_prop_mystery_chest.webp","size":[512,512],"atlas":null},"tool.sponge":{"src":"assets/resources/items/generated/art_v3_tool_sponge.webp","size":[256,256],"atlas":null},"tool.wirebrush":{"src":"assets/resources/items/generated/art_v3_tool_wirebrush.webp","size":[256,256],"atlas":null},"tool.ultrasonic":{"src":"assets/resources/items/generated/art_v3_tool_ultrasonic.webp","size":[256,256],"atlas":null},"tool.polish":{"src":"assets/resources/items/generated/art_v3_tool_polish.webp","size":[256,256],"atlas":null},"tool.loupe":{"src":"assets/resources/items/generated/art_v3_tool_loupe.webp","size":[256,256],"atlas":null},"tool.uv":{"src":"assets/resources/items/generated/art_v3_tool_uv.webp","size":[256,256],"atlas":null},"tool.kintsugi":{"src":"assets/resources/items/generated/art_v3_tool_kintsugi.webp","size":[256,256],"atlas":null},"tool.air":{"src":"assets/resources/items/generated/art_v3_tool_air.webp","size":[256,256],"atlas":null},"tool.crowbar":{"src":"assets/resources/items/generated/art_v3_tool_crowbar.webp","size":[256,256],"atlas":null},"fx.foam":{"src":"assets/resources/items/generated/art_v3_fx_foam.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"gather, spread, crest, thin, pop, dissolve, dissipate, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.brush_contact":{"src":"assets/resources/items/generated/art_v3_fx_brush_contact.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"touch, flex, scrape, shed dust, trail, release, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.rust_flakes":{"src":"assets/resources/items/generated/art_v3_fx_rust_flakes.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"lift, split, scatter, spread, drift, fall, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.mist_jet":{"src":"assets/resources/items/generated/art_v3_fx_mist_jet.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"begin, gather, jet, peak, spread, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.polish":{"src":"assets/resources/items/generated/art_v3_fx_polish.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"begin, grow, sweep, crest, pass, soften, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.reveal":{"src":"assets/resources/items/generated/art_v3_fx_reveal.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"begin, grow, reveal, peak, scatter, settle, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.coin":{"src":"assets/resources/items/generated/art_v3_fx_coin.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"loop","sequence":"front, quarter turn, edge, rear quarter, back, rear quarter, edge, front quarter","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.debris_dust":{"src":"assets/resources/items/generated/art_v3_fx_debris_dust.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"impact, expand, scatter, spread, settle, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.uv_resin":{"src":"assets/resources/items/generated/art_v3_fx_uv_resin.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"dark, light, glow, bright, glow, soften, fade, dark","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.kintsugi":{"src":"assets/resources/items/generated/art_v3_fx_kintsugi.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"start, deposit, bridge, settle, bind, brighten, cure, cured","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.air_puff":{"src":"assets/resources/items/generated/art_v3_fx_air_puff.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"start, jet, lift, scatter, thin, settle, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.camera_flash":{"src":"assets/resources/items/generated/art_v3_fx_camera_flash.webp","size":[1024,256],"atlas":{"columns":4,"rows":1,"count":4,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"dark, bright, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.power_contact":{"src":"assets/resources/items/generated/art_v3_fx_power_contact.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"off, charge, flicker, stabilize, on, on, on, on","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.scratch_decals":{"src":"assets/resources/items/generated/art_v3_fx_scratch_decals.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent scratch variations, not temporal frames","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.hallmark_decals":{"src":"assets/resources/items/generated/art_v3_fx_hallmark_decals.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"steel, brass, copper, porcelain, jade, wood, gilded frame, circuit substrate; independent variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.screw_states":{"src":"assets/resources/items/generated/art_v3_fx_screw_states.webp","size":[1024,256],"atlas":{"columns":4,"rows":1,"count":4,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"seated, turning, lifted, removed","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.contact_shadow":{"src":"assets/resources/items/generated/art_v3_fx_contact_shadow.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent aspect-ratio variations from compact to wide; static variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.flashlight":{"src":"assets/resources/items/generated/art_v3_fx_flashlight.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent beam variations, stable direction and origin; static variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.gallery_spotlight":{"src":"assets/resources/items/generated/art_v3_fx_gallery_spotlight.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"variants","sequence":"eight independent light variations; static variants","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.shutter_dust":{"src":"assets/resources/items/generated/art_v3_fx_shutter_dust.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"start, fall, scatter, drift, settle, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"fx.gavel_impact":{"src":"assets/resources/items/generated/art_v3_fx_gavel_impact.webp","size":[1024,512],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[256,256],"fps":24,"playback":"once","sequence":"approach, contact, impact, spread, settle, thin, fade, clear","gutterPixels":8,"pivot":[0.5,0.5]}},"visitor.ochre":{"src":"assets/resources/items/generated/art_v3_visitor_ochre.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"visitor.teal":{"src":"assets/resources/items/generated/art_v3_visitor_teal.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"visitor.plum":{"src":"assets/resources/items/generated/art_v3_visitor_plum.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"visitor.sand":{"src":"assets/resources/items/generated/art_v3_visitor_sand.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"state-driven","sequence":"cells 1\u20134: complete walk cycle; cells 5\u20136: idle breathing; cells 7\u20138: raise a compact camera and take a photo","gutterPixels":8,"pivot":[0.5,0.94]}},"setpiece.case_back":{"src":"assets/resources/items/generated/art_v3_setpiece_case_back.webp","size":[512,768],"atlas":null},"setpiece.case_glass":{"src":"assets/resources/items/generated/art_v3_setpiece_case_glass.webp","size":[512,768],"atlas":null},"setpiece.shutter":{"src":"assets/resources/items/generated/art_v3_setpiece_shutter.webp","size":[512,768],"atlas":null},"ui.icons":{"src":"assets/resources/items/generated/art_v3_ui_icons.webp","size":[1024,640],"atlas":{"columns":8,"rows":5,"count":38,"cellSize":[128,128],"fps":0,"playback":"variants","sequence":"Each cell depicts this semantic item in exact order: gavel, museum, vault, ticket, flashlight, loupe, tag, crown, box, trash, lock, unlock, warning, check, sparkle, trophy, chat, coin, video, arrowLeft, refresh, globe, radar, wrench, dice, ledger, scroll, key, shield, pin, mood-confident, mood-skeptical, mood-curious, mood-folded, mood-shocked, mood-annoyed, mood-excited, mood-crowned. Unused cells are transparent.","gutterPixels":12,"pivot":[0.5,0.5]}},"ui.emblem":{"src":"assets/resources/items/generated/art_v3_ui_emblem.webp","size":[128,128],"atlas":null},"visitor.ochre.walk":{"src":"assets/resources/items/generated/art_v3_visitor_ochre_walk.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"loop","sequence":"8-frame in-place walk cycle: R contact, R down, R stance/L pass, R up, L contact, L down, L stance/R pass, L up","gutterPixels":12,"pivot":[0.5,0.8177]}},"visitor.teal.walk":{"src":"assets/resources/items/generated/art_v3_visitor_teal_walk.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"loop","sequence":"8-frame in-place walk cycle: R contact, R down, R stance/L pass, R up, L contact, L down, L stance/R pass, L up","gutterPixels":12,"pivot":[0.5,0.8177]}},"visitor.plum.walk":{"src":"assets/resources/items/generated/art_v3_visitor_plum_walk.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"loop","sequence":"8-frame in-place walk cycle: R contact, R down, R stance/L pass, R up, L contact, L down, L stance/R pass, L up","gutterPixels":12,"pivot":[0.5,0.8177]}},"visitor.sand.walk":{"src":"assets/resources/items/generated/art_v3_visitor_sand_walk.webp","size":[512,384],"atlas":{"columns":4,"rows":2,"count":8,"cellSize":[128,192],"fps":8,"playback":"loop","sequence":"8-frame in-place walk cycle: R contact, R down, R stance/L pass, R up, L contact, L down, L stance/R pass, L up","gutterPixels":12,"pivot":[0.5,0.8177]}}};
 // Raster playback only. Art comes from the reviewed delivery; geometry below
 // controls clipping, hit testing and placement rather than drawing substitute art.
 const Art = {
     images: new Map(),
     ready: false,
-    async preload(onProgress) {
-        const jobs = Object.entries(GENERATED_ART);
+    pending: new Map(),
+    load(id) {
+        if (this.images.has(id)) return Promise.resolve(this.images.get(id));
+        if (this.pending.has(id)) return this.pending.get(id);
+        const job = GENERATED_ART[id];
+        if (!job) return Promise.reject(new Error('Unknown art: '+id));
+        const img = new Image();img.src = job.src;
+        const promise = img.decode().then(() => {this.images.set(id,img);return img;}).finally(()=>this.pending.delete(id));
+        this.pending.set(id,promise);return promise;
+    },
+    async preload(onProgress, ids = Object.keys(GENERATED_ART)) {
         let loaded = 0;
-        await Promise.all(jobs.map(async ([id, job]) => {
-            const img = new Image();
-            img.src = job.src;
-            await img.decode();
-            this.images.set(id, img);
-            onProgress?.(++loaded, jobs.length);
+        // Limit concurrent decodes; surface layers outside the current haul stay encoded.
+        const queue=[...ids];
+        await Promise.all(Array.from({length:Math.min(4,queue.length)},async()=>{
+            while(queue.length){const id=queue.shift();await this.load(id);onProgress?.(++loaded,ids.length);}
         }));
         this.ready = true;
+    },
+    bootIds() {
+        return Object.keys(GENERATED_ART).filter(id=>!/^relic\..+\.(mud|corrosion)$/.test(id) || id.startsWith('relic.mechanic.'));
+    },
+    async surfaces(key) {
+        await Promise.all(['clean','mud','corrosion'].map(kind=>this.load(`relic.${key}.${kind}`)));
+    },
+    releaseOtherSurfaces(key) {
+        for (const id of this.images.keys()) {
+            if (/^relic\..+\.(mud|corrosion)$/.test(id) && !id.startsWith(`relic.${key}.`)) this.images.delete(id);
+        }
     },
     tag(id, cls = '') {
         return `<img class="art-cutout ${cls}" data-art="${id}" src="${GENERATED_ART[id].src}" alt="" draggable="false">`;
@@ -11241,6 +11332,7 @@ window.GeneratedArt = Art;
                         'nav.vault': { en: 'Relic Vault', es: 'Museo de Reliquias', zh: '典藏图鉴' },
                         'nav.resume': { en: 'Continue saved game', es: 'Continuar partida', zh: '继续上次进度' },
                         // --- 1. HUD & System ---
+                        'ws.more_options': {en:'More tools & upgrades',es:'Más herramientas y mejoras',zh:'更多工具与升级'},
                         'hud.title': { en: 'STORAGE HUNTER: CLEAN & FLIP', es: 'CAZADORES DE SUBASTAS: LIMPIA Y VENDE', zh: '仓库寻宝：打磨翻新工坊' },
                         'hud.edition': { en: 'Collector & Workshop Edition', es: 'Edición Taller y Coleccionista', zh: '古董鉴宝与翻新工坊版' },
                         'hud.cash': { en: 'Cash:', es: 'Efectivo:', zh: '现金:' },
@@ -11438,6 +11530,8 @@ window.GeneratedArt = Art;
 
                     function setAppLanguage(lang) {
                         currentLang = lang;
+                        document.getElementById('loading-title-text').textContent=I18N_DICT['hud.title'][lang];
+                        document.getElementById('loading-sub-text').textContent=({en:'AUCTION · RESTORE · APPRAISE',es:'SUBASTA · RESTAURA · VENDE',zh:'竞拍盲仓 · 除锈修复 · 鉴宝致富'})[lang];
                         if (typeof syncDynamicCountI18n === 'function') syncDynamicCountI18n();
                         document.querySelectorAll('.lang-switch .lang-btn').forEach(btn => {
                             btn.classList.toggle('active', btn.dataset.lang === lang);
@@ -11789,7 +11883,7 @@ window.GeneratedArt = Art;
                             } catch (e) { return null; }
                         }
                         gameplayStart() {
-                            if (this.playing || this.adPending || document.hidden) return;
+                            if (this.playing || this.adPending) return;
                             this.playing = true;
                             if (this.isAvailable) this.sdk.game.gameplayStart();
                         }
@@ -16934,16 +17028,16 @@ window.GeneratedArt = Art;
                     }
 
                     function getTrapClue(outcome, kind, unitKey) {
-                        // Observable surface clues are independent of the hidden outcome.
-                        const options=kind==='tag' ? [
-                            {en:'Faded inventory label',es:'Etiqueta de inventario borrosa',zh:'褪色的库存标签'},
-                            {en:'Old wax on the lock',es:'Cera antigua en la cerradura',zh:'锁扣上有旧封蜡'}
-                        ] : [
-                            {en:'Moisture along the door edge',es:'Humedad en el borde de la puerta',zh:'门沿有潮湿痕迹'},
-                            {en:'Scuffed latch and faded paint',es:'Pestillo gastado y pintura descolorida',zh:'锁扣磨损，门漆已褪色'}
-                        ];
-                        const index=Array.from(unitKey||'').reduce((n,c)=>n+c.charCodeAt(0),0)%options.length;
-                        return options[index][currentLang];
+                        // Door labels are atmosphere, not a guarantee about sealed contents.
+                        return ({en:'Sealed contents · Inspect inside before bidding',es:'Contenido sellado · Mira dentro antes de pujar',zh:'内部封存 · 出价前先观察仓内'})[currentLang];
+                    }
+                    function getAuctionEvidence(outcome) {
+                        const clues={
+                            authentic:{en:'Packed crates, varied wear. Contents still unverified.',es:'Cajas llenas y desgaste variado. Contenido sin verificar.',zh:'箱货充实，磨损深浅不一；内容仍待鉴定。'},
+                            counterfeit:{en:'Bright resin seam among aged packing. Inspect carefully.',es:'Una junta de resina brillante entre embalajes viejos. Revisa bien.',zh:'旧包装中露出发亮的树脂接缝，需仔细鉴别。'},
+                            empty_junk:{en:'Torn packing and loose scrap; little solid cargo visible.',es:'Embalajes rotos y chatarra; apenas se ve carga sólida.',zh:'包装破损、散落废料，可见的实心货物很少。'}
+                        };
+                        return (clues[outcome]||clues.authentic)[currentLang];
                     }
 
                     function ensureWaveOutcomes(waveKeys, forceReroll = false) {
@@ -17220,14 +17314,21 @@ window.GeneratedArt = Art;
 
                         setLoadingProgress(20);
                         bindGameMenu();
+                        const options=document.createElement('details');options.id='ws-options';
+                        options.innerHTML='<summary data-i18n="ws.more_options">More tools</summary>';
+                        for(const node of [document.querySelector('.ws-toolbox-header'),document.getElementById('btn-power-buffer'),document.getElementById('ws-active-tool-hint')]) options.appendChild(node);
+                        document.querySelector('.ws-sidebar-right').appendChild(options);
                         bindPointerEvents();
                         bindAuctionFlashlight();
                         crazyGames.refreshAdButtons();
                         await Promise.all([
-                            preloadRelicImages(),
-                            Art.preload((loaded,total)=>setLoadingProgress(20+loaded/total*65)),
+                            Art.preload((loaded,total)=>setLoadingProgress(20+loaded/total*65),Art.bootIds()),
                             crazyGames.init()
                         ]);
+                        for(const key of Object.keys(RELIC_TEXTURE_MAP)) {
+                            const image=Art.images.get('relic.'+key+'.clean');
+                            if(image)relicImageCache[RELIC_TEXTURE_MAP[key]]=image;
+                        }
                         setLoadingProgress(92);
                         try { crazyGames.systemInfo = crazyGames.sdk?.user?.systemInfo; } catch (e) { }
                         setAppLanguage(detectLanguage());
@@ -18084,7 +18185,7 @@ window.GeneratedArt = Art;
                         }
                         const clueEl = document.getElementById('auction-flashlight-clue');
                         if (clueEl) {
-                            clueEl.innerText = getTrapClue(currentLockerOutcome, 'door', selectedUnitKey)
+                            clueEl.innerText = getAuctionEvidence(currentLockerOutcome)
                                 || repo.clueDoors[currentLang];
                         }
                     }
@@ -18113,6 +18214,12 @@ window.GeneratedArt = Art;
                                 : I18N_DICT['auction.btn_bid_high'][currentLang];
                             highBtn.innerHTML = `${uiIcon('gavel')} ${txt}`;
                             highBtn.disabled = isLeading;
+                        }
+                        const buyoutBtn = document.getElementById('btn-bid-buyout');
+                        if (buyoutBtn) {
+                            const price = getBuyoutQuote();
+                            buyoutBtn.textContent = ({en:'Buy now',es:'Comprar ya',zh:'立即买断'})[currentLang] + ` · $${price.toLocaleString()}`;
+                            buyoutBtn.disabled = auctionClosing || highestBidder === 'settled' || price > playerCash;
                         }
                         if (passBtn) {
                             passBtn.disabled = isLeading;
@@ -18243,6 +18350,7 @@ window.GeneratedArt = Art;
                         }
                         document.getElementById('modal-bailout')?.classList.remove('active');
                         audio.init();
+                        counterSession=null;counterSettlementReady=false;
                         auctionClosing = false;
                         auctionCreditUsed = false;
                         selectedUnitKey = unitKey;
@@ -18551,9 +18659,11 @@ window.GeneratedArt = Art;
                         updateAuctionControlsUI();
                     }
 
+                    function getBuyoutQuote() { return Math.floor(currentAuctionBid * 1.75); }
+
                     function playerBuyout() {
                         if (crazyGames.adPending || auctionClosing || highestBidder === 'settled') return;
-                        const buyoutTarget = Math.floor(currentAuctionBid * 1.75);
+                        const buyoutTarget = getBuyoutQuote();
                         if (buyoutTarget > playerCash) {
                             notice('Not enough cash to buy out.', 'Efectivo insuficiente.', '现金不足，无法一口价买断。'); return;
                         }
@@ -20339,6 +20449,8 @@ window.GeneratedArt = Art;
                         }
                         switchScreen('screen-workshop');
                         initWorkshopItem(selectedUnitKey);
+                        syncGameplay();
+                        return workshopSurfacesPromise;
                     }
 
                     // ========================================================
@@ -20399,7 +20511,30 @@ window.GeneratedArt = Art;
                         });
                     }
 
+                    let workshopSurfacesReady = true;
+                    let workshopSurfacesPromise = Promise.resolve();
+                    function prepareWorkshopSurfaces(key, epoch) {
+                        workshopSurfacesReady=['clean','mud','corrosion'].every(kind=>Art.images.has(`relic.${key}.${kind}`));
+                        let status=document.getElementById('ws-loading-surface');
+                        if(!status){status=document.createElement('button');status.id='ws-loading-surface';status.type='button';status.onclick=()=>prepareWorkshopSurfaces(selectedUnitKey,workshopEpoch);document.getElementById('workbench-box').appendChild(status);}
+                        status.hidden=workshopSurfacesReady;
+                        status.textContent=({en:'Preparing item…',es:'Preparando pieza…',zh:'正在准备藏品…'})[currentLang];
+                        status.disabled=true;
+                        document.getElementById('btn-to-appraisal').disabled=!workshopSurfacesReady;
+                        workshopSurfacesPromise=Art.surfaces(key).then(()=>{
+                            if(key!==selectedUnitKey||epoch!==workshopEpoch)return;
+                            if(!workshopSurfacesReady){restoreGeneratedSurfaceFromGrid(ctxMud,mudGrid);restoreGeneratedSurfaceFromGrid(ctxRust,rustGrid);}
+                            workshopSurfacesReady=true;status.hidden=true;
+                            document.getElementById('btn-to-appraisal').disabled=false;
+                            Art.releaseOtherSurfaces(key);
+                        }).catch(()=>{
+                            if(key!==selectedUnitKey||epoch!==workshopEpoch)return;
+                            status.disabled=false;status.hidden=false;
+                            status.textContent=({en:'Tap to retry loading',es:'Toca para reintentar',zh:'点击重试加载'})[currentLang];
+                        });
+                    }
                     function initWorkshopItem(key) {
+                        counterSession=null;counterSettlementReady=false;
                         const repo = REPOSITORIES[key];
                         document.getElementById('ws-item-title').innerText = repo.titles[currentLang];
                         document.getElementById('ws-item-origin').innerText = repo.origins[currentLang];
@@ -20411,6 +20546,7 @@ window.GeneratedArt = Art;
                         wsLastMilestoneTier = 0;
 
                         workshopEpoch++;
+                        prepareWorkshopSurfaces(key,workshopEpoch);
                         wsInspectStartedAt = 0;
                         currentRelicImg = null;
                         objectAlphaPixels = null;
@@ -20617,10 +20753,7 @@ window.GeneratedArt = Art;
                         ctxStamp.restore();
                     }
 
-                    function getSurfaceArtRevision() {
-                        return ['mechanic', 'diving', 'ming_vase'].includes(selectedUnitKey)
-                            ? 'generated-v3-quality-pass1' : 'generated-v3';
-                    }
+                    function getSurfaceArtRevision() { return 'generated-v4-compact-surfaces'; }
 
                     function drawSurfaceDeposits(ctx,kind) {
                         ctx.clearRect(0,0,500,500);
@@ -20875,6 +21008,7 @@ window.GeneratedArt = Art;
                     }
 
                     function scrubAt(x, y, foamReady = false) {
+                        if(!workshopSurfacesReady)return;
                         if (!hasSeenOnboarding) {
                             hasSeenOnboarding = true;
                             document.getElementById('ws-onboarding-guide')?.classList.add('hidden');
@@ -21804,6 +21938,21 @@ window.GeneratedArt = Art;
                     // ========================================================
                     let baseAppraisalValuation = 0;
                     let buyerOffers = { pawn: 0, gallery: 0, vip: 0 };
+                    let buyerTerms = null;
+                    function getBuyerTerms(grade) {
+                        const category=REPOSITORIES[selectedUnitKey]?.category || 'tech';
+                        const art=['fineart','oriental','tribal','ancient'].includes(category);
+                        const practical=['tech','maritime'].includes(category);
+                        const premium=stampDiscovered && ['S','A'].includes(grade);
+                        return {
+                            pawn:{start:practical&&!premium?108:96,cap:practical&&!premium?120:104,
+                                label:({en:'Uncertified practical finds',es:'Piezas prácticas sin certificar',zh:'偏好未认证实用品'})[currentLang]},
+                            gallery:{start:art?112:100,cap:art?128:109,
+                                label:({en:'Art & craft specialist',es:'Especialista en arte y artesanía',zh:'偏好艺术与工艺藏品'})[currentLang]},
+                            vip:{start:premium?108:94,cap:premium?(art?120:124)+(playerRank>=8?6:0):102,
+                                label:({en:'Certified A/S collections',es:'Colecciones A/S certificadas',zh:'偏好已认证 A/S 级收藏'})[currentLang]}
+                        };
+                    }
                     let selectedBuyerKey = 'gallery';
                     let haggleAttempted = false;
                     let haggleOutcome = null;
@@ -21818,6 +21967,30 @@ window.GeneratedArt = Art;
                     let buyerPatience = 3;
                     let haggleRounds = 0;
                     let counterSettlementReady = false;
+                    let counterSession = null;
+                    function captureCounterSession() {
+                        if (!counterSession) return null;
+                        return {unitKey:selectedUnitKey, outcome:currentLockerOutcome,
+                            baseAppraisalValuation, currentAppraisalGrade, buyerOffers:{...buyerOffers},
+                            selectedBuyerKey, haggleAttempted, haggleOutcome, haggleAdUsed,
+                            buyerPatience, haggleRounds, finalValuation, appraisedKeepVal,
+                            lastAppraisedGrade, rewardDoubled, buyerTerms:buyerTerms?structuredClone(buyerTerms):null};
+                    }
+                    function applyCounterSession(saved) {
+                        if (!saved || saved.unitKey!==selectedUnitKey || saved.outcome!==currentLockerOutcome
+                            || !Number.isFinite(saved.baseAppraisalValuation)) return;
+                        baseAppraisalValuation=saved.baseAppraisalValuation;
+                        currentAppraisalGrade=saved.currentAppraisalGrade;
+                        buyerOffers={...saved.buyerOffers};selectedBuyerKey=saved.selectedBuyerKey;
+                        haggleAttempted=!!saved.haggleAttempted;haggleOutcome=saved.haggleOutcome;haggleAdUsed=!!saved.haggleAdUsed;
+                        buyerPatience=saved.buyerPatience;haggleRounds=saved.haggleRounds;
+                        finalValuation=saved.finalValuation;appraisedKeepVal=saved.appraisedKeepVal;
+                        lastAppraisedGrade=saved.lastAppraisedGrade;rewardDoubled=!!saved.rewardDoubled;
+                        buyerTerms=saved.buyerTerms || getBuyerTerms(currentAppraisalGrade);
+                        counterSession=saved;
+                        document.getElementById('cert-sell-price').textContent=`$${finalValuation.toLocaleString()}`;
+                        renderBuyerHaggleDeskUI();updateDispositionButtonsUI();
+                    }
                     let mistakeShelfRelics = {};
 
                     function previewSliderOffer(pctVal) {
@@ -21850,9 +22023,7 @@ window.GeneratedArt = Art;
                         const pct = Number(slider?.value || 110);
                         const ratio = pct / 100;
                         const targetOffer = Math.round(baseAppraisalValuation * Math.max(.85,Math.min(1.35,ratio)));
-                        const acceptCeilingPct = selectedBuyerKey === 'vip'
-                            ? 118 + (playerRank >= 8 ? 12 : 0)
-                            : selectedBuyerKey === 'gallery' ? 109 : 102;
+                        const acceptCeilingPct = buyerTerms[selectedBuyerKey].cap;
 
                         haggleRounds++;
                         if (pct <= acceptCeilingPct) {
@@ -21942,6 +22113,13 @@ window.GeneratedArt = Art;
                             card.classList.toggle('selected',selectedBuyerKey===key);
                             card.setAttribute('aria-pressed',String(selectedBuyerKey===key));
                             card.disabled=haggleAttempted;
+                            let detail=card.querySelector('.buyer-preference');
+                            if(!detail){detail=document.createElement('span');detail.className='buyer-preference';card.appendChild(detail);}
+                            const term=buyerTerms?.[key];
+                            const label=getBuyerTerms(currentAppraisalGrade)[key].label;
+                            detail.textContent=label;
+                            card.title=label;
+
                         });
                         const name=buyerName(selectedBuyerKey),amount=`$${finalValuation.toLocaleString()}`,premium=dealPremium();
                         const quote=document.getElementById('buyer-quote-text');
@@ -21968,6 +22146,10 @@ window.GeneratedArt = Art;
                             : ({en:'Make offer',es:'Hacer oferta',zh:'提交报价'})[currentLang];
                         const portrait=document.getElementById('counter-buyer-portrait');
                         if(portrait) {portrait.src=document.querySelector(`#buyer-card-${selectedBuyerKey} img`).src;portrait.alt=name;}
+                        let terms=document.getElementById('buyer-terms-hint');
+                        if(!terms){terms=document.createElement('p');terms.id='buyer-terms-hint';desk.appendChild(terms);}
+                        const term=buyerTerms?.[selectedBuyerKey];
+                        terms.textContent=term ? getBuyerTerms(currentAppraisalGrade)[selectedBuyerKey].label+' · '+({en:'Target range',es:'Rango objetivo',zh:'收购区间'})[currentLang]+` ${term.start}–${term.cap}%`+(haggleRounds? ' · '+({en:'Quote fixed for this item',es:'Oferta fijada para esta pieza',zh:'本件报价已锁定'})[currentLang]:'') : '';
                         updatePatiencePipsUI();
                     }
 
@@ -21980,11 +22162,8 @@ window.GeneratedArt = Art;
                         if (desk) desk.style.display = 'flex';
                         baseAppraisalValuation = baseVal;
                         currentAppraisalGrade = grade;
-                        buyerOffers = {
-                            pawn: Math.max(25, Math.floor(baseVal * 0.92)),
-                            gallery: baseVal,
-                            vip: baseVal
-                        };
+                        buyerTerms=getBuyerTerms(grade);
+                        buyerOffers=Object.fromEntries(Object.entries(buyerTerms).map(([key,term])=>[key,Math.max(25,Math.round(baseVal*term.start/100))]));
                         selectedBuyerKey = 'gallery';
                         haggleAttempted = false;
                         haggleOutcome = null;
@@ -22156,12 +22335,17 @@ window.GeneratedArt = Art;
                     }
 
                     function openAppraisalModal() {
+                        if (counterSettlementReady || crazyGames.adPending || !workshopSurfacesReady) return;
+                        if (counterSession && (haggleRounds>0 || haggleAttempted) && counterSession.unitKey===selectedUnitKey && counterSession.outcome===currentLockerOutcome) {
+                            applyCounterSession(captureCounterSession());
+                            document.getElementById('modal-appraisal').classList.add('active');
+                            syncGameplay();scheduleSave();return;
+                        }
                         counterSettlementReady=false;
                         document.getElementById('modal-tv-recap').classList.remove('active');
                         document.getElementById('modal-appraisal').classList.remove('settlement-ready');
                         clearTransientFX();
                         scheduleSave();
-                        crazyGames.gameplayStop();
                         const repo = REPOSITORIES[selectedUnitKey];
                         const isCounterfeit = currentLockerOutcome === 'counterfeit';
 
@@ -22243,6 +22427,7 @@ window.GeneratedArt = Art;
                         }
 
                         initBuyerHaggleDesk(finalValuation, grade, isCounterfeit);
+                        counterSession={unitKey:selectedUnitKey,outcome:currentLockerOutcome};
                         const mistakeBtn = document.getElementById('btn-mistake-shelf');
                         if (mistakeBtn) mistakeBtn.style.display = isCounterfeit ? 'block' : 'none';
                         updateDispositionButtonsUI();
@@ -22261,6 +22446,7 @@ window.GeneratedArt = Art;
                         clearTransientFX();
                         document.getElementById('modal-bailout')?.classList.remove('active');
                         counterSettlementReady=true;
+                        syncGameplay();
                         const counter=document.getElementById('modal-appraisal');
                         counter.classList.add('active','settlement-ready');
                         document.getElementById('cert-relic-img').src=RELIC_TEXTURE_MAP[selectedUnitKey];
@@ -22472,9 +22658,9 @@ window.GeneratedArt = Art;
                             iconKey = 'warning';
                             titles = { en: 'BUSTED LOCKER · STAY STRONG!', es: '¡DEPÓSITO TRAMPA · NO TE RINDAS!', zh: '走眼踩坑了 · 别灰心！' };
                             msgs = {
-                                en: 'Even seasoned hunters hit a dud crate sometimes! Tip: inspect doorway clues, sweep the flashlight in auction, and watch Elena\'s reactions next time.',
-                                es: '¡Incluso los expertos caen en trampas! Consejo: revisa las pistas de la puerta, usa la linterna en la subasta y observa las reacciones de Elena.',
-                                zh: '老马也有失蹄时，千万别气馁！小秘诀：下次多看门缝线索、用探照手电筒观察内部，并留意鉴宝女王艾琳娜的表情反应！'
+                                en: 'Even seasoned hunters hit a dud crate sometimes! Tip: look for solid cargo and resin seams with the flashlight before bidding. Rivals react to prices, not authenticity.',
+                                es: '¡Incluso los expertos caen en trampas! Consejo: busca carga sólida y juntas de resina con la linterna. Los rivales reaccionan al precio, no a la autenticidad.',
+                                zh: '老马也有失蹄时，千万别气馁！小秘诀：下次用手电检查实心货物与树脂接缝；对手表情反映竞价，不代表真伪判断。'
                             };
                         }
 
@@ -23324,9 +23510,9 @@ window.GeneratedArt = Art;
                                 allowedSelector: '#screen-workshop button, #screen-workshop button *, .tool-card, .tool-card *, #workbench-box, #workbench-box *, #workshop-canvas-container, canvas',
                                 tag: pick({ en: 'Step 3/3 · Scrub', es: 'Paso 3/3 · Limpiar', zh: '第 3/3 步 · 擦拭' }),
                                 msg: pick({
-                                    en: 'Drag across relic to clean · Switch tools right',
+                                    en: 'Drag across relic to clean · Tap a tool to switch',
                                     es: 'Arrastra para limpiar · Cambia herramienta',
-                                    zh: '按住拖动擦拭修复 · 右侧可切换工具'
+                                    zh: '按住拖动擦拭修复 · 点击工具即可切换'
                                 })
                             };
                         }
@@ -23563,6 +23749,7 @@ window.GeneratedArt = Art;
                     }
 
                     function syncTutorialUI() {
+                        document.body.classList.toggle('auction-coached',progressReady && isFirstFortuneTutorialActive() && document.querySelector('.screen.active')?.id==='screen-auction' && !document.querySelector('.modal-mask.active'));
                         const ring = document.getElementById('tutorial-spotlight-ring');
                         const dock = document.getElementById('tutorial-coach-dock');
                         if (!ring || !dock) return;
@@ -23695,9 +23882,9 @@ window.GeneratedArt = Art;
                     }
                     function syncGameplay() {
                         const screen = document.querySelector('.screen.active')?.id;
-                        const modal = document.querySelector('.modal-mask.active, #game-menu[open]');
-                        const isMenuScreen = screen === 'screen-warehouse' || screen === 'screen-sanctuary' || screen === 'screen-museum';
-                        if (!document.hidden && !modal && !isMenuScreen && !crazyGames.adPending) crazyGames.gameplayStart();
+                        const modal = document.querySelector('.modal-mask.active:not(#modal-appraisal), #game-menu[open]');
+                        const isMenuScreen = screen === 'screen-warehouse' || screen === 'screen-sanctuary';
+                        if (!modal && !isMenuScreen && !counterSettlementReady && !crazyGames.adPending) crazyGames.gameplayStart();
                         else crazyGames.gameplayStop();
                         if (typeof syncTutorialUI === 'function') syncTutorialUI();
                     }
@@ -23715,6 +23902,7 @@ window.GeneratedArt = Art;
                         const isLobbyOrMenu = screen === 'screen-auction' || screen === 'screen-sanctuary' || screen === 'screen-museum';
                         const effectiveScreen = wonModalOpen ? 'screen-unboxing' : (isLobbyOrMenu ? 'screen-warehouse' : screen);
                         const data = {
+                            counterSession: captureCounterSession(),
                             artRevision: getSurfaceArtRevision(),
                             version: 1,
                             playerCash, playerRank, currentLang, selectedUnitKey,
@@ -23943,7 +24131,9 @@ window.GeneratedArt = Art;
                             if (data.screen === 'screen-workshop') {
                                 selectedUnitKey = data.selectedUnitKey;
                                 if (data.currentLockerOutcome) currentLockerOutcome = data.currentLockerOutcome;
+                                await Art.surfaces(selectedUnitKey);
                                 goToWorkshop();
+                                await workshopSurfacesPromise;
                                 if (typeof data.wsScratchAdUsed === 'boolean') wsScratchAdUsed = data.wsScratchAdUsed;
                                 mudRemaining=clampNum(data.mudRemaining,0,1,1);rustRemaining=clampNum(data.rustRemaining,0,1,1);
                                 lusterAchieved=clampNum(data.lusterAchieved,0,1,0);scratchDamage=clampNum(data.scratchDamage,0,100,0);
@@ -23975,6 +24165,10 @@ window.GeneratedArt = Art;
                                 })));
                                 syncWorkshopClueUI();
                                 updateConditionUI();
+                                if (data.counterSession) {
+                                    openAppraisalModal();applyCounterSession(data.counterSession);
+                                    if (!['modal-appraisal','modal-tv-recap'].includes(data.modal)) closeTradingCounter();
+                                }
                                 if (data.modal === 'modal-appraisal' || data.modal === 'modal-tv-recap') {
                                     openAppraisalModal();
                                     if (typeof data.haggleAttempted === 'boolean') haggleAttempted = data.haggleAttempted;

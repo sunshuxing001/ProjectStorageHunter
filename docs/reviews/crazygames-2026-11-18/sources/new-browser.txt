@@ -1,0 +1,128 @@
+[state session=yxpj tab=16989172 ctx=c2 history_complete=false url="" title=""]
+@vom 1
+@view 1800x905
+@layers 1 focus=L1
+L1 page
+  RootWebArea "New games - CrazyGames"
+    group
+      @e37 button "Open/Close sidebar"
+      @e38 link "CrazyGames"
+    form
+      @e39 textbox "Search games and categories" [empty] placeholder="Search games and categories"
+    group
+      @e40 button "Friends"
+      @e41 button "My games"
+      @e42 button "Notifications"
+      @e43 button "User"
+    @e44 button "New Do not sell my data © 2026 CrazyGames Controller detected Explore our controller compatible games New games ..."
+    navigation "New Do not sell my data © 2026 CrazyGames"
+      @e45 link "Home" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e46 link "Recently played" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e47 link "Hot Games" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e48 link "Updated" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e49 link "Originals" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e50 link "Multiplayer" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e51 link "Leaderboards" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e52 link "Action" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e53 link "Adventure" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e54 link "Arcade" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e55 link "Board" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e56 link "Card" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e57 link "Clicker" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e58 link "Driving" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e59 link ".io" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e60 link "Puzzle" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e61 link "Shooting" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e62 link "Simulation" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e63 link "Sports" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e64 link "Strategy" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e65 link "Trivia" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e66 link "Word" [ctx: New Do not sell my data © 2026 CrazyGames]
+      @e67 link "Tags" [ctx: New Do not sell my data © 2026 CrazyGames]
+    StaticText "Controller detected"
+    StaticText "Explore our controller compatible games"
+    @e68 link "Explore games" [ctx: Controller detected Explore our controller compatible games]
+    @e69 button "Close"
+    main "NEW GAMES"
+      img
+      heading "NEW GAMES"
+        StaticText "NEW GAMES"
+      @e70 link "SWAT OPS: Body Camera"
+      @e71 link "THE KING"
+      @e72 link "Hair Stylist Live"
+      @e73 link "SlowMo Sniper"
+      @e74 link "Winter Loop"
+      @e75 link "Zero Gravity Battleground"
+      @e76 link "Kart Racing Championship"
+      @e77 link "Dead Don't Stop"
+      @e78 link "Style Battle: Dress Up"
+      @e79 link "Catdoku: Meow Brain Puzzle"
+      @e80 link "Your Military"
+      @e81 link "Hoard Sweeper"
+      @e82 link "Destroy Stickman City!"
+      @e83 link "My Farm"
+      @e84 link "Totally Legal Driving"
+      @e85 link "BlockForge"
+      @e86 link "Obby Fly for Egg"
+      @e87 link "Obby Cut Trees"
+      @e88 link "Flip Merge Throw"
+      @e89 link "Setup Tycoon"
+      @e90 link "Anime Brawl Heroes"
+      @e91 link "SpeedBoy: Crazy Chase at Recess"
+      @e92 link "In the Army RP"
+      @e93 link "Trust Me!"
+      @e94 link "Rocket Prospector"
+      @e95 link "Pocket Fishing"
+      @e96 link "Kaiju Rampage"
+      @e97 link "Collateral Hero"
+      @e98 link "Cube Strike"
+      @e99 link "Train Simulator: Steel Express"
+      @e100 link "Stack & Shop"
+      @e101 link "Scope Showdown"
+      @e102 link "Formula Racing Championship"
+      @e103 link "jamango.io"
+      @e104 link "Color Sort"
+      @e105 link "Talking Tom: Cooking Corner"
+      @e106 link "House Renovate"
+      @e107 link "Knuckle Breakout"
+      @e108 link "Eat Earth"
+      @e109 link "Airline Pilot Simulator 3D"
+      @e110 link "Feed The Fire!"
+      @e111 link "Stickman Duels"
+      @e112 link "Coloring: Mosaic by Symbols"
+      @e113 link "Car Crash Descent"
+      @e114 link "Octagon Hype: Arena"
+      @e115 link "Another Sausage Incident"
+      @e116 link "Bring Back the Lake"
+      @e117 link "Stealth Ninja"
+      @e118 link "Capybara Merge"
+      @e119 link "Element Rag"
+      @e120 link "Heat City: Police Chase"
+      @e121 link "Hotel Manager Business"
+      @e122 link "Wobble 1v1"
+      @e123 link "Catch the Schoolboy"
+      @e124 link "Jelly Run 2048"
+      @e125 link "Mog Clicker"
+      @e126 link "Moon Rabbit"
+      @e127 link "My Dream Bank"
+      @e128 link "BLOCKFALL"
+      @e129 link "ATV Downhill Rush"
+      @e130 link "Merge Wizards TD"
+      @e131 link "Obby: Build a Car Farm"
+      @e132 link "Clutch Soccer"
+      @e133 link "Knockabout Golf"
+      @e134 link "Mouse VS Stick"
+      @e135 link "Slime Miner"
+      @e136 link "Snow Plow Tycoon"
+      @e137 link "Hexa Arrow Jam"
+      @e138 link "Tidebound Salvage"
+      @e139 link "Coconut Tycoon"
+      @e140 link "1" [ctx: ...]
+      @e141 link "2" [ctx: ...]
+      @e142 link "3" [ctx: ...]
+      @e143 link "4" [ctx: ...]
+      @e144 link "5" [ctx: ...]
+      @e145 link "10" [ctx: ...]
+      @e146 link
+    @e147 button "$RC(\"B:1\",\"S:1\") {\"props\":{\"locale\":\"en-US\",\"ssrDeviceInfo\":{\"deviceType\":\"desktop\"},\"route\":{\"hostname\":\"www.crazygames.com\"},\"queryParameters\":{\"czyExpAppStaticExport_CZY_19512\":\"enabled\",\"czyExpCoversImages_CZY_21375\":\"enabled\",\"czyExpDailyGames_CZY_2003"
+@warning geometry incomplete: some page or frame content has no top-level coordinates.

@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-18",
+  "timezone": "Asia/Shanghai",
+  "commit": "b0dc03b",
+  "bundle": "client/crazygames_build/index.html",
+  "bytes": 17059324,
+  "sha256": "ab786b48d6e15cb9a18e5bb729ef6c5f2945dde6ef93c7194be011e6ae214573",
+  "decision": "Revise before submission; independent review, not an official CrazyGames decision",
+  "subjectiveScore": 65,
+  "regressionGroupsPassed": 23,
+  "independentPageErrors": [],
+  "gameFilesModified": false,
+  "scope": "Isolated Chrome with SDK stub; official requirements; selected public new-game preview frames; no Portal, real-device, long-session or subjective listening validation"
+}

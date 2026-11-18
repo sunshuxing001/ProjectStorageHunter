@@ -3,17 +3,35 @@
 const Art = {
     images: new Map(),
     ready: false,
-    async preload(onProgress) {
-        const jobs = Object.entries(GENERATED_ART);
+    pending: new Map(),
+    load(id) {
+        if (this.images.has(id)) return Promise.resolve(this.images.get(id));
+        if (this.pending.has(id)) return this.pending.get(id);
+        const job = GENERATED_ART[id];
+        if (!job) return Promise.reject(new Error('Unknown art: '+id));
+        const img = new Image();img.src = job.src;
+        const promise = img.decode().then(() => {this.images.set(id,img);return img;}).finally(()=>this.pending.delete(id));
+        this.pending.set(id,promise);return promise;
+    },
+    async preload(onProgress, ids = Object.keys(GENERATED_ART)) {
         let loaded = 0;
-        await Promise.all(jobs.map(async ([id, job]) => {
-            const img = new Image();
-            img.src = job.src;
-            await img.decode();
-            this.images.set(id, img);
-            onProgress?.(++loaded, jobs.length);
+        // Limit concurrent decodes; surface layers outside the current haul stay encoded.
+        const queue=[...ids];
+        await Promise.all(Array.from({length:Math.min(4,queue.length)},async()=>{
+            while(queue.length){const id=queue.shift();await this.load(id);onProgress?.(++loaded,ids.length);}
         }));
         this.ready = true;
+    },
+    bootIds() {
+        return Object.keys(GENERATED_ART).filter(id=>!/^relic\..+\.(mud|corrosion)$/.test(id) || id.startsWith('relic.mechanic.'));
+    },
+    async surfaces(key) {
+        await Promise.all(['clean','mud','corrosion'].map(kind=>this.load(`relic.${key}.${kind}`)));
+    },
+    releaseOtherSurfaces(key) {
+        for (const id of this.images.keys()) {
+            if (/^relic\..+\.(mud|corrosion)$/.test(id) && !id.startsWith(`relic.${key}.`)) this.images.delete(id);
+        }
     },
     tag(id, cls = '') {
         return `<img class="art-cutout ${cls}" data-art="${id}" src="${GENERATED_ART[id].src}" alt="" draggable="false">`;

@@ -33,7 +33,7 @@ def check_quality(page, built_url):
         }""",lang)
         for buyer,pct,rank in [('pawn',101,1),('gallery',105,1),('vip',118,1),('vip',130,8),('gallery',135,1)]:
             page.evaluate("""({buyer,pct,rank})=>{
-                playerRank=rank;counterSettlementReady=false;initBuyerHaggleDesk(1031,'A',false);
+                playerRank=rank;stampDiscovered=true;counterSettlementReady=false;initBuyerHaggleDesk(1031,'A',false);
                 selectBuyerOffer(buyer);document.getElementById('haggle-offer-slider').value=pct;
                 if(pct===135) {while(!haggleAttempted)submitSliderCounterOffer();}else submitSliderCounterOffer();
             }""",dict(buyer=buyer,pct=pct,rank=rank))

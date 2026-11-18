@@ -1,7 +1,7 @@
 {
   "masters": 144,
   "runtimeAssets": 143,
-  "imageBytes": 11533783,
+  "imageBytes": 9083451,
   "note": "Registration preserves the full master frame; runtime sizes are independent of master specifications.",
   "images": [
     {
@@ -15,6 +15,7 @@
         768
       ],
       "bytes": 45760,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -22,12 +23,13 @@
       "source": "output/imagegen/storage-hunter-quality-pass1/relic_mechanic_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_mechanic_mud.webp",
       "sourceSha256": "126029eafcee65de1897e9c8aed1dc32f1d3704efff9318fc063ac286eecaa28",
-      "sha256": "e8e06edb0f24c8816551dce586594c65b01d37dec1fcbd0c53c7e5aba7d9ff3f",
+      "sha256": "6c0ddee8a6b1dcbabc0b0348fff26d3cf99f31ec2f400564a8b3d2e51455c711",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 132530,
+      "bytes": 82346,
+      "webpQuality": 72,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     },
@@ -36,12 +38,13 @@
       "source": "output/imagegen/storage-hunter-quality-pass1/relic_mechanic_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_mechanic_corrosion.webp",
       "sourceSha256": "145407f26e1c0411005d2d128c82f17a9d75f8f90a60574e599aaab6c2e26420",
-      "sha256": "5f1956885a5e5bce6a4ebde073d44f6998e95aa8d9cc6eb5318dfaec7789db9d",
+      "sha256": "3babbea746dc78c82a65117c6ebcd0508f7773ec9b34fe96e7b3496f88bd6cf2",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 83420,
+      "bytes": 53328,
+      "webpQuality": 72,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     },
@@ -56,6 +59,7 @@
         768
       ],
       "bytes": 44570,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -63,12 +67,13 @@
       "source": "output/imagegen/storage-hunter/relic_mansion_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_mansion_mud.webp",
       "sourceSha256": "fa376a48474df6acd4f0eb570fe0723b0450a8ede28732856daf2cc046139df7",
-      "sha256": "f38b06089c638cf75c0c6e609656ad11633cf1456222b7b752785e87eed884b2",
+      "sha256": "8b21eabd670bbe4adfdf642b7984408905a68604fa07304d89e193a071be56cf",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 145564,
+      "bytes": 94708,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -76,12 +81,13 @@
       "source": "output/imagegen/storage-hunter/relic_mansion_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_mansion_corrosion.webp",
       "sourceSha256": "27f31dfe3a98aed56f7f8a25d0329e1c908110008bc935a2d54b48eacec7653e",
-      "sha256": "80eb58a6712f86acb778c37010651e1816e3431cbb03b08458ab559780bd6aaf",
+      "sha256": "3f020e65ebf1d1fbb120b144b67794c00d6a5e38308387668a89424b7a018d84",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 149036,
+      "bytes": 97456,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -95,6 +101,7 @@
         768
       ],
       "bytes": 46748,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -102,12 +109,13 @@
       "source": "output/imagegen/storage-hunter/relic_collector_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_collector_mud.webp",
       "sourceSha256": "768ae888a92ccfe5f8e10de77da559cd360e551655346a99781d9a717c3088a9",
-      "sha256": "178630dc283642167602dfad85759e37cb8a4176065b1a88da035ba661436de8",
+      "sha256": "d09d3dae3c5933c870375282cf59f3357281614c8cb3e011bce8d7a30f70acaa",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 158630,
+      "bytes": 104632,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -115,12 +123,13 @@
       "source": "output/imagegen/storage-hunter/relic_collector_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_collector_corrosion.webp",
       "sourceSha256": "aa809ed949592c6e241afe1efd1d8f7fc2893dfadb927ae80b0396eb1238a809",
-      "sha256": "324a700672bfd595ad2e2af0d6921e3b7a580fadbbe2654c2a423947659aaee7",
+      "sha256": "57d14f85300d4e90ac98d701c1bf48e9f5328e4a6115ff2f340b1aa6d9207090",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 163050,
+      "bytes": 107360,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -134,6 +143,7 @@
         768
       ],
       "bytes": 41074,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -141,12 +151,13 @@
       "source": "output/imagegen/storage-hunter/relic_gramophone_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_gramophone_mud.webp",
       "sourceSha256": "73e242f1b3c0135bb9a36b7a259c82a3ae114d624758a16df61d309c02dd2f51",
-      "sha256": "d9e91a77e14d4214131e28c6b4da5743bf7bc05694efbb29a1fe809253c0bba7",
+      "sha256": "a6df00a20f22f2e42d0b671f0a372dd03b9ee053e569b2eb4052b5196cafef20",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 112138,
+      "bytes": 72916,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -154,12 +165,13 @@
       "source": "output/imagegen/storage-hunter/relic_gramophone_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_gramophone_corrosion.webp",
       "sourceSha256": "06bb2b81b1ae8e488e17b96d32b06a8ff0477fd27e7134119c96add85931bf05",
-      "sha256": "dcf129225414409f84983a2a85c05bb657bacbb33e030a90ef054c6735963926",
+      "sha256": "acf7abc3c6786b6f95570e5ec47ab2527e824bbd8ee615d6bef5ec95cc11f7c1",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 123230,
+      "bytes": 79130,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -173,6 +185,7 @@
         768
       ],
       "bytes": 37124,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -180,12 +193,13 @@
       "source": "output/imagegen/storage-hunter/relic_leica_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_leica_mud.webp",
       "sourceSha256": "0fe937652b8976aeaead5d8be41ee1c9458160b75fc4272a164b47dba74cf135",
-      "sha256": "5122efb0264ebc4a47692d6189c73a04a14cd9b8d8361ae4ce55266aa5cab055",
+      "sha256": "9eab1c5f4271880d5b8c12c0c31ca960a416df75d82a45928c86fe8d34869062",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 155692,
+      "bytes": 103084,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -193,12 +207,13 @@
       "source": "output/imagegen/storage-hunter/relic_leica_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_leica_corrosion.webp",
       "sourceSha256": "f8998e6af793360fd8cab85af6be724c93b02788fa3ca5be5fce02e2da8b8c7d",
-      "sha256": "661ba9ed7a6c9a9350df0f228723ed381eada30940be3d45c8d5578c62d16dd1",
+      "sha256": "f3c9e5738a2b55a5459607318be3d015f27126a8f7dd87c202452808469a8a07",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 122618,
+      "bytes": 83172,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -212,6 +227,7 @@
         768
       ],
       "bytes": 50296,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -219,12 +235,13 @@
       "source": "output/imagegen/storage-hunter-quality-pass1/relic_diving_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_diving_mud.webp",
       "sourceSha256": "8b204868a6c16a0b8df4894c06eddd926c8f22ed0ce0cce59782d1c372d6c593",
-      "sha256": "0ed1a30b9a644223d2318e7d4808716e98597396259965a8a0515fc93d38c726",
+      "sha256": "9923b4c031b2ee728b9130b2eb34713780af49b5e03cbc9304972ae9b6838fbb",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 118816,
+      "bytes": 72812,
+      "webpQuality": 72,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     },
@@ -233,12 +250,13 @@
       "source": "output/imagegen/storage-hunter-quality-pass1/relic_diving_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_diving_corrosion.webp",
       "sourceSha256": "287940462792dff571060723a9ddb8119e14d16b2e8d4310b59b563a49475a0e",
-      "sha256": "1818d07f840827fc34a483017f387dd8079ebc21f586f990dbc9c29027037059",
+      "sha256": "63ea1f72dc3aade56217f7e0803b3bf74229d13adbeb85ffcf9e41802e24760f",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 103518,
+      "bytes": 66766,
+      "webpQuality": 72,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     },
@@ -253,6 +271,7 @@
         768
       ],
       "bytes": 63408,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -260,12 +279,13 @@
       "source": "output/imagegen/storage-hunter/relic_faberge_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_faberge_mud.webp",
       "sourceSha256": "f6c56940ec59814e8f48d3da633925298db7826853546a09ea778ab2ccba1fde",
-      "sha256": "38384e53bd01e54e048f5917fde41ea2e37355d20319bcf63f2c266784c71af4",
+      "sha256": "33b60d5bfae02a47cf40b93bc52bb048260ad09e87b3aafbec0d27eb02a31899",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 123496,
+      "bytes": 78398,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -273,12 +293,13 @@
       "source": "output/imagegen/storage-hunter/relic_faberge_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_faberge_corrosion.webp",
       "sourceSha256": "3efdd4c927cd8726988f57e595fde87b2e256af58bae7ae0a10fb1fd09e45258",
-      "sha256": "26a4ba3e5e0055591387ae97543acc9843bc872e28854b4cf8115fd351cf97ca",
+      "sha256": "0ef290176ad7cf87c834ddcb8310c283747a62360058c04e6ae037ff4818a67c",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 127794,
+      "bytes": 81444,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -292,6 +313,7 @@
         768
       ],
       "bytes": 51474,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -299,12 +321,13 @@
       "source": "output/imagegen/storage-hunter/relic_arcade_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_arcade_mud.webp",
       "sourceSha256": "cddbaa1f1570036a7ed8ecd8fb9c11b811919267cd2f795830901d8888e086a1",
-      "sha256": "574ec24e6932b6469a21985a4331f5e076c14d2189e4627b31f7572aa07006dd",
+      "sha256": "40c1ca576b306ecdbbbcdd8d07a1e6d49d277035be70dd07221026a088f907bd",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 175026,
+      "bytes": 116016,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -312,12 +335,13 @@
       "source": "output/imagegen/storage-hunter/relic_arcade_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_arcade_corrosion.webp",
       "sourceSha256": "9f571e636ff3bd0f73ed607ce73c2c151f4742603247961f3763fa3bb91268aa",
-      "sha256": "92932cd9aeb423562cff2e8748aff59bfdd0887e8d96e9f8d016c947519bcdce",
+      "sha256": "35b1967746be6a8ac45fb93732d0a9cb8cf2c2c0490555c675944abcbbaf0ee7",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 160658,
+      "bytes": 108160,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -331,6 +355,7 @@
         768
       ],
       "bytes": 76172,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -338,12 +363,13 @@
       "source": "output/imagegen/storage-hunter/relic_sextant_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_sextant_mud.webp",
       "sourceSha256": "cf4a00982dfd1a16eba232bd96110cb537e79e7203c6105c5f17cf8542970a82",
-      "sha256": "589b0de37d2be8f22b578fe19d20fd9c1031a9e603421beda08fbc47456a61a2",
+      "sha256": "f60c3dcbcc6b823ba694eda5b644fcc0f19bfd077e2f4feca2ae97a2f58d3cb3",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 152050,
+      "bytes": 98622,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -351,12 +377,13 @@
       "source": "output/imagegen/storage-hunter/relic_sextant_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_sextant_corrosion.webp",
       "sourceSha256": "31a89a8ff2db73c24376990f01a1d56374ff8715ff4cd187da7144158580cbc8",
-      "sha256": "2b5e2c241b19812dad12dabfc9b638699a57aabdf38c7f1b7627c55d17288c58",
+      "sha256": "0f414af6f56e913a204a0b91c4a302eb83a0b4b08f542437c2872d5c080b36a0",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 176788,
+      "bytes": 113190,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -370,6 +397,7 @@
         768
       ],
       "bytes": 28358,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -377,12 +405,13 @@
       "source": "output/imagegen/storage-hunter/relic_sabre_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_sabre_mud.webp",
       "sourceSha256": "de28bfcf752b370a5d57aadc00d85e9ca352c0b47e6a31f83dd2b1e6e1668aef",
-      "sha256": "f4ef20bb81b96217890b630a232071502c67ea1d3563ddb4d551c6ad2a4e5bdf",
+      "sha256": "0447a93e7e741a434b0fd2642244ef3bffc1aa026ce32bfe876d0bed0847d5dd",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 55958,
+      "bytes": 36402,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -390,12 +419,13 @@
       "source": "output/imagegen/storage-hunter/relic_sabre_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_sabre_corrosion.webp",
       "sourceSha256": "6f65feac0357b8458aa64d730dc28f94ca27a845673bca029e3d15b2d68999f1",
-      "sha256": "407a12a38fc8ad085d59edbfd8defad68787ca3f37f82572ddc88b256e619de8",
+      "sha256": "6a3f7e5fc7ce6a73a2dd490169ef992239fc9c80686317f72fa48eef111dabcb",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 53730,
+      "bytes": 34988,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -409,6 +439,7 @@
         768
       ],
       "bytes": 43544,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -416,12 +447,13 @@
       "source": "output/imagegen/storage-hunter/relic_apollo_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_apollo_mud.webp",
       "sourceSha256": "637ad259dac152001a9a969c842988f1e0848318b638eaa1623253b3dd83762c",
-      "sha256": "920fe78969448991a845ceaf29735e115d04540c3acef7ae913322f2a17567b8",
+      "sha256": "c160340384683796a9d691284fc27f3a1a642cc1142582e7c1473508949e5367",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 151268,
+      "bytes": 101178,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -429,12 +461,13 @@
       "source": "output/imagegen/storage-hunter/relic_apollo_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_apollo_corrosion.webp",
       "sourceSha256": "5468d9976a785c168fc3029341ef6bec763f01d0a41384f78839e6406a625f4f",
-      "sha256": "33cdb6c4ae93471373fb123a82fbdb6289ead914d7e4afa0161e9721e6258d95",
+      "sha256": "1f54ed30f9cb7a47e095745e1bc05a77476bcc181bdad3000d723fdd22c049ab",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 117848,
+      "bytes": 80838,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -448,6 +481,7 @@
         768
       ],
       "bytes": 48422,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -455,12 +489,13 @@
       "source": "output/imagegen/storage-hunter-quality-pass1/relic_ming_vase_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_ming_vase_mud.webp",
       "sourceSha256": "c13b6b30a302fd1facc959439e5a824eba11dd08536b62a2eb3f482b9c8b7918",
-      "sha256": "869805288ebebc556d65a8d0ba70d2b6fb2581358620aabbbf2f08d12f87c84e",
+      "sha256": "c2f347d025700b5191cf1a5ed4f0d975fd234ce31cb7459298475b51f37bd2b4",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 96974,
+      "bytes": 59742,
+      "webpQuality": 72,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     },
@@ -469,12 +504,13 @@
       "source": "output/imagegen/storage-hunter-quality-pass1/relic_ming_vase_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_ming_vase_corrosion.webp",
       "sourceSha256": "d2c30232a5d05ee4bdd97e88685d267fe8e2ae59e5a5d3103858483aa2263d65",
-      "sha256": "72a058415d186d461a341dd7ee28ba5cadda3ab21252bd069ff22a18021dc062",
+      "sha256": "a6c71faa7fb8fcd9fffc4af3989a7637cc456b4a4d39d61bcd80788d1d63b982",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 71458,
+      "bytes": 47214,
+      "webpQuality": 72,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     },
@@ -489,6 +525,7 @@
         768
       ],
       "bytes": 58926,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -496,12 +533,13 @@
       "source": "output/imagegen/storage-hunter/relic_jade_seal_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_jade_seal_mud.webp",
       "sourceSha256": "81aaa3b97a1c66724dfa34b8d6724e101ef764c2e6cc1d595b03e2394018ef54",
-      "sha256": "228e6dee4e154e487250671ffe79631a8592d130639d581a13af16927c23e6e7",
+      "sha256": "0cb689ca8d77154f58657804324c7a054d509e0c07861a723168c68f23f4061b",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 180242,
+      "bytes": 116218,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -509,12 +547,13 @@
       "source": "output/imagegen/storage-hunter/relic_jade_seal_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_jade_seal_corrosion.webp",
       "sourceSha256": "edc361e0d28eb54a2a36a2a7241027bc326596a3e0ee4b49ef7e4a555f3a6258",
-      "sha256": "5a95f2c65ad4eb7d8301da784e58f37db08a37c852150ab86df03f0779952ad4",
+      "sha256": "e2fde17576473fc6aa0240b286cc7fb7fbc20be829cb0bccb2e4fbfabba2b832",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 176558,
+      "bytes": 116446,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -528,6 +567,7 @@
         768
       ],
       "bytes": 70926,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -535,12 +575,13 @@
       "source": "output/imagegen/storage-hunter/relic_bronze_ding_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_bronze_ding_mud.webp",
       "sourceSha256": "9bfe68cfe21d13a68f00d33b6f8e81b6828cbd6d8caf5276ff4114c5c255ff80",
-      "sha256": "05749a4140eab5697dcd487576b840eaa39105c80239b3855a2d5d7c4488297e",
+      "sha256": "b3e63de7698874bfe1ca27176292342d7ab8a2626c913af3b37e7dd48490da34",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 155398,
+      "bytes": 101436,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -548,12 +589,13 @@
       "source": "output/imagegen/storage-hunter/relic_bronze_ding_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_bronze_ding_corrosion.webp",
       "sourceSha256": "b73ab4398426f88a0d04d2c654323a57fc03ac217e2d443b1e16791e6245f8b7",
-      "sha256": "5ca84639ca71723524b2b8a89005fb06597b24dd19910ef8bfe4e7154901624e",
+      "sha256": "ac468bdbce883ebe552d8b21df19e0428bf4665b8c62d7b50558f42a557454eb",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 117206,
+      "bytes": 76514,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -567,6 +609,7 @@
         768
       ],
       "bytes": 73814,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -574,12 +617,13 @@
       "source": "output/imagegen/storage-hunter/relic_rembrandt_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_rembrandt_mud.webp",
       "sourceSha256": "3fa0754e0611ee6a08e22aad6ccb13dcca35c61ff41ce814f2ad882180d66ac9",
-      "sha256": "217a03b072682af6b6fa887f8f4c61229202f77334b4be3fc4d02b7577de939d",
+      "sha256": "2ae33bf5d77f5638d813020ea159f35c868d615b972608b5f91fe8b10c0f035c",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 188002,
+      "bytes": 123398,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -587,12 +631,13 @@
       "source": "output/imagegen/storage-hunter/relic_rembrandt_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_rembrandt_corrosion.webp",
       "sourceSha256": "be2e393bad9a5d808db7e3590836e868c2759246680f7af7b2ceb4ac5ac4a763",
-      "sha256": "564b96a354113d9f93c585057a0c7d10c37448f72b70b43bdde27c66d627b0e4",
+      "sha256": "3363be7c1a019abd3bcb1b93961f8d3ab39abbadde64ee3e2c4c14b4c7f3412b",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 176758,
+      "bytes": 114688,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -606,6 +651,7 @@
         768
       ],
       "bytes": 91234,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -613,12 +659,13 @@
       "source": "output/imagegen/storage-hunter/relic_water_lilies_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_water_lilies_mud.webp",
       "sourceSha256": "a15090b649c52aff0535064f454247fd0f4dcbc67c6a5cbac52357eac52c0c90",
-      "sha256": "a93bc56041e57c7acca2fdaf0e8e645384bf12e7a26966ff2963b992ef4a21eb",
+      "sha256": "c87e9a45c063e4df1755b2aec38a5dc476b100e00c71f63be56422ee900c3fc5",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 232414,
+      "bytes": 149414,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -626,12 +673,13 @@
       "source": "output/imagegen/storage-hunter/relic_water_lilies_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_water_lilies_corrosion.webp",
       "sourceSha256": "ac2b622956e381275ee88537560e2685d1eca7a16dcf300785fa23f3f482c216",
-      "sha256": "4a43caaa0463c56b7f4e75ff849c1b9e40379ba3cf850d16e5bf2573893b19e0",
+      "sha256": "808f84ff8d28714493b67eba5167635d5519fc660ad3e16fe0be33b3affcde50",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 248566,
+      "bytes": 158366,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -645,6 +693,7 @@
         768
       ],
       "bytes": 66724,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -652,12 +701,13 @@
       "source": "output/imagegen/storage-hunter/relic_benin_mask_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_benin_mask_mud.webp",
       "sourceSha256": "849d1b07703ce72f297284772055a4ace97796733ee1f662333073d47372e087",
-      "sha256": "30a35441ecded764c51ab301fa9192900780f1de3f557fb19c498956611533ac",
+      "sha256": "561468d61aaa741154fa8291ce9830b543701e3eb0e5122082959b8b619dde39",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 109370,
+      "bytes": 71224,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -665,12 +715,13 @@
       "source": "output/imagegen/storage-hunter/relic_benin_mask_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_benin_mask_corrosion.webp",
       "sourceSha256": "8d61a7e3f29d719743eca2491cfa46c806df5f12e20b170051c163059185851a",
-      "sha256": "d5bdcb76ce2b04a6c52921b0d56f65608d94fc4ea84fb5944e0e60acf9347684",
+      "sha256": "c31f3994b62fc111e74576018adb83f30579925674f3e82d699adb7d964a8183",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 126876,
+      "bytes": 84540,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -684,6 +735,7 @@
         768
       ],
       "bytes": 76932,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -691,12 +743,13 @@
       "source": "output/imagegen/storage-hunter/relic_aztec_mask_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_aztec_mask_mud.webp",
       "sourceSha256": "5ee2480d4e148e8fda80e6fa8b06f12ffd0e9d59ace1f621c533c1ec71cba821",
-      "sha256": "fa53cc8c2cf3856677df3ce6cea53a31bca06e1a9cf0695db7ff9e09ef0293bb",
+      "sha256": "5752e910168af40e72259a76dc38c09b58ddc52c2efbfac4f437c786e543558f",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 200768,
+      "bytes": 133378,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -704,12 +757,13 @@
       "source": "output/imagegen/storage-hunter/relic_aztec_mask_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_aztec_mask_corrosion.webp",
       "sourceSha256": "4c6aaa912cc45f6ecdf4c17c02c535cecf5ce191f33d478494a29a81844ca877",
-      "sha256": "6f6b79995f281069b1140ea510c549ca4160f42d22d07509cae6b0113d557fa6",
+      "sha256": "32c377663b569bce5124da5091cf46eb3f70899f0c7ce0943def3737a6a086a5",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 188516,
+      "bytes": 126220,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -723,6 +777,7 @@
         768
       ],
       "bytes": 38240,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -730,12 +785,13 @@
       "source": "output/imagegen/storage-hunter/relic_tiki_totem_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_tiki_totem_mud.webp",
       "sourceSha256": "d1f6961b95979aa522cb66ce17f791e8e43ee283a36237b978d86086a22698d9",
-      "sha256": "f2c46f1e7f0fa46a77ac9ba1969c42ff41a7735171280fc1357bfd8acdaf774c",
+      "sha256": "f86f120e47b2e307ebbb63d9239be78e32ad4ea12d1471ed91fa08978d732f41",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 112986,
+      "bytes": 72838,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -743,12 +799,13 @@
       "source": "output/imagegen/storage-hunter/relic_tiki_totem_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_tiki_totem_corrosion.webp",
       "sourceSha256": "2a8e948d0a875c4bcc8d461b060fdd8070c018e173960708b318257eaa7282bc",
-      "sha256": "38b18565fc010e1666b8f0feeb00679ba2ddc43f43a1d43ad6f8d7179b9fb98b",
+      "sha256": "39598068b70ce791af49ddeb7a2840de209d2553fd20181df63ddd0fa111c3d3",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 55676,
+      "bytes": 36290,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -762,6 +819,7 @@
         768
       ],
       "bytes": 109082,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -769,12 +827,13 @@
       "source": "output/imagegen/storage-hunter/relic_scarab_amulet_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_scarab_amulet_mud.webp",
       "sourceSha256": "93a043577f5b428aea3421c3f40e274f2c3f47a8fc2cbf493493d9765daf6b4a",
-      "sha256": "24733e084f4dbdc8e6fc06cee99b531ff196334dd75a832fc1d62305d6b3c04b",
+      "sha256": "e2ab268a27aebf175cadf11adb9cb91f263789ea65d39fad618a161d96a4184f",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 189244,
+      "bytes": 122916,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -782,12 +841,13 @@
       "source": "output/imagegen/storage-hunter/relic_scarab_amulet_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_scarab_amulet_corrosion.webp",
       "sourceSha256": "bced917c3d6e9e9d0ee6ad063b80cf6e343fce20b50a76982ed13da92d224e1c",
-      "sha256": "b1323b0ec767a4b4a10d8c6980c47bc184ee30c676353e0c503bb1ff121b762d",
+      "sha256": "762082707fb69e4e2cdf8fe2dcd1f7e1a8c28213a6437308bf607476edb0eb07",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 205378,
+      "bytes": 136440,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -801,6 +861,7 @@
         768
       ],
       "bytes": 33296,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -808,12 +869,13 @@
       "source": "output/imagegen/storage-hunter/relic_genesis_vault_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_genesis_vault_mud.webp",
       "sourceSha256": "11ddd50222894a3a8d4eecb79e6a4ad3ded5a92d1147418ae4e0ae625055dc05",
-      "sha256": "3062b4f431a04830cca7af1562e16662bd68f4ce04221dee9f426d4bf0120ea0",
+      "sha256": "4ce59099af2209de33cbee7aecc96238c96998db221d44d4ad224b4ed40d8c98",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 169156,
+      "bytes": 111020,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -821,12 +883,13 @@
       "source": "output/imagegen/storage-hunter/relic_genesis_vault_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_genesis_vault_corrosion.webp",
       "sourceSha256": "7c09f4feee504d432fc9310adf5b95763dd8f83f9c52d88f8d1d5c05998fd61a",
-      "sha256": "3f987636e68d0d20d11fb95200ccc98815afe394d6f7e2411fc04d531907d71d",
+      "sha256": "ba93cd1720e37d5e6c07761ea2cf4a24c4b1bb8f279794f953151cc6d423edc9",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 149558,
+      "bytes": 97666,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -840,6 +903,7 @@
         768
       ],
       "bytes": 36124,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -847,12 +911,13 @@
       "source": "output/imagegen/storage-hunter/relic_intel_4004_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_intel_4004_mud.webp",
       "sourceSha256": "7bbf546c698c3e17df8f81fb70355dd3ff407b315d869612bf47da27aaa3ee1c",
-      "sha256": "07b60ce0937807555b493dda6556e57b42e7d37ce018df370e864cde958e8004",
+      "sha256": "eb206766baeb8ba0f839a705e39cf81e175cf711a54f5a7222d43ebc916e8cf9",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 155114,
+      "bytes": 100916,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -860,12 +925,13 @@
       "source": "output/imagegen/storage-hunter/relic_intel_4004_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_intel_4004_corrosion.webp",
       "sourceSha256": "ca6637279bb7334ea75e3697e5a7e188d51588cc1afea53888c8d5e6c669f14a",
-      "sha256": "3f1618fdcbfcdd6d15c2aa31452bfb58daf708d04a17d167470603439aecdd54",
+      "sha256": "20170bed3b01b31a61d8c39f05575d4f4697f67d1853db360202366606891cf0",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 159724,
+      "bytes": 106928,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -879,6 +945,7 @@
         768
       ],
       "bytes": 52766,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -886,12 +953,13 @@
       "source": "output/imagegen/storage-hunter/relic_apple_1_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_apple_1_mud.webp",
       "sourceSha256": "e74f9a6b975a495de37b7e248be3ac17aa695058f649d0130ba6b0ed260f8073",
-      "sha256": "57050cd3a5bed9a765059420b20da4a37b3b9f4b72ece5790226a25a1ee75601",
+      "sha256": "e6d92a64d1cea775cfefc400051e848b6ab6bf1813741097a0f4e8c71f6dc86b",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 184966,
+      "bytes": 122276,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -899,12 +967,13 @@
       "source": "output/imagegen/storage-hunter/relic_apple_1_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_apple_1_corrosion.webp",
       "sourceSha256": "15a7e4594aa008c0b44dd4e8697a4a81fe547d01122991178a2984afa77f9f2f",
-      "sha256": "428899bb0a20b1a56821df1c1e5b3f5d5cac700b07e1c806bda7d9982f205533",
+      "sha256": "e5339fa4b2e722a07b8029ffb5f47992ca50eefeb1fe059f778735e6b2d84f36",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 162006,
+      "bytes": 109022,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -918,6 +987,7 @@
         768
       ],
       "bytes": 75382,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -925,12 +995,13 @@
       "source": "output/imagegen/storage-hunter/relic_euv_wafer_mud.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_euv_wafer_mud.webp",
       "sourceSha256": "816224d96495c19ba70ff7475a2487d0666b6499464dd856adfa381ee7ad322c",
-      "sha256": "d45c18670850d95fa73f8f964b9714f71af8ca9d048d522f6f0cf700fadc65b6",
+      "sha256": "69ac0c971250bd235e3052364a615b6c8cfddc2400b8cdd8a7396bd02f01ab74",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 197208,
+      "bytes": 128344,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -938,12 +1009,13 @@
       "source": "output/imagegen/storage-hunter/relic_euv_wafer_corrosion.png",
       "file": "client/assets/resources/items/generated/art_v3_relic_euv_wafer_corrosion.webp",
       "sourceSha256": "86af7ca32d8bb2d931ca2128f3c6c65f17a834cc2000b82ddd363600e11e57ac",
-      "sha256": "3a1cbbfee781b01cc1c43a41df2ab1d9058b3177631567031a39eb6f70e5b12e",
+      "sha256": "11d1daaa8c498f3b0b545f37b4648769b31bfcaeb41b820baf83a095830bea58",
       "size": [
-        640,
-        640
+        512,
+        512
       ],
-      "bytes": 192540,
+      "bytes": 124788,
+      "webpQuality": 72,
       "includeInGameBundle": true
     },
     {
@@ -957,6 +1029,7 @@
         720
       ],
       "bytes": 124322,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -970,6 +1043,7 @@
         720
       ],
       "bytes": 120593,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -983,6 +1057,7 @@
         720
       ],
       "bytes": 119332,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -996,6 +1071,7 @@
         720
       ],
       "bytes": 118282,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1009,6 +1085,7 @@
         720
       ],
       "bytes": 69882,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1022,6 +1099,7 @@
         720
       ],
       "bytes": 182963,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1035,6 +1113,7 @@
         720
       ],
       "bytes": 112381,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1048,6 +1127,7 @@
         720
       ],
       "bytes": 129036,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1061,6 +1141,7 @@
         1080
       ],
       "bytes": 276486,
+      "webpQuality": 78,
       "includeInGameBundle": false
     },
     {
@@ -1074,6 +1155,7 @@
         640
       ],
       "bytes": 49462,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1087,6 +1169,7 @@
         640
       ],
       "bytes": 36448,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1100,6 +1183,7 @@
         640
       ],
       "bytes": 26442,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1113,6 +1197,7 @@
         640
       ],
       "bytes": 33142,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1126,6 +1211,7 @@
         640
       ],
       "bytes": 40064,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1139,6 +1225,7 @@
         640
       ],
       "bytes": 42704,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1152,6 +1239,7 @@
         512
       ],
       "bytes": 25190,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1165,6 +1253,7 @@
         512
       ],
       "bytes": 36412,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1178,6 +1267,7 @@
         512
       ],
       "bytes": 31072,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1191,6 +1281,7 @@
         512
       ],
       "bytes": 28626,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1204,6 +1295,7 @@
         512
       ],
       "bytes": 32160,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1217,6 +1309,7 @@
         512
       ],
       "bytes": 35686,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1230,6 +1323,7 @@
         512
       ],
       "bytes": 45016,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1243,6 +1337,7 @@
         512
       ],
       "bytes": 17830,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1256,6 +1351,7 @@
         512
       ],
       "bytes": 26268,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1269,6 +1365,7 @@
         512
       ],
       "bytes": 22702,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1282,6 +1379,7 @@
         512
       ],
       "bytes": 40826,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1295,6 +1393,7 @@
         512
       ],
       "bytes": 43666,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1308,6 +1407,7 @@
         512
       ],
       "bytes": 19218,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1321,6 +1421,7 @@
         512
       ],
       "bytes": 28438,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1334,6 +1435,7 @@
         256
       ],
       "bytes": 9328,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1347,6 +1449,7 @@
         256
       ],
       "bytes": 9308,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1360,6 +1463,7 @@
         256
       ],
       "bytes": 6130,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1373,6 +1477,7 @@
         256
       ],
       "bytes": 9518,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1386,6 +1491,7 @@
         256
       ],
       "bytes": 10526,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1399,6 +1505,7 @@
         256
       ],
       "bytes": 6982,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1412,6 +1519,7 @@
         256
       ],
       "bytes": 4926,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1425,6 +1533,7 @@
         256
       ],
       "bytes": 7282,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1438,6 +1547,7 @@
         256
       ],
       "bytes": 5616,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1451,6 +1561,7 @@
         512
       ],
       "bytes": 58980,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1464,6 +1575,7 @@
         512
       ],
       "bytes": 67546,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1477,6 +1589,7 @@
         512
       ],
       "bytes": 41138,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1490,6 +1603,7 @@
         512
       ],
       "bytes": 44448,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1503,6 +1617,7 @@
         512
       ],
       "bytes": 10490,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1516,6 +1631,7 @@
         512
       ],
       "bytes": 42180,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1529,6 +1645,7 @@
         512
       ],
       "bytes": 39786,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1542,6 +1659,7 @@
         512
       ],
       "bytes": 36292,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1555,6 +1673,7 @@
         512
       ],
       "bytes": 25242,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1568,6 +1687,7 @@
         512
       ],
       "bytes": 63184,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1581,6 +1701,7 @@
         512
       ],
       "bytes": 90236,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1594,6 +1715,7 @@
         256
       ],
       "bytes": 11152,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1607,6 +1729,7 @@
         512
       ],
       "bytes": 8230,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1620,6 +1743,7 @@
         512
       ],
       "bytes": 103182,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1633,6 +1757,7 @@
         512
       ],
       "bytes": 74794,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1646,6 +1771,7 @@
         256
       ],
       "bytes": 15466,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1659,6 +1785,7 @@
         512
       ],
       "bytes": 27758,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1672,6 +1799,7 @@
         512
       ],
       "bytes": 64240,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1685,6 +1813,7 @@
         512
       ],
       "bytes": 88548,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1698,6 +1827,7 @@
         512
       ],
       "bytes": 36612,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1711,6 +1841,7 @@
         512
       ],
       "bytes": 33978,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1724,6 +1855,7 @@
         384
       ],
       "bytes": 19392,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1737,6 +1869,7 @@
         384
       ],
       "bytes": 20976,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1750,6 +1883,7 @@
         384
       ],
       "bytes": 25032,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1763,6 +1897,7 @@
         384
       ],
       "bytes": 23466,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1776,6 +1911,7 @@
         768
       ],
       "bytes": 30242,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1789,6 +1925,7 @@
         768
       ],
       "bytes": 61240,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1802,6 +1939,7 @@
         768
       ],
       "bytes": 41474,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1815,6 +1953,7 @@
         640
       ],
       "bytes": 100072,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1828,6 +1967,7 @@
         128
       ],
       "bytes": 3342,
+      "webpQuality": 78,
       "includeInGameBundle": true
     },
     {
@@ -1841,6 +1981,7 @@
         384
       ],
       "bytes": 23094,
+      "webpQuality": 78,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     },
@@ -1855,6 +1996,7 @@
         384
       ],
       "bytes": 21056,
+      "webpQuality": 78,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     },
@@ -1869,6 +2011,7 @@
         384
       ],
       "bytes": 23072,
+      "webpQuality": 78,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     },
@@ -1883,6 +2026,7 @@
         384
       ],
       "bytes": 24148,
+      "webpQuality": 78,
       "includeInGameBundle": true,
       "runtimeColorSpace": "sRGB"
     }

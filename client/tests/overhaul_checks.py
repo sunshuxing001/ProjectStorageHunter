@@ -37,7 +37,7 @@ def check_counter(page):
         page.reload();page.wait_for_function('progressReady')
         assert page.evaluate(f'playerCash==={expected}')
     # Replicas on the mistake shelf never add cash or museum artifacts and survive refresh.
-    page.evaluate("selectedUnitKey='arcade';currentLockerOutcome='counterfeit';goToWorkshop();openAppraisalModal();keepOnMistakeShelf();saveProgress()")
+    page.evaluate("async()=>{selectedUnitKey='arcade';currentLockerOutcome='counterfeit';await Art.surfaces('arcade');goToWorkshop();await workshopSurfacesPromise;openAppraisalModal();keepOnMistakeShelf();saveProgress()}")
     assert page.evaluate("mistakeShelfRelics.arcade===1 && finalValuation===0 && !unlockedRelics.arcade")
     page.reload();page.wait_for_function('progressReady')
     assert page.evaluate('mistakeShelfRelics.arcade===1')
@@ -96,7 +96,7 @@ def check_phase4(page, built_url):
     kinds=set()
     for key in decoded:
         page.evaluate("""key=>{document.querySelectorAll('.modal-mask').forEach(e=>e.classList.remove('active'));selectedUnitKey=key;currentLockerOutcome='authentic';goToWorkshop();}""",key)
-        page.wait_for_function("currentRelicImg && objectAlphaPixels && (restorationProcess.kind==='basic'||restorationProcess.points.length>0)")
+        page.wait_for_function("workshopSurfacesReady && currentRelicImg && objectAlphaPixels && (restorationProcess.kind==='basic'||restorationProcess.points.length>0)")
         kind=page.evaluate('restorationProcess.kind');kinds.add(kind)
         assert page.evaluate('restorationProcess.points.every(p=>isPointOnObject(p.x,p.y))'),key
         if kind=='fasteners':
@@ -264,6 +264,7 @@ def check_workshop_metrics(page, screenshot_dir=None):
 def check_generated_art(page, built_url):
     """Exercise the packed raster pipeline and surface persistence through real brushing."""
     page.goto(built_url);page.wait_for_function('progressReady && Art.ready')
+    page.evaluate('Art.preload()')
     decoded=page.evaluate("""() => Object.entries(GENERATED_ART).map(([id,a])=>{
         const im=Art.images.get(id),atlas=a.atlas;
         return {id,ok:im?.complete&&im.naturalWidth===a.size[0]&&im.naturalHeight===a.size[1]

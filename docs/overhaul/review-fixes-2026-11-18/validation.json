@@ -1,0 +1,218 @@
+{
+  "boot": {
+    "assets": 97,
+    "bytes": 168755200
+  },
+  "buyers": [
+    {
+      "key": "mechanic",
+      "certified": false,
+      "winner": "pawn",
+      "amount": 798
+    },
+    {
+      "key": "water_lilies",
+      "certified": true,
+      "winner": "gallery",
+      "amount": 7213
+    },
+    {
+      "key": "mechanic",
+      "certified": true,
+      "winner": "vip",
+      "amount": 1278
+    }
+  ],
+  "layouts": [
+    {
+      "viewport": [
+        360,
+        540
+      ],
+      "bounds": {
+        "#canvas-mud": {
+          "x": 80,
+          "y": 131.5,
+          "width": 200,
+          "height": 200
+        },
+        ".tool-card[data-tool=\"sponge\"]": {
+          "x": 15,
+          "y": 389,
+          "width": 72,
+          "height": 48
+        },
+        ".tool-card[data-tool=\"wirebrush\"]": {
+          "x": 91,
+          "y": 389,
+          "width": 72,
+          "height": 48
+        },
+        ".tool-card[data-tool=\"polish\"]": {
+          "x": 243,
+          "y": 389,
+          "width": 72,
+          "height": 48
+        },
+        "#btn-to-appraisal": {
+          "x": 12,
+          "y": 443,
+          "width": 336,
+          "height": 44
+        }
+      }
+    },
+    {
+      "viewport": [
+        390,
+        664
+      ],
+      "bounds": {
+        "#canvas-mud": {
+          "x": 33,
+          "y": 131.5,
+          "width": 324,
+          "height": 324
+        },
+        ".tool-card[data-tool=\"sponge\"]": {
+          "x": 15,
+          "y": 513,
+          "width": 72,
+          "height": 48
+        },
+        ".tool-card[data-tool=\"wirebrush\"]": {
+          "x": 91,
+          "y": 513,
+          "width": 72,
+          "height": 48
+        },
+        ".tool-card[data-tool=\"polish\"]": {
+          "x": 243,
+          "y": 513,
+          "width": 72,
+          "height": 48
+        },
+        "#btn-to-appraisal": {
+          "x": 12,
+          "y": 567,
+          "width": 366,
+          "height": 44
+        }
+      }
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "bounds": {
+        "#canvas-mud": {
+          "x": 12,
+          "y": 242.578125,
+          "width": 366,
+          "height": 366
+        },
+        ".tool-card[data-tool=\"sponge\"]": {
+          "x": 17,
+          "y": 646.21875,
+          "width": 72,
+          "height": 78.78125
+        },
+        ".tool-card[data-tool=\"wirebrush\"]": {
+          "x": 93,
+          "y": 646.21875,
+          "width": 72,
+          "height": 78.78125
+        },
+        ".tool-card[data-tool=\"polish\"]": {
+          "x": 245,
+          "y": 646.21875,
+          "width": 72,
+          "height": 78.78125
+        },
+        "#btn-to-appraisal": {
+          "x": 12,
+          "y": 736,
+          "width": 366,
+          "height": 44
+        }
+      }
+    },
+    {
+      "viewport": [
+        907,
+        510
+      ],
+      "bounds": {
+        "#canvas-mud": {
+          "x": 165.5,
+          "y": 149,
+          "width": 350,
+          "height": 350
+        },
+        ".tool-card[data-tool=\"sponge\"]": {
+          "x": 682,
+          "y": 197.09375,
+          "width": 64.65625,
+          "height": 73.1875
+        },
+        ".tool-card[data-tool=\"wirebrush\"]": {
+          "x": 752.65625,
+          "y": 197.09375,
+          "width": 64.671875,
+          "height": 73.1875
+        },
+        ".tool-card[data-tool=\"polish\"]": {
+          "x": 682,
+          "y": 276.28125,
+          "width": 64.65625,
+          "height": 73.1875
+        },
+        "#btn-to-appraisal": {
+          "x": 675,
+          "y": 361.46875,
+          "width": 220,
+          "height": 44
+        }
+      }
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "bounds": {
+        "#canvas-mud": {
+          "x": 194,
+          "y": 146.609375,
+          "width": 230,
+          "height": 230
+        },
+        ".tool-card[data-tool=\"sponge\"]": {
+          "x": 617,
+          "y": 189.3125,
+          "width": 103,
+          "height": 45.390625
+        },
+        ".tool-card[data-tool=\"wirebrush\"]": {
+          "x": 724,
+          "y": 189.3125,
+          "width": 103,
+          "height": 45.390625
+        },
+        ".tool-card[data-tool=\"polish\"]": {
+          "x": 724,
+          "y": 238.703125,
+          "width": 103,
+          "height": 44
+        },
+        "#btn-to-appraisal": {
+          "x": 612,
+          "y": 339.703125,
+          "width": 220,
+          "height": 44
+        }
+      }
+    }
+  ]
+}

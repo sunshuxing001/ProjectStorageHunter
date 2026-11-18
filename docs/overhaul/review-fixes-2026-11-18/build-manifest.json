@@ -1,0 +1,12 @@
+{
+  "version": "1.1.0-basic",
+  "engine": "HTML5 / Canvas 2D",
+  "launchMode": "Basic Launch (ads disabled)",
+  "archive": "storage_hunter_crazygames_v1.1.0-basic.zip",
+  "districts": 8,
+  "relics": 24,
+  "archiveBytes": 9697876,
+  "uncompressedBytes": 13809870,
+  "fileCount": 1,
+  "entrySha256": "9f7e23d3de1f3534370e7e746d5e84eb0966c78dc23f679e1ad3e0bb432cdcb7"
+}

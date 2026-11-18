@@ -30,24 +30,25 @@ def main():
             # Deposits are registered in normalized master coordinates. Keep the
             # entire frame, including transparent margins; never crop a layer.
             if job['kind'] == 'registered surface layer':
-                size = (640, 640)
+                size = (512, 512)
             im = original.convert('RGBA' if job['requiresAlpha'] else 'RGB')
             im = im.resize(size, Image.Resampling.LANCZOS)
             dest.parent.mkdir(parents=True, exist_ok=True)
+            quality = 72 if job['kind'] == 'registered surface layer' else 78
             cached = previous.get(job['id'], {})
-            current = (cached.get('sourceSha256') == source_hash and cached.get('size') == list(size)
+            current = (cached.get('sourceSha256') == source_hash and cached.get('size') == list(size) and cached.get('webpQuality',78) == quality
                        and cached.get('runtimeColorSpace') == job.get('runtimeColorSpace')
                        and dest.is_file() and hashlib.sha256(dest.read_bytes()).hexdigest() == cached.get('sha256'))
             if not current:
                 if job['requiresAlpha']:
                     color_options = {'icc_profile': srgb_profile} if job.get('runtimeColorSpace') == 'sRGB' else {}
-                    im.save(dest, 'WEBP', quality=78, method=6, exact=True, **color_options)
+                    im.save(dest, 'WEBP', quality=quality, method=6, exact=True, **color_options)
                 else:
                     im.save(dest, 'JPEG', quality=82, optimize=True)
         record = dict(id=job['id'], source=job['rawOutput'], file=job['productionOutput'],
                       sourceSha256=source_hash,
                       sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),
-                      size=list(size), bytes=dest.stat().st_size,
+                      size=list(size), bytes=dest.stat().st_size, webpQuality=quality,
                       includeInGameBundle=job['includeInGameBundle'])
         records.append(record)
         if job.get('runtimeColorSpace'):

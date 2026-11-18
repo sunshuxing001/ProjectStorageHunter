@@ -2,11 +2,11 @@
 
 ## Upload files
 
-- Game: `../crazygames_build/index.html` — 17,059,324 bytes (17.06 MB / 16.27 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
-- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,161,033 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
+- Game: `../crazygames_build/index.html` — 13,809,870 bytes (13.81 MB / 13.17 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
+- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 9,697,876 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
 - Covers: `cover_landscape_1920x1080.png`, `cover_800x450.png`, `cover_portrait_800x1200.png`, `cover_square_800x800.png`.
-- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.547 seconds, 8,327,843 bytes.
-- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.565 seconds, 8,207,107 bytes.
+- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.567 seconds, 8,283,587 bytes.
+- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.569 seconds, 9,120,134 bytes.
 
 Build outputs are ignored by git. Run the build command to regenerate the entry, ZIP and `build-manifest.json`; that manifest is authoritative for current sizes and SHA256. Submit as HTML5 / Canvas 2D. The abandoned Cocos project has been removed.
 
@@ -26,7 +26,7 @@ Build outputs are ignored by git. Run the build command to regenerate the entry,
 - Click or tap physical debris and chests. Strike the safe's green torque zone with Space or the touch button.
 - Select a tool, then hold and drag on the object. Sponge foam removes mud after 300ms; brushing thick mud causes damage. Ultrasonic cleaning unlocks at Toolbox Lv.2. Turbo increases manual polishing for six seconds after 75% cleaning; it does not complete restoration automatically.
 - Hold a loupe or UV lamp over a cleaned mark for 500ms. Use the repair pen along the lit crack, tap screws, or blow three dusty contacts and press the power test, as appropriate to the district.
-- Adjust the 85–135% offer slider, watch buyer patience, and sell or keep the item. The counter includes the final ledger and one claim action. Replicas can go to the mistake shelf.
+- Choose a buyer using their displayed preference and target range, adjust the 85–135% offer slider, watch patience, and sell or keep the item. Pawn favors uncertified practical finds, Gallery favors art/craft, and VIP favors certified A/S collections. Closing or reloading preserves negotiations; further repair only refreshes quotes before the first negotiation attempt. The counter includes the final ledger and one claim action. Replicas can go to the mistake shelf.
 - Scroll the museum corridor horizontally to explore eight wings. Click an exhibit to feature it; expand the inventory to feature any owned relic or sell it. Ticket bubbles and the ticket button collect the same earned revenue once.
 
 **Category:** Casual / Simulation, using the available portal options.
@@ -46,11 +46,15 @@ python3 client/tools/build_crazygames.py
 python3 client/tools/create_covers.py
 python3 client/tools/record_previews.py
 python3 client/tests/test_crazygames.py
+python3 client/tests/review_fix_checks.py
 python3 client/tools/check_museum_walk.py
-python3 client/tools/inspect_overhaul.py --media-check --built --out docs/overhaul/museum-walk-fixes/media-review
+python3 client/tools/inspect_overhaul.py --media-check --built --out docs/overhaul/review-fixes-2026-11-18/media-review
+python3 client/tools/inspect_review_fixes.py
 ```
 
 Check 1–23 use isolated Chrome contexts and an SDK stub. They cover Basic mode with no ad requests, all six Full hooks, callback/mute behavior, exact accounting and duplicate protection, refresh/resume, all 143 generated assets (including 24 relic triplets) and atlas dimensions, real pointer cleaning and surface persistence, manual district processes, alpha-exterior zero progress, legacy saves, upgrades, visitor animation, featured exhibits, and seven viewports: 1280×720, 1920×1080, 907×510, 800×450, 390×844, 844×390, 360×540. Check 23 covers browser shortcut protection, menu pause, localized buyer/premium feedback, accepted-deal locks and restore, real pointer sample invariance, safe areas and readable action targets. Build validation enforces native-emoji/IP/translation rules, one external SDK script, and an entry below 18 MiB.
+
+The independent-review regression additionally checks exact buyout display/charges across languages, rival price updates and insufficient funds, closed-counter persistence after failure/acceptance, repair/reappraisal rules, contextual buyer selection, interactive-counter SDK events, focus handling, lazy surface eviction and real hit targets on short screens. Seven viewport/three language checks verify condition-meter text is not clipped. Results are in `../../docs/overhaul/review-fixes-2026-11-18/README.md`.
 
 Workshop visuals use the reviewed generated relics, registered mud/corrosion layers, tools and raster effect atlases. The same pipeline supplies all scenes, portraits, props, UI icon cells, museum visitors and exhibit layers. Source masters and the original delivery report remain untouched. `pack_generated_art.py` creates the runtime derivatives and records hashes in `../../docs/overhaul/generated-art/runtime-assets.json`; the builder embeds each image once through a shared table. Geometry controls clipping, tool physics, placement and playback. Old v1 saves retain their condition grids while outdated surface snapshots migrate to the new generated layers. Run `python3 client/tools/inspect_overhaul.py --visual-check --out docs/overhaul/generated-art/integration-review` to inspect all 24 bundled highlight masks and capture dirty/clean checkpoints. Integration evidence is in `../../docs/overhaul/generated-art/integration-review/REVIEW.md`.
 
@@ -58,7 +62,9 @@ The videos begin with the corresponding cover for 0.8 seconds, then show scripte
 
 Toolbox Lv.4 collects the final 3% of residual dirt; Lv.5 expands tool coverage and speed. Rank 5 adds buyer patience, Rank 6 marks the UV inspection region, Rank 7 discounts reserves by 8%, and Rank 8 improves the VIP offer ceiling and featured-gallery attendance. Museum ticket production remains tied to earned round/disposition revenue; visitors visualize that same ledger.
 
-The 2026-11-17 quality revision puts secondary navigation and language/music settings in Menu, fixes actual-buyer transaction feedback, and resamples pointer strokes by distance. Short screens scroll to preserve readable actions. See `../../docs/overhaul/quality-fixes/README.md` for verification and the six-image external art handoff and completed integration. The new deposits for the boombox, diving helmet and porcelain vase preserve the clean master geometry, carry sRGB profiles, and replace old generated-v3 surface snapshots through a progress-preserving migration. All 143 images still preload, so initial decode/memory optimization and physical low-memory-device testing remain pending.
+The 2026-11-17 quality revision puts secondary navigation and language/music settings in Menu, fixes actual-buyer transaction feedback, and resamples pointer strokes by distance. See `../../docs/overhaul/quality-fixes/README.md` for verification and the six-image external art handoff and completed integration. The deposits for the boombox, diving helmet and porcelain vase preserve the clean master geometry and carry sRGB profiles.
+
+The 2026-11-18 review fixes keep the workpiece, primary tools and appraisal action visible together at 360×540; secondary tools/upgrades expand from More tools & upgrades. Auction coaching sits below the observation area, museum wing buttons scroll horizontally, and primary trade actions use at least 14px text and 44px height. Buyout buttons display the exact charge. Negotiation and museum management count as gameplay; menus and final settlement stop gameplay, while browser focus only controls local pause/mute. Startup now explicitly preloads 97 images, with other mud/corrosion layers decoded on demand and old layer references released. Surface derivatives are 512×512 and old snapshots migrate through the existing condition grids. The single HTML still downloads all encoded assets; physical low-memory-device testing and real Portal integration remain pending.
 
 The locker props now share a bounded floor plane, use contact shadows aligned to each raster’s visible lower edge, and match the warehouse lighting. Narrow screens scroll to keep the safe and workshop controls reachable. Eight viewport checks (including 2560×1440) exercise all four debris center clicks and entering the workshop. See `../../docs/overhaul/unboxing-grounding/README.md` for screenshots and final verification.
 

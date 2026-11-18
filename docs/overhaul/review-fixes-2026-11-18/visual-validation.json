@@ -1,0 +1,119 @@
+{
+  "coach-360": {
+    "coach": {
+      "x": 12,
+      "y": 478.25,
+      "width": 336,
+      "height": 57.75,
+      "top": 478.25,
+      "right": 348,
+      "bottom": 536,
+      "left": 12
+    },
+    "scene": {
+      "x": 12,
+      "y": 106,
+      "width": 336,
+      "height": 150,
+      "top": 106,
+      "right": 348,
+      "bottom": 256,
+      "left": 12
+    },
+    "buy": {
+      "x": 20,
+      "y": 428,
+      "width": 156,
+      "height": 44,
+      "top": 428,
+      "right": 176,
+      "bottom": 472,
+      "left": 20
+    }
+  },
+  "coach-390": {
+    "coach": {
+      "x": 12,
+      "y": 782.25,
+      "width": 366,
+      "height": 57.75,
+      "top": 782.25,
+      "right": 378,
+      "bottom": 840,
+      "left": 12
+    },
+    "scene": {
+      "x": 12,
+      "y": 157.1875,
+      "width": 366,
+      "height": 180,
+      "top": 157.1875,
+      "right": 378,
+      "bottom": 337.1875,
+      "left": 12
+    },
+    "buy": {
+      "x": 23,
+      "y": 527.1875,
+      "width": 168,
+      "height": 44,
+      "top": 527.1875,
+      "right": 191,
+      "bottom": 571.1875,
+      "left": 23
+    }
+  },
+  "coach-907": {
+    "coach": {
+      "x": 230.890625,
+      "y": 460,
+      "width": 445.21875,
+      "height": 44,
+      "top": 460,
+      "right": 676.109375,
+      "bottom": 504,
+      "left": 230.890625
+    },
+    "scene": {
+      "x": 12,
+      "y": 123.59375,
+      "width": 883,
+      "height": 140,
+      "top": 123.59375,
+      "right": 895,
+      "bottom": 263.59375,
+      "left": 12
+    },
+    "buy": {
+      "x": 658.15625,
+      "y": 354.59375,
+      "width": 121.921875,
+      "height": 44,
+      "top": 354.59375,
+      "right": 780.078125,
+      "bottom": 398.59375,
+      "left": 658.15625
+    }
+  },
+  "locale": {
+    "browser": "zh-CN",
+    "game": "en",
+    "title": "STORAGE HUNTER: CLEAN & FLIP"
+  },
+  "navigation": {
+    "encoded": 13809870,
+    "decoded": 13809870
+  },
+  "coldLoad": {
+    "downloadMbps": 10,
+    "latencyMs": 80,
+    "samplesSeconds": [
+      11.540439000003971,
+      11.533152374991914,
+      11.536082875012653
+    ],
+    "medianSeconds": 11.536082875012653,
+    "sdk": "stub",
+    "compression": false
+  }
+}

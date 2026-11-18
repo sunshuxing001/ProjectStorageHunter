@@ -1,0 +1,3085 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://docs.crazygames.com/sdk/game/">
+      
+      
+        <link rel="prev" href="../banners/">
+      
+      
+        <link rel="next" href="../user/">
+      
+      
+      <link rel="icon" href="../../img/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.5.31">
+    
+    
+      
+        <title>Game - CrazyGames Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.3cba04c6.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Nunito:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Nunito";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function n(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],n("js",new Date),n("config","G-P59KXTJPX9"),document.addEventListener("DOMContentLoaded",function(){document.forms.search&&document.forms.search.query.addEventListener("blur",function(){this.value&&n("event","search",{search_term:this.value})}),document$.subscribe(function(){var a=document.forms.feedback;if(void 0!==a)for(var e of a.querySelectorAll("[type=submit]"))e.addEventListener("click",function(e){e.preventDefault();var t=document.location.pathname,e=this.getAttribute("data-md-value");n("event","feedback",{page:t,data:e}),a.firstElementChild.disabled=!0;e=a.querySelector(".md-feedback__note [data-md-value='"+e+"']");e&&(e.hidden=!1)}),a.hidden=!1}),location$.subscribe(function(e){n("config","G-P59KXTJPX9",{page_path:e.pathname})})});var e=document.createElement("script");e.async=!0,e.src="https://www.googletagmanager.com/gtag/js?id=G-P59KXTJPX9",document.getElementById("__analytics").insertAdjacentElement("afterEnd",e)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#game" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <!-- https://github.com/squidfunk/mkdocs-material/blob/9.5.31/src/templates/partials/header.html -->
+<!-- used to add the submit game button in header-->
+
+<!-- Determine classes -->
+
+
+  
+
+
+<!-- Header -->
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="Header"
+  >
+
+    <!-- Link to home -->
+    <a
+      href="../.."
+      title="CrazyGames Documentation"
+      class="md-header__button md-logo"
+      aria-label="CrazyGames Documentation"
+      data-md-component="logo"
+    >
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+
+    <!-- Button to open drawer -->
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>
+    </label>
+
+    <!-- Header title -->
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CrazyGames Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Game
+            
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color palette toggle -->
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 7H7a5 5 0 0 0-5 5 5 5 0 0 0 5 5h10a5 5 0 0 0 5-5 5 5 0 0 0-5-5m0 8a3 3 0 0 1-3-3 3 3 0 0 1 3-3 3 3 0 0 1 3 3 3 3 0 0 1-3 3Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17 6H7c-3.31 0-6 2.69-6 6s2.69 6 6 6h10c3.31 0 6-2.69 6-6s-2.69-6-6-6zm0 10H7c-2.21 0-4-1.79-4-4s1.79-4 4-4h10c2.21 0 4 1.79 4 4s-1.79 4-4 4zM7 9c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+
+    <!-- User preference: color palette -->
+    
+      <script>var media,input,key,value,palette=__md_get("__palette");if(palette&&palette.color){"(prefers-color-scheme)"===palette.color.media&&(media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']"),palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent"));for([key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+
+    <!-- Site language selector -->
+    
+
+    <!-- Button to open search modal -->
+    
+      <label class="md-header__button md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+      </label>
+
+      <!-- Search interface -->
+      <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.516 6.516 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5Z"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12 19 6.41Z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+
+    &nbsp;&nbsp;<a href="https://developer.crazygames.com/games" class="cg-button small" target="_blank">Submit a game</a>
+
+    <!-- Repository information -->
+    
+  </nav>
+
+  <!-- Navigation tabs (sticky) -->
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="CrazyGames Documentation" class="md-nav__button md-logo" aria-label="CrazyGames Documentation" data-md-component="logo">
+      
+  <img src="../../img/logo.png" alt="logo">
+
+    </a>
+    CrazyGames Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Requirements
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            Requirements
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/intro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/technical/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Technical
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/gameplay/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Gameplay
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/ads/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Advertisement
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/account-integration/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Account integration
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/multiplayer/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Multiplayer
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/game-covers/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game covers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../requirements/quality/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Quality guidelines
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    SDK
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            SDK
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../intro/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../video-ads/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Video ads
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../banners/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Banners
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  <span class="md-ellipsis">
+    Game
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  <span class="md-ellipsis">
+    Game
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#game-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game Settings
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gameplay-startstop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gameplay start/stop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-loading-startstop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game loading start/stop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#happy-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      Happy time
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-completion-percentage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game completion percentage
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game context
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiplayer-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      Multiplayer features
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Multiplayer features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instant-multiplayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      Instant multiplayer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#room-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      Room data
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#room-join-listener" class="md-nav__link">
+    <span class="md-ellipsis">
+      Room join listener
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invite-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      Invite link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invite-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      Invite button
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    User
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Data
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-game-purchases/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    In-game purchases
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_8" id="__nav_3_8_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Leaderboards
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_8">
+            <span class="md-nav__icon md-icon"></span>
+            Leaderboards
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboards/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Introduction
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboards-client/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Leaderboards SDK
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../leaderboards-api/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Leaderboards API
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_9" id="__nav_3_9_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Other engines
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_9">
+            <span class="md-nav__icon md-icon"></span>
+            Other engines
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://wiki.gdevelop.io/gdevelop5/extensions/crazy-games-ad-api/details/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    GDevelop ↗
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://defold.com/extension-crazygames/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Defold ↗
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://wonderlandengine.com/tutorials/upsdk-crazygames/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Wonderland ↗
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../resources/" class="md-nav__link ">
+              
+  
+  <span class="md-ellipsis">
+    Resources
+  </span>
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            Resources
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    General
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            General
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/mouse-control/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mouse control
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/crazygames-app/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    CrazyGames App
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/basic-launch-metrics/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Basic Launch Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/getting-to-the-first-frame/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Game Loading Tips
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/artwork-experiments/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    A/B Testing Your Covers
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Monetization
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            Monetization
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/ad-monetization-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Ad Monetization Guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/rewarded-ads-deep-dive/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Mastering Rewarded Ads
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/midgame-ads-pacing/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Optimizing Midgame Ads
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/banner-ads-best-practices/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Banner Ad Best Practices
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/monetizing-hypercasual-io/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Hypercasual & IO
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/monetizing-midcore-idle/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Midcore, RPG & Idle
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/monetizing-puzzle/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Puzzle
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/monetizing-action/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Action
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/monetizing-clicker/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Clicker
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/monetizing-word/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Word
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/monetizing-driving/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Driving
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_4" id="__nav_4_4_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    HTML5
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_4">
+            <span class="md-nav__icon md-icon"></span>
+            HTML5
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/html5/sitelock/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Sitelock
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/html5/common-fixes/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Common fixes
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_5" id="__nav_4_5_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    Unity
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_5">
+            <span class="md-nav__icon md-icon"></span>
+            Unity
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/unity-custom-build/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Custom build
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/optimization-tips/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Optimization tips
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/optimizer-package/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Optimizer package
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/issues/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Common Issues
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/unity-addressables-guide/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Addressables guide
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  <span class="md-ellipsis">
+    References
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_6">
+            <span class="md-nav__icon md-icon"></span>
+            References
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/external/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    External resources
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/partners/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Partners
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    FAQ & Contact
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../payouts/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Payouts
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#game-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game Settings
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#gameplay-startstop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Gameplay start/stop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-loading-startstop" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game loading start/stop
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#happy-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      Happy time
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-completion-percentage" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game completion percentage
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#game-context" class="md-nav__link">
+    <span class="md-ellipsis">
+      Game context
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#multiplayer-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      Multiplayer features
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Multiplayer features">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#instant-multiplayer" class="md-nav__link">
+    <span class="md-ellipsis">
+      Instant multiplayer
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#room-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      Room data
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#room-join-listener" class="md-nav__link">
+    <span class="md-ellipsis">
+      Room join listener
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invite-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      Invite link
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#invite-button" class="md-nav__link">
+    <span class="md-ellipsis">
+      Invite button
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+<h1 id="game">Game</h1>
+<p>The <code>game</code> module contains various functionality related to the game. After reading our <a href="../intro/">SDK Introduction</a> page for your engine, access the <code>game</code> module like this:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:6"><input checked="checked" id="html5" name="__tabbed_1" type="radio" /><input id="unity" name="__tabbed_1" type="radio" /><input id="gamemaker" name="__tabbed_1" type="radio" /><input id="construct" name="__tabbed_1" type="radio" /><input id="godot" name="__tabbed_1" type="radio" /><input id="cocos" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="html5">HTML5</label><label for="unity">Unity</label><label for="gamemaker">GameMaker</label><label for="construct">Construct</label><label for="godot">Godot</label><label for="cocos">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>Make sure to read the <a href="/sdk/intro">introduction</a> page on setting up your project.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="godot-3x" name="__tabbed_2" type="radio" /><input id="godot-4x" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="godot-3x">Godot 3.x</label><label for="godot-4x">Godot 4.x</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">;</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="game-settings">Game Settings</h2>
+<p>The game module contains a <code>settings</code> object, that can be accessed like this:</p>
+<p>A <a href='/requirements/intro' style=" background-color: #3cd492; padding: 0px 10px; border-radius: 16px; margin: 0 5px; display: inline-block; color: white; font-weight: bold; font-size: 80%" >Full Implementation</a> requires <code>muteAudio</code> support for HTML5, Unity, Cocos, and Construct games.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:6"><input checked="checked" id="html5_1" name="__tabbed_3" type="radio" /><input id="unity_1" name="__tabbed_3" type="radio" /><input id="gamemaker_1" name="__tabbed_3" type="radio" /><input id="construct_1" name="__tabbed_3" type="radio" /><input id="godot_1" name="__tabbed_3" type="radio" /><input id="cocos_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="html5_1">HTML5</label><label for="unity_1">Unity</label><label for="gamemaker_1">GameMaker</label><label for="construct_1">Construct</label><label for="godot_1">Godot</label><label for="cocos_1">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">settings</span><span class="p">;</span>
+</code></pre></div>
+The settings object contains:</p>
+<ul>
+<li><code>disableChat</code> - if <code>true</code>, the game should disable chat (if applicable). Read more about chat on <a href="/requirements/multiplayer">multiplayer requirements</a> page. Locally you can use <code>?disableChat=true</code> to force this to true.</li>
+<li><code>muteAudio</code> - please disable the game audio if this is true. Locally you can use <code>?muteAudio=true</code> to force this to true. This setting should take priority over your in-game audio settings. So, for example, if you also offer an "Audio On/Off" toggle in game, be sure this doesn't enable the audio back if it is disabled in the SDK settings.</li>
+</ul>
+<p>You can also register a listener which will be called each time the game settings change:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">listener</span><span class="p">(</span><span class="nx">newSettings</span><span class="p">){</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Settings updated"</span><span class="p">,</span><span class="w"> </span><span class="nx">newSettings</span><span class="p">);</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="p">}</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="c1">// to add a listener</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">addSettingsChangeListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="c1">// to remove a listener</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">removeSettingsChangeListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">Game</span><span class="p">.</span><span class="nx">Settings</span><span class="p">;</span>
+</code></pre></div>
+The settings object contains:</p>
+<ul>
+<li><code>disableChat</code> - if <code>true</code>, the game should disable chat (if applicable). Read more about chat on <a href="/requirements/multiplayer">multiplayer requirements</a> page. Locally you can use <code>?disableChat=true</code> to force this to true.</li>
+<li><code>muteAudio</code> - please disable the game audio if this is true. Locally you can use <code>?muteAudio=true</code> to force this to true. This setting should take priority over your in-game audio settings. So, for example, if you also offer an "Audio On/Off" toggle in game, be sure this doesn't enable the audio back if it is disabled in the SDK settings.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>If your Unity game is submitted as Unity and not as HTML5, we handle audio muting automatically. In this case there is no need to work with <code>muteAudio</code> at all.</p>
+</div>
+<p>You can also register a listener which will be called each time the game settings change:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">Action</span><span class="o">&lt;</span><span class="n">GameSettings</span><span class="o">&gt;</span><span class="w"> </span><span class="n">settingsListener</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">newSettings</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="p">{</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="n">Debug</span><span class="p">.</span><span class="n">Log</span><span class="p">(</span><span class="s">"New game settings: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">newSettings</span><span class="p">.</span><span class="n">ToString</span><span class="p">());</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="p">};</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="c1">// to add a listener</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">AddSettingsChangeListener</span><span class="p">(</span><span class="n">settingsListener</span><span class="p">);</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1">// to remove a listener</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">RemoveSettingsChangeListener</span><span class="p">(</span><span class="n">settingsListener</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>crazy_game_settings()
+</code></pre></div>
+The settings object contains:</p>
+<ul>
+<li><code>disableChat</code> - if <code>true</code>, the game should disable chat (if applicable). Read more about chat on <a href="/requirements/multiplayer">multiplayer requirements</a> page.</li>
+</ul>
+</div>
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">settings</span><span class="p">;</span>
+</code></pre></div>
+The settings object contains:</p>
+<ul>
+<li><code>disableChat</code> - if <code>true</code>, the game should disable chat (if applicable). Read more about chat on <a href="/requirements/multiplayer">multiplayer requirements</a> page. Locally you can use <code>?disableChat=true</code> to force this to true.</li>
+<li><code>muteAudio</code> - please disable the game audio if this is true. Locally you can use <code>?muteAudio=true</code> to force this to true. This setting should take priority over your in-game audio settings. So, for example, if you also offer an "Audio On/Off" toggle in game, be sure this doesn't enable the audio back if it is disabled in the SDK settings.</li>
+</ul>
+<p>You can also register a listener which will be called each time the game settings change:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">listener</span><span class="p">(</span><span class="nx">newSettings</span><span class="p">){</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Settings updated"</span><span class="p">,</span><span class="w"> </span><span class="nx">newSettings</span><span class="p">);</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="p">}</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="c1">// to add a listener</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">addSettingsChangeListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="c1">// to remove a listener</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">removeSettingsChangeListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="godot-3x_1" name="__tabbed_4" type="radio" /><input id="godot-4x_1" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="godot-3x_1">Godot 3.x</label><label for="godot-4x_1">Godot 4.x</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="k">var</span><span class="w"> </span><span class="n">game_settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">get_game_settings</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="k">var</span><span class="w"> </span><span class="n">game_settings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">get_game_settings</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">settings</span><span class="p">;</span>
+</code></pre></div>
+The settings object contains:</p>
+<ul>
+<li><code>disableChat</code> - if <code>true</code>, the game should disable chat (if applicable). Read more about chat on <a href="/requirements/multiplayer">multiplayer requirements</a> page. Locally you can use <code>?disableChat=true</code> to force this to true.</li>
+<li><code>muteAudio</code> - please disable the game audio if this is true. Locally you can use <code>?muteAudio=true</code> to force this to true. This setting should take priority over your in-game audio settings. So, for example, if you also offer an "Audio On/Off" toggle in game, be sure this doesn't enable the audio back if it is disabled in the SDK settings.</li>
+</ul>
+<p>You can also register a listener which will be called each time the game settings change:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">function</span><span class="w"> </span><span class="nx">listener</span><span class="p">(</span><span class="nx">newSettings</span><span class="p">){</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Settings updated"</span><span class="p">,</span><span class="w"> </span><span class="nx">newSettings</span><span class="p">);</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="p">}</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="c1">// to add a listener</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">addSettingsChangeListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="c1">// to remove a listener</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">removeSettingsChangeListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="gameplay-startstop">Gameplay start/stop</h2>
+<p>We provide functions that enable us to track when and how users are playing your games. These can be used to ensure our site does not perform resource intensive actions while a user is playing.</p>
+<p>The <code>gameplay start</code> function has to be called whenever the player starts playing or resumes playing after a break (game start, resume, revive, enter next level, ...). The first event is used to determine your game's initial loading size.</p>
+<p>The <code>gameplay stop</code> function has to be called on every game break (entering a menu, ending level, pausing the game, ...) don't forget to call <code>gameplay start</code> when the gameplay resumes. Don't call this event when the user switches focus or leaves the game area (we handle this on our side).</p>
+<p>You can call the methods like this:</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:6"><input checked="checked" id="html5_2" name="__tabbed_5" type="radio" /><input id="unity_2" name="__tabbed_5" type="radio" /><input id="gamemaker_2" name="__tabbed_5" type="radio" /><input id="construct_2" name="__tabbed_5" type="radio" /><input id="godot_2" name="__tabbed_5" type="radio" /><input id="cocos_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="html5_2">HTML5</label><label for="unity_2">Unity</label><label for="gamemaker_2">GameMaker</label><label for="construct_2">Construct</label><label for="godot_2">Godot</label><label for="cocos_2">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">gameplayStart</span><span class="p">();</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">gameplayStop</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">GameplayStart</span><span class="p">();</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">GameplayStop</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>crazy_game_gameplay_start()
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>crazy_game_gameplay_stop()
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">gameplayStart</span><span class="p">();</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">gameplayStop</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="godot-3x_2" name="__tabbed_6" type="radio" /><input id="godot-4x_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="godot-3x_2">Godot 3.x</label><label for="godot-4x_2">Godot 4.x</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">gameplay_start</span><span class="p">()</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">gameplay_stop</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">gameplay_start</span><span class="p">()</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">gameplay_stop</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">gameplayStart</span><span class="p">();</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">gameplayStop</span><span class="p">();</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="game-loading-startstop">Game loading start/stop</h2>
+<p>We provide functions that enable us to track when and how long the loading of your game takes.</p>
+<p>The <code>loading start</code> function has to be called whenever you start loading your game.</p>
+<p>The <code>loading stop</code> function has to be called when the loading is complete and eventually the gameplay starts.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:6"><input checked="checked" id="html5_3" name="__tabbed_7" type="radio" /><input id="unity_3" name="__tabbed_7" type="radio" /><input id="gamemaker_3" name="__tabbed_7" type="radio" /><input id="construct_3" name="__tabbed_7" type="radio" /><input id="godot_3" name="__tabbed_7" type="radio" /><input id="cocos_3" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="html5_3">HTML5</label><label for="unity_3">Unity</label><label for="gamemaker_3">GameMaker</label><label for="construct_3">Construct</label><label for="godot_3">Godot</label><label for="cocos_3">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">loadingStart</span><span class="p">();</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">loadingStop</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>These calls are not supported for Unity, as loading is expected to be done through the Unity loader before the game starts.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>crazy_game_loading_start()
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>crazy_game_loading_stop()
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<p>These calls are not required for Godot, as loading is done via the Godot export.</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">loadingStart</span><span class="p">();</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">loadingStop</span><span class="p">();</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="happy-time">Happy time</h2>
+<p>The <code>happytime()</code> method can be called on various player achievements (beating a boss, reaching a highscore, etc.). It makes the website celebrate (for example by launching some confetti). There is no need to call this when a level is completed, or an item is obtained.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Use this feature sparingly, the celebration should remain a special moment.</p>
+</div>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:6"><input checked="checked" id="html5_4" name="__tabbed_8" type="radio" /><input id="unity_4" name="__tabbed_8" type="radio" /><input id="gamemaker_4" name="__tabbed_8" type="radio" /><input id="construct_4" name="__tabbed_8" type="radio" /><input id="godot_4" name="__tabbed_8" type="radio" /><input id="cocos_4" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="html5_4">HTML5</label><label for="unity_4">Unity</label><label for="gamemaker_4">GameMaker</label><label for="construct_4">Construct</label><label for="godot_4">Godot</label><label for="cocos_4">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">happytime</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">HappyTime</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>crazy_game_happytime()
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">happytime</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="godot-3x_3" name="__tabbed_9" type="radio" /><input id="godot-4x_3" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="godot-3x_3">Godot 3.x</label><label for="godot-4x_3">Godot 4.x</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">happy_time</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">happy_time</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">happytime</span><span class="p">();</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="game-completion-percentage">Game completion percentage</h2>
+<p>The <code>reportGameCompletedPercentage</code> method is used to notify CrazyGames that a player has completed your game or reached a progression milestone.</p>
+<p>Initially, this event will be used to improve the post-completion experience for players. For example, CrazyGames may use it to offer players the option to restart the game after reaching the end or notify players who had previously completed the game that the game had an update.</p>
+<p>The method accepts a progression value between 0 and 100. While reporting only 100 is enough, we encourage developers to provide intermediate progression updates whenever possible to better understand how players progress through games; this may unlock additional platform features in the future. An example is indicating intermediate progress to players on the platform, so they can strive to reach 100% or awarding badges when they complete a game.</p>
+<p>If your game has clear progression (e.g. levels, chapters, missions), report the player's progress as they advance. If your game does not have meaningful intermediate milestones, you can simply report 100 when the player completes the game.</p>
+<p>For endless, sandbox, or highly replayable games, developers may define their own interpretation of what constitutes 100% completion, as long as it is applied consistently. For example, an endless game could consider reaching a specific milestone, score, or objective as completion.</p>
+<p>Progression should generally move forward over time, and 100% should only be reported when the player reaches a meaningful completion point in the game.</p>
+<p>If you update your game with new content (e.g. additional levels or chapters), report the correct percentage on game start to reflect the player's progress relative to the new content. For example, a player who previously reached 100% may now be at a lower percentage, so call <code>reportGameCompletedPercentage</code> with the updated value when the game loads.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:6"><input checked="checked" id="html5_5" name="__tabbed_10" type="radio" /><input id="unity_5" name="__tabbed_10" type="radio" /><input id="gamemaker_5" name="__tabbed_10" type="radio" /><input id="construct_5" name="__tabbed_10" type="radio" /><input id="godot_5" name="__tabbed_10" type="radio" /><input id="cocos_5" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="html5_5">HTML5</label><label for="unity_5">Unity</label><label for="gamemaker_5">GameMaker</label><label for="construct_5">Construct</label><label for="godot_5">Godot</label><label for="cocos_5">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">reportGameCompletedPercentage</span><span class="p">(</span><span class="mf">50</span><span class="p">);</span><span class="w"> </span><span class="c1">// player completed 50% of the game</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">ReportGameCompletedPercentage</span><span class="p">(</span><span class="mi">50</span><span class="p">);</span><span class="w"> </span><span class="c1">// player completed 50% of the game</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">reportGameCompletedPercentage</span><span class="p">(</span><span class="mf">50</span><span class="p">);</span><span class="w"> </span><span class="c1">// player completed 50% of the game</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">reportGameCompletedPercentage</span><span class="p">(</span><span class="mf">50</span><span class="p">);</span><span class="w"> </span><span class="c1">// player completed 50% of the game</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="game-context">Game context</h2>
+<p>Users can send feedback related to your game, which is sent to you via an email, and can be also viewed on our <a href="https://developer.crazygames.com/">Developer Portal</a>.</p>
+<p>To make this feedback more actionable, you can use the <code>setGameContext</code> method to attach relevant in-game data. For example, you might include the user's current level, equipped weapon, gold amount, or active skins.</p>
+<p>Providing this context makes it significantly easier to understand and reproduce issues. For instance, if a user reports being stuck but doesn't specify where, the attached data can immediately reveal the exact level and game state.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:6"><input checked="checked" id="html5_6" name="__tabbed_11" type="radio" /><input id="unity_6" name="__tabbed_11" type="radio" /><input id="gamemaker_6" name="__tabbed_11" type="radio" /><input id="construct_6" name="__tabbed_11" type="radio" /><input id="godot_6" name="__tabbed_11" type="radio" /><input id="cocos_6" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="html5_6">HTML5</label><label for="unity_6">Unity</label><label for="gamemaker_6">GameMaker</label><label for="construct_6">Construct</label><label for="godot_6">Godot</label><label for="cocos_6">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="c1">// this can be called at the start of the level</span>
+<a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">setGameContext</span><span class="p">({</span>
+<a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="w">    </span><span class="s2">"level"</span><span class="o">:</span><span class="w"> </span><span class="mf">12</span>
+<a id="__codelineno-38-4" name="__codelineno-38-4" href="#__codelineno-38-4"></a><span class="p">});</span>
+<a id="__codelineno-38-5" name="__codelineno-38-5" href="#__codelineno-38-5"></a>
+<a id="__codelineno-38-6" name="__codelineno-38-6" href="#__codelineno-38-6"></a><span class="c1">// don't forget to clear the context when not relevant anymore, for example if the user exists the level</span>
+<a id="__codelineno-38-7" name="__codelineno-38-7" href="#__codelineno-38-7"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">clearGameContext</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="c1">// this can be called at the start of the level</span>
+<a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="kt">var</span><span class="w"> </span><span class="n">context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"level"</span><span class="p">,</span><span class="w"> </span><span class="s">"12"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">};</span>
+<a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">SetGameContext</span><span class="p">(</span><span class="n">context</span><span class="p">);</span>
+<a id="__codelineno-39-4" name="__codelineno-39-4" href="#__codelineno-39-4"></a>
+<a id="__codelineno-39-5" name="__codelineno-39-5" href="#__codelineno-39-5"></a><span class="c1">// don't forget to clear the context when not relevant anymore, for example if the user exists the level</span>
+<a id="__codelineno-39-6" name="__codelineno-39-6" href="#__codelineno-39-6"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">ClearGameContext</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="c1">// this can be called at the start of the level</span>
+<a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">setGameContext</span><span class="p">({</span>
+<a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">    </span><span class="s2">"level"</span><span class="o">:</span><span class="w"> </span><span class="mf">12</span>
+<a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="p">});</span>
+<a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a>
+<a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a><span class="c1">// don't forget to clear the context when not relevant anymore, for example if the user exists the level</span>
+<a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">clearGameContext</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="c1">// this can be called at the start of the level</span>
+<a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">setGameContext</span><span class="p">({</span>
+<a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w">    </span><span class="s2">"level"</span><span class="o">:</span><span class="w"> </span><span class="mf">12</span>
+<a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="p">});</span>
+<a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>
+<a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a><span class="c1">// don't forget to clear the context when not relevant anymore, for example if the user exists the level</span>
+<a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">clearGameContext</span><span class="p">();</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h2 id="multiplayer-features">Multiplayer features</h2>
+<p>This section describes the game specific SDK functionality supporting our <a href="/requirements/multiplayer">Multiplayer Requirements</a>. Refer to that page for additional context on mandatory/optional requirements.</p>
+<div class="admonition info">
+<p class="admonition-title">Demo game</p>
+<p>We also created a <a href="https://www.crazygames.com/game/unity-multiplayer-demo">demo game</a> that showcases various multiplayer features from our SDK. You can download the source code from <a href="https://sdk.crazygames.com/MultiplayerDemoGame.zip">here</a>.</p>
+</div>
+<h3 id="instant-multiplayer">Instant multiplayer</h3>
+<p>The game module contains the <code>isInstantMultiplayer</code> flag that indicates if you should direct the user into multiplayer mode, in a joinable location directly.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:6"><input checked="checked" id="html5_7" name="__tabbed_12" type="radio" /><input id="unity_7" name="__tabbed_12" type="radio" /><input id="gamemaker_7" name="__tabbed_12" type="radio" /><input id="construct_7" name="__tabbed_12" type="radio" /><input id="godot_7" name="__tabbed_12" type="radio" /><input id="cocos_7" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="html5_7">HTML5</label><label for="unity_7">Unity</label><label for="gamemaker_7">GameMaker</label><label for="construct_7">Construct</label><label for="godot_7">Godot</label><label for="cocos_7">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="c1">// this field was previously called isInstantJoin which is now deprecated,</span>
+<a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="c1">// please use isInstantMultiplayer</span>
+<a id="__codelineno-42-3" name="__codelineno-42-3" href="#__codelineno-42-3"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">isInstantMultiplayer</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a><span class="c1">// this field was previously called IsInstantJoin which is now deprecated,</span>
+<a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a><span class="c1">// please use IsInstantMultiplayer</span>
+<a id="__codelineno-43-3" name="__codelineno-43-3" href="#__codelineno-43-3"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">IsInstantMultiplayer</span><span class="p">;</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a>crazy_game_is_instant_multiplayer()
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="c1">// returns a boolean</span>
+<a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">instantMultiplayer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">isInstantMultiplayer</span><span class="p">;</span>
+</code></pre></div>
+<p>The easiest way is to use it is when the SDK initializes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">sdkElem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"script"</span><span class="p">);</span>
+<a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="nx">sdkElem</span><span class="p">.</span><span class="nx">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"text/javascript"</span><span class="p">;</span>
+<a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="nx">sdkElem</span><span class="p">.</span><span class="nx">src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://sdk.crazygames.com/Construct3CrazySDK-v3.js"</span><span class="p">;</span>
+<a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a><span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">sdkElem</span><span class="p">);</span>
+<a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a><span class="nx">sdkElem</span><span class="p">.</span><span class="nx">onload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-46-6" name="__codelineno-46-6" href="#__codelineno-46-6"></a><span class="w">    </span><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">init</span><span class="p">().</span><span class="nx">then</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-46-7" name="__codelineno-46-7" href="#__codelineno-46-7"></a><span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">instantMultiplayer</span><span class="w"> </span><span class="o">=</span>
+<a id="__codelineno-46-8" name="__codelineno-46-8" href="#__codelineno-46-8"></a><span class="w">            </span><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">isInstantMultiplayer</span><span class="p">;</span>
+<a id="__codelineno-46-9" name="__codelineno-46-9" href="#__codelineno-46-9"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Instant multiplayer:"</span><span class="p">,</span><span class="w"> </span><span class="nx">instantMultiplayer</span><span class="p">);</span>
+<a id="__codelineno-46-10" name="__codelineno-46-10" href="#__codelineno-46-10"></a>
+<a id="__codelineno-46-11" name="__codelineno-46-11" href="#__codelineno-46-11"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">instantMultiplayer</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-46-12" name="__codelineno-46-12" href="#__codelineno-46-12"></a><span class="w">            </span><span class="c1">// should instantly create a new room/lobby</span>
+<a id="__codelineno-46-13" name="__codelineno-46-13" href="#__codelineno-46-13"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-46-14" name="__codelineno-46-14" href="#__codelineno-46-14"></a><span class="w">            </span><span class="nx">runtime</span><span class="p">.</span><span class="nx">goToLayout</span><span class="p">(</span><span class="s2">"NextLayout"</span><span class="p">);</span>
+<a id="__codelineno-46-15" name="__codelineno-46-15" href="#__codelineno-46-15"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-46-16" name="__codelineno-46-16" href="#__codelineno-46-16"></a><span class="w">    </span><span class="p">});</span>
+<a id="__codelineno-46-17" name="__codelineno-46-17" href="#__codelineno-46-17"></a><span class="p">};</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">isInstantMultiplayer</span><span class="p">;</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="room-data">Room data</h3>
+<p>We define the <code>room</code> as a unique location where the user is playing or waiting in your game. Having room information available on platform level allows us to improve the user experience through showing an invite button, platform notifications, status visualization, joining friends, listing other CrazyGames users in your room to make friends connections, and more. The room doesn't have to exist on the server, you could also consider a room a special case when some players are connected to each other directly, via WebRTC for example.</p>
+<p>The <code>room</code> contains the following data:</p>
+<ul>
+<li><code>roomId</code> - unique identifier for this room. If your game supports multiple regions, please ensure the roomId you report is unique across the regions, for example by joining the actual room id with the region id.</li>
+<li><code>isJoinable</code> - allows the current player to invite other players or be joined by other players</li>
+<li><code>inviteParams</code> - these will be passed to other players who accept an invitation, or join this player. Read more about the <code>inviteParams</code> in the <a href="#room-join-listener">room join listener</a> section.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:6"><input checked="checked" id="html5_8" name="__tabbed_13" type="radio" /><input id="unity_8" name="__tabbed_13" type="radio" /><input id="gamemaker_8" name="__tabbed_13" type="radio" /><input id="construct_8" name="__tabbed_13" type="radio" /><input id="godot_8" name="__tabbed_13" type="radio" /><input id="cocos_8" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="html5_8">HTML5</label><label for="unity_8">Unity</label><label for="gamemaker_8">GameMaker</label><label for="construct_8">Construct</label><label for="godot_8">Godot</label><label for="cocos_8">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="c1">// the player joins a room</span>
+<a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">roomId</span><span class="o">:</span><span class="w"> </span><span class="s2">"123eu"</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a>
+<a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a><span class="c1">// the room is now open, the current player can invite other players or be joined by other players</span>
+<a id="__codelineno-48-5" name="__codelineno-48-5" href="#__codelineno-48-5"></a><span class="c1">// the inviteParams are just an example, you may have other parameters required to join a specific room</span>
+<a id="__codelineno-48-6" name="__codelineno-48-6" href="#__codelineno-48-6"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">isJoinable</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">inviteParams</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="s2">"123"</span><span class="p">,</span><span class="w"> </span><span class="nx">region</span><span class="o">:</span><span class="w"> </span><span class="s2">"eu"</span><span class="w"> </span><span class="p">}});</span>
+<a id="__codelineno-48-7" name="__codelineno-48-7" href="#__codelineno-48-7"></a>
+<a id="__codelineno-48-8" name="__codelineno-48-8" href="#__codelineno-48-8"></a><span class="c1">// the room is full and no more players can join</span>
+<a id="__codelineno-48-9" name="__codelineno-48-9" href="#__codelineno-48-9"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">isJoinable</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">});</span>
+<a id="__codelineno-48-10" name="__codelineno-48-10" href="#__codelineno-48-10"></a>
+<a id="__codelineno-48-11" name="__codelineno-48-11" href="#__codelineno-48-11"></a><span class="c1">// the player left the room</span>
+<a id="__codelineno-48-12" name="__codelineno-48-12" href="#__codelineno-48-12"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">leftRoom</span><span class="p">();</span>
+<a id="__codelineno-48-13" name="__codelineno-48-13" href="#__codelineno-48-13"></a>
+<a id="__codelineno-48-14" name="__codelineno-48-14" href="#__codelineno-48-14"></a><span class="c1">// you can always mix more parameters, for example if the player joins a room and the room is already joinable</span>
+<a id="__codelineno-48-15" name="__codelineno-48-15" href="#__codelineno-48-15"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">roomId</span><span class="o">:</span><span class="w"> </span><span class="s2">"123eu"</span><span class="p">,</span><span class="w"> </span><span class="nx">isJoinable</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">inviteParams</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="s2">"123"</span><span class="p">,</span><span class="w"> </span><span class="nx">region</span><span class="o">:</span><span class="w"> </span><span class="s2">"eu"</span><span class="w"> </span><span class="p">}});</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a><span class="c1">// the player joins a room</span>
+<a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">UpdateRoom</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UpdateRoomInput</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">RoomId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"123eu"</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>
+<a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a><span class="c1">// the room is now open, the current player can invite other players or be joined by other players</span>
+<a id="__codelineno-49-5" name="__codelineno-49-5" href="#__codelineno-49-5"></a><span class="c1">// the inviteParams are just an example, you may have other parameters required to join a specific room</span>
+<a id="__codelineno-49-6" name="__codelineno-49-6" href="#__codelineno-49-6"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">UpdateRoom</span><span class="p">(</span>
+<a id="__codelineno-49-7" name="__codelineno-49-7" href="#__codelineno-49-7"></a><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="nf">UpdateRoomInput</span><span class="p">()</span>
+<a id="__codelineno-49-8" name="__codelineno-49-8" href="#__codelineno-49-8"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-49-9" name="__codelineno-49-9" href="#__codelineno-49-9"></a><span class="w">        </span><span class="n">IsJoinable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-49-10" name="__codelineno-49-10" href="#__codelineno-49-10"></a><span class="w">        </span><span class="n">InviteParams</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"roomName"</span><span class="p">,</span><span class="w"> </span><span class="s">"123"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"region"</span><span class="p">,</span><span class="w"> </span><span class="s">"eu"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-49-11" name="__codelineno-49-11" href="#__codelineno-49-11"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-49-12" name="__codelineno-49-12" href="#__codelineno-49-12"></a><span class="p">);</span>
+<a id="__codelineno-49-13" name="__codelineno-49-13" href="#__codelineno-49-13"></a>
+<a id="__codelineno-49-14" name="__codelineno-49-14" href="#__codelineno-49-14"></a><span class="c1">// the room is full and no more players can join</span>
+<a id="__codelineno-49-15" name="__codelineno-49-15" href="#__codelineno-49-15"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">UpdateRoom</span><span class="p">(</span><span class="k">new</span><span class="w"> </span><span class="n">UpdateRoomInput</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">IsJoinable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">false</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-49-16" name="__codelineno-49-16" href="#__codelineno-49-16"></a>
+<a id="__codelineno-49-17" name="__codelineno-49-17" href="#__codelineno-49-17"></a><span class="c1">// the player left the room</span>
+<a id="__codelineno-49-18" name="__codelineno-49-18" href="#__codelineno-49-18"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">LeftRoom</span><span class="p">();</span>
+<a id="__codelineno-49-19" name="__codelineno-49-19" href="#__codelineno-49-19"></a>
+<a id="__codelineno-49-20" name="__codelineno-49-20" href="#__codelineno-49-20"></a><span class="c1">// you can always mix more parameters, for example if the player joins a room and the room is already joinable</span>
+<a id="__codelineno-49-21" name="__codelineno-49-21" href="#__codelineno-49-21"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">UpdateRoom</span><span class="p">(</span>
+<a id="__codelineno-49-22" name="__codelineno-49-22" href="#__codelineno-49-22"></a><span class="w">    </span><span class="k">new</span><span class="w"> </span><span class="nf">UpdateRoomInput</span><span class="p">()</span>
+<a id="__codelineno-49-23" name="__codelineno-49-23" href="#__codelineno-49-23"></a><span class="w">    </span><span class="p">{</span>
+<a id="__codelineno-49-24" name="__codelineno-49-24" href="#__codelineno-49-24"></a><span class="w">        </span><span class="n">RoomId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"123eu"</span><span class="p">,</span>
+<a id="__codelineno-49-25" name="__codelineno-49-25" href="#__codelineno-49-25"></a><span class="w">        </span><span class="n">IsJoinable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-49-26" name="__codelineno-49-26" href="#__codelineno-49-26"></a><span class="w">        </span><span class="n">InviteParams</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"roomName"</span><span class="p">,</span><span class="w"> </span><span class="s">"1234"</span><span class="w"> </span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">"region"</span><span class="p">,</span><span class="w"> </span><span class="s">"eu"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-49-27" name="__codelineno-49-27" href="#__codelineno-49-27"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-49-28" name="__codelineno-49-28" href="#__codelineno-49-28"></a><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a><span class="c1">// the player joins a room</span>
+<a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">roomId</span><span class="o">:</span><span class="w"> </span><span class="s2">"123eu"</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-50-3" name="__codelineno-50-3" href="#__codelineno-50-3"></a>
+<a id="__codelineno-50-4" name="__codelineno-50-4" href="#__codelineno-50-4"></a><span class="c1">// the room is now open, the current player can invite other players or be joined by other players</span>
+<a id="__codelineno-50-5" name="__codelineno-50-5" href="#__codelineno-50-5"></a><span class="c1">// the inviteParams are just an example, you may have other parameters required to join a specific room</span>
+<a id="__codelineno-50-6" name="__codelineno-50-6" href="#__codelineno-50-6"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">isJoinable</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">inviteParams</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="s2">"123"</span><span class="p">,</span><span class="w"> </span><span class="nx">region</span><span class="o">:</span><span class="w"> </span><span class="s2">"eu"</span><span class="w"> </span><span class="p">}});</span>
+<a id="__codelineno-50-7" name="__codelineno-50-7" href="#__codelineno-50-7"></a>
+<a id="__codelineno-50-8" name="__codelineno-50-8" href="#__codelineno-50-8"></a><span class="c1">// the room is full and no more players can join</span>
+<a id="__codelineno-50-9" name="__codelineno-50-9" href="#__codelineno-50-9"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">isJoinable</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">});</span>
+<a id="__codelineno-50-10" name="__codelineno-50-10" href="#__codelineno-50-10"></a>
+<a id="__codelineno-50-11" name="__codelineno-50-11" href="#__codelineno-50-11"></a><span class="c1">// the player left the room</span>
+<a id="__codelineno-50-12" name="__codelineno-50-12" href="#__codelineno-50-12"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">leftRoom</span><span class="p">();</span>
+<a id="__codelineno-50-13" name="__codelineno-50-13" href="#__codelineno-50-13"></a>
+<a id="__codelineno-50-14" name="__codelineno-50-14" href="#__codelineno-50-14"></a><span class="c1">// you can always mix more parameters, for example if the player joins a room and the room is already joinable</span>
+<a id="__codelineno-50-15" name="__codelineno-50-15" href="#__codelineno-50-15"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">roomId</span><span class="o">:</span><span class="w"> </span><span class="s2">"123eu"</span><span class="p">,</span><span class="w"> </span><span class="nx">isJoinable</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">inviteParams</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="s2">"123"</span><span class="p">,</span><span class="w"> </span><span class="nx">region</span><span class="o">:</span><span class="w"> </span><span class="s2">"eu"</span><span class="w"> </span><span class="p">}});</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="c1">// the player joins a room</span>
+<a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">roomId</span><span class="o">:</span><span class="w"> </span><span class="s2">"123eu"</span><span class="w"> </span><span class="p">});</span>
+<a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a>
+<a id="__codelineno-51-4" name="__codelineno-51-4" href="#__codelineno-51-4"></a><span class="c1">// the room is now open, the current player can invite other players or be joined by other players</span>
+<a id="__codelineno-51-5" name="__codelineno-51-5" href="#__codelineno-51-5"></a><span class="c1">// the inviteParams are just an example, you may have other parameters required to join a specific room</span>
+<a id="__codelineno-51-6" name="__codelineno-51-6" href="#__codelineno-51-6"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">isJoinable</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">inviteParams</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="s2">"123"</span><span class="p">,</span><span class="w"> </span><span class="nx">region</span><span class="o">:</span><span class="w"> </span><span class="s2">"eu"</span><span class="w"> </span><span class="p">}});</span>
+<a id="__codelineno-51-7" name="__codelineno-51-7" href="#__codelineno-51-7"></a>
+<a id="__codelineno-51-8" name="__codelineno-51-8" href="#__codelineno-51-8"></a><span class="c1">// the room is full and no more players can join</span>
+<a id="__codelineno-51-9" name="__codelineno-51-9" href="#__codelineno-51-9"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">isJoinable</span><span class="o">:</span><span class="w"> </span><span class="kc">false</span><span class="p">});</span>
+<a id="__codelineno-51-10" name="__codelineno-51-10" href="#__codelineno-51-10"></a>
+<a id="__codelineno-51-11" name="__codelineno-51-11" href="#__codelineno-51-11"></a><span class="c1">// the player left the room</span>
+<a id="__codelineno-51-12" name="__codelineno-51-12" href="#__codelineno-51-12"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">leftRoom</span><span class="p">();</span>
+<a id="__codelineno-51-13" name="__codelineno-51-13" href="#__codelineno-51-13"></a>
+<a id="__codelineno-51-14" name="__codelineno-51-14" href="#__codelineno-51-14"></a><span class="c1">// you can always mix more parameters, for example if the player joins a room and the room is already joinable</span>
+<a id="__codelineno-51-15" name="__codelineno-51-15" href="#__codelineno-51-15"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">updateRoom</span><span class="p">({</span><span class="w"> </span><span class="nx">roomId</span><span class="o">:</span><span class="w"> </span><span class="s2">"123eu"</span><span class="p">,</span><span class="w"> </span><span class="nx">isJoinable</span><span class="o">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w"> </span><span class="nx">inviteParams</span><span class="o">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="s2">"123"</span><span class="p">,</span><span class="w"> </span><span class="nx">region</span><span class="o">:</span><span class="w"> </span><span class="s2">"eu"</span><span class="w"> </span><span class="p">}});</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="room-join-listener">Room join listener</h3>
+<p>When the user tries to join their friends via an invite notification, invite link or friends drawer, there are 2 possible scenarios:</p>
+<ul>
+<li>The user is already in game. In this case the room join listener will be triggered.</li>
+<li>The user is redirected to the game page, and the game has to load. Use the <code>inviteParams</code> in this case.</li>
+</ul>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:6"><input checked="checked" id="html5_9" name="__tabbed_14" type="radio" /><input id="unity_9" name="__tabbed_14" type="radio" /><input id="gamemaker_9" name="__tabbed_14" type="radio" /><input id="construct_9" name="__tabbed_14" type="radio" /><input id="godot_9" name="__tabbed_14" type="radio" /><input id="cocos_9" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="html5_9">HTML5</label><label for="unity_9">Unity</label><label for="gamemaker_9">GameMaker</label><label for="construct_9">Construct</label><label for="godot_9">Godot</label><label for="cocos_9">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="c1">// don't forget to check window.CrazyGames.SDK.game.inviteParams on game start</span>
+<a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a><span class="c1">// if it is not null, your game was already started from an invite link, and you should send the player to the correct room</span>
+<a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a>
+<a id="__codelineno-52-4" name="__codelineno-52-4" href="#__codelineno-52-4"></a><span class="kd">function</span><span class="w"> </span><span class="nx">listener</span><span class="p">(</span><span class="nx">inviteParams</span><span class="p">){</span>
+<a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a><span class="w">    </span><span class="c1">// send the user to the multiplayer room</span>
+<a id="__codelineno-52-6" name="__codelineno-52-6" href="#__codelineno-52-6"></a><span class="p">}</span>
+<a id="__codelineno-52-7" name="__codelineno-52-7" href="#__codelineno-52-7"></a>
+<a id="__codelineno-52-8" name="__codelineno-52-8" href="#__codelineno-52-8"></a><span class="c1">// to add a listener</span>
+<a id="__codelineno-52-9" name="__codelineno-52-9" href="#__codelineno-52-9"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">addJoinRoomListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+<a id="__codelineno-52-10" name="__codelineno-52-10" href="#__codelineno-52-10"></a>
+<a id="__codelineno-52-11" name="__codelineno-52-11" href="#__codelineno-52-11"></a><span class="c1">// to remove a listener</span>
+<a id="__codelineno-52-12" name="__codelineno-52-12" href="#__codelineno-52-12"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">removeJoinRoomListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-53-1" name="__codelineno-53-1" href="#__codelineno-53-1"></a><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">JoinRoomListener</span><span class="p">(</span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="w"> </span><span class="n">inviteParams</span><span class="p">)</span>
+<a id="__codelineno-53-2" name="__codelineno-53-2" href="#__codelineno-53-2"></a><span class="p">{</span>
+<a id="__codelineno-53-3" name="__codelineno-53-3" href="#__codelineno-53-3"></a><span class="w">    </span><span class="c1">// send the user to the multiplayer room</span>
+<a id="__codelineno-53-4" name="__codelineno-53-4" href="#__codelineno-53-4"></a><span class="p">}</span>
+<a id="__codelineno-53-5" name="__codelineno-53-5" href="#__codelineno-53-5"></a>
+<a id="__codelineno-53-6" name="__codelineno-53-6" href="#__codelineno-53-6"></a><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">Start</span><span class="p">()</span>
+<a id="__codelineno-53-7" name="__codelineno-53-7" href="#__codelineno-53-7"></a><span class="p">{</span>
+<a id="__codelineno-53-8" name="__codelineno-53-8" href="#__codelineno-53-8"></a><span class="w">    </span><span class="c1">// don't forget to check CrazySDK.Game.InviteParams on game start</span>
+<a id="__codelineno-53-9" name="__codelineno-53-9" href="#__codelineno-53-9"></a><span class="w">    </span><span class="c1">// if it is not null, your game was already started from an invite link, and you should send the player to the correct room</span>
+<a id="__codelineno-53-10" name="__codelineno-53-10" href="#__codelineno-53-10"></a>
+<a id="__codelineno-53-11" name="__codelineno-53-11" href="#__codelineno-53-11"></a><span class="w">    </span><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">AddJoinRoomListener</span><span class="p">(</span><span class="n">JoinRoomListener</span><span class="p">);</span>
+<a id="__codelineno-53-12" name="__codelineno-53-12" href="#__codelineno-53-12"></a><span class="p">}</span>
+<a id="__codelineno-53-13" name="__codelineno-53-13" href="#__codelineno-53-13"></a>
+<a id="__codelineno-53-14" name="__codelineno-53-14" href="#__codelineno-53-14"></a><span class="k">private</span><span class="w"> </span><span class="k">void</span><span class="w"> </span><span class="nf">OnDestroy</span><span class="p">()</span>
+<a id="__codelineno-53-15" name="__codelineno-53-15" href="#__codelineno-53-15"></a><span class="p">{</span>
+<a id="__codelineno-53-16" name="__codelineno-53-16" href="#__codelineno-53-16"></a><span class="w">    </span><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">RemoveJoinRoomListener</span><span class="p">(</span><span class="n">JoinRoomListener</span><span class="p">);</span>
+<a id="__codelineno-53-17" name="__codelineno-53-17" href="#__codelineno-53-17"></a><span class="p">}</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-54-1" name="__codelineno-54-1" href="#__codelineno-54-1"></a><span class="c1">// don't forget to check window.ConstructCrazySDK.game.inviteParams on game start</span>
+<a id="__codelineno-54-2" name="__codelineno-54-2" href="#__codelineno-54-2"></a><span class="c1">// if it is not null, your game was already started from an invite link, and you should send the player to the correct room</span>
+<a id="__codelineno-54-3" name="__codelineno-54-3" href="#__codelineno-54-3"></a>
+<a id="__codelineno-54-4" name="__codelineno-54-4" href="#__codelineno-54-4"></a><span class="kd">function</span><span class="w"> </span><span class="nx">listener</span><span class="p">(</span><span class="nx">inviteParams</span><span class="p">){</span>
+<a id="__codelineno-54-5" name="__codelineno-54-5" href="#__codelineno-54-5"></a><span class="w">    </span><span class="c1">// send the user to the multiplayer room</span>
+<a id="__codelineno-54-6" name="__codelineno-54-6" href="#__codelineno-54-6"></a><span class="p">}</span>
+<a id="__codelineno-54-7" name="__codelineno-54-7" href="#__codelineno-54-7"></a>
+<a id="__codelineno-54-8" name="__codelineno-54-8" href="#__codelineno-54-8"></a><span class="c1">// to add a listener</span>
+<a id="__codelineno-54-9" name="__codelineno-54-9" href="#__codelineno-54-9"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">addJoinRoomListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+<a id="__codelineno-54-10" name="__codelineno-54-10" href="#__codelineno-54-10"></a>
+<a id="__codelineno-54-11" name="__codelineno-54-11" href="#__codelineno-54-11"></a><span class="c1">// to remove a listener</span>
+<a id="__codelineno-54-12" name="__codelineno-54-12" href="#__codelineno-54-12"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">removeJoinRoomListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<p>🟥 Not supported</p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-55-1" name="__codelineno-55-1" href="#__codelineno-55-1"></a><span class="c1">// don't forget to check CrazySDK.game.inviteParams on game start</span>
+<a id="__codelineno-55-2" name="__codelineno-55-2" href="#__codelineno-55-2"></a><span class="c1">// if it is not null, your game was already started from an invite link, and you should send the player to the correct room</span>
+<a id="__codelineno-55-3" name="__codelineno-55-3" href="#__codelineno-55-3"></a>
+<a id="__codelineno-55-4" name="__codelineno-55-4" href="#__codelineno-55-4"></a><span class="kd">function</span><span class="w"> </span><span class="nx">listener</span><span class="p">(</span><span class="nx">inviteParams</span><span class="p">){</span>
+<a id="__codelineno-55-5" name="__codelineno-55-5" href="#__codelineno-55-5"></a><span class="w">    </span><span class="c1">// send the user to the multiplayer room</span>
+<a id="__codelineno-55-6" name="__codelineno-55-6" href="#__codelineno-55-6"></a><span class="p">}</span>
+<a id="__codelineno-55-7" name="__codelineno-55-7" href="#__codelineno-55-7"></a>
+<a id="__codelineno-55-8" name="__codelineno-55-8" href="#__codelineno-55-8"></a><span class="c1">// to add a listener</span>
+<a id="__codelineno-55-9" name="__codelineno-55-9" href="#__codelineno-55-9"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">addJoinRoomListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+<a id="__codelineno-55-10" name="__codelineno-55-10" href="#__codelineno-55-10"></a>
+<a id="__codelineno-55-11" name="__codelineno-55-11" href="#__codelineno-55-11"></a><span class="c1">// to remove a listener</span>
+<a id="__codelineno-55-12" name="__codelineno-55-12" href="#__codelineno-55-12"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">removeJoinRoomListener</span><span class="p">(</span><span class="nx">listener</span><span class="p">);</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="invite-link">Invite link</h3>
+<p>This feature lets you share the CrazyGames version of your game to the players and invite them to join a multiplayer game. You can call <code>inviteLink</code> with a map of parameters that correspond to your game or game room. If your game only accepts players from the same region, you can add <code>region</code> as a parameter to the link. That way you can easily handle the scenario when users attempt to join from a different region.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="15:6"><input checked="checked" id="html5_10" name="__tabbed_15" type="radio" /><input id="unity_10" name="__tabbed_15" type="radio" /><input id="gamemaker_10" name="__tabbed_15" type="radio" /><input id="construct_10" name="__tabbed_15" type="radio" /><input id="godot_10" name="__tabbed_15" type="radio" /><input id="cocos_10" name="__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="html5_10">HTML5</label><label for="unity_10">Unity</label><label for="gamemaker_10">GameMaker</label><label for="construct_10">Construct</label><label for="godot_10">Godot</label><label for="cocos_10">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-56-1" name="__codelineno-56-1" href="#__codelineno-56-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">inviteLink</span><span class="p">({</span>
+<a id="__codelineno-56-2" name="__codelineno-56-2" href="#__codelineno-56-2"></a><span class="w">    </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="mf">12345</span><span class="p">,</span>
+<a id="__codelineno-56-3" name="__codelineno-56-3" href="#__codelineno-56-3"></a><span class="w">    </span><span class="nx">param2</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-56-4" name="__codelineno-56-4" href="#__codelineno-56-4"></a><span class="w">    </span><span class="nx">param3</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-56-5" name="__codelineno-56-5" href="#__codelineno-56-5"></a><span class="p">});</span>
+<a id="__codelineno-56-6" name="__codelineno-56-6" href="#__codelineno-56-6"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Invite link"</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="p">);</span>
+</code></pre></div>
+The invite link parameters can be retrieved with the help of the <code>getInviteParam</code> method, for example:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-57-1" name="__codelineno-57-1" href="#__codelineno-57-1"></a><span class="c1">// returns either a string or null if the parameter is missing</span>
+<a id="__codelineno-57-2" name="__codelineno-57-2" href="#__codelineno-57-2"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">getInviteParam</span><span class="p">(</span><span class="s2">"roomName"</span><span class="p">);</span>
+</code></pre></div>
+<p>You can also access all invite parameters like this:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-58-1" name="__codelineno-58-1" href="#__codelineno-58-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">inviteParams</span>
+</code></pre></div>
+inviteParams is <code>null</code> if the game wasn't started from an invite link.</p>
+</div>
+<div class="tabbed-block">
+<p><div class="highlight"><pre><span></span><code><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="kt">var</span><span class="w"> </span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-59-2" name="__codelineno-59-2" href="#__codelineno-59-2"></a><span class="n">parameters</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="s">"roomName"</span><span class="p">,</span><span class="w"> </span><span class="s">"1234"</span><span class="p">);</span>
+<a id="__codelineno-59-3" name="__codelineno-59-3" href="#__codelineno-59-3"></a><span class="kt">var</span><span class="w"> </span><span class="n">inviteLink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">InviteLink</span><span class="p">(</span><span class="n">parameters</span><span class="p">);</span>
+</code></pre></div>
+We provide a helper if you want to automatically copy the invite link to the clipboard.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">CopyToClipboard</span><span class="p">(</span><span class="n">inviteLink</span><span class="p">);</span>
+</code></pre></div>
+<p>You can retrieve parameters passed through the invite link with <code>GetInviteLinkParameter</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="kt">var</span><span class="w"> </span><span class="n">roomName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">GetInviteLinkParameter</span><span class="p">(</span><span class="s">"roomName"</span><span class="p">);</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a>var inviteParams = { roomId: 12345 };
+<a id="__codelineno-62-2" name="__codelineno-62-2" href="#__codelineno-62-2"></a>var link = crazy_game_invite_link(json_stringify(inviteParams));
+<a id="__codelineno-62-3" name="__codelineno-62-3" href="#__codelineno-62-3"></a>show_debug_message("Invite link: " + link);
+</code></pre></div>
+<p>You can retrieve parameters passed through the invite link with <code>crazy_game_get_invite_param</code>.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a>var roomCode = crazy_game_get_invite_param("roomId");
+<a id="__codelineno-63-2" name="__codelineno-63-2" href="#__codelineno-63-2"></a>if (roomCode != undefined) {
+<a id="__codelineno-63-3" name="__codelineno-63-3" href="#__codelineno-63-3"></a>    show_debug_message("Joined room: " + string(roomCode));
+<a id="__codelineno-63-4" name="__codelineno-63-4" href="#__codelineno-63-4"></a>}
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="nx">localVars</span><span class="p">.</span><span class="nx">inviteLink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">inviteLink</span><span class="p">({</span>
+<a id="__codelineno-64-2" name="__codelineno-64-2" href="#__codelineno-64-2"></a><span class="w">    </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="mf">12345</span><span class="p">,</span>
+<a id="__codelineno-64-3" name="__codelineno-64-3" href="#__codelineno-64-3"></a><span class="w">    </span><span class="nx">param2</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-64-4" name="__codelineno-64-4" href="#__codelineno-64-4"></a><span class="w">    </span><span class="nx">param3</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-64-5" name="__codelineno-64-5" href="#__codelineno-64-5"></a><span class="p">});</span>
+</code></pre></div>
+<p>When a player joins through an invite link, you can get the room ID like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="c1">// it returns either a string or null if the parameter is missing</span>
+<a id="__codelineno-65-2" name="__codelineno-65-2" href="#__codelineno-65-2"></a><span class="kd">const</span><span class="w"> </span><span class="nx">roomName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">getInviteParam</span><span class="p">(</span><span class="s2">"roomName"</span><span class="p">);</span>
+</code></pre></div>
+<p>The easiest way is to insert the invite link room code detection is when the SDK initializes:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">sdkElem</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s2">"script"</span><span class="p">);</span>
+<a id="__codelineno-66-2" name="__codelineno-66-2" href="#__codelineno-66-2"></a><span class="nx">sdkElem</span><span class="p">.</span><span class="nx">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"text/javascript"</span><span class="p">;</span>
+<a id="__codelineno-66-3" name="__codelineno-66-3" href="#__codelineno-66-3"></a><span class="nx">sdkElem</span><span class="p">.</span><span class="nx">src</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"https://sdk.crazygames.com/Construct3CrazySDK-v3.js"</span><span class="p">;</span>
+<a id="__codelineno-66-4" name="__codelineno-66-4" href="#__codelineno-66-4"></a><span class="nb">document</span><span class="p">.</span><span class="nx">body</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">sdkElem</span><span class="p">);</span>
+<a id="__codelineno-66-5" name="__codelineno-66-5" href="#__codelineno-66-5"></a><span class="nx">sdkElem</span><span class="p">.</span><span class="nx">onload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-66-6" name="__codelineno-66-6" href="#__codelineno-66-6"></a><span class="w">    </span><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">init</span><span class="p">().</span><span class="nx">then</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-66-7" name="__codelineno-66-7" href="#__codelineno-66-7"></a><span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">roomName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">getInviteParam</span><span class="p">(</span><span class="s2">"roomName"</span><span class="p">);</span>
+<a id="__codelineno-66-8" name="__codelineno-66-8" href="#__codelineno-66-8"></a><span class="w">        </span><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Room id:"</span><span class="p">,</span><span class="w"> </span><span class="nx">roomName</span><span class="p">);</span>
+<a id="__codelineno-66-9" name="__codelineno-66-9" href="#__codelineno-66-9"></a>
+<a id="__codelineno-66-10" name="__codelineno-66-10" href="#__codelineno-66-10"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">roomName</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-66-11" name="__codelineno-66-11" href="#__codelineno-66-11"></a><span class="w">            </span><span class="nx">runtime</span><span class="p">.</span><span class="nx">globalVars</span><span class="p">.</span><span class="nx">roomName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">roomName</span><span class="p">;</span>
+<a id="__codelineno-66-12" name="__codelineno-66-12" href="#__codelineno-66-12"></a><span class="w">            </span><span class="nx">runtime</span><span class="p">.</span><span class="nx">goToLayout</span><span class="p">(</span><span class="s2">"RoomLayout"</span><span class="p">);</span>
+<a id="__codelineno-66-13" name="__codelineno-66-13" href="#__codelineno-66-13"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-66-14" name="__codelineno-66-14" href="#__codelineno-66-14"></a><span class="w">            </span><span class="nx">runtime</span><span class="p">.</span><span class="nx">goToLayout</span><span class="p">(</span><span class="s2">"NextLayout"</span><span class="p">);</span>
+<a id="__codelineno-66-15" name="__codelineno-66-15" href="#__codelineno-66-15"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-66-16" name="__codelineno-66-16" href="#__codelineno-66-16"></a><span class="w">    </span><span class="p">});</span>
+<a id="__codelineno-66-17" name="__codelineno-66-17" href="#__codelineno-66-17"></a><span class="p">};</span>
+</code></pre></div>
+<p>You can also access all invite parameters like this:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">inviteParams</span>
+</code></pre></div>
+inviteParams is <code>null</code> if the game wasn't started from an invite link.</p>
+</div>
+<div class="tabbed-block">
+<div class="tabbed-set tabbed-alternate" data-tabs="16:2"><input checked="checked" id="godot-3x_4" name="__tabbed_16" type="radio" /><input id="godot-4x_4" name="__tabbed_16" type="radio" /><div class="tabbed-labels"><label for="godot-3x_4">Godot 3.x</label><label for="godot-4x_4">Godot 4.x</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="k">var</span><span class="w"> </span><span class="n">invite_url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">request_invite_url</span><span class="p">({</span><span class="s2">"roomId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234"</span><span class="p">})</span>
+</code></pre></div>
+<p>You can copy the invite link to clipboard like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="n">CrazyGamesBridge</span><span class="o">.</span><span class="n">copy_to_clipboard</span><span class="p">(</span><span class="n">invite_url</span><span class="p">)</span>
+</code></pre></div>
+<p>Retrieve parameters passed through the invite link:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="k">var</span><span class="w"> </span><span class="n">room_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">get_invite_link_param</span><span class="p">(</span><span class="s2">"roomId"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="k">var</span><span class="w"> </span><span class="n">invite_url</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">request_invite_url</span><span class="p">({</span><span class="s2">"roomId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234"</span><span class="p">})</span>
+</code></pre></div>
+<p>You can copy the invite link to clipboard like this:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="n">CrazyGamesBridge</span><span class="o">.</span><span class="n">copy_to_clipboard</span><span class="p">(</span><span class="n">invite_url</span><span class="p">)</span>
+</code></pre></div>
+<p>Retrieve parameters passed through the invite link:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="k">var</span><span class="w"> </span><span class="n">room_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">get_invite_link_param</span><span class="p">(</span><span class="s2">"roomId"</span><span class="p">)</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">inviteLink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">inviteLink</span><span class="p">({</span><span class="w"> </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="s1">'123'</span><span class="w"> </span><span class="p">});</span>
+</code></pre></div>
+<p>You can also access all invite parameters like this:
+<div class="highlight"><pre><span></span><code><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">inviteParams</span>
+</code></pre></div>
+inviteParams is <code>null</code> if the game wasn't started from an invite link.</p>
+</div>
+</div>
+</div>
+<h3 id="invite-button">Invite button</h3>
+<div class="admonition warning">
+<p class="admonition-title">Deprecated</p>
+<p>This feature is replaced by the <a href="#room-data">Room Data</a> functionality and will be deprecated.</p>
+</div>
+<p>This feature indicates that the user is in a multiplayer room and can be joined.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="17:6"><input checked="checked" id="html5_11" name="__tabbed_17" type="radio" /><input id="unity_11" name="__tabbed_17" type="radio" /><input id="gamemaker_11" name="__tabbed_17" type="radio" /><input id="construct_11" name="__tabbed_17" type="radio" /><input id="godot_11" name="__tabbed_17" type="radio" /><input id="cocos_11" name="__tabbed_17" type="radio" /><div class="tabbed-labels"><label for="html5_11">HTML5</label><label for="unity_11">Unity</label><label for="gamemaker_11">GameMaker</label><label for="construct_11">Construct</label><label for="godot_11">Godot</label><label for="cocos_11">Cocos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">showInviteButton</span><span class="p">({</span>
+<a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a><span class="w">    </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="mf">12345</span><span class="p">,</span>
+<a id="__codelineno-76-3" name="__codelineno-76-3" href="#__codelineno-76-3"></a><span class="w">    </span><span class="nx">param2</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-76-4" name="__codelineno-76-4" href="#__codelineno-76-4"></a><span class="w">    </span><span class="nx">param3</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-76-5" name="__codelineno-76-5" href="#__codelineno-76-5"></a><span class="p">});</span>
+<a id="__codelineno-76-6" name="__codelineno-76-6" href="#__codelineno-76-6"></a><span class="c1">// the returned link looks the same as the link</span>
+<a id="__codelineno-76-7" name="__codelineno-76-7" href="#__codelineno-76-7"></a><span class="c1">// returned by the inviteLink method</span>
+<a id="__codelineno-76-8" name="__codelineno-76-8" href="#__codelineno-76-8"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Invite button link"</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="p">);</span>
+</code></pre></div>
+<p>Make sure to hide the invite button when the user can't be joined anymore (e.g. the room is full, the game has started or the lobby was canceled).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">CrazyGames</span><span class="p">.</span><span class="nx">SDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">hideInviteButton</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="kt">var</span><span class="w"> </span><span class="n">parameters</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Dictionary</span><span class="o">&lt;</span><span class="kt">string</span><span class="p">,</span><span class="w"> </span><span class="kt">string</span><span class="o">&gt;</span><span class="p">();</span>
+<a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a><span class="n">parameters</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="s">"roomName"</span><span class="p">,</span><span class="w"> </span><span class="s">"1234"</span><span class="p">);</span>
+<a id="__codelineno-78-3" name="__codelineno-78-3" href="#__codelineno-78-3"></a><span class="c1">// the returned link looks the same as the link</span>
+<a id="__codelineno-78-4" name="__codelineno-78-4" href="#__codelineno-78-4"></a><span class="c1">// returned by the InviteLink method</span>
+<a id="__codelineno-78-5" name="__codelineno-78-5" href="#__codelineno-78-5"></a><span class="kt">var</span><span class="w"> </span><span class="n">inviteLink</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">ShowInviteButton</span><span class="p">(</span><span class="n">parameters</span><span class="p">);</span>
+</code></pre></div>
+<p>Make sure to hide the invite button when the user can't be joined anymore (e.g. the room is full, the game has started or the lobby was canceled).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><span class="n">CrazySDK</span><span class="p">.</span><span class="n">Game</span><span class="p">.</span><span class="n">HideInviteButton</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a>// the returned link looks the same as the link
+<a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a>// returned by the crazy_game_invite_link method
+<a id="__codelineno-80-3" name="__codelineno-80-3" href="#__codelineno-80-3"></a>var link_params = {
+<a id="__codelineno-80-4" name="__codelineno-80-4" href="#__codelineno-80-4"></a>    roomId: 12345,
+<a id="__codelineno-80-5" name="__codelineno-80-5" href="#__codelineno-80-5"></a>    param2: "value",
+<a id="__codelineno-80-6" name="__codelineno-80-6" href="#__codelineno-80-6"></a>    param3: "value",
+<a id="__codelineno-80-7" name="__codelineno-80-7" href="#__codelineno-80-7"></a>};
+<a id="__codelineno-80-8" name="__codelineno-80-8" href="#__codelineno-80-8"></a>var link = crazy_game_show_invite_button(json_stringify(link_params));
+</code></pre></div>
+<p>Make sure to hide the invite button when the user can't be joined anymore (e.g. the room is full, the game has started or the lobby was canceled).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a>crazy_game_hide_invite_button()
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">showInviteButton</span><span class="p">({</span>
+<a id="__codelineno-82-2" name="__codelineno-82-2" href="#__codelineno-82-2"></a><span class="w">    </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="mf">12345</span><span class="p">,</span>
+<a id="__codelineno-82-3" name="__codelineno-82-3" href="#__codelineno-82-3"></a><span class="w">    </span><span class="nx">param2</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-82-4" name="__codelineno-82-4" href="#__codelineno-82-4"></a><span class="w">    </span><span class="nx">param3</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-82-5" name="__codelineno-82-5" href="#__codelineno-82-5"></a><span class="p">});</span>
+<a id="__codelineno-82-6" name="__codelineno-82-6" href="#__codelineno-82-6"></a><span class="c1">// the returned link looks the same as the link</span>
+<a id="__codelineno-82-7" name="__codelineno-82-7" href="#__codelineno-82-7"></a><span class="c1">// returned by the inviteLink method</span>
+<a id="__codelineno-82-8" name="__codelineno-82-8" href="#__codelineno-82-8"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Invite button link"</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="p">);</span>
+</code></pre></div>
+<p>Make sure to hide the invite button when the user can't be joined anymore (e.g. the room is full, the game has started or the lobby was canceled).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a><span class="nb">window</span><span class="p">.</span><span class="nx">ConstructCrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">hideInviteButton</span><span class="p">();</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="tabbed-set tabbed-alternate" data-tabs="18:2"><input checked="checked" id="godot-3x_5" name="__tabbed_18" type="radio" /><input id="godot-4x_5" name="__tabbed_18" type="radio" /><div class="tabbed-labels"><label for="godot-3x_5">Godot 3.x</label><label for="godot-4x_5">Godot 4.x</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a><span class="k">var</span><span class="w"> </span><span class="n">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">show_invite_button</span><span class="p">({</span><span class="s2">"roomId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234"</span><span class="p">})</span>
+</code></pre></div>
+<p>Hide it when the room is no longer joinable:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">hide_invite_button</span><span class="p">()</span>
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-86-1" name="__codelineno-86-1" href="#__codelineno-86-1"></a><span class="k">var</span><span class="w"> </span><span class="n">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">show_invite_button</span><span class="p">({</span><span class="s2">"roomId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234"</span><span class="p">})</span>
+</code></pre></div>
+<p>Hide it when the room is no longer joinable:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-87-1" name="__codelineno-87-1" href="#__codelineno-87-1"></a><span class="n">CrazyGames</span><span class="o">.</span><span class="n">Game</span><span class="o">.</span><span class="n">hide_invite_button</span><span class="p">()</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-88-1" name="__codelineno-88-1" href="#__codelineno-88-1"></a><span class="kd">const</span><span class="w"> </span><span class="nx">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">showInviteButton</span><span class="p">({</span>
+<a id="__codelineno-88-2" name="__codelineno-88-2" href="#__codelineno-88-2"></a><span class="w">    </span><span class="nx">roomName</span><span class="o">:</span><span class="w"> </span><span class="kt">12345</span><span class="p">,</span>
+<a id="__codelineno-88-3" name="__codelineno-88-3" href="#__codelineno-88-3"></a><span class="w">    </span><span class="nx">param2</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-88-4" name="__codelineno-88-4" href="#__codelineno-88-4"></a><span class="w">    </span><span class="nx">param3</span><span class="o">:</span><span class="w"> </span><span class="s2">"value"</span><span class="p">,</span>
+<a id="__codelineno-88-5" name="__codelineno-88-5" href="#__codelineno-88-5"></a><span class="p">});</span>
+<a id="__codelineno-88-6" name="__codelineno-88-6" href="#__codelineno-88-6"></a><span class="c1">// the returned link looks the same as the link</span>
+<a id="__codelineno-88-7" name="__codelineno-88-7" href="#__codelineno-88-7"></a><span class="c1">// returned by the inviteLink method</span>
+<a id="__codelineno-88-8" name="__codelineno-88-8" href="#__codelineno-88-8"></a><span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="s2">"Invite button link"</span><span class="p">,</span><span class="w"> </span><span class="nx">link</span><span class="p">);</span>
+</code></pre></div>
+<p>Make sure to hide the invite button when the user can't be joined anymore (e.g. the room is full, the game has started or the lobby was canceled).</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-89-1" name="__codelineno-89-1" href="#__codelineno-89-1"></a><span class="nx">CrazySDK</span><span class="p">.</span><span class="nx">game</span><span class="p">.</span><span class="nx">hideInviteButton</span><span class="p">();</span>
+</code></pre></div>
+</div>
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var tab,labels=set.querySelector(".tabbed-labels");for(tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    <script id="__config" type="application/json">{"base": "../..", "features": ["content.tabs.link", "navigation.indexes"], "search": "../../assets/javascripts/workers/search.b8dbb3d2.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script>
+    
+     
+      <script src="../../assets/javascripts/bundle.fe8b6f2b.min.js"></script>
+      
+    
+<!-- load Biel AI -->
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/biel-search/dist/biel-search/biel-search.css"
+/>
+<script
+    type="module"
+    src="https://cdn.jsdelivr.net/npm/biel-search/dist/biel-search/biel-search.esm.js"
+></script>
+<biel-button
+    project="lsnvd6653v"
+    header-title="CrazyGames Chatbot"
+    button-position="bottom-right"
+    modal-position="sidebar-right"
+    button-style="dark"
+>
+    Ask AI
+</biel-button>
+
+<script>
+    // disable shortcuts like f and s when typing in Biel AI input
+    window.addEventListener(
+        "keydown",
+        (e) => {
+            const el = e.target;
+            if (el.closest("biel-bot")) {
+                e.stopImmediatePropagation();
+            }
+        },
+        true
+    );
+</script>
+
+  </body>
+</html>

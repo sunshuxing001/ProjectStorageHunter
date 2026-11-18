@@ -1,0 +1,139 @@
+{
+  "buyout": {
+    "cash": 1250,
+    "currentBid": 280,
+    "button": "<button class=\"btn-bid btn-bid-buyout\" id=\"btn-bid-buyout\" onclick=\"playerBuyout()\" data-i18n=\"auction.btn_buyout\">Instant Buyout</button>",
+    "computedPrice": 490,
+    "after": {
+      "cash": 760,
+      "cost": 490
+    }
+  },
+  "counterInitial": {
+    "base": 1031,
+    "value": 1031,
+    "patience": 3,
+    "rounds": 0,
+    "attempted": false,
+    "outcome": null,
+    "buyer": "gallery",
+    "playing": false,
+    "events": [
+      "start",
+      "stop",
+      "start",
+      "stop"
+    ],
+    "cash": 922
+  },
+  "failed": {
+    "base": 1031,
+    "value": 866,
+    "patience": 0,
+    "rounds": 3,
+    "attempted": true,
+    "outcome": "pushback",
+    "buyer": "gallery",
+    "playing": false,
+    "events": [
+      "start",
+      "stop",
+      "start",
+      "stop"
+    ],
+    "cash": 922
+  },
+  "reopened": {
+    "base": 1031,
+    "value": 1031,
+    "patience": 3,
+    "rounds": 0,
+    "attempted": false,
+    "outcome": null,
+    "buyer": "gallery",
+    "playing": false,
+    "events": [
+      "start",
+      "stop",
+      "start",
+      "stop",
+      "start",
+      "stop"
+    ],
+    "cash": 922
+  },
+  "vip118": {
+    "base": 1031,
+    "value": 1217,
+    "patience": 3,
+    "rounds": 1,
+    "attempted": true,
+    "outcome": "win",
+    "buyer": "vip",
+    "playing": false,
+    "events": [
+      "start",
+      "stop",
+      "start",
+      "stop",
+      "start",
+      "stop"
+    ],
+    "cash": 922
+  },
+  "claimed": {
+    "base": 1031,
+    "value": 0,
+    "patience": 3,
+    "rounds": 1,
+    "attempted": true,
+    "outcome": "win",
+    "buyer": "vip",
+    "playing": false,
+    "events": [
+      "start",
+      "stop",
+      "start",
+      "stop",
+      "start",
+      "stop"
+    ],
+    "cash": 2139,
+    "episodes": 1
+  },
+  "processCounts": {
+    "basic": 10,
+    "fasteners": 4,
+    "precision": 6,
+    "kintsugi": 4
+  },
+  "clueInvariant": [
+    {
+      "outcome": "authentic",
+      "door": "Moisture along the door edge",
+      "tag": "Faded inventory label"
+    },
+    {
+      "outcome": "counterfeit",
+      "door": "Moisture along the door edge",
+      "tag": "Faded inventory label"
+    },
+    {
+      "outcome": "empty_junk",
+      "door": "Moisture along the door edge",
+      "tag": "Faded inventory label"
+    }
+  ],
+  "frames4xCPU": {
+    "frames": 182,
+    "p95": 16.800000000000182,
+    "over50": 0
+  },
+  "languageMismatch": {
+    "browser": "zh-CN",
+    "sdk": "en-US",
+    "current": "en",
+    "loadingTitle": "仓库寻宝：打磨翻新工坊",
+    "loadingStatus": "Preparing restoration vault... 100%"
+  }
+}

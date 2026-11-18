@@ -590,6 +590,8 @@ def run():
             basic_page.evaluate("chooseRelicDisposition('sell')")
             assert basic_page.evaluate("!unlockedRelics.collector && relicDisposition === 'sell' && finalValuation > 0")
             basic_page.evaluate("openAppraisalModal();chooseRelicDisposition('museum')")
+            assert basic_page.evaluate("!unlockedRelics.collector && relicDisposition === 'sell'"), 'A committed sale cannot be switched into a free museum artifact'
+            basic_page.evaluate("async()=>{claimEpisodeAndReturn();selectedUnitKey='collector';currentLockerOutcome='authentic';await Art.surfaces('collector');goToWorkshop();await workshopSurfacesPromise;quickCleanCheat();openAppraisalModal();chooseRelicDisposition('museum')}")
             assert basic_page.evaluate("document.getElementById('cert-grade-char').innerText === 'S' && unlockedRelics.collector === true && relicRecords.collector.grade === 'S' && finalValuation === 0 && getMuseumDividend() >= 140")
             assert not basic_page.locator('#btn-recap-double').is_visible()
             assert not basic_page.locator('#btn-coin-double').is_visible()
@@ -952,6 +954,7 @@ def run():
                 currentLockerOutcome = 'counterfeit';
                 goToWorkshop();
             })()""")
+            basic_page.evaluate("workshopSurfacesPromise")
             assert basic_page.evaluate("currentItemIsFake === true && window.workshopClueRevealed === false")
             assert basic_page.locator('#ws-hotspot-callout').is_hidden()
             assert basic_page.locator('#btn-scrap-fake-early').is_hidden()
@@ -1126,7 +1129,7 @@ def run():
                 return txt.includes('Real ~$') && txt.includes('Falso ~$');
             })()""")
             p20.set_viewport_size({'width': 800, 'height': 450})
-            p20.evaluate("goToWorkshop(); quickCleanCheat(); openAppraisalModal()")
+            p20.evaluate("async()=>{await goToWorkshop(); quickCleanCheat(); openAppraisalModal()}")
             p20.locator('#btn-keep-museum').scroll_into_view_if_needed()
             assert p20.evaluate("""(() => {
                 const btn = document.getElementById('btn-keep-museum').getBoundingClientRect();
