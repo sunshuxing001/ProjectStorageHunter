@@ -2,11 +2,11 @@
 
 ## Upload files
 
-- Game: `../crazygames_build/index.html` — 16,929,396 bytes (16.93 MB / 16.15 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
-- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,069,266 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
+- Game: `../crazygames_build/index.html` — 17,059,324 bytes (17.06 MB / 16.27 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
+- Backup: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 12,161,033 bytes. The portal's HTML upload field takes `index.html`, not the ZIP.
 - Covers: `cover_landscape_1920x1080.png`, `cover_800x450.png`, `cover_portrait_800x1200.png`, `cover_square_800x800.png`.
-- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.587 seconds, 9,568,868 bytes.
-- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.548 seconds, 7,885,062 bytes.
+- Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.547 seconds, 8,327,843 bytes.
+- Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.565 seconds, 8,207,107 bytes.
 
 Build outputs are ignored by git. Run the build command to regenerate the entry, ZIP and `build-manifest.json`; that manifest is authoritative for current sizes and SHA256. Submit as HTML5 / Canvas 2D. The abandoned Cocos project has been removed.
 
@@ -46,9 +46,11 @@ python3 client/tools/build_crazygames.py
 python3 client/tools/create_covers.py
 python3 client/tools/record_previews.py
 python3 client/tests/test_crazygames.py
+python3 client/tools/check_museum_walk.py
+python3 client/tools/inspect_overhaul.py --media-check --built --out docs/overhaul/museum-walk-fixes/media-review
 ```
 
-Check 1–23 use isolated Chrome contexts and an SDK stub. They cover Basic mode with no ad requests, all six Full hooks, callback/mute behavior, exact accounting and duplicate protection, refresh/resume, all 139 generated assets (including 24 relic triplets) and atlas dimensions, real pointer cleaning and surface persistence, manual district processes, alpha-exterior zero progress, legacy saves, upgrades, visitor animation, featured exhibits, and seven viewports: 1280×720, 1920×1080, 907×510, 800×450, 390×844, 844×390, 360×540. Check 23 covers browser shortcut protection, menu pause, localized buyer/premium feedback, accepted-deal locks and restore, real pointer sample invariance, safe areas and readable action targets. Build validation enforces native-emoji/IP/translation rules, one external SDK script, and an entry below 18 MiB.
+Check 1–23 use isolated Chrome contexts and an SDK stub. They cover Basic mode with no ad requests, all six Full hooks, callback/mute behavior, exact accounting and duplicate protection, refresh/resume, all 143 generated assets (including 24 relic triplets) and atlas dimensions, real pointer cleaning and surface persistence, manual district processes, alpha-exterior zero progress, legacy saves, upgrades, visitor animation, featured exhibits, and seven viewports: 1280×720, 1920×1080, 907×510, 800×450, 390×844, 844×390, 360×540. Check 23 covers browser shortcut protection, menu pause, localized buyer/premium feedback, accepted-deal locks and restore, real pointer sample invariance, safe areas and readable action targets. Build validation enforces native-emoji/IP/translation rules, one external SDK script, and an entry below 18 MiB.
 
 Workshop visuals use the reviewed generated relics, registered mud/corrosion layers, tools and raster effect atlases. The same pipeline supplies all scenes, portraits, props, UI icon cells, museum visitors and exhibit layers. Source masters and the original delivery report remain untouched. `pack_generated_art.py` creates the runtime derivatives and records hashes in `../../docs/overhaul/generated-art/runtime-assets.json`; the builder embeds each image once through a shared table. Geometry controls clipping, tool physics, placement and playback. Old v1 saves retain their condition grids while outdated surface snapshots migrate to the new generated layers. Run `python3 client/tools/inspect_overhaul.py --visual-check --out docs/overhaul/generated-art/integration-review` to inspect all 24 bundled highlight masks and capture dirty/clean checkpoints. Integration evidence is in `../../docs/overhaul/generated-art/integration-review/REVIEW.md`.
 
@@ -56,13 +58,13 @@ The videos begin with the corresponding cover for 0.8 seconds, then show scripte
 
 Toolbox Lv.4 collects the final 3% of residual dirt; Lv.5 expands tool coverage and speed. Rank 5 adds buyer patience, Rank 6 marks the UV inspection region, Rank 7 discounts reserves by 8%, and Rank 8 improves the VIP offer ceiling and featured-gallery attendance. Museum ticket production remains tied to earned round/disposition revenue; visitors visualize that same ledger.
 
-The 2026-11-17 quality revision puts secondary navigation and language/music settings in Menu, fixes actual-buyer transaction feedback, and resamples pointer strokes by distance. Short screens scroll to preserve readable actions. See `../../docs/overhaul/quality-fixes/README.md` for verification and the six-image external art handoff and completed integration. The new deposits for the boombox, diving helmet and porcelain vase preserve the clean master geometry, carry sRGB profiles, and replace old generated-v3 surface snapshots through a progress-preserving migration. All 139 images still preload, so initial decode/memory optimization and physical low-memory-device testing remain pending.
+The 2026-11-17 quality revision puts secondary navigation and language/music settings in Menu, fixes actual-buyer transaction feedback, and resamples pointer strokes by distance. Short screens scroll to preserve readable actions. See `../../docs/overhaul/quality-fixes/README.md` for verification and the six-image external art handoff and completed integration. The new deposits for the boombox, diving helmet and porcelain vase preserve the clean master geometry, carry sRGB profiles, and replace old generated-v3 surface snapshots through a progress-preserving migration. All 143 images still preload, so initial decode/memory optimization and physical low-memory-device testing remain pending.
 
 The locker props now share a bounded floor plane, use contact shadows aligned to each raster’s visible lower edge, and match the warehouse lighting. Narrow screens scroll to keep the safe and workshop controls reachable. Eight viewport checks (including 2560×1440) exercise all four debris center clicks and entering the workshop. See `../../docs/overhaul/unboxing-grounding/README.md` for screenshots and final verification.
 
 The subsequent shadow revision projects the existing prop alpha silhouettes onto a shared floor layer, away from the upper-left scene light. Cast shadows remain below props and UI, resize with the scene, and disappear with cleared debris. Eight viewport comparisons verify that enabling shadows actually darkens visible floor pixels. See `../../docs/overhaul/locker-shadows/README.md`.
 
-The museum uses a continuous floor from the existing scene raster, with cabinet bases and alpha-derived visitor foot pivots aligned to that floor. Gait advances by distance and preserves facing when a visitor stops. Visual review rejected all four walk cycles: teal, plum and sand visitors inspect exhibits in place, while the old ochre cycle remains active and visibly needs replacement. Four new eight-frame walk-only sheets are required; the original idle/photo sheets remain available. See `../../docs/overhaul/museum-gait-review/README.md` for recorded evidence and the current handoff. This art limitation remains open.
+The museum uses a continuous raster floor, cabinet bases and alpha-derived foot pivots. All four visitors now use the delivered eight-frame walk-only sheets, with original idle/photo art retained. Idle/photo sheets receive one uniform scale per character to match the upright walk reference; natural pose changes remain. Routes accelerate and brake to zero, fit half-strides to the destination, and briefly settle in passing pose 2 or 6 before standing. Cruise speed and stride now yield approximately eight pose changes per second rather than four. Facing and contact shadows remain stable, and menu/ad pauses freeze route time as well as position and pose. New PNG masters and runtime WebPs are included in Git. Current verification and actual walking/start-stop recordings are in `../../docs/overhaul/museum-walk-fixes/README.md`; earlier grounding and gait reviews describe superseded builds.
 
 ## Account binding and submission status
 

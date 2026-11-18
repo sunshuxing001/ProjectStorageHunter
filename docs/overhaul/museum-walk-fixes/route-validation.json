@@ -1,0 +1,62 @@
+[
+  {
+    "distance": 0.1,
+    "direction": -1,
+    "duration": 0.03178208630819002,
+    "peakSpeed": 6.292853089021625
+  },
+  {
+    "distance": 0.1,
+    "direction": 1,
+    "duration": 0.03178208630819002,
+    "peakSpeed": 6.292853089021625
+  },
+  {
+    "distance": 5,
+    "direction": -1,
+    "duration": 0.22473328748774737,
+    "peakSpeed": 44.49719092257398
+  },
+  {
+    "distance": 5,
+    "direction": 1,
+    "duration": 0.22473328748774737,
+    "peakSpeed": 44.49719092257398
+  },
+  {
+    "distance": 65,
+    "direction": -1,
+    "duration": 0.9916257816257816,
+    "peakSpeed": 83.16
+  },
+  {
+    "distance": 65,
+    "direction": 1,
+    "duration": 0.9916257816257816,
+    "peakSpeed": 83.16
+  },
+  {
+    "distance": 190,
+    "direction": -1,
+    "duration": 2.494752284752285,
+    "peakSpeed": 83.16
+  },
+  {
+    "distance": 190,
+    "direction": 1,
+    "duration": 2.494752284752285,
+    "peakSpeed": 83.16
+  },
+  {
+    "distance": 1330,
+    "direction": -1,
+    "duration": 16.20326599326599,
+    "peakSpeed": 83.16
+  },
+  {
+    "distance": 1330,
+    "direction": 1,
+    "duration": 16.20326599326599,
+    "peakSpeed": 83.16
+  }
+]

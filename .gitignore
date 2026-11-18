@@ -28,3 +28,7 @@ client/submission/build-manifest.json
 
 # Original delivery archive duplicates the versioned PNG masters and report.
 output/imagegen/storage-hunter-delivery.zip
+
+# Walk delivery duplicates the versioned masters and reference GIFs below it.
+output/imagegen/storage-hunter-museum-walk-rework.zip
+output/imagegen/storage-hunter-museum-walk-rework/delivery/

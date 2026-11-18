@@ -1,0 +1,314 @@
+[
+  {
+    "character": "ochre",
+    "sha256": "ef5c5a0bf78c98a61584478337707b76473c9072adf295223bb842af05bff502",
+    "cells": [
+      {
+        "frame": 0,
+        "alphaBounds": [
+          80,
+          83,
+          191,
+          315
+        ]
+      },
+      {
+        "frame": 1,
+        "alphaBounds": [
+          82,
+          84,
+          167,
+          315
+        ]
+      },
+      {
+        "frame": 2,
+        "alphaBounds": [
+          91,
+          82,
+          161,
+          316
+        ]
+      },
+      {
+        "frame": 3,
+        "alphaBounds": [
+          74,
+          80,
+          181,
+          316
+        ]
+      },
+      {
+        "frame": 4,
+        "alphaBounds": [
+          69,
+          83,
+          192,
+          315
+        ]
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          64,
+          84,
+          162,
+          315
+        ]
+      },
+      {
+        "frame": 6,
+        "alphaBounds": [
+          90,
+          82,
+          165,
+          315
+        ]
+      },
+      {
+        "frame": 7,
+        "alphaBounds": [
+          85,
+          80,
+          177,
+          315
+        ]
+      }
+    ]
+  },
+  {
+    "character": "teal",
+    "sha256": "c5ba5ed915793fe32b8bae682e92b1459670e7f111cdab721bd1cb1647ee6b58",
+    "cells": [
+      {
+        "frame": 0,
+        "alphaBounds": [
+          82,
+          83,
+          187,
+          316
+        ]
+      },
+      {
+        "frame": 1,
+        "alphaBounds": [
+          86,
+          84,
+          162,
+          316
+        ]
+      },
+      {
+        "frame": 2,
+        "alphaBounds": [
+          96,
+          82,
+          159,
+          316
+        ]
+      },
+      {
+        "frame": 3,
+        "alphaBounds": [
+          75,
+          80,
+          180,
+          316
+        ]
+      },
+      {
+        "frame": 4,
+        "alphaBounds": [
+          70,
+          83,
+          192,
+          316
+        ]
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          67,
+          83,
+          158,
+          315
+        ]
+      },
+      {
+        "frame": 6,
+        "alphaBounds": [
+          94,
+          81,
+          162,
+          315
+        ]
+      },
+      {
+        "frame": 7,
+        "alphaBounds": [
+          88,
+          80,
+          175,
+          315
+        ]
+      }
+    ]
+  },
+  {
+    "character": "plum",
+    "sha256": "feb4d0940ed4e81b44bfed7d3481ceba77a6987682574ab68e9e592d52d74e8d",
+    "cells": [
+      {
+        "frame": 0,
+        "alphaBounds": [
+          80,
+          83,
+          187,
+          315
+        ]
+      },
+      {
+        "frame": 1,
+        "alphaBounds": [
+          88,
+          84,
+          163,
+          315
+        ]
+      },
+      {
+        "frame": 2,
+        "alphaBounds": [
+          95,
+          82,
+          158,
+          315
+        ]
+      },
+      {
+        "frame": 3,
+        "alphaBounds": [
+          75,
+          79,
+          180,
+          315
+        ]
+      },
+      {
+        "frame": 4,
+        "alphaBounds": [
+          72,
+          83,
+          193,
+          315
+        ]
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          69,
+          84,
+          158,
+          315
+        ]
+      },
+      {
+        "frame": 6,
+        "alphaBounds": [
+          95,
+          82,
+          162,
+          316
+        ]
+      },
+      {
+        "frame": 7,
+        "alphaBounds": [
+          86,
+          79,
+          175,
+          315
+        ]
+      }
+    ]
+  },
+  {
+    "character": "sand",
+    "sha256": "468f51fe53236e7bd5f7808c2b581cf2630ca066276a94733be38024f321c1e8",
+    "cells": [
+      {
+        "frame": 0,
+        "alphaBounds": [
+          81,
+          83,
+          188,
+          315
+        ]
+      },
+      {
+        "frame": 1,
+        "alphaBounds": [
+          82,
+          84,
+          166,
+          315
+        ]
+      },
+      {
+        "frame": 2,
+        "alphaBounds": [
+          93,
+          81,
+          163,
+          315
+        ]
+      },
+      {
+        "frame": 3,
+        "alphaBounds": [
+          75,
+          80,
+          179,
+          316
+        ]
+      },
+      {
+        "frame": 4,
+        "alphaBounds": [
+          70,
+          82,
+          192,
+          315
+        ]
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          66,
+          84,
+          162,
+          315
+        ]
+      },
+      {
+        "frame": 6,
+        "alphaBounds": [
+          91,
+          82,
+          164,
+          315
+        ]
+      },
+      {
+        "frame": 7,
+        "alphaBounds": [
+          86,
+          79,
+          175,
+          316
+        ]
+      }
+    ]
+  }
+]

@@ -9800,8 +9800,8 @@
         #museum-gallery-cases .gallery-label {top:250px;}
         #museum-visitors {z-index:2;}
         #museum-visitors .museum-visitor {--visitor-height:216px;left:-48px;bottom:18px;width:96px;height:156px;filter:none;}
-        #museum-visitors .visitor-body {position:absolute;left:50%;margin-left:calc(var(--visitor-height) / -3);width:calc(var(--visitor-height) * 2 / 3);height:var(--visitor-height);
-            bottom:calc(var(--visitor-height) * (var(--visitor-foot,.8) - 1));z-index:1;}
+        #museum-visitors .visitor-body {--visitor-render-height:var(--visitor-height);position:absolute;left:50%;margin-left:calc(var(--visitor-render-height) / -3);width:calc(var(--visitor-render-height) * 2 / 3);height:var(--visitor-render-height);
+            bottom:calc(var(--visitor-render-height) * (var(--visitor-foot,.8) - 1));z-index:1;}
         #museum-visitors .visitor-ground-shadow {position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);width:110px;height:24px;filter:brightness(0);opacity:1;}
         #museum-visitors .visitor-ticket {bottom:145px;left:-10px;z-index:3;}
         #museum-visitors .visitor-flash {left:46px;top:28px;z-index:2;opacity:0;}
@@ -21656,26 +21656,59 @@ window.GeneratedArt = Art;
                         {id:'visitor.ochre',walkId:'visitor.ochre.walk',canWalk:true}, {id:'visitor.teal',walkId:'visitor.teal.walk',canWalk:true},
                         {id:'visitor.plum',walkId:'visitor.plum.walk',canWalk:true}, {id:'visitor.sand',walkId:'visitor.sand.walk',canWalk:true}
                     ];
-                    const museumVisitorFeet = new Map();
-                    function getMuseumVisitorFoot(id, frame) {
-                        if (!museumVisitorFeet.has(id)) {
+                    const museumVisitorBounds = new Map();
+                    function getMuseumVisitorBounds(id, frame) {
+                        if (!museumVisitorBounds.has(id)) {
                             const image = Art.images.get(id), atlas = GENERATED_ART[id].atlas;
-                            if (!image) return .8;
+                            if (!image) return {foot:.8,height:.6};
                             const canvas = document.createElement('canvas');
                             canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;
                             const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0);
                             const pixels=ctx.getImageData(0,0,canvas.width,canvas.height).data;
                             const cw=canvas.width/atlas.columns,ch=canvas.height/atlas.rows;
-                            const feet=Array.from({length:atlas.count},(_,n)=>{
+                            const bounds=Array.from({length:atlas.count},(_,n)=>{
                                 const left=n%atlas.columns*cw,top=Math.floor(n/atlas.columns)*ch;
-                                for(let y=ch-1;y>=0;y--)for(let x=0;x<cw;x++) {
-                                    if(pixels[((top+y)*canvas.width+left+x)*4+3]>32)return (y+1)/ch;
+                                let first=ch,last=-1;
+                                for(let y=0;y<ch;y++)for(let x=0;x<cw;x++) {
+                                    if(pixels[((top+y)*canvas.width+left+x)*4+3]>32){first=Math.min(first,y);last=y;}
                                 }
-                                return .8;
+                                return last<0?{foot:.8,height:.6}:{foot:(last+1)/ch,height:(last+1-first)/ch};
                             });
-                            museumVisitorFeet.set(id,feet);
+                            museumVisitorBounds.set(id,bounds);
                         }
-                        return museumVisitorFeet.get(id)[frame];
+                        return museumVisitorBounds.get(id)[frame];
+                    }
+                    function getMuseumVisitorFoot(id,frame) {
+                        return getMuseumVisitorBounds(id,frame).foot;
+                    }
+                    function getMuseumVisitorIdleScale(profile) {
+                        // One uniform scale for the entire idle/photo sheet. Preserve natural
+                        // leaning/breathing instead of stretching each pose to the same height.
+                        return getMuseumVisitorBounds(profile.walkId,0).height/getMuseumVisitorBounds(profile.id,4).height;
+                    }
+                    function createMuseumVisitorRoute(v,height) {
+                        const distance=Math.abs(v.target-v.x),cycle=height*.385;
+                        const cruise=cycle*(featuredRelicKey?8.8:8)/8;
+                        // Trapezoidal velocity: accelerate, walk, then brake to zero at the case.
+                        const rampScale=Math.min(1,Math.sqrt(distance/(cruise*.21)));
+                        const speed=cruise*rampScale,up=.18*rampScale,down=.24*rampScale;
+                        const hold=Math.max(0,distance/speed-(up+down)/2);
+                        // Fit whole half-strides to the route; passing poses 2/6 have feet
+                        // beneath the torso, unlike the wide contact poses 0/4.
+                        const halfStrides=Math.max(1,Math.round(distance/(cycle/2)));
+                        return {origin:v.x,target:v.target,lastX:v.x,distance,direction:Math.sign(v.target-v.x),
+                            elapsed:0,speed,up,down,hold,duration:up+hold+down,
+                            startPhase:v.gaitPhase===6?6:2,frames:halfStrides*4};
+                    }
+                    function sampleMuseumVisitorRoute(route,time) {
+                        const t=Math.max(0,Math.min(time,route.duration));
+                        if(t>=route.duration)return {distance:route.distance,speed:0,done:true};
+                        if(t<route.up)return {distance:route.speed*t*t/(2*route.up),speed:route.speed*t/route.up,done:false};
+                        const base=route.speed*route.up/2;
+                        if(t<route.up+route.hold)return {distance:base+route.speed*(t-route.up),speed:route.speed,done:false};
+                        const u=t-route.up-route.hold;
+                        return {distance:base+route.speed*route.hold+route.speed*u-route.speed*u*u/(2*route.down),
+                            speed:route.speed*(1-u/route.down),done:false};
                     }
                     function featureMuseumRelic(key) {
                         if(crazyGames.adPending||!(unlockedRelics[key]||restoredRepositories[key]))return;
@@ -21700,7 +21733,7 @@ window.GeneratedArt = Art;
                             const centers=[...cases.children].map(el=>el.offsetLeft+el.offsetWidth/2);
                             museumVisitors=Array.from({length:count},(_,i)=>{
                                 const anchor=Math.floor(i*8/count),walk=MUSEUM_VISITOR_ART[i%4].canWalk;
-                                return {x:centers[anchor],target:centers[walk?(anchor+1)%8:anchor],anchor,wait:i%2?1.1:0,photo:false,walkDistance:i*7,facing:1};
+                                return {x:centers[anchor],target:centers[walk?(anchor+1)%8:anchor],anchor,wait:i%2?1.1:0,photo:false,walkDistance:0,facing:1,gaitPhase:2,speed:0,settle:0,route:null};
                             });
                             museumVisitorsPositioned=positionsReady;
                             document.getElementById('museum-visitors').innerHTML=museumVisitors.map((v,i)=>`<div class="museum-visitor" data-visitor="${i}">${Art.sprite('fx.contact_shadow',5,'visitor-ground-shadow')}${Art.sprite(MUSEUM_VISITOR_ART[i%4].id,4,'visitor-body')}${Art.sprite('fx.camera_flash',0,'visitor-flash')}<button class="visitor-ticket" type="button" onclick="collectMuseumTickets(event)" hidden></button></div>`).join('');
@@ -21717,30 +21750,39 @@ window.GeneratedArt = Art;
                             museumVisitors.forEach((v,i)=>{
                                 const node=document.querySelector(`[data-visitor="${i}"]`);if(!node)return;
                                 const profile=MUSEUM_VISITOR_ART[i%4];
+                                const body=node.querySelector('.visitor-body');
+                                const height=parseFloat(getComputedStyle(node).getPropertyValue('--visitor-height'));
                                 if(!profile.canWalk)v.x=v.target=centers[v.anchor];
                                 v.x=Math.max(centers[0],Math.min(centers[7],v.x));
                                 v.target=Math.max(centers[0],Math.min(centers[7],v.target));
+                                if(v.route&&(v.route.target!==v.target||Math.abs(v.route.lastX-v.x)>.01))v.route=null;
                                 let moved=0;
-                                if(v.wait>0)v.wait=Math.max(0,v.wait-dt);
-                                else if(Math.abs(v.target-v.x)<.5){
+                                if(v.wait>0){
+                                    v.wait=Math.max(0,v.wait-dt);v.settle=Math.max(0,(v.settle||0)-dt);v.route=null;v.speed=0;
+                                } else if(Math.abs(v.target-v.x)<.05&&!v.route){
                                     v.x=v.target;v.wait=2.5+i*.25;
+                                    v.route=null;v.speed=0;
                                     const at=centers.reduce((best,x,j)=>Math.abs(x-v.x)<Math.abs(centers[best]-v.x)?j:best,0);
                                     v.photo=cases[at].classList.contains('occupied');
                                     if(profile.canWalk)v.target=centers[(at+1+Math.floor(Math.random()*7))%8];
                                 } else if(profile.canWalk){
                                     v.photo=false;v.facing=Math.sign(v.target-v.x);
-                                    moved=Math.min(Math.abs(v.target-v.x),dt*(featuredRelicKey?54:44));
-                                    v.x+=v.facing*moved;v.walkDistance+=moved;
+                                    if(!v.route)v.route=createMuseumVisitorRoute(v,height);
+                                    const route=v.route;route.elapsed+=dt;
+                                    const travel=sampleMuseumVisitorRoute(route,route.elapsed);
+                                    const next=route.origin+route.direction*travel.distance;
+                                    moved=Math.abs(next-v.x);v.x=next;v.walkDistance+=moved;v.speed=travel.speed;
+                                    v.gaitPhase=(route.startPhase+travel.distance/route.distance*route.frames)%8;
+                                    route.lastX=v.x;
+                                    if(travel.done){v.gaitPhase=Math.round(v.gaitPhase);v.settle=.12;v.route=null;}
                                 }
                                 node.style.transform=`translateX(${v.x}px)`;
-                                const walking=moved>0,photo=v.photo&&v.wait>0;
+                                const walking=moved>0,settling=v.settle>0,photo=v.photo&&v.wait>0&&!settling;
                                 node.classList.toggle('walking',walking);node.classList.toggle('photographing',photo);
-                                const body=node.querySelector('.visitor-body');
-                                // A cycle advances with distance, so paused/stationary visitors never tread or skate.
-                                const cycleLength=body.offsetHeight*.385;
-                                const artId=walking?(profile.walkId||profile.id):profile.id;
-                                const frame=walking?Math.floor(v.walkDistance/cycleLength*8)%8:photo?(v.wait>1.8?6:7):(v.wait>1.2?4:5);
+                                const artId=walking||settling?profile.walkId:profile.id;
+                                const frame=walking||settling?Math.floor(v.gaitPhase)%8:photo?(v.wait>1.8?6:7):(v.wait>1.2?4:5);
                                 Art.frame(body,artId,frame);
+                                body.style.setProperty('--visitor-render-height',`${height*(artId===profile.id?getMuseumVisitorIdleScale(profile):1)}px`);
                                 body.style.setProperty('--visitor-foot',getMuseumVisitorFoot(artId,frame));
                                 body.style.transform=`scaleX(${v.facing})`;
                                 const flash=node.querySelector('.visitor-flash'),flashing=photo&&v.wait<1.8&&v.wait>1.6;

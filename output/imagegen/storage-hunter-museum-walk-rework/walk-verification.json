@@ -1,0 +1,458 @@
+{
+  "visitor_ochre": [
+    {
+      "frame": 0,
+      "head_top": 82,
+      "sole_y": 314,
+      "l_shoe_y": 312,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.6,
+      "bbox": [
+        80,
+        82,
+        190,
+        314
+      ]
+    },
+    {
+      "frame": 1,
+      "head_top": 84,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.4,
+      "bbox": [
+        82,
+        84,
+        166,
+        314
+      ]
+    },
+    {
+      "frame": 2,
+      "head_top": 82,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.7,
+      "bbox": [
+        91,
+        82,
+        161,
+        315
+      ]
+    },
+    {
+      "frame": 3,
+      "head_top": 80,
+      "sole_y": 314,
+      "l_shoe_y": 314,
+      "r_shoe_y": 305,
+      "pelvis_x": 128.4,
+      "bbox": [
+        74,
+        80,
+        180,
+        315
+      ]
+    },
+    {
+      "frame": 4,
+      "head_top": 83,
+      "sole_y": 314,
+      "l_shoe_y": 312,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.8,
+      "bbox": [
+        69,
+        83,
+        192,
+        314
+      ]
+    },
+    {
+      "frame": 5,
+      "head_top": 83,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.0,
+      "bbox": [
+        64,
+        83,
+        161,
+        314
+      ]
+    },
+    {
+      "frame": 6,
+      "head_top": 82,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.2,
+      "bbox": [
+        90,
+        82,
+        164,
+        314
+      ]
+    },
+    {
+      "frame": 7,
+      "head_top": 80,
+      "sole_y": 314,
+      "l_shoe_y": 314,
+      "r_shoe_y": 307,
+      "pelvis_x": 128.1,
+      "bbox": [
+        85,
+        80,
+        176,
+        314
+      ]
+    }
+  ],
+  "visitor_teal": [
+    {
+      "frame": 0,
+      "head_top": 83,
+      "sole_y": 314,
+      "l_shoe_y": 312,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.7,
+      "bbox": [
+        82,
+        83,
+        186,
+        315
+      ]
+    },
+    {
+      "frame": 1,
+      "head_top": 84,
+      "sole_y": 314,
+      "l_shoe_y": 306,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.8,
+      "bbox": [
+        85,
+        84,
+        161,
+        315
+      ]
+    },
+    {
+      "frame": 2,
+      "head_top": 82,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.4,
+      "bbox": [
+        96,
+        82,
+        158,
+        315
+      ]
+    },
+    {
+      "frame": 3,
+      "head_top": 80,
+      "sole_y": 314,
+      "l_shoe_y": 314,
+      "r_shoe_y": 307,
+      "pelvis_x": 127.5,
+      "bbox": [
+        74,
+        80,
+        179,
+        315
+      ]
+    },
+    {
+      "frame": 4,
+      "head_top": 83,
+      "sole_y": 314,
+      "l_shoe_y": 312,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.1,
+      "bbox": [
+        70,
+        83,
+        191,
+        315
+      ]
+    },
+    {
+      "frame": 5,
+      "head_top": 83,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.4,
+      "bbox": [
+        67,
+        83,
+        157,
+        315
+      ]
+    },
+    {
+      "frame": 6,
+      "head_top": 81,
+      "sole_y": 314,
+      "l_shoe_y": 302,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.8,
+      "bbox": [
+        94,
+        81,
+        161,
+        314
+      ]
+    },
+    {
+      "frame": 7,
+      "head_top": 80,
+      "sole_y": 314,
+      "l_shoe_y": 314,
+      "r_shoe_y": 307,
+      "pelvis_x": 128.6,
+      "bbox": [
+        88,
+        80,
+        174,
+        314
+      ]
+    }
+  ],
+  "visitor_plum": [
+    {
+      "frame": 0,
+      "head_top": 83,
+      "sole_y": 314,
+      "l_shoe_y": 312,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.8,
+      "bbox": [
+        80,
+        83,
+        186,
+        314
+      ]
+    },
+    {
+      "frame": 1,
+      "head_top": 83,
+      "sole_y": 314,
+      "l_shoe_y": 303,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.4,
+      "bbox": [
+        88,
+        83,
+        163,
+        314
+      ]
+    },
+    {
+      "frame": 2,
+      "head_top": 82,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.7,
+      "bbox": [
+        95,
+        82,
+        157,
+        314
+      ]
+    },
+    {
+      "frame": 3,
+      "head_top": 79,
+      "sole_y": 314,
+      "l_shoe_y": 314,
+      "r_shoe_y": 307,
+      "pelvis_x": 127.6,
+      "bbox": [
+        74,
+        79,
+        179,
+        315
+      ]
+    },
+    {
+      "frame": 4,
+      "head_top": 83,
+      "sole_y": 314,
+      "l_shoe_y": 312,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.0,
+      "bbox": [
+        72,
+        83,
+        192,
+        315
+      ]
+    },
+    {
+      "frame": 5,
+      "head_top": 84,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.3,
+      "bbox": [
+        69,
+        84,
+        158,
+        314
+      ]
+    },
+    {
+      "frame": 6,
+      "head_top": 82,
+      "sole_y": 314,
+      "l_shoe_y": 306,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.9,
+      "bbox": [
+        95,
+        82,
+        161,
+        315
+      ]
+    },
+    {
+      "frame": 7,
+      "head_top": 79,
+      "sole_y": 314,
+      "l_shoe_y": 314,
+      "r_shoe_y": 307,
+      "pelvis_x": 128.1,
+      "bbox": [
+        86,
+        79,
+        175,
+        315
+      ]
+    }
+  ],
+  "visitor_sand": [
+    {
+      "frame": 0,
+      "head_top": 82,
+      "sole_y": 314,
+      "l_shoe_y": 312,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.6,
+      "bbox": [
+        81,
+        82,
+        187,
+        314
+      ]
+    },
+    {
+      "frame": 1,
+      "head_top": 84,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.1,
+      "bbox": [
+        82,
+        84,
+        165,
+        314
+      ]
+    },
+    {
+      "frame": 2,
+      "head_top": 81,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.0,
+      "bbox": [
+        93,
+        81,
+        162,
+        314
+      ]
+    },
+    {
+      "frame": 3,
+      "head_top": 80,
+      "sole_y": 314,
+      "l_shoe_y": 314,
+      "r_shoe_y": 305,
+      "pelvis_x": 127.6,
+      "bbox": [
+        75,
+        80,
+        178,
+        315
+      ]
+    },
+    {
+      "frame": 4,
+      "head_top": 82,
+      "sole_y": 314,
+      "l_shoe_y": 312,
+      "r_shoe_y": 314,
+      "pelvis_x": 128.0,
+      "bbox": [
+        70,
+        82,
+        191,
+        314
+      ]
+    },
+    {
+      "frame": 5,
+      "head_top": 84,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.4,
+      "bbox": [
+        66,
+        84,
+        161,
+        314
+      ]
+    },
+    {
+      "frame": 6,
+      "head_top": 82,
+      "sole_y": 314,
+      "l_shoe_y": 309,
+      "r_shoe_y": 314,
+      "pelvis_x": 127.8,
+      "bbox": [
+        91,
+        82,
+        163,
+        314
+      ]
+    },
+    {
+      "frame": 7,
+      "head_top": 79,
+      "sole_y": 314,
+      "l_shoe_y": 314,
+      "r_shoe_y": 313,
+      "pelvis_x": 127.9,
+      "bbox": [
+        86,
+        79,
+        174,
+        315
+      ]
+    }
+  ]
+}

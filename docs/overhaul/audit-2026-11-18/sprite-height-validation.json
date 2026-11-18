@@ -1,0 +1,434 @@
+[
+  {
+    "character": "ochre",
+    "renderBodyHeightPx": 216,
+    "idle": [
+      {
+        "frame": 4,
+        "alphaBounds": [
+          46,
+          43,
+          81,
+          154
+        ],
+        "renderedHeightPx": 124.875
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          49,
+          43,
+          82,
+          154
+        ],
+        "renderedHeightPx": 124.875
+      }
+    ],
+    "walk": [
+      {
+        "frame": 0,
+        "alphaBounds": [
+          40,
+          41,
+          95,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 1,
+        "alphaBounds": [
+          41,
+          42,
+          84,
+          158
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 2,
+        "alphaBounds": [
+          45,
+          41,
+          81,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 3,
+        "alphaBounds": [
+          37,
+          40,
+          90,
+          158
+        ],
+        "renderedHeightPx": 132.75
+      },
+      {
+        "frame": 4,
+        "alphaBounds": [
+          34,
+          41,
+          96,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          32,
+          42,
+          81,
+          158
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 6,
+        "alphaBounds": [
+          45,
+          41,
+          83,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 7,
+        "alphaBounds": [
+          42,
+          40,
+          89,
+          158
+        ],
+        "renderedHeightPx": 132.75
+      }
+    ]
+  },
+  {
+    "character": "teal",
+    "renderBodyHeightPx": 216,
+    "idle": [
+      {
+        "frame": 4,
+        "alphaBounds": [
+          47,
+          41,
+          78,
+          157
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          49,
+          41,
+          81,
+          157
+        ],
+        "renderedHeightPx": 130.5
+      }
+    ],
+    "walk": [
+      {
+        "frame": 0,
+        "alphaBounds": [
+          41,
+          41,
+          94,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 1,
+        "alphaBounds": [
+          43,
+          42,
+          81,
+          158
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 2,
+        "alphaBounds": [
+          48,
+          41,
+          80,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 3,
+        "alphaBounds": [
+          37,
+          40,
+          90,
+          158
+        ],
+        "renderedHeightPx": 132.75
+      },
+      {
+        "frame": 4,
+        "alphaBounds": [
+          35,
+          41,
+          96,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          34,
+          41,
+          79,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 6,
+        "alphaBounds": [
+          47,
+          41,
+          81,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 7,
+        "alphaBounds": [
+          44,
+          40,
+          88,
+          158
+        ],
+        "renderedHeightPx": 132.75
+      }
+    ]
+  },
+  {
+    "character": "plum",
+    "renderBodyHeightPx": 216,
+    "idle": [
+      {
+        "frame": 4,
+        "alphaBounds": [
+          47,
+          41,
+          79,
+          157
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          53,
+          41,
+          83,
+          157
+        ],
+        "renderedHeightPx": 130.5
+      }
+    ],
+    "walk": [
+      {
+        "frame": 0,
+        "alphaBounds": [
+          40,
+          41,
+          94,
+          157
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 1,
+        "alphaBounds": [
+          44,
+          42,
+          82,
+          158
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 2,
+        "alphaBounds": [
+          47,
+          41,
+          79,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 3,
+        "alphaBounds": [
+          37,
+          40,
+          90,
+          158
+        ],
+        "renderedHeightPx": 132.75
+      },
+      {
+        "frame": 4,
+        "alphaBounds": [
+          36,
+          41,
+          97,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          34,
+          42,
+          79,
+          158
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 6,
+        "alphaBounds": [
+          47,
+          41,
+          81,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 7,
+        "alphaBounds": [
+          43,
+          40,
+          88,
+          158
+        ],
+        "renderedHeightPx": 132.75
+      }
+    ]
+  },
+  {
+    "character": "sand",
+    "renderBodyHeightPx": 216,
+    "idle": [
+      {
+        "frame": 4,
+        "alphaBounds": [
+          46,
+          40,
+          81,
+          156
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          46,
+          44,
+          85,
+          156
+        ],
+        "renderedHeightPx": 126.0
+      }
+    ],
+    "walk": [
+      {
+        "frame": 0,
+        "alphaBounds": [
+          41,
+          41,
+          94,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 1,
+        "alphaBounds": [
+          41,
+          42,
+          83,
+          158
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 2,
+        "alphaBounds": [
+          46,
+          40,
+          81,
+          158
+        ],
+        "renderedHeightPx": 132.75
+      },
+      {
+        "frame": 3,
+        "alphaBounds": [
+          37,
+          40,
+          90,
+          158
+        ],
+        "renderedHeightPx": 132.75
+      },
+      {
+        "frame": 4,
+        "alphaBounds": [
+          35,
+          41,
+          96,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 5,
+        "alphaBounds": [
+          33,
+          42,
+          81,
+          158
+        ],
+        "renderedHeightPx": 130.5
+      },
+      {
+        "frame": 6,
+        "alphaBounds": [
+          46,
+          41,
+          82,
+          158
+        ],
+        "renderedHeightPx": 131.625
+      },
+      {
+        "frame": 7,
+        "alphaBounds": [
+          43,
+          40,
+          88,
+          158
+        ],
+        "renderedHeightPx": 132.75
+      }
+    ]
+  }
+]

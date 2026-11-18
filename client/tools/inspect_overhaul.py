@@ -1,6 +1,8 @@
 """Capture isolated, SDK-mocked scenes for visual review. No live ads or browser profile."""
 import argparse
+import hashlib
 import importlib.util
+import struct
 import threading
 from functools import partial
 from http.server import ThreadingHTTPServer
@@ -10,6 +12,20 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('regression',ROOT/'tests/test_crazygames.py')
 regression=importlib.util.module_from_spec(spec);spec.loader.exec_module(regression)
+
+def mp4_boxes(data,start=0,end=None):
+    end=len(data) if end is None else end
+    while start+8<=end:
+        size,kind=struct.unpack_from('>I4s',data,start)
+        header=8
+        if size==1:
+            size=struct.unpack_from('>Q',data,start+8)[0];header=16
+        if size==0:size=end-start
+        if size<header or start+size>end:raise ValueError('Invalid MP4 box size')
+        yield kind,start+header
+        if kind in (b'moov',b'trak',b'mdia',b'minf',b'stbl'):
+            yield from mp4_boxes(data,start+header,start+size)
+        start+=size
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--out',default='/tmp/overhaul-review');parser.add_argument('--quality-check',action='store_true');parser.add_argument('--phase4-check',action='store_true');parser.add_argument('--generated-check',action='store_true');parser.add_argument('--media-check',action='store_true');parser.add_argument('--layout-check',action='store_true');parser.add_argument('--pace-check',action='store_true');parser.add_argument('--metrics-check',action='store_true');parser.add_argument('--visual-check',action='store_true');parser.add_argument('--built',action='store_true',help='Capture the standalone bundle rather than the development entry');args=parser.parse_args()
@@ -135,8 +151,14 @@ def main():
                     page.set_viewport_size({'width':w,'height':h})
                     page.set_content('<body style="margin:0;background:black"><video style="width:100vw;height:100vh;object-fit:contain" muted></video></body>')
                     meta=page.evaluate("""src=>new Promise((resolve,reject)=>{const v=document.querySelector('video');v.onloadedmetadata=()=>resolve({duration:v.duration,width:v.videoWidth,height:v.videoHeight});v.onerror=reject;v.src=src;})""",'data:video/mp4;base64,'+base64.b64encode(video.read_bytes()).decode())
-                    meta.update(file=video.name,bytes=video.stat().st_size);metadata.append(meta)
+                    raw=video.read_bytes();boxes=list(mp4_boxes(raw))
+                    meta.update(file=video.name,bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest(),
+                                moofCount=sum(kind==b'moof' for kind,_ in boxes),
+                                sampleCounts=[struct.unpack_from('>I',raw,payload+8)[0] for kind,payload in boxes if kind==b'stsz'])
+                    metadata.append(meta)
                     assert 15<=meta['duration']<=20
+                    assert (meta['width'],meta['height'])==((1920,1080) if label=='landscape' else (1080,1620))
+                    assert meta['moofCount']==0 and meta['sampleCounts'] and all(meta['sampleCounts']),meta
                     for sec in [1.5,8.8,12.8,15.8]:
                         page.evaluate("""sec=>new Promise(resolve=>{const v=document.querySelector('video');v.onseeked=resolve;v.currentTime=sec;})""",sec)
                         page.screenshot(path=str(dest/f'preview-{label}-{sec}.png'))

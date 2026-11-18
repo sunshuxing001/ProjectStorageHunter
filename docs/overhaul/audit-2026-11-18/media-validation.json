@@ -1,0 +1,26 @@
+[
+  {
+    "duration": 17.598,
+    "width": 1920,
+    "height": 1080,
+    "file": "preview_landscape_1920x1080.mp4",
+    "bytes": 8259133,
+    "sha256": "33cf71d58868c15b7d0036e530ff444cd8ce1cadf94de8c21997a3c60d6be0be",
+    "moofCount": 0,
+    "sampleCounts": [
+      440
+    ]
+  },
+  {
+    "duration": 17.551,
+    "width": 1080,
+    "height": 1620,
+    "file": "preview_portrait_1080x1620.mp4",
+    "bytes": 9254730,
+    "sha256": "3fe24547d4d21eeb372ffcc648acf4c4f57feb1d48b842fa568483dd5a0022bd",
+    "moofCount": 0,
+    "sampleCounts": [
+      480
+    ]
+  }
+]

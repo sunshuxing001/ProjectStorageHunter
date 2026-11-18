@@ -1,6 +1,6 @@
 # CrazyGames 提审全流程「抄作业」模板（Basic Launch）
 
-> 本文档整理自 `Storage Hunter: Clean & Flip (v1.1.0-basic)` 在 CrazyGames Developer Portal 的完整提审实操记录，后续新版本更新或新游戏提审可直接对照复用。
+> 本文为 `Storage Hunter: Clean & Flip (v1.1.0-basic)` 的提审操作模板。2026-11-18 本地构建与回归已更新；真实平台预览、账号隔离与云存档验证仍待在 Developer Portal 完成，下面的勾选表应按实际结果填写。
 
 ---
 
@@ -9,7 +9,8 @@
 在项目根目录执行：
 
 ```bash
-# 1. JS 语法检查
+# 1. 素材派生与 JS 语法检查
+python3 client/tools/pack_generated_art.py
 python3 client/tools/check_js.py
 
 # 2. 构建 CrazyGames 独立单文件（内联所有图片/音频资源）与备用 ZIP
@@ -19,8 +20,10 @@ python3 client/tools/build_crazygames.py
 python3 client/tools/create_covers.py
 python3 client/tools/record_previews.py
 
-# 4. 运行全套 22 项浏览器自动化回归测试
+# 4. 运行全套 23 项浏览器自动化回归测试
 python3 client/tests/test_crazygames.py
+python3 client/tools/check_museum_walk.py
+python3 client/tools/inspect_overhaul.py --media-check --built --out docs/overhaul/museum-walk-fixes/media-review
 ```
 
 > [!NOTE]
@@ -29,14 +32,14 @@ python3 client/tests/test_crazygames.py
 ### 交付物路径清单
 | 用途 | 路径 | 规格要求 |
 | :--- | :--- | :--- |
-| **Step 1 后台直传游戏文件** | `client/crazygames_build/index.html` | 单文件 HTML5（项目预算 < 18 MiB，当前 `17.29 MB` / `16.49 MiB`） |
-| **备用完整压缩包** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（`8.41 MB`） |
+| **Step 1 后台直传游戏文件** | `client/crazygames_build/index.html` | 单文件 HTML5（项目预算 < 18 MiB，当前 `17.06 MB` / `16.27 MiB`） |
+| **备用完整压缩包** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `12,161,033 bytes`） |
 | **横版主封面 (16:9)** | `client/submission/cover_landscape_1920x1080.png` | `1920×1080` PNG |
 | **列表缩略图 (16:9)** | `client/submission/cover_800x450.png` | `800×450` PNG |
 | **竖版封面 (2:3)** | `client/submission/cover_portrait_800x1200.png` | `800×1200` PNG |
 | **方形封面 (1:1)** | `client/submission/cover_square_800x800.png` | `800×800` PNG |
-| **横版实机视频** | `client/submission/preview_landscape_1920x1080.mp4` | `1920×1080` MP4，**≤ 20 秒**（当前 `17.545s`，`8.30 MB`） |
-| **竖版实机视频** | `client/submission/preview_portrait_1080x1620.mp4` | `1080×1620` MP4，**≤ 20 秒**（当前 `17.57s`，`8.49 MB`） |
+| **横版实机视频** | `client/submission/preview_landscape_1920x1080.mp4` | `1920×1080` MP4，**≤ 20 秒**（当前 `17.547s`，`8,327,843 bytes`） |
+| **竖版实机视频** | `client/submission/preview_portrait_1080x1620.mp4` | `1080×1620` MP4，**≤ 20 秒**（当前 `17.565s`，`8,207,107 bytes`） |
 
 > ⚠️ **注意**：CrazyGames 后台的 HTML5 上传区**不支持拖入 `.zip` 压缩包**（会提示 *Archive files are not supported*），请直接拖入 `client/crazygames_build/index.html`。
 
@@ -61,7 +64,7 @@ python3 client/tests/test_crazygames.py
 ## 三、Step 2: QA（检测与自检清单）
 
 ### 1. 左侧边栏自动检测确认
-- **Total size**：`< 50 MB`（当前 `17.29 MB` / `16.49 MiB`，内联全部图片与 9 条 44.1 kHz 立体声 AAC 音乐/音效，远低于移动端 20 MB 上限）
+- **Total size**：`< 50 MB`（当前 `17.06 MB` / `16.27 MiB`，内联全部图片与 9 条 44.1 kHz 立体声 AAC 音乐/音效，远低于移动端 20 MB 上限）
 - **SDK functionality (Game)** 绿灯确认：
   - `Loading Start` 🟢
   - `Loading Stop` 🟢

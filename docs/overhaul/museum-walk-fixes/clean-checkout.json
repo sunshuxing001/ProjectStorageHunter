@@ -1,0 +1,37 @@
+{
+  "sourceTree": "38d3acf128d3ea9a1b647b9ced0a3231694afe48",
+  "scope": "All tracked client files, image masters and generated-art manifests from the staged Git tree; no untracked delivery or ignored build copied",
+  "checkoutDirectory": "/var/folders/k_/lsytnyr96hndpk287vglyq880000gn/T/storage-hunter-clean-8_h6du3j",
+  "commands": [
+    {
+      "command": "python3 client/tools/pack_generated_art.py",
+      "exitCode": 0,
+      "output": "{\n  \"masters\": 144,\n  \"runtimeAssets\": 143,\n  \"imageBytes\": 11533783,\n  \"note\": \"Registration preserves the full master frame; runtime sizes are independent of master specifications.\"\n}"
+    },
+    {
+      "command": "python3 client/tools/check_js.py",
+      "exitCode": 0,
+      "output": "JS syntax OK"
+    },
+    {
+      "command": "python3 client/tools/build_crazygames.py",
+      "exitCode": 0,
+      "output": "{\n  \"version\": \"1.1.0-basic\",\n  \"engine\": \"HTML5 / Canvas 2D\",\n  \"launchMode\": \"Basic Launch (ads disabled)\",\n  \"archive\": \"storage_hunter_crazygames_v1.1.0-basic.zip\",\n  \"districts\": 8,\n  \"relics\": 24,\n  \"archiveBytes\": 12161033,\n  \"uncompressedBytes\": 17059324,\n  \"fileCount\": 1,\n  \"entrySha256\": \"ab786b48d6e15cb9a18e5bb729ef6c5f2945dde6ef93c7194be011e6ae214573\"\n}"
+    }
+  ],
+  "mastersVerified": 144,
+  "runtimeAssets": 143,
+  "matchesWorkingBuild": true,
+  "build": {
+    "version": "1.1.0-basic",
+    "engine": "HTML5 / Canvas 2D",
+    "launchMode": "Basic Launch (ads disabled)",
+    "archive": "storage_hunter_crazygames_v1.1.0-basic.zip",
+    "districts": 8,
+    "relics": 24,
+    "archiveBytes": 12161033,
+    "uncompressedBytes": 17059324,
+    "fileCount": 1,
+    "entrySha256": "ab786b48d6e15cb9a18e5bb729ef6c5f2945dde6ef93c7194be011e6ae214573"
+  }
+}
