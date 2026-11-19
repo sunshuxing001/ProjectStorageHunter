@@ -1,0 +1,242 @@
+// Trilingual UI dictionary (EN / ES / ZH) — zero emojis, zero IP terms.
+export const I18N_LANGS = ['en', 'es', 'zh'];
+
+export const I18N_STRINGS = {
+  'app.title': { en: 'STORAGE HUNTER', es: 'STORAGE HUNTER', zh: '仓库猎人：翻新博弈' },
+  'app.subtitle': { en: 'CLEAN & FLIP', es: 'LIMPIA Y VENDE', zh: '盲拍 · 洗护 · 鉴伪' },
+  'app.loading': { en: 'Opening storage vault...', es: 'Abriendo almacén...', zh: '正在拉开仓库卷帘门...' },
+  'hud.cash': { en: 'Cash', es: 'Efectivo', zh: '现金' },
+  'hud.rank': { en: 'Lv.{lv}', es: 'Nv.{lv}', zh: '声望 Lv.{lv}' },
+  'hud.shop': { en: 'Shop', es: 'Tienda', zh: '店铺升级' },
+  'hud.contracts': { en: 'Contracts', es: 'Encargos', zh: '悬赏委托' },
+  'hud.gallery': { en: 'Gallery', es: 'Galería', zh: '私人展馆' },
+  'hud.menu': { en: 'Menu', es: 'Menú', zh: '菜单' },
+  'menu.lang': { en: 'Language', es: 'Idioma', zh: '语言切换' },
+  'menu.bgm': { en: 'Background Music', es: 'Música de Fondo', zh: '背景音乐' },
+  'menu.tutorial': { en: 'Replay Guide', es: 'Repetir Guía', zh: '重看引导' },
+  'menu.reset': { en: 'Reset Career', es: 'Reiniciar Carrera', zh: '重置存档' },
+  'menu.reset_confirm': { en: 'Reset all cash, gallery & upgrades?', es: '¿Reiniciar dinero, galería y mejoras?', zh: '确定清空所有现金、展馆藏品和升级进度吗？' },
+
+  // Chapters & Ranks
+  'rank.1': { en: 'Yard Picker', es: 'Buscador Novel', zh: '车库新人' },
+  'rank.2': { en: 'Port Scout', es: 'Ojeador Portuario', zh: '港口买手' },
+  'rank.3': { en: 'Vault Broker', es: 'Corredor de Bóvedas', zh: '密室经纪' },
+  'rank.4': { en: 'Relic Specialist', es: 'Especialista', zh: '古玩行家' },
+  'rank.5': { en: 'Master Restorer', es: 'Maestro Restaurador', zh: '修复大师' },
+  'rank.6': { en: 'Curator Patron', es: 'Mecenas de Galería', zh: '展馆名流' },
+  'rank.7': { en: 'Global Syndicate', es: 'Sindicato Global', zh: '跨国大亨' },
+  'rank.8': { en: 'Heritage Legend', es: 'Leyenda del Patrimonio', zh: '传世传奇' },
+  'rank.9': { en: 'Royal Appraiser', es: 'Tasador Real', zh: '皇家特聘鉴宝官' },
+  'rank.10': { en: 'Freeport Sovereign', es: 'Soberano de Bóvedas', zh: '自由港巨擘' },
+  'rank.11': { en: 'Grand Archivist', es: 'Gran Archivista', zh: '世纪大档案长' },
+  'rank.12': { en: 'Eternal Mythmaker', es: 'Forjador de Mitos', zh: '不朽传奇宗师' },
+
+  // Act 1: Auction & Mutators & Vendetta
+  'act1.chapter_lock': { en: 'Need Lv.{rank} or {gal} Gallery', es: 'Req. Nv.{rank} o {gal} Galería', zh: '需声望 Lv.{rank} 或展馆 {gal} 件' },
+  'act1.lot_badge': { en: 'UNIT #{num}', es: 'LOTE #{num}', zh: '盲仓 #{num}' },
+  'act1.vendetta_badge': { en: 'Grudge x{n}', es: 'Rencor x{n}', zh: '宿敌寻仇 x{n}' },
+  'act1.rebate_notice': { en: 'Power-Outage Vault rebate +${amt} credited!', es: 'Reembolso Bóveda Oscura +${amt}', zh: '断电暗仓优惠！立返 12% 拍费 +${amt}！' },
+  'act1.double_haul_note': { en: 'Bonus Crate: {item} (+${amt})', es: 'Caja Extra: {item} (+${amt})', zh: '连环附赠：{item} (+${amt})' },
+  'act1.contract_strip': { en: 'Active Contract: {title} ({cur}/{tgt})', es: 'Encargo Activo: {title} ({cur}/{tgt})', zh: '当前委托：{title} ({cur}/{tgt})' },
+  'act1.contract_none': { en: 'All VIP contracts claimed · Open Contracts to draw', es: 'Encargos listos · Abre Encargos', zh: '悬赏已结算 · 点击右上角领取新单' },
+  'act1.reserve': { en: 'Opening Reserve', es: 'Precio Base', zh: '起拍底价' },
+  'act1.highest': { en: 'Current Bid', es: 'Puja Actual', zh: '当前最高价' },
+  'act1.leader_none': { en: 'No Bids Yet', es: 'Sin Pujas', zh: '待举牌' },
+  'act1.leader_you': { en: 'You Lead', es: 'Tú Lideras', zh: '你正在领拍' },
+  'act1.flashlight_hint': { en: 'Sweep flashlight & hold 0.9s on markers to inspect', es: 'Mueve la linterna y mantén 0.9s sobre puntos clave', zh: '移动手电筒并悬停 0.9 秒探查三个标记点' },
+  'act1.clues_found': { en: 'Clues: {n}/3', es: 'Pistas: {n}/3', zh: '已探线索: {n}/3' },
+  'act1.scan_cash': { en: 'X-Ray Probe (-${cost})', es: 'Escáner (-${cost})', zh: '结构扫描 (-${cost})' },
+  'act1.scan_ad': { en: 'Free X-Ray Scan', es: 'Escáner Gratis', zh: '广告免费扫描' },
+  'act1.scan_done': { en: 'Probe Active', es: 'Escaneado', zh: '已扫描' },
+  'act1.btn_bid1': { en: 'Open (${amt})', es: 'Abrir (${amt})', zh: '举牌开拍 (${amt})' },
+  'act1.btn_step1': { en: 'Bid +${step} (${amt})', es: 'Subir +${step} (${amt})', zh: '加价 +${step} (${amt})' },
+  'act1.btn_step2': { en: 'Jump +${step} (${amt})', es: 'Saltar +${step} (${amt})', zh: '强压 +${step} (${amt})' },
+  'act1.btn_buyout': { en: 'Buyout · ${amt}', es: 'Compra · ${amt}', zh: '买断 · ${amt}' },
+  'act1.btn_pass': { en: 'Pass / Fold', es: 'Pasar', zh: '弃拍坑对手' },
+  'act1.next_unit': { en: 'Roll Next Shutter', es: 'Siguiente Lote', zh: '换下一间仓库' },
+  'act1.status_wait': { en: 'WAIT', es: 'ESPERA', zh: '待开拍' },
+  'act1.auctioneer_intro': { en: '"Sweep the beam, read your rivals, then call your bid."', es: '"Ilumina el interior, lee a tus rivales y puja."', zh: '“先用手电摸清线索、盯紧对手表情，再决定出价！”' },
+  'act1.auctioneer_sold_you': { en: '"Hammer down at ${amt}! Unit belongs to you!"', es: '"¡Vendido por ${amt}! ¡El lote es tuyo!"', zh: '“落槌成交！${amt} 拿下这间仓库！”' },
+  'act1.auctioneer_sold_rival': { en: '"Sold to {name} for ${amt}!"', es: '"¡Vendido a {name} por ${amt}!"', zh: '“${amt} 成交，归 {name} 所有！”' },
+  'act1.bluff_trap_title': { en: 'BLUFF TRAP SPRING!', es: '¡TRAMPA DE FAROL!', zh: '漂亮！成功反杀设局坑惨对手！' },
+  'act1.bluff_trap_body': { en: '{name} overpaid for a suspect unit! Smart-fold bounty +${bonus}.', es: '{name} pagó de más por un lote dudoso. Prima +${bonus}.', zh: '{name} 高价接盘了问题仓！你凭老道眼力赚取止损赏金 +${bonus}。' },
+  'act1.rival_won_body': { en: '{name} outbid the room. Pull up the next shutter.', es: '{name} ganó el lote. Pasemos al siguiente.', zh: '{name} 截胡拿下了这间仓，准备开下一扇卷帘门吧。' },
+  'act1.tarp_title': { en: 'UNIT WON · PULL BACK THE TARP', es: 'LOTE GANADO · RETIRA LA LONA', zh: '竞拍胜利 · 掀开防尘帆布揭晓战利品' },
+  'act1.tarp_btn': { en: 'Pull Tarp & Haul Finds', es: 'Retirar Lona y Recoger', zh: '掀开帆布并收入工坊' },
+  'act1.tarp_empty_title': { en: 'Mostly Salvage & Loose Scrap', es: 'Solo Chatarra y Desechos', zh: '惨遭空仓 · 仅余废旧杂物' },
+  'act1.tarp_empty_body': { en: 'No main relic inside. Liquidated scrap for +${scrap}.', es: 'Sin reliquia principal. Chatarra liquidada por +${scrap}.', zh: '帆布下没有主件珍宝，仅清运废品回收变现 +${scrap}。' },
+  'act1.tarp_found_scrap': { en: 'Side Scrap +${scrap} collected!', es: '¡Chatarra extra +${scrap}!', zh: '顺带清运杂物变现 +${scrap}！' },
+  'act1.to_workshop': { en: 'Carry to Workshop Bench', es: 'Llevar al Taller', zh: '搬上工坊修复台' },
+  'act1.variance.standard': { en: 'Standard Lot', es: 'Lote Estándar', zh: '常规成色' },
+  'act1.variance.sleeper': { en: 'Sleeper Find (1.65x)', es: 'Joya Oculta (1.65x)', zh: '罕见捡漏 (1.65x)' },
+  'act1.variance.mythic': { en: 'Mythic Jackpot (2.8x)', es: 'Tesoro Mítico (2.8x)', zh: '传世大漏 (2.8x)' },
+
+  // Rivals
+  'rival.joe.name': { en: 'Scrapper Joe', es: 'Joe Chatarra', zh: '废铁老乔' },
+  'rival.joe.role': { en: 'Bulk Weight Floor', es: 'Tasador Peso', zh: '废品底价标尺' },
+  'rival.elena.name': { en: 'Curator Elena', es: 'Curadora Elena', zh: '毒眼伊莲娜' },
+  'rival.elena.role': { en: 'Antique Specialist', es: 'Experta Arte', zh: '学院派鉴宝师' },
+  'rival.tex.name': { en: 'Wildcard Tex', es: 'Tex el Audaz', zh: '德州狂徒泰克斯' },
+  'rival.tex.role': { en: 'Bluff & Pressure', es: 'Farolero', zh: '高风险诈唬王' },
+
+  // Act 2: Workshop
+  'act2.phase_clean': { en: '1. Clean Layers', es: '1. Limpiar Capas', zh: '1. 去泥除垢' },
+  'act2.phase_surgery': { en: '2. Micro-Surgery', es: '2. Microcirugía', zh: '2. 材质微手术' },
+  'act2.phase_verify': { en: '3. Field Guide & Stamp', es: '3. Peritaje y Sello', zh: '3. 鉴伪盖章' },
+  'act2.grime': { en: 'Surface Grime', es: 'Suciedad', zh: '表层泥垢' },
+  'act2.patina': { en: 'Aged Patina', es: 'Pátina', zh: '深层氧化' },
+  'act2.polish': { en: 'Mirror Luster', es: 'Brillo', zh: '镜面光泽' },
+  'act2.scratches': { en: 'Scratches: {n}', es: 'Arañazos: {n}', zh: '表面划伤: {n}' },
+  'act2.tool_sponge': { en: 'Wet Sponge', es: 'Esponja', zh: '湿润海绵' },
+  'act2.tool_sponge_sub': { en: 'Clears outer grime', es: 'Quita lodo exterior', zh: '软化去除表层泥尘' },
+  'act2.tool_polish': { en: 'Buff Wheel', es: 'Pulidora', zh: '抛光绒轮' },
+  'act2.tool_polish_sub': { en: 'Restores gleam', es: 'Saca brillo', zh: '擦亮镜面光泽' },
+  'act2.tool_loupe': { en: '2.5x Loupe', es: 'Lupa 2.5x', zh: '2.5x 放大镜' },
+  'act2.tool_uv': { en: 'UV Lamp', es: 'Luz UV', zh: 'UV 紫光灯' },
+  'act2.tool_surgery': { en: 'Precision', es: 'Precisión', zh: '专属精修' },
+  'act2.scratch_warn': { en: 'Too rough! Clear grime with Sponge first!', es: '¡Demasiado brusco! Limpia el lodo primero.', zh: '下重手了！请先用海绵去泥再深层清理！' },
+  'act2.auto_finish': { en: '95% reached — Precision Finish!', es: '95% logrado — ¡Acabado perfecto!', zh: '清洁突破 95% — 触发大师收尾扫光！' },
+  'act2.surgery_locked': { en: 'Clean >= 85% to unlock Micro-Surgery', es: 'Limpia >= 85% para desbloquear cirugía', zh: '总体清洁达 85% 解锁材质专属微手术' },
+  'act2.surgery_done': { en: 'Micro-Surgery Complete!', es: '¡Microcirugía completa!', zh: '专属精修工序完美达成！' },
+  'act2.surgery_mech_hint': { en: 'Oil the 3 seized pivot points, then test mechanism', es: 'Lubrica los 3 puntos y prueba el mecanismo', zh: '点油润滑 3 处锈死轴承，随后测试机械运转' },
+  'act2.surgery_mech_btn': { en: 'Test Mechanism', es: 'Probar Mecanismo', zh: '拨动发条/机构测试' },
+  'act2.surgery_cer_hint': { en: 'Trace the lit gold seam smoothly from point 1 to end', es: 'Sigue la grieta dorada de inicio a fin', zh: '用金缮笔从 1 号亮点顺着裂纹连贯描合' },
+  'act2.surgery_can_hint': { en: 'Wipe the 3 aged yellow varnish zones with solvent swab', es: 'Retira el barniz amarillo en las 3 zonas', zh: '用溶剂棉签拭去 3 处泛黄老清漆，还原真彩' },
+  'act2.surgery_ele_hint': { en: 'Solder the 2 oxidized pads, then flip Power Switch', es: 'Suelda los 2 contactos y enciende el equipo', zh: '补焊 2 处氧化接点，然后推上实体电源开关' },
+  'act2.surgery_ele_btn': { en: 'Power On Device', es: 'Encender Equipo', zh: '推上实体电源开关' },
+  'act2.guide_title': { en: 'Appraiser Field Guide', es: 'Guía del Tasador', zh: '行家鉴伪手札' },
+  'act2.guide_toggle': { en: 'Field Guide', es: 'Guía', zh: '翻看鉴伪手札' },
+  'act2.inspect_prompt': { en: 'Clean mark spot & inspect with Loupe/UV', es: 'Limpia la marca y revisa con Lupa o UV', zh: '擦净高亮区并切放大镜/紫光灯悬停查验暗记' },
+  'act2.inspect_real': { en: 'Observed: {mark}', es: 'Observado: {mark}', zh: '镜下特征：{mark}' },
+  'act2.inspect_fake': { en: 'Observed Flaw: {flaw}', es: 'Fallo visto: {flaw}', zh: '发现破绽：{flaw}' },
+  'act2.affix_discovered': { en: 'Provenance: {label}', es: 'Procedencia: {label}', zh: '身世词条：{label}' },
+  'act2.cache_found_banner': { en: 'HIDDEN COMPARTMENT FOUND: {title} (+${amt})', es: 'COMPARTIMENTO OCULTO: {title} (+${amt})', zh: '发现暗格惊喜：{title} (+${amt})' },
+  'act2.stamp_real': { en: 'Stamp Genuine', es: 'Sellar Auténtico', zh: '盖真品章' },
+  'act2.stamp_fake': { en: 'Stamp Replica', es: 'Sellar Réplica', zh: '盖仿品章' },
+  'act2.go_counter': { en: 'Take to Front Counter', es: 'Ir al Mostrador', zh: '端上当铺交易柜台' },
+
+  // Act 3: Counter & Gallery
+  'act3.title': { en: 'FRONT SHOP COUNTER', es: 'MOSTRADOR DE TIENDA', zh: '前店柜台 · 筹码博弈' },
+  'act3.mood_cold': { en: 'Skeptical', es: 'Escéptico', zh: '兴趣冷淡' },
+  'act3.mood_curious': { en: 'Interested', es: 'Interesado', zh: '正在观望' },
+  'act3.mood_eager': { en: 'Eager', es: 'Entusiasmado', zh: '渴望拿下' },
+  'act3.mood_maxed': { en: 'Hooked!', es: '¡Convencido!', zh: '志在必得！' },
+  'act3.mood_walked': { en: 'Walked Out', es: 'Se Marchó', zh: '拂袖离店' },
+  'act3.current_offer': { en: 'Buyer Offer', es: 'Oferta Actual', zh: '当前买家出价' },
+  'act3.patience': { en: 'Patience', es: 'Paciencia', zh: '剩余耐心' },
+  'act3.chips_title': { en: 'Play Bargaining Chips', es: 'Jugar Fichas de Valor', zh: '打出修复卖点筹码（提升出价与热情）' },
+  'act3.chip_clean': { en: 'Mirror Clean', es: 'Limpieza Espejo', zh: '镜面精洗' },
+  'act3.chip_surgery': { en: 'Masterwork', es: 'Obra Maestra', zh: '绝活精修' },
+  'act3.chip_provenance': { en: 'Certified Mark', es: 'Sello Verificado', zh: '真品封签' },
+  'act3.chip_synergy': { en: 'Shop Prestige', es: 'Prestigio Local', zh: '名店溢价' },
+  'act3.chip_affix': { en: 'Provenance Story', es: 'Historia Única', zh: '稀缺身世词条' },
+  'act3.chip_cache': { en: 'Secret Cache Proof', es: 'Prueba Secreta', zh: '夹层实物佐证' },
+  'act3.btn_steady': { en: 'Steady Ask (+12%)', es: 'Subir +12%', zh: '稳健抬价 (+12%)' },
+  'act3.btn_bold': { en: 'Bold Push (+26%)', es: 'Fuerte +26%', zh: '强硬叫价 (+26%)' },
+  'act3.btn_sell': { en: 'Accept & Sell (${amt})', es: 'Vender (${amt})', zh: '成交收款 (${amt})' },
+  'act3.btn_keep': { en: 'Enshrine in Gallery (+${royalty}/lot)', es: 'Exponer (+${royalty}/lote)', zh: '收入后墙展柜 (+${royalty}/场)' },
+  'act3.btn_curator_ad': { en: 'Ad: VIP Curator Call (+25%)', es: 'Anuncio: Curador VIP (+25%)', zh: '看广告请总馆长加价 (+25%)' },
+  'act3.fraud_caught': { en: 'FRAUD DETECTED! {name} spotted the forgery and fined you -{fine}!', es: '¡FRAUDE! {name} detectó la copia y aplicó multa de -{fine}.', zh: '当场穿帮！{name} 识破了高仿破绽并索赔罚金 -{fine}！' },
+  'act3.fraud_bluff_win': { en: 'Bluff succeeded! {name} bought it as genuine!', es: '¡Farol exitoso! ¡{name} pagó el precio completo!', zh: '瞒天过海成功！{name} 没看出破绽照单全收！' },
+  'act3.pushback': { en: 'Too steep! {name} narrowed their eyes.', es: '¡Muy caro! {name} frunce el ceño.', zh: '叫价太狠！{name} 皱起了眉头。' },
+  'act3.walkout': { en: '{name} walked out! Try another buyer or keep in gallery.', es: '{name} se fue. Prueba otro comprador o expón la pieza.', zh: '{name} 甩袖走人了！请换位买家再谈或留馆展出。' },
+  'act3.recap_title': { en: 'EPISODE LEDGER', es: 'BALANCE DEL LOTE', zh: '本单盈亏结算' },
+  'act3.recap_cost': { en: 'Auction Cost', es: 'Coste Subasta', zh: '拍仓成本' },
+  'act3.recap_scrap': { en: 'Scrap + Bounties', es: 'Chatarra y Primas', zh: '废品与设局赏金' },
+  'act3.recap_sale': { en: 'Counter Sale', es: 'Venta en Mostrador', zh: '柜台成交' },
+  'act3.recap_royalty': { en: 'Gallery Royalties', es: 'Entradas Galería', zh: '展馆门票分成' },
+  'act3.recap_commission': { en: 'Contract Bonus', es: 'Prima Encargo', zh: '委托悬赏结算' },
+  'act3.recap_net': { en: 'Net Profit', es: 'Beneficio Neto', zh: '本单净利' },
+  'act3.recap_next': { en: 'Next Auction Unit', es: 'Siguiente Subasta', zh: '返回前场开启下一拍' },
+
+  // Buyers
+  'buyer.marcus.name': { en: 'Marcus Cole', es: 'Marcus Cole', zh: '马库斯 · 道具商' },
+  'buyer.marcus.tag': { en: 'Props, Replicas & Practical Gear', es: 'Atrezzo y Prácticos', zh: '专收实用器具与诚实仿品' },
+  'buyer.victoria.name': { en: 'Victoria Laurent', es: 'Victoria Laurent', zh: '维多利亚 · 画廊主' },
+  'buyer.victoria.tag': { en: 'Fine Art, Jade & Ceramics', es: 'Arte, Jade y Cerámica', zh: '高价收书画陶瓷 · 极易识破假章' },
+  'buyer.arthur.name': { en: 'Arthur Vance', es: 'Arthur Vance', zh: '亚瑟 · 科技大亨' },
+  'buyer.arthur.tag': { en: 'Watches, Optics & Tech', es: 'Relojes y Tecnología', zh: '重金收精密机械与老电子' },
+  'buyer.helena.name': { en: 'Dr. Helena Sato', es: 'Dra. Helena Sato', zh: '佐藤博士 · 策展人' },
+  'buyer.helena.tag': { en: 'A/S Certified Masterworks', es: 'Obras Maestras A/S', zh: '只爱 S/A 级真品 · 溢价天花板' },
+  'buyer.raven.name': { en: 'The Raven Broker', es: 'El Cuervo', zh: '鸦先生 · 暗线经纪' },
+  'buyer.raven.tag': { en: 'No-Questions Grey Provenance', es: 'Procedencia Gris Sin Preguntas', zh: '黑市暗线渠道 · 专收灰色来历狠货' },
+
+  // Gallery, Showcase, Contracts & Shop Modals
+  'modal.gallery_title': { en: 'PRIVATE SHOP GALLERY ({n}/{max})', es: 'GALERÍA PRIVADA ({n}/{max})', zh: '后墙私家典藏馆 ({n}/{max})' },
+  'modal.gallery_sub': { en: 'Complete 6-piece wings for +25% bonus royalties & curate 3 Showcase Pedestals.', es: 'Completa alas de 6 piezas y destaca 3 pedestales.', zh: '每集齐 6 件套展区全馆门票 +25%；策展台精选 3 件套另有额外联动加成！' },
+  'modal.showcase_title': { en: 'CURATED FRONT SHOWCASE (3 PEDESTALS)', es: 'EXPOSICIÓN DESTACADA (3 PEDESTALES)', zh: '前店策展核心台（至多挂出 3 件联动增幅）' },
+  'modal.showcase_sub': { en: 'Featured items earn +50% royalties. Match 2+ same wing/material for counter +10% to +16% price buff!', es: 'Piezas destacadas +50% entradas. Mismo estilo da +10%/+16% venta!', zh: '登台藏品门票立涨 50%；集齐同材料或同厅主题，前店卖价再涨 +10%～+16%！' },
+  'modal.showcase_empty': { en: 'Empty Pedestal', es: 'Pedestal Vacío', zh: '空置特展台' },
+  'modal.showcase_add': { en: 'Feature', es: 'Destacar', zh: '置入特展台' },
+  'modal.showcase_remove': { en: 'Unfeature', es: 'Retirar', zh: '撤下特展台' },
+  'modal.showcase_synergy_active': { en: 'Synergy Active: {desc}', es: 'Sinergia Activa: {desc}', zh: '主题策展联动生效：{desc}' },
+  'modal.gallery_sell': { en: 'Consign (+${amt})', es: 'Vender (+${amt})', zh: '寄售变现 (+${amt})' },
+  'modal.shop_title': { en: 'WORKSHOP & STOREFRONT UPGRADES', es: 'MEJORAS DE TALLER Y TIENDA', zh: '工坊器械与前店装修升级' },
+  'modal.tool_tier': { en: 'Tool Precision Lv.{lv}/6', es: 'Precisión Herramientas Nv.{lv}/6', zh: '修复工具精度 Lv.{lv}/6' },
+  'modal.tool_desc': { en: 'Wider scrub radius, faster clean & scratch protection.', es: 'Mayor radio, limpieza rápida y menos arañazos.', zh: '扩大笔刷半径、加快清洁速度并提升防划伤容错。' },
+  'modal.shop_tier': { en: 'Shop Prestige Lv.{lv}/6', es: 'Prestigio Tienda Nv.{lv}/6', zh: '店铺装潢档次 Lv.{lv}/6' },
+  'modal.shop_desc': { en: 'Raises all buyer ceilings, gallery royalties & buyer patience.', es: 'Aumenta ofertas, entradas de galería y paciencia.', zh: '永久提高所有买家最高预算、展馆门票分红与谈判耐心。' },
+  'modal.contracts_title': { en: 'GUILD CONTRACTS & ENDGAME CHARTER', es: 'ENCARGOS Y PATENTE DE GREMIO', zh: '行会定向委托与宗师特许状' },
+  'modal.contracts_inspector': { en: 'Inspector Lin · Appraiser Guild Dispatch', es: 'Inspector Lin · Gremio de Tasadores', zh: '林督察 · 古玩行会特别调度站' },
+  'modal.contracts_seals': { en: 'Guild Seals: {n}', es: 'Sellos de Gremio: {n}', zh: '行会特许印章：{n} 枚' },
+  'modal.contract_refresh': { en: 'Swap Contract (-${cost})', es: 'Cambiar (-${cost})', zh: '刷新委托 (-${cost})' },
+  'modal.contract_complete': { en: 'CONTRACT FULFILLED: {title} (+${cash}, +{seals} Seals)', es: 'ENCARGO CUMPLIDO: {title} (+${cash}, +{seals} Sellos)', zh: '悬赏达成：{title}（赏金 +${cash} · 印章 +{seals}）' },
+  'modal.alignment_title': { en: 'Career Path Standing (3h+ Alignment)', es: 'Reputación de Carrera (3h+)', zh: '正统与暗线声望倾向（长线扩展路线）' },
+  'modal.alignment_orthodox': { en: 'Orthodox Guild +{n}', es: 'Gremio Ortodoxo +{n}', zh: '正统百年行会 +{n}' },
+  'modal.alignment_syndicate': { en: 'Shadow Syndicate +{n}', es: 'Sindicato Gris +{n}', zh: '暗线地下名流 +{n}' },
+  'modal.prestige_title': { en: 'Master Guild Charter (Tier {tier})', es: 'Patente Maestra del Gremio (Nivel {tier})', zh: '行会大师特许状（当前 Tier {tier}）' },
+  'modal.prestige_desc': { en: 'Endgame endless gold sink: permanently boosts ALL store appraisals +18% per tier & readies your vault for 3h+ Chapter Expansions.', es: 'Inversión final infinita: +18% permanente en todas las tasaciones por nivel.', zh: '终局无限吞金引擎：每签约一级，永久提高全店所有藏品估值 +18%，并蓄力后续 3 小时以上新章节！' },
+  'modal.prestige_btn': { en: 'Sign Charter (-${cost})', es: 'Firmar Patente (-${cost})', zh: '签约特许 (-${cost})' },
+  'modal.upgrade_btn': { en: 'Upgrade (${cost})', es: 'Mejorar (${cost})', zh: '花费 ${cost} 升级' },
+  'modal.maxed': { en: 'MAX LEVEL', es: 'NIVEL MÁX', zh: '已满级' },
+  'modal.close': { en: 'Close', es: 'Cerrar', zh: '关闭' },
+  'bailout.title': { en: 'GUILD EMERGENCY CREDIT', es: 'CRÉDITO DE EMERGENCIA', zh: '行会应急周转金' },
+  'bailout.body': { en: 'Cash is below the lowest locker reserve. Claim a guild advance to stay in business.', es: 'Tu efectivo es bajo. Reclama un adelanto para seguir pujando.', zh: '你手头现金已不足以入场任何一间仓库，行会为你发放免息周转金！' },
+  'bailout.btn': { en: 'Claim +$450 Advance', es: 'Reclamar +$450', zh: '领取 +$450 应急周转金' },
+
+  // Coach
+  'coach.1': { en: 'Step 1/3 · Sweep the flashlight across the 3 markers, then tap Open Bid!', es: 'Paso 1/3 · ¡Explora los 3 puntos con la linterna y puja!', zh: '引导 1/3 · 用手电筒照亮仓库内线索，点击下方【举牌开拍】！' },
+  'coach.2': { en: 'Step 2/3 · Scrub grime with Sponge, complete surgery, then inspect & Stamp!', es: 'Paso 2/3 · ¡Limpia el objeto, haz la cirugía, revisa con lupa y sella!', zh: '引导 2/3 · 用海绵洗净、完成精修后，拿放大镜查验并亲手盖章！' },
+  'coach.3': { en: 'Step 3/3 · Toss your Chips onto the counter, push the offer & Sell or Enshrine!', es: 'Paso 3/3 · ¡Juega tus fichas, negocia el precio y vende o expón!', zh: '引导 3/3 · 打出你的修复筹码抬高报价，成交收款或留馆吃门票！' },
+  'coach.skip': { en: 'Skip', es: 'Omitir', zh: '跳过' }
+};
+
+let currentLang = 'en';
+
+export function detectInitialLang() {
+  try {
+    const saved = localStorage.getItem('storage-hunter.v2.lang');
+    if (saved && I18N_LANGS.includes(saved)) return saved;
+  } catch (_) {}
+  const nav = (typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'en').toLowerCase();
+  if (nav.startsWith('zh')) return 'zh';
+  if (nav.startsWith('es')) return 'es';
+  return 'en';
+}
+
+export function getLang() {
+  return currentLang;
+}
+
+export function setLang(lang) {
+  currentLang = I18N_LANGS.includes(lang) ? lang : 'en';
+  try {
+    localStorage.setItem('storage-hunter.v2.lang', currentLang);
+  } catch (_) {}
+  return currentLang;
+}
+
+export function pickText(obj) {
+  if (!obj) return '';
+  if (typeof obj === 'string') return obj;
+  return obj[currentLang] || obj.en || '';
+}
+
+export function t(key, vars = {}) {
+  const entry = I18N_STRINGS[key];
+  let str = entry ? (entry[currentLang] || entry.en) : key;
+  for (const [k, v] of Object.entries(vars)) {
+    str = str.replaceAll(`{${k}}`, String(v));
+  }
+  return str;
+}

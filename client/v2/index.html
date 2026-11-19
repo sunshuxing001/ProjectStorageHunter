@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Storage Hunter: Clean &amp; Flip</title>
+  <script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen" role="status" aria-live="polite">
+    <img id="loading-emblem" class="loading-emblem" alt="" width="72" height="72" />
+    <div class="loading-title">STORAGE HUNTER</div>
+    <div class="loading-sub">CLEAN &amp; FLIP</div>
+    <div class="loading-track"><div id="loading-bar-fill" class="loading-fill"></div></div>
+    <div id="loading-status-txt" class="loading-status">Opening storage vault...</div>
+  </div>
+
+  <!-- Top HUD -->
+  <header id="top-hud" class="top-hud">
+    <div class="hud-brand">
+      <strong id="hud-brand-title">STORAGE HUNTER</strong>
+      <span id="hud-brand-sub">CLEAN &amp; FLIP</span>
+    </div>
+
+    <div class="hud-pills">
+      <div id="hud-cash-pill" class="hud-pill cash-pill">
+        <span id="hud-cash-val">$1,200</span>
+      </div>
+      <div id="hud-rank-pill" class="hud-pill rank-pill">Lv.1 · Yard Picker</div>
+    </div>
+
+    <div class="hud-actions">
+      <button type="button" id="btn-hud-contracts" class="hud-btn" aria-label="Contracts"></button>
+      <button type="button" id="btn-hud-shop" class="hud-btn" aria-label="Shop"></button>
+      <button type="button" id="btn-hud-gallery" class="hud-btn" aria-label="Gallery"></button>
+      <button type="button" id="btn-hud-mute" class="hud-btn icon-only" aria-label="Mute Audio"></button>
+      <details id="hud-menu-details" class="hud-menu">
+        <summary id="hud-menu-summary" class="hud-btn">Menu</summary>
+        <div class="hud-menu-popover">
+          <div class="menu-row-lbl" id="menu-lang-label">Language</div>
+          <div class="menu-lang-group">
+            <button type="button" data-set-lang="en">EN</button>
+            <button type="button" data-set-lang="es">ES</button>
+            <button type="button" data-set-lang="zh">中文</button>
+          </div>
+          <button type="button" id="btn-menu-bgm" class="menu-item-btn">Background Music: ON</button>
+          <button type="button" id="btn-menu-tutorial" class="menu-item-btn">Replay Guide</button>
+          <button type="button" id="btn-menu-reset" class="menu-item-btn danger">Reset Career</button>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <!-- Onboarding Coach Ribbon (in flow, never blocks action buttons) -->
+  <div id="coach-dock" class="coach-dock" hidden>
+    <span id="coach-text" class="coach-text"></span>
+    <button type="button" id="btn-coach-skip" class="btn-coach-skip">Skip</button>
+  </div>
+
+  <!-- Main Game Frame -->
+  <main id="game-shell" class="game-shell">
+    <!-- ACT 1: Blind Locker Auction -->
+    <section id="screen-act1" class="act-screen active">
+      <div id="act1-chapter-strip" class="chapter-strip" role="tablist" aria-label="Chapters"></div>
+
+      <div class="act1-stage-wrap">
+        <div class="act1-bay-header">
+          <div class="bay-badges">
+            <span id="act1-lot-badge" class="lot-badge">UNIT #104</span>
+            <span id="act1-mutator-pill" class="mutator-pill" hidden></span>
+          </div>
+          <div class="auctioneer-strip">
+            <img id="act1-auctioneer-img" class="auctioneer-thumb" alt="Auctioneer" />
+            <span id="act1-auctioneer-line" class="auctioneer-line"></span>
+          </div>
+          <div class="timer-pill" id="act1-timer-val">00:15</div>
+        </div>
+
+        <div class="act1-viewport">
+          <canvas id="act1-canvas" width="760" height="360"></canvas>
+          <div id="act1-hint-text" class="bay-hint-pill"></div>
+          <div id="act1-clues-count" class="bay-count-pill">Clues: 0/3</div>
+          <div id="act1-stage-overlay" class="stage-overlay" hidden></div>
+        </div>
+
+        <div id="act1-clues-list" class="clues-strip"></div>
+      </div>
+
+      <button type="button" id="act1-contract-bar" class="contract-strip-btn"></button>
+
+      <div class="act1-rivals-grid">
+        <div id="rival-card-joe" class="rival-card">
+          <img class="rival-avatar" alt="Scrapper Joe" />
+          <div class="rival-info">
+            <div class="rival-name">Scrapper Joe</div>
+            <div class="rival-role">Bulk Weight Floor</div>
+            <div class="rival-speech"></div>
+          </div>
+        </div>
+        <div id="rival-card-elena" class="rival-card">
+          <img class="rival-avatar" alt="Curator Elena" />
+          <div class="rival-info">
+            <div class="rival-name">Curator Elena</div>
+            <div class="rival-role">Antique Specialist</div>
+            <div class="rival-speech"></div>
+          </div>
+        </div>
+        <div id="rival-card-tex" class="rival-card">
+          <img class="rival-avatar" alt="Wildcard Tex" />
+          <div class="rival-info">
+            <div class="rival-name">Wildcard Tex</div>
+            <div class="rival-role">Bluff &amp; Pressure</div>
+            <div class="rival-speech"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="act1-bid-dock">
+        <div class="bid-readout">
+          <span id="act1-bid-label" class="bid-lbl">Opening Reserve</span>
+          <strong id="act1-bid-val" class="bid-num">$220</strong>
+          <span id="act1-leader-pill" class="leader-pill">No Bids Yet</span>
+        </div>
+        <div class="bid-buttons">
+          <button type="button" id="btn-act1-bid1" class="btn-primary-emerald"></button>
+          <button type="button" id="btn-act1-bid2" class="btn-primary-emerald"></button>
+          <button type="button" id="btn-act1-buyout" class="btn-primary-brass"></button>
+          <button type="button" id="btn-act1-scan" class="btn-secondary-slate"></button>
+          <button type="button" id="btn-act1-pass" class="btn-danger-outline"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 2: 90-Degree Top-Down Workshop -->
+    <section id="screen-act2" class="act-screen">
+      <div class="act2-layout">
+        <aside class="act2-left-panel">
+          <div class="relic-header-card">
+            <div class="relic-meta-top">
+              <div>
+                <h2 id="act2-relic-title" class="relic-title">Relic</h2>
+                <div id="act2-relic-origin" class="relic-origin"></div>
+              </div>
+              <div id="act2-grade-badge" class="grade-badge g-d">D</div>
+            </div>
+            <div class="meters-grid">
+              <div class="meter-item">
+                <div class="meter-row"><span id="act2-grime-label">Surface Grime</span><strong id="act2-grime-pct">0%</strong></div>
+                <div class="meter-bar"><div id="act2-grime-bar" class="fill grime"></div></div>
+              </div>
+              <div class="meter-item">
+                <div class="meter-row"><span id="act2-patina-label">Patina</span><strong id="act2-patina-pct">0%</strong></div>
+                <div class="meter-bar"><div id="act2-patina-bar" class="fill patina"></div></div>
+              </div>
+              <div class="meter-item">
+                <div class="meter-row"><span id="act2-polish-label">Mirror Luster</span><strong id="act2-polish-pct">0%</strong></div>
+                <div class="meter-bar"><div id="act2-polish-bar" class="fill polish"></div></div>
+              </div>
+            </div>
+            <div id="act2-scratches-txt" class="scratch-line">Scratches: 0</div>
+          </div>
+
+          <div class="guide-card">
+            <div class="guide-head">
+              <button type="button" id="btn-act2-guide-toggle" class="btn-secondary-slate"></button>
+            </div>
+            <div id="act2-guide-body" class="guide-body" hidden>
+              <p id="act2-guide-auth" class="guide-rule auth"></p>
+              <p id="act2-guide-fake" class="guide-rule fake"></p>
+            </div>
+            <div id="act2-inspect-obs" class="inspect-obs pending"></div>
+            <div id="act2-affix-box" class="affix-obs" hidden></div>
+            <div id="act2-cache-banner" class="cache-banner" hidden></div>
+          </div>
+        </aside>
+
+        <div class="act2-center-bench">
+          <div id="act2-stage-box" class="bench-square">
+            <canvas id="act2-canvas-mat" width="720" height="720"></canvas>
+            <canvas id="act2-canvas-clean" width="720" height="720"></canvas>
+            <canvas id="act2-canvas-patina" width="720" height="720"></canvas>
+            <canvas id="act2-canvas-grime" width="720" height="720"></canvas>
+            <canvas id="act2-canvas-fx" width="720" height="720"></canvas>
+          </div>
+        </div>
+
+        <aside class="act2-right-panel">
+          <div id="act2-toolbox" class="ws-toolbox"></div>
+          <div id="act2-surgery-panel" class="ws-surgery-box"></div>
+          <div class="ws-stamp-box">
+            <button type="button" id="btn-stamp-genuine" class="btn-stamp genuine"></button>
+            <button type="button" id="btn-stamp-replica" class="btn-stamp replica"></button>
+            <button type="button" id="btn-act2-counter" class="btn-primary-emerald full-span" disabled></button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ACT 3: Front Shop Counter -->
+    <section id="screen-act3" class="act-screen">
+      <div class="act3-layout">
+        <div class="act3-showcase-col">
+          <div id="act3-title" class="act3-banner">FRONT SHOP COUNTER</div>
+          <div class="act3-relic-card">
+            <img id="act3-relic-img" class="act3-relic-img" alt="" />
+            <div class="act3-relic-meta">
+              <div class="act3-title-row">
+                <h2 id="act3-relic-name">Relic</h2>
+                <span id="act3-grade-badge" class="grade-badge g-a">A</span>
+              </div>
+              <div id="act3-stamp-tag" class="stamp-pill genuine"></div>
+            </div>
+          </div>
+          <div id="act3-buyers-list" class="buyers-grid"></div>
+        </div>
+
+        <div class="act3-deal-col">
+          <div id="act3-negotiate-desk" class="deal-desk">
+            <div class="offer-hero">
+              <div>
+                <div id="act3-offer-label" class="offer-lbl">Buyer Offer</div>
+                <div id="act3-offer-val" class="offer-num">$0</div>
+              </div>
+              <div class="mood-col">
+                <span id="act3-mood-pill" class="mood-pill">Interested</span>
+                <div class="thermo-track"><div id="act3-thermo-fill" class="thermo-fill"></div></div>
+                <div id="act3-patience-pips" class="patience-pips"></div>
+              </div>
+            </div>
+
+            <div class="chips-section">
+              <div id="act3-chips-title" class="chips-lbl">Play Bargaining Chips</div>
+              <div id="act3-chips-tray" class="chips-tray"></div>
+            </div>
+
+            <div class="haggle-btns">
+              <button type="button" id="btn-act3-steady" class="btn-secondary-slate"></button>
+              <button type="button" id="btn-act3-bold" class="btn-primary-brass"></button>
+              <button type="button" id="btn-act3-ad" class="btn-primary-indigo full-span" hidden></button>
+            </div>
+
+            <div class="disposition-btns">
+              <button type="button" id="btn-act3-sell" class="btn-primary-emerald"></button>
+              <button type="button" id="btn-act3-keep" class="btn-primary-brass"></button>
+            </div>
+          </div>
+
+          <div id="act3-recap-ledger" class="recap-ledger" hidden></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modals -->
+  <div id="modal-gallery" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div>
+          <h3 id="gallery-modal-title">PRIVATE GALLERY</h3>
+          <p id="gallery-modal-sub" class="modal-sub"></p>
+        </div>
+        <button type="button" class="btn-secondary-slate" data-close-modal>Close</button>
+      </div>
+      <div id="gallery-showcase-box" class="showcase-box"></div>
+      <div id="gallery-wings-list" class="gallery-wings"></div>
+    </div>
+  </div>
+
+  <div id="modal-contracts" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <div class="contracts-head-row">
+          <img id="contracts-inspector-img" class="contracts-avatar" alt="Inspector Lin" />
+          <div>
+            <h3 id="contracts-modal-title">GUILD CONTRACTS</h3>
+            <p id="contracts-inspector-sub" class="modal-sub"></p>
+            <span id="contracts-seals-pill" class="seals-pill">Guild Seals: 0</span>
+          </div>
+        </div>
+        <button type="button" class="btn-secondary-slate" data-close-modal>Close</button>
+      </div>
+      <div id="contracts-list" class="contracts-list"></div>
+      <div id="contracts-alignment-box" class="alignment-box"></div>
+      <div id="contracts-prestige-box" class="prestige-box"></div>
+    </div>
+  </div>
+
+  <div id="modal-shop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="shop-modal-title">UPGRADES</h3>
+        <button type="button" class="btn-secondary-slate" data-close-modal>Close</button>
+      </div>
+      <div id="shop-upgrades-list" class="upgrades-list"></div>
+    </div>
+  </div>
+
+  <div id="modal-bailout" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card compact">
+      <h3 id="bailout-title">GUILD CREDIT</h3>
+      <p id="bailout-body" class="modal-sub"></p>
+      <button type="button" id="btn-claim-bailout" class="btn-primary-emerald"></button>
+    </div>
+  </div>
+
+  <div id="toast-notice" class="toast-notice" role="status" aria-live="polite"></div>
+  <div id="fx-float-layer" class="fx-float-layer" aria-hidden="true"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+import { CATALOG_V2 } from './catalog_data.js';
+import {
+  V2_ART_OVERRIDES,
+  getAssetUrlByKey,
+  getRelicImageUrl,
+  getCacheImageUrl,
+  getLoadedImage,
+  preloadBootAssets
+} from './assets.js';
+import { iconSvg } from './icons.js';
+import { detectInitialLang, getLang, setLang, t, pickText } from './i18n.js';
+import { crazyBridge, RELEASE_MODE } from './sdk.js';
+import { audioEngine } from './audio.js';
+import { registerExpansionPack, getRegisteredExpansions } from './extensions.js';
+import {
+  gameState,
+  getGalleryCount,
+  getTotalRelicCount,
+  getShowcaseSynergy,
+  loadSavedState,
+  rollNewEpisode,
+  saveStateNow,
+  scheduleSave,
+  resetAllProgress
+} from './state.js';
+import {
+  configureModalHooks,
+  clearTransientFeedback,
+  isAnyModalOpen,
+  closeAllModals,
+  openGalleryModal,
+  openShopModal,
+  openContractsModal,
+  claimBailout,
+  syncCoachDock,
+  renderGalleryModal,
+  renderShopModal,
+  renderContractsModal
+} from './modals.js';
+import {
+  configureAct1Hooks,
+  initAct1Stage,
+  renderAct1UI,
+  playerBid,
+  playerBuyout,
+  playerPass,
+  triggerXrayScan,
+  startNewAuctionInChapter,
+  handleAct1Keydown
+} from './act1_auction.js';
+import {
+  configureAct2Hooks,
+  initAct2Stage,
+  renderAct2UI,
+  scrubSurfaceAt,
+  selectWorkshopTool,
+  stampRelicDecision,
+  completeWorkshopToCounter,
+  toggleFieldGuide,
+  triggerSurgeryFinalAction,
+  getWorkshopSurgeryTargets,
+  isPointOnRelic
+} from './act2_workshop.js';
+import {
+  configureAct3Hooks,
+  initAct3Stage,
+  renderAct3UI,
+  selectCounterBuyer,
+  playBargainingChip,
+  submitCounterAsk,
+  requestCuratorAdBoost,
+  finalizeCounterSale,
+  finalizeCounterEnshrine,
+  proceedAfterCounterRecap
+} from './act3_counter.js';
+
+function syncGameplayState() {
+  const locked = isAnyModalOpen() || crazyBridge.adPending || document.hidden;
+  if (locked) {
+    crazyBridge.gameplayStop();
+  } else {
+    crazyBridge.gameplayStart();
+  }
+}
+
+function updateHud() {
+  document.getElementById('hud-brand-title').textContent = t('app.title');
+  document.getElementById('hud-brand-sub').textContent = t('app.subtitle');
+  const loadStatus = document.getElementById('loading-status-txt');
+  if (loadStatus) loadStatus.textContent = t('app.loading');
+  document.getElementById('hud-cash-val').textContent = `$${gameState.cash.toLocaleString()}`;
+  document.getElementById('hud-rank-pill').textContent =
+    `${t('hud.rank', { lv: gameState.reputationLv })} · ${t(`rank.${gameState.reputationLv}`)}`;
+
+  document.getElementById('btn-hud-contracts').innerHTML =
+    `${iconSvg('scroll')} <span>${t('hud.contracts')}</span><em class="hud-count-badge">${gameState.commissions.length}</em>`;
+  document.getElementById('btn-hud-shop').innerHTML = `${iconSvg('shop')} <span>${t('hud.shop')}</span>`;
+  document.getElementById('btn-hud-gallery').innerHTML =
+    `${iconSvg('vault')} <span>${t('hud.gallery')}</span><em class="hud-count-badge">${getGalleryCount()}/${getTotalRelicCount()}</em>`;
+
+  const muteBtn = document.getElementById('btn-hud-mute');
+  if (muteBtn) {
+    muteBtn.innerHTML = iconSvg(audioEngine.userMuted ? 'sound_off' : 'sound_on');
+    muteBtn.setAttribute('aria-pressed', String(audioEngine.userMuted));
+  }
+
+  document.getElementById('hud-menu-summary').textContent = t('hud.menu');
+  document.getElementById('menu-lang-label').textContent = t('menu.lang');
+  document.getElementById('btn-menu-bgm').textContent =
+    `${t('menu.bgm')}: ${audioEngine.bgmEnabled ? 'ON' : 'OFF'}`;
+  document.getElementById('btn-menu-tutorial').textContent = t('menu.tutorial');
+  document.getElementById('btn-menu-reset').textContent = t('menu.reset');
+
+  document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+    btn.classList.toggle('active', btn.getAttribute('data-set-lang') === getLang());
+  });
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.textContent = t('modal.close');
+  });
+
+  syncCoachDock();
+}
+
+function switchActScreen(actName) {
+  gameState.act = actName;
+  clearTransientFeedback();
+  document.querySelectorAll('.act-screen').forEach((sec) => {
+    sec.classList.toggle('active', sec.id === `screen-${actName}`);
+  });
+  audioEngine.stopScrub();
+  updateHud();
+  syncGameplayState();
+
+  if (actName === 'act1') {
+    initAct1Stage();
+  } else if (actName === 'act2') {
+    initAct2Stage();
+  } else if (actName === 'act3') {
+    initAct3Stage();
+  }
+  scheduleSave();
+}
+
+function applyLanguage(lang) {
+  setLang(lang);
+  document.documentElement.lang = lang;
+  updateHud();
+  if (gameState.act === 'act1') renderAct1UI();
+  else if (gameState.act === 'act2') renderAct2UI();
+  else if (gameState.act === 'act3') renderAct3UI();
+  if (document.getElementById('modal-gallery')?.classList.contains('active')) renderGalleryModal();
+  if (document.getElementById('modal-shop')?.classList.contains('active')) renderShopModal();
+  if (document.getElementById('modal-contracts')?.classList.contains('active')) renderContractsModal();
+}
+
+function bindGlobalEvents() {
+  // Top HUD
+  document.getElementById('btn-hud-contracts')?.addEventListener('click', openContractsModal);
+  document.getElementById('act1-contract-bar')?.addEventListener('click', openContractsModal);
+  document.getElementById('btn-hud-shop')?.addEventListener('click', openShopModal);
+  document.getElementById('btn-hud-gallery')?.addEventListener('click', openGalleryModal);
+  document.getElementById('btn-hud-mute')?.addEventListener('click', () => {
+    audioEngine.toggleUserMute();
+    updateHud();
+  });
+
+  // Menu items
+  document.getElementById('hud-menu-details')?.addEventListener('toggle', syncGameplayState);
+  document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+    btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang')));
+  });
+  document.getElementById('btn-menu-bgm')?.addEventListener('click', () => {
+    audioEngine.toggleBgm();
+    updateHud();
+  });
+  document.getElementById('btn-menu-tutorial')?.addEventListener('click', () => {
+    gameState.tutorialDone = false;
+    closeAllModals();
+    updateHud();
+    scheduleSave();
+  });
+  document.getElementById('btn-menu-reset')?.addEventListener('click', () => {
+    if (typeof window.confirm === 'function' && !window.confirm(t('menu.reset_confirm'))) return;
+    resetAllProgress();
+    closeAllModals();
+    startNewAuctionInChapter(0);
+    switchActScreen('act1');
+  });
+
+  // Modals & Coach
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', closeAllModals);
+  });
+  document.querySelectorAll('.modal-backdrop').forEach((bg) => {
+    bg.addEventListener('click', (e) => {
+      if (e.target === bg && bg.id !== 'modal-bailout') closeAllModals();
+    });
+  });
+  document.getElementById('btn-claim-bailout')?.addEventListener('click', claimBailout);
+  document.getElementById('btn-coach-skip')?.addEventListener('click', () => {
+    gameState.tutorialDone = true;
+    syncCoachDock();
+    scheduleSave();
+  });
+
+  // Act 1 buttons
+  document.getElementById('btn-act1-bid1')?.addEventListener('click', () => playerBid(1));
+  document.getElementById('btn-act1-bid2')?.addEventListener('click', () => playerBid(2));
+  document.getElementById('btn-act1-buyout')?.addEventListener('click', playerBuyout);
+  document.getElementById('btn-act1-pass')?.addEventListener('click', playerPass);
+  document.getElementById('btn-act1-scan')?.addEventListener('click', triggerXrayScan);
+
+  // Act 2 buttons
+  document.getElementById('btn-act2-guide-toggle')?.addEventListener('click', toggleFieldGuide);
+  document.getElementById('btn-stamp-genuine')?.addEventListener('click', () => stampRelicDecision('genuine'));
+  document.getElementById('btn-stamp-replica')?.addEventListener('click', () => stampRelicDecision('replica'));
+  document.getElementById('btn-act2-counter')?.addEventListener('click', completeWorkshopToCounter);
+
+  // Act 3 buttons
+  document.getElementById('btn-act3-steady')?.addEventListener('click', () => submitCounterAsk(false));
+  document.getElementById('btn-act3-bold')?.addEventListener('click', () => submitCounterAsk(true));
+  document.getElementById('btn-act3-ad')?.addEventListener('click', requestCuratorAdBoost);
+  document.getElementById('btn-act3-sell')?.addEventListener('click', finalizeCounterSale);
+  document.getElementById('btn-act3-keep')?.addEventListener('click', finalizeCounterEnshrine);
+
+  // Keyboard shortcuts & contextmenu guard
+  document.addEventListener('contextmenu', (e) => {
+    const tag = e.target?.tagName;
+    if (tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.target?.isContentEditable) e.preventDefault();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.code === 'Escape' && isAnyModalOpen()) {
+      closeAllModals();
+      return;
+    }
+    handleAct1Keydown(e);
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    audioEngine.setExternalMuted(crazyBridge.isEffectivelyMuted());
+    syncGameplayState();
+  });
+  window.addEventListener('blur', () => {
+    audioEngine.stopScrub();
+    crazyBridge.gameplayStop();
+  });
+  window.addEventListener('pagehide', saveStateNow);
+  window.addEventListener('focus', syncGameplayState);
+}
+
+async function bootstrap() {
+  setLang(detectInitialLang());
+  document.documentElement.lang = getLang();
+
+  const loadEmblem = document.getElementById('loading-emblem');
+  if (loadEmblem) loadEmblem.src = getAssetUrlByKey('emblem');
+  document.getElementById('loading-status-txt').textContent = t('app.loading');
+
+  configureModalHooks({
+    onHudUpdate: updateHud,
+    onSyncGameplay: syncGameplayState
+  });
+  configureAct1Hooks({
+    onHudUpdate: updateHud,
+    onEnterWorkshop: () => switchActScreen('act2'),
+    onSyncGameplay: syncGameplayState
+  });
+  configureAct2Hooks({
+    onHudUpdate: updateHud,
+    onEnterCounter: () => switchActScreen('act3')
+  });
+  configureAct3Hooks({
+    onHudUpdate: updateHud,
+    onNextEpisode: () => {
+      startNewAuctionInChapter(gameState.currentChapter);
+      switchActScreen('act1');
+    }
+  });
+
+  crazyBridge.bindListeners({
+    onMuteChange: (muted) => audioEngine.setExternalMuted(muted),
+    onGameLock: (locked) => {
+      document.body.classList.toggle('ad-locked', !!locked);
+      syncGameplayState();
+    }
+  });
+
+  const bar = document.getElementById('loading-bar-fill');
+  await Promise.all([
+    crazyBridge.init(),
+    preloadBootAssets((ratio) => {
+      if (bar) bar.style.width = `${Math.round(15 + ratio * 80)}%`;
+    })
+  ]);
+  if (bar) bar.style.width = '100%';
+
+  const restored = loadSavedState();
+  if (!restored || !gameState.episode) {
+    rollNewEpisode(0);
+    gameState.act = 'act1';
+  }
+
+  bindGlobalEvents();
+  switchActScreen(gameState.act);
+
+  crazyBridge.loadingStop();
+  const overlay = document.getElementById('loading-screen');
+  if (overlay) {
+    overlay.classList.add('done');
+    setTimeout(() => {
+      overlay.hidden = true;
+    }, 260);
+  }
+}
+
+window.__SH_V2__ = {
+  RELEASE_MODE,
+  CATALOG_V2,
+  V2_ART_OVERRIDES,
+  getAssetUrlByKey,
+  getRelicImageUrl,
+  getCacheImageUrl,
+  getLoadedImage,
+  gameState,
+  crazyBridge,
+  audioEngine,
+  applyLanguage,
+  switchActScreen,
+  startNewAuctionInChapter,
+  playerBid,
+  playerBuyout,
+  playerPass,
+  selectWorkshopTool,
+  scrubSurfaceAt,
+  isPointOnRelic,
+  triggerSurgeryFinalAction,
+  getWorkshopSurgeryTargets,
+  stampRelicDecision,
+  completeWorkshopToCounter,
+  selectCounterBuyer,
+  playBargainingChip,
+  submitCounterAsk,
+  finalizeCounterSale,
+  finalizeCounterEnshrine,
+  proceedAfterCounterRecap,
+  openGalleryModal,
+  openShopModal,
+  openContractsModal,
+  closeAllModals,
+  getShowcaseSynergy,
+  registerExpansionPack,
+  getRegisteredExpansions,
+  saveStateNow,
+  resetAllProgress
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootstrap);
+} else {
+  bootstrap();
+}

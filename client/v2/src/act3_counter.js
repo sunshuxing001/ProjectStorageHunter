@@ -1,0 +1,588 @@
+import { CATALOG_V2 } from './catalog_data.js';
+import { getAssetUrlByKey, getRelicImageUrl } from './assets.js';
+import { iconSvg } from './icons.js';
+import { t, pickText } from './i18n.js';
+import { audioEngine } from './audio.js';
+import { crazyBridge } from './sdk.js';
+import {
+  gameState,
+  addReputationXp,
+  getTotalGalleryRoyaltyPerRound,
+  evaluateCommissions,
+  decrementRivalGrudges,
+  getShowcaseSynergy,
+  getPrestigeValuationFactor,
+  saveStateNow,
+  scheduleSave
+} from './state.js';
+import { showNotice, spawnMoneyFloat } from './modals.js';
+
+let act3Hooks = {
+  onHudUpdate: () => {},
+  onNextEpisode: () => {}
+};
+
+export function configureAct3Hooks(hooks) {
+  act3Hooks = { ...act3Hooks, ...hooks };
+}
+
+const BUYER_PROFILES = {
+  marcus: {
+    id: 'marcus',
+    favors: ['electronics', 'mechanical'],
+    detectChance: 0.30,
+    basePatience: 3,
+    anchorMult: 0.86,
+    capMult: 1.15
+  },
+  victoria: {
+    id: 'victoria',
+    favors: ['canvas_wood', 'ceramic_jade'],
+    detectChance: 0.80,
+    basePatience: 3,
+    anchorMult: 1.04,
+    capMult: 1.42
+  },
+  arthur: {
+    id: 'arthur',
+    favors: ['electronics', 'mechanical'],
+    detectChance: 0.38,
+    basePatience: 4,
+    anchorMult: 1.02,
+    capMult: 1.38
+  },
+  helena: {
+    id: 'helena',
+    favors: ['ceramic_jade', 'canvas_wood', 'mechanical', 'electronics'],
+    detectChance: 0.85,
+    basePatience: 2,
+    anchorMult: 1.10,
+    capMult: 1.56
+  },
+  raven: {
+    id: 'raven',
+    favors: ['electronics', 'mechanical', 'ceramic_jade', 'canvas_wood'],
+    detectChance: 0.22,
+    basePatience: 3,
+    anchorMult: 0.98,
+    capMult: 1.50
+  }
+};
+
+function computeBaseAnchorValue(ep) {
+  const relic = CATALOG_V2.relics[ep.relicKey];
+  const prestigeFactor = getPrestigeValuationFactor();
+  if (ep.workshop.playerStamp === 'replica') {
+    return Math.round(relic.fakeVal * 1.45 * prestigeFactor);
+  }
+  const affix = CATALOG_V2.provenanceAffixes?.[ep.provenanceId];
+  const affixMult = !affix
+    ? 1.0
+    : ep.provenanceId === 'amateur_patch' && ep.workshop.surgeryDone
+      ? affix.fixedMult || 1.34
+      : affix.mult || 1.0;
+  const showcaseBuff = getShowcaseSynergy().priceMult || 1.0;
+  const gradeMult = { S: 1.32, A: 1.05, B: 0.78, C: 0.52, D: 0.28 }[ep.workshop.grade] || 0.5;
+  const scratchPenalty = Math.max(0.55, 1 - ep.workshop.scratches * 0.06);
+  const prestigeMult = 1 + (gameState.shopTier - 1) * 0.08 + (gameState.reputationLv - 1) * 0.04;
+  return Math.max(
+    40,
+    Math.round(
+      (relic.baseAppraised * ep.varianceMult * gradeMult * scratchPenalty * prestigeMult * affixMult * showcaseBuff * prestigeFactor) / 5
+    ) * 5
+  );
+}
+
+function buildEarnedChips(ep) {
+  const w = ep.workshop;
+  const avgClean = (w.grimeCleared + w.patinaCleared) * 0.5;
+  const chips = [];
+  if (avgClean >= 88 && w.polishPct >= 45) {
+    chips.push({ id: 'clean', labelKey: 'act3.chip_clean', boost: 0.18, played: false });
+  }
+  if (w.surgeryDone) {
+    chips.push({ id: 'surgery', labelKey: 'act3.chip_surgery', boost: 0.22, played: false });
+  }
+  if (w.playerStamp === 'genuine') {
+    chips.push({ id: 'provenance', labelKey: 'act3.chip_provenance', boost: 0.32, played: false });
+  }
+  if (w.inspected && ep.provenanceId && ep.provenanceId !== 'standard_issue') {
+    chips.push({ id: 'affix', labelKey: 'act3.chip_affix', boost: 0.20, played: false });
+  }
+  if (w.cacheFound) {
+    chips.push({ id: 'cache', labelKey: 'act3.chip_cache', boost: 0.24, played: false });
+  }
+  if (gameState.shopTier >= 2 || ep.varianceMult > 1.0) {
+    chips.push({ id: 'synergy', labelKey: 'act3.chip_synergy', boost: 0.14, played: false });
+  }
+  return chips;
+}
+
+export function initAct3Stage() {
+  const ep = gameState.episode;
+  if (!ep) return;
+  audioEngine.startBgm('workshop');
+
+  if (!ep.counter) {
+    const relic = CATALOG_V2.relics[ep.relicKey];
+    const baseAnchor = computeBaseAnchorValue(ep);
+    const isReplicaStamped = ep.workshop.playerStamp === 'replica';
+    const extraPatience = gameState.shopTier >= 3 ? 1 : 0;
+    const affix = CATALOG_V2.provenanceAffixes?.[ep.provenanceId];
+    const allowRaven =
+      gameState.reputationLv >= 4 || ep.provenanceId === 'grey_provenance' || isReplicaStamped;
+
+    const buyers = {};
+    for (const [bId, prof] of Object.entries(BUYER_PROFILES)) {
+      if (bId === 'raven' && !allowRaven) continue;
+      const likesMat = prof.favors.includes(relic.materialFamily);
+      const isHelenaBlocked = bId === 'helena' && !['S', 'A'].includes(ep.workshop.grade) && !isReplicaStamped;
+      const favBoost = likesMat ? 1.12 : 0.94;
+      let provFactor = affix?.buyerBias === bId ? 1.12 : 1.0;
+      if (ep.provenanceId === 'grey_provenance') {
+        if (bId === 'helena') provFactor = 0.82;
+        else if (bId === 'raven') provFactor = 1.52;
+      }
+
+      const anchor = isReplicaStamped
+        ? Math.round((baseAnchor * (bId === 'marcus' ? 1.2 : bId === 'raven' ? 1.12 : 0.55)) / 5) * 5
+        : Math.round((baseAnchor * prof.anchorMult * favBoost * provFactor) / 5) * 5;
+      const cap = isReplicaStamped
+        ? Math.round((anchor * 1.25) / 5) * 5
+        : Math.round((anchor * (prof.capMult / prof.anchorMult) * (isHelenaBlocked ? 0.85 : 1.0)) / 5) * 5;
+
+      buyers[bId] = {
+        id: bId,
+        offer: Math.max(25, anchor),
+        cap: Math.max(30, cap),
+        patience: prof.basePatience + extraPatience,
+        maxPatience: prof.basePatience + extraPatience,
+        mood: isReplicaStamped && bId !== 'marcus' && bId !== 'raven' ? 'cold' : likesMat || bId === 'raven' ? 'curious' : 'cold',
+        walked: false,
+        adBoosted: false
+      };
+    }
+
+    const defaultBuyer =
+      ep.provenanceId === 'grey_provenance' && buyers.raven
+        ? 'raven'
+        : isReplicaStamped
+          ? 'marcus'
+          : ['S', 'A'].includes(ep.workshop.grade)
+            ? 'helena'
+            : relic.materialFamily === 'canvas_wood' || relic.materialFamily === 'ceramic_jade'
+              ? 'victoria'
+              : 'arthur';
+
+    ep.counter = {
+      baseAnchor,
+      selectedBuyer: defaultBuyer,
+      chips: buildEarnedChips(ep),
+      buyers,
+      settled: false,
+      disposition: null,
+      saleAmount: 0,
+      royaltyEarned: 0,
+      commissionEarned: 0,
+      fraudMsg: ''
+    };
+  }
+
+  renderAct3UI();
+  scheduleSave();
+}
+
+export function selectCounterBuyer(buyerId) {
+  const ep = gameState.episode;
+  if (!ep || !ep.counter || ep.counter.settled) return;
+  if (!ep.counter.buyers[buyerId]) return;
+  ep.counter.selectedBuyer = buyerId;
+  audioEngine.playTone(620, 0.06, 'sine', 0.12);
+  renderAct3UI();
+  scheduleSave();
+}
+
+export function playBargainingChip(chipId) {
+  const ep = gameState.episode;
+  if (!ep || !ep.counter || ep.counter.settled) return;
+  const c = ep.counter;
+  const buyer = c.buyers[c.selectedBuyer];
+  if (!buyer || buyer.walked) return;
+
+  const chip = c.chips.find((x) => x.id === chipId);
+  if (!chip || chip.played) return;
+  chip.played = true;
+
+  const addOffer = Math.max(15, Math.round((buyer.offer * chip.boost) / 5) * 5);
+  buyer.offer += addOffer;
+  buyer.cap += Math.round(addOffer * 1.15);
+  if (buyer.mood === 'cold') buyer.mood = 'curious';
+  else if (buyer.mood === 'curious') buyer.mood = 'eager';
+
+  audioEngine.playCoin();
+  spawnMoneyFloat(addOffer, document.getElementById('act3-offer-val'));
+  renderAct3UI();
+  scheduleSave();
+}
+
+export function submitCounterAsk(isBold = false) {
+  const ep = gameState.episode;
+  if (!ep || !ep.counter || ep.counter.settled) return;
+  const c = ep.counter;
+  const buyer = c.buyers[c.selectedBuyer];
+  if (!buyer || buyer.walked || buyer.patience <= 0) return;
+
+  const mult = isBold ? 1.26 : 1.12;
+  const askPrice = Math.round((buyer.offer * mult) / 5) * 5;
+  const patienceHit = isBold ? 2 : 1;
+
+  if (askPrice <= buyer.cap) {
+    buyer.offer = askPrice;
+    buyer.mood = askPrice >= buyer.cap * 0.92 ? 'maxed' : 'eager';
+    audioEngine.playTone(880, 0.12, 'sine', 0.16);
+    spawnMoneyFloat(askPrice - Math.round(askPrice / mult), document.getElementById('act3-offer-val'));
+  } else {
+    buyer.patience = Math.max(0, buyer.patience - patienceHit);
+    audioEngine.playScratchWarn();
+    if (buyer.patience <= 0) {
+      buyer.walked = true;
+      buyer.mood = 'walked';
+      showNotice(t('act3.walkout', { name: t(`buyer.${buyer.id}.name`) }), 'warn');
+    } else {
+      buyer.mood = 'cold';
+      showNotice(t('act3.pushback', { name: t(`buyer.${buyer.id}.name`) }), 'warn');
+    }
+  }
+  renderAct3UI();
+  scheduleSave();
+}
+
+export function requestCuratorAdBoost() {
+  const ep = gameState.episode;
+  if (!ep || !ep.counter || ep.counter.settled || crazyBridge.adsDisabled) return;
+  const buyer = ep.counter.buyers[ep.counter.selectedBuyer];
+  if (!buyer || buyer.walked || buyer.adBoosted) return;
+
+  crazyBridge.requestRewardedAd({
+    onFinished: () => {
+      buyer.adBoosted = true;
+      const boost = Math.max(25, Math.round((buyer.offer * 0.25) / 5) * 5);
+      buyer.offer += boost;
+      buyer.cap += boost;
+      buyer.mood = 'eager';
+      audioEngine.playCoin();
+      spawnMoneyFloat(boost, document.getElementById('act3-offer-val'));
+      renderAct3UI();
+      scheduleSave();
+    }
+  });
+}
+
+export function finalizeCounterSale() {
+  const ep = gameState.episode;
+  if (!ep || !ep.counter || ep.counter.settled) return;
+  const c = ep.counter;
+  const relic = CATALOG_V2.relics[ep.relicKey];
+  const allWalked = Object.values(c.buyers).every((b) => b.walked);
+  const buyer = c.buyers[c.selectedBuyer];
+  if ((!buyer || buyer.walked) && !allWalked) return;
+
+  let saleAmount = allWalked ? Math.max(15, Math.round(relic.fakeVal * 0.75)) : buyer.offer;
+  let fraudMsg = '';
+  let xpGain = allWalked ? 10 : ep.workshop.grade === 'S' ? 85 : ep.workshop.grade === 'A' ? 60 : 35;
+
+  // Fraud check if counterfeit was stamped genuine
+  if (!allWalked && ep.outcome === 'counterfeit' && ep.workshop.playerStamp === 'genuine') {
+    const prof = BUYER_PROFILES[buyer.id];
+    const caught = Math.random() < prof.detectChance;
+    if (caught) {
+      const fine = Math.max(30, Math.round((ep.startBid * 0.20) / 5) * 5);
+      saleAmount = Math.max(10, Math.round(relic.fakeVal * 0.5) - fine);
+      xpGain = -15;
+      fraudMsg = t('act3.fraud_caught', {
+        name: t(`buyer.${buyer.id}.name`),
+        fine: `$${fine.toLocaleString()}`
+      });
+      audioEngine.playScratchWarn();
+      showNotice(fraudMsg, 'warn');
+    } else {
+      fraudMsg = t('act3.fraud_bluff_win', { name: t(`buyer.${buyer.id}.name`) });
+      audioEngine.playCoin();
+      showNotice(fraudMsg, 'success');
+    }
+  } else if (ep.outcome === 'counterfeit' && ep.workshop.playerStamp === 'replica') {
+    xpGain += 25;
+    audioEngine.playCoin();
+  } else {
+    audioEngine.playCoin();
+  }
+
+  const royalties = getTotalGalleryRoyaltyPerRound();
+  gameState.cash = Math.max(0, gameState.cash + saleAmount + royalties);
+
+  if (ep.outcome !== 'counterfeit' && ep.workshop.inspected) {
+    xpGain += CATALOG_V2.provenanceAffixes?.[ep.provenanceId]?.xpBonus || 0;
+  }
+
+  if (!allWalked && buyer) {
+    if ((ep.outcome === 'counterfeit' && ep.workshop.playerStamp === 'genuine') || buyer.id === 'raven') {
+      gameState.ext.syndicatePts += 15;
+    } else {
+      gameState.ext.orthodoxPts += 10;
+    }
+  }
+
+  const doneContracts = evaluateCommissions({ kind: 'sale', ep, relic });
+  const commissionBonus = doneContracts.reduce((acc, item) => acc + item.cash, 0);
+  for (const ct of doneContracts) {
+    showNotice(t('modal.contract_complete', { title: pickText(ct.title), cash: ct.cash.toLocaleString(), seals: ct.seals }), 'success');
+  }
+
+  addReputationXp(xpGain);
+  gameState.totalEpisodes += 1;
+  if (!gameState.tutorialDone) gameState.tutorialDone = true;
+  decrementRivalGrudges();
+
+  if (saleAmount >= ep.winningCost * 1.6) {
+    crazyBridge.happytime();
+  }
+
+  c.settled = true;
+  c.disposition = 'sell';
+  c.saleAmount = saleAmount;
+  c.royaltyEarned = royalties;
+  c.commissionEarned = commissionBonus;
+  c.fraudMsg = fraudMsg;
+
+  spawnMoneyFloat(saleAmount + royalties + commissionBonus, document.getElementById('hud-cash-pill'));
+  act3Hooks.onHudUpdate();
+  renderAct3UI();
+  saveStateNow();
+}
+
+export function finalizeCounterEnshrine() {
+  const ep = gameState.episode;
+  if (!ep || !ep.counter || ep.counter.settled) return;
+  if (ep.outcome === 'counterfeit' || ep.workshop.playerStamp === 'replica') {
+    showNotice(
+      pickText({
+        en: 'Only verified genuine relics can enter the Private Gallery.',
+        es: 'Solo reliquias auténticas pueden entrar en la Galería.',
+        zh: '只有真品才能摆入私家典藏馆，仿品请直接售出！'
+      }),
+      'warn'
+    );
+    return;
+  }
+
+  const c = ep.counter;
+  const relic = CATALOG_V2.relics[ep.relicKey];
+  const prevRoyalties = getTotalGalleryRoyaltyPerRound();
+  const isFirstUnlock = !gameState.gallery[ep.relicKey];
+
+  const storeVal = Math.max(c.baseAnchor, c.buyers[c.selectedBuyer]?.offer || c.baseAnchor);
+  const existing = gameState.gallery[ep.relicKey];
+  if (!existing || storeVal > existing.value) {
+    gameState.gallery[ep.relicKey] = {
+      grade: ep.workshop.grade,
+      certified: true,
+      value: storeVal,
+      varianceTag: ep.varianceId
+    };
+  }
+
+  if (prevRoyalties > 0) {
+    gameState.cash += prevRoyalties;
+    spawnMoneyFloat(prevRoyalties, document.getElementById('hud-cash-pill'));
+  }
+
+  gameState.ext.orthodoxPts += 15;
+  const affixXp = ep.workshop.inspected ? CATALOG_V2.provenanceAffixes?.[ep.provenanceId]?.xpBonus || 0 : 0;
+  const doneContracts = evaluateCommissions({ kind: 'gallery', ep, relic });
+  const commissionBonus = doneContracts.reduce((acc, item) => acc + item.cash, 0);
+  for (const ct of doneContracts) {
+    showNotice(t('modal.contract_complete', { title: pickText(ct.title), cash: ct.cash.toLocaleString(), seals: ct.seals }), 'success');
+  }
+
+  addReputationXp(95 + affixXp);
+  gameState.totalEpisodes += 1;
+  if (!gameState.tutorialDone) gameState.tutorialDone = true;
+  decrementRivalGrudges();
+  if (isFirstUnlock) crazyBridge.happytime();
+  audioEngine.playAutoFinishSweep();
+
+  c.settled = true;
+  c.disposition = 'gallery';
+  c.saleAmount = 0;
+  c.royaltyEarned = prevRoyalties;
+  c.commissionEarned = commissionBonus;
+
+  act3Hooks.onHudUpdate();
+  renderAct3UI();
+  saveStateNow();
+}
+
+export function proceedAfterCounterRecap() {
+  act3Hooks.onNextEpisode();
+}
+
+export function renderAct3UI() {
+  const ep = gameState.episode;
+  if (!ep || !ep.counter) return;
+  const c = ep.counter;
+  const relic = CATALOG_V2.relics[ep.relicKey];
+  const buyer = c.buyers[c.selectedBuyer];
+
+  document.getElementById('act3-title').textContent = t('act3.title');
+  const imgEl = document.getElementById('act3-relic-img');
+  if (imgEl) imgEl.src = getRelicImageUrl(ep.relicKey);
+  document.getElementById('act3-relic-name').textContent = pickText(relic.titles);
+
+  const gBadge = document.getElementById('act3-grade-badge');
+  if (gBadge) {
+    gBadge.textContent = ep.workshop.grade;
+    gBadge.className = `grade-badge g-${ep.workshop.grade.toLowerCase()}`;
+  }
+
+  const stampTag = document.getElementById('act3-stamp-tag');
+  if (stampTag) {
+    const isGen = ep.workshop.playerStamp === 'genuine';
+    stampTag.className = `stamp-pill ${isGen ? 'genuine' : 'replica'}`;
+    stampTag.textContent = isGen ? t('act2.stamp_real') : t('act2.stamp_fake');
+  }
+
+  // Buyer selector cards — ZERO percentage range spoilers!
+  const buyersWrap = document.getElementById('act3-buyers-list');
+  if (buyersWrap) {
+    buyersWrap.innerHTML = Object.keys(c.buyers)
+      .map((bId) => {
+        const b = c.buyers[bId];
+        const sel = c.selectedBuyer === bId;
+        return `
+          <button type="button"
+            class="buyer-card ${sel ? 'selected' : ''} ${b.walked ? 'walked' : ''}"
+            data-buyer-id="${bId}"
+            ${c.settled ? 'disabled' : ''}>
+            <img class="buyer-portrait" src="${getAssetUrlByKey(`buyer_${bId}`)}" alt="${t(`buyer.${bId}.name`)}" />
+            <div class="buyer-meta">
+              <div class="buyer-name">${t(`buyer.${bId}.name`)}</div>
+              <div class="buyer-tag">${t(`buyer.${bId}.tag`)}</div>
+              <div class="buyer-offer-line">${b.walked ? t('act3.mood_walked') : `$${b.offer.toLocaleString()}`}</div>
+            </div>
+          </button>
+        `;
+      })
+      .join('');
+
+    buyersWrap.querySelectorAll('[data-buyer-id]').forEach((btn) => {
+      btn.addEventListener('click', () => selectCounterBuyer(btn.getAttribute('data-buyer-id')));
+    });
+  }
+
+  // Active Desk vs Settled Ledger
+  const deskPanel = document.getElementById('act3-negotiate-desk');
+  const recapPanel = document.getElementById('act3-recap-ledger');
+  if (c.settled) {
+    deskPanel.hidden = true;
+    recapPanel.hidden = false;
+    const commEarned = c.commissionEarned || 0;
+    const net = ep.scrapEarned + ep.bountyEarned + c.saleAmount + c.royaltyEarned + commEarned - ep.winningCost;
+    const nextRoyalty = getTotalGalleryRoyaltyPerRound();
+    recapPanel.innerHTML = `
+      <div class="recap-head">${iconSvg('coin')} ${t('act3.recap_title')}</div>
+      ${c.fraudMsg ? `<div class="recap-fraud">${c.fraudMsg}</div>` : ''}
+      <div class="recap-rows">
+        <div class="recap-row"><span>${t('act3.recap_cost')}</span><strong class="neg">-$${ep.winningCost.toLocaleString()}</strong></div>
+        <div class="recap-row"><span>${t('act3.recap_scrap')}</span><strong class="pos">+$${(ep.scrapEarned + ep.bountyEarned).toLocaleString()}</strong></div>
+        <div class="recap-row"><span>${t('act3.recap_sale')}</span><strong class="pos">${c.disposition === 'gallery' ? t('hud.gallery') : `+$${c.saleAmount.toLocaleString()}`}</strong></div>
+        <div class="recap-row"><span>${t('act3.recap_royalty')}</span><strong class="pos">+$${c.royaltyEarned.toLocaleString()} (${nextRoyalty > 0 ? `$${nextRoyalty}/lot` : '$0'})</strong></div>
+        ${commEarned > 0 ? `<div class="recap-row"><span>${t('act3.recap_commission')}</span><strong class="pos">+$${commEarned.toLocaleString()}</strong></div>` : ''}
+        <div class="recap-row total"><span>${t('act3.recap_net')}</span><strong class="${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' : '-'}$${Math.abs(net).toLocaleString()}</strong></div>
+      </div>
+      <button type="button" id="btn-act3-next-ep" class="btn-primary-emerald">${iconSvg('arrow_right')} ${t('act3.recap_next')}</button>
+    `;
+    document.getElementById('btn-act3-next-ep')?.addEventListener('click', proceedAfterCounterRecap);
+    return;
+  }
+
+  deskPanel.hidden = false;
+  recapPanel.hidden = true;
+
+  // Active Buyer Thermometer & Patience
+  document.getElementById('act3-offer-label').textContent = t('act3.current_offer');
+  document.getElementById('act3-offer-val').textContent = buyer.walked ? '—' : `$${buyer.offer.toLocaleString()}`;
+  const moodLabel = document.getElementById('act3-mood-pill');
+  if (moodLabel) {
+    moodLabel.textContent = t(`act3.mood_${buyer.mood}`);
+    moodLabel.className = `mood-pill mood-${buyer.mood}`;
+  }
+  const thermoFill = document.getElementById('act3-thermo-fill');
+  if (thermoFill) {
+    const pctMap = { cold: 28, curious: 55, eager: 82, maxed: 100, walked: 0 };
+    thermoFill.style.width = `${pctMap[buyer.mood] ?? 40}%`;
+  }
+
+  const pipsEl = document.getElementById('act3-patience-pips');
+  if (pipsEl) {
+    pipsEl.innerHTML = Array.from({ length: buyer.maxPatience }, (_, i) =>
+      `<span class="p-pip ${i < buyer.patience ? 'on' : 'off'}"></span>`
+    ).join('');
+  }
+
+  // Bargaining Chips
+  document.getElementById('act3-chips-title').textContent = t('act3.chips_title');
+  const chipsWrap = document.getElementById('act3-chips-tray');
+  if (chipsWrap) {
+    if (c.chips.length === 0) {
+      chipsWrap.innerHTML = '<div class="chips-empty">—</div>';
+    } else {
+      chipsWrap.innerHTML = c.chips
+        .map(
+          (ch) => `
+          <button type="button" class="bargain-chip ${ch.played ? 'played' : ''}" data-chip-id="${ch.id}" ${ch.played || buyer.walked ? 'disabled' : ''}>
+            ${iconSvg('chip')} ${t(ch.labelKey)} (+${Math.round(ch.boost * 100)}%)
+          </button>
+        `
+        )
+        .join('');
+      chipsWrap.querySelectorAll('[data-chip-id]').forEach((btn) => {
+        btn.addEventListener('click', () => playBargainingChip(btn.getAttribute('data-chip-id')));
+      });
+    }
+  }
+
+  // Action buttons
+  const btnSteady = document.getElementById('btn-act3-steady');
+  const btnBold = document.getElementById('btn-act3-bold');
+  const btnAd = document.getElementById('btn-act3-ad');
+  const btnSell = document.getElementById('btn-act3-sell');
+  const btnKeep = document.getElementById('btn-act3-keep');
+
+  if (btnSteady) {
+    btnSteady.textContent = t('act3.btn_steady');
+    btnSteady.disabled = buyer.walked || buyer.patience <= 0;
+  }
+  if (btnBold) {
+    btnBold.textContent = t('act3.btn_bold');
+    btnBold.disabled = buyer.walked || buyer.patience <= 0;
+  }
+  if (btnAd) {
+    const showAd = !crazyBridge.adsDisabled && !buyer.adBoosted && !buyer.walked;
+    btnAd.hidden = !showAd;
+    btnAd.innerHTML = `${iconSvg('video')} ${t('act3.btn_curator_ad')}`;
+  }
+  if (btnSell) {
+    const allWalked = Object.values(c.buyers).every((b) => b.walked);
+    const fallbackScrap = Math.max(15, Math.round(relic.fakeVal * 0.75));
+    const sellAmt = allWalked ? fallbackScrap : buyer.offer;
+    btnSell.innerHTML = `${iconSvg('coin')} ${t('act3.btn_sell', { amt: sellAmt.toLocaleString() })}`;
+    btnSell.disabled = buyer.walked && !allWalked;
+  }
+  if (btnKeep) {
+    const estVal = Math.max(c.baseAnchor, buyer.offer);
+    const estRoyalty = Math.max(25, Math.round((estVal * (0.04 + (gameState.shopTier - 1) * 0.015)) / 5) * 5);
+    const canKeep = ep.outcome !== 'counterfeit' && ep.workshop.playerStamp === 'genuine';
+    btnKeep.disabled = !canKeep;
+    btnKeep.innerHTML = `${iconSvg('vault')} ${t('act3.btn_keep', { royalty: estRoyalty.toLocaleString() })}`;
+  }
+}

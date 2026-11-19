@@ -1,6 +1,9 @@
-"""Build the standalone HTML upload without editor files or submission media.
+"""Build the standalone HTML upload for V2 without editor files or external assets.
+
 Run: python3 client/tools/build_crazygames.py
 """
+from __future__ import annotations
+
 import base64
 import io
 import json
@@ -11,13 +14,16 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = '1.1.0-basic'
-CATALOG_START_MARKER = '/* __CONTENT_CATALOG_START__ */'
-CATALOG_END_MARKER = '/* __CONTENT_CATALOG_END__ */'
+V2_DIR = ROOT / 'v2'
+VERSION = '2.0.0-basic'
+ZIP_VERSION = '1.1.0-basic'
+
 VALID_CATEGORIES = {
     'tech', 'maritime', 'militaria', 'luxury', 'space',
-    'oriental', 'fineart', 'tribal', 'ancient'
+    'oriental', 'fineart', 'tribal', 'ancient', 'oddity'
 }
+VALID_FAMILIES = {'mechanical', 'ceramic_jade', 'canvas_wood', 'electronics'}
+
 FORBIDDEN_JARGON = ('双选主界面', '逻辑规则', '痛点', '兜底', '测试桩')
 FORBIDDEN_IP_TERMS = (
     'Sotheby', 'Dan & Laura', 'Dan y Laura', '丹与劳拉',
@@ -31,6 +37,22 @@ FORBIDDEN_IP_TERMS = (
 )
 CJK_RE = re.compile(r'[\u4e00-\u9fff]')
 EMOJI_RE = re.compile(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\uFE0F\u200D]')
+
+MODULE_ORDER = [
+    'catalog_data.js',
+    'icons.js',
+    'i18n.js',
+    'assets.js',
+    'sdk.js',
+    'audio.js',
+    'extensions.js',
+    'state.js',
+    'modals.js',
+    'act1_auction.js',
+    'act2_workshop.js',
+    'act3_counter.js',
+    'main.js',
+]
 
 
 def _check_i18n_obj(obj: dict, label: str):
@@ -65,290 +87,255 @@ def _scan_catalog_strings(node, path: str = ''):
             raise ValueError(f"{path} contains native OS emoji codepoints")
         if (path.endswith('.en') or path.endswith('.es')) and CJK_RE.search(node):
             raise ValueError(f"{path} contains untranslated CJK characters")
+        for ip_term in FORBIDDEN_IP_TERMS:
+            if ip_term in node:
+                raise ValueError(f"{path} contains forbidden IP term '{ip_term}'")
 
 
-def validate_content_catalog(catalog: dict) -> dict:
+def validate_v2_catalog(catalog: dict) -> dict:
     if not isinstance(catalog, dict):
-        raise ValueError("content_catalog.json root must be a JSON object")
+        raise ValueError("catalog_v2.json root must be a JSON object")
     districts = catalog.get('districts')
     relics = catalog.get('relics')
-    if not isinstance(districts, list) or len(districts) < 1:
-        raise ValueError("content_catalog.json must define at least 1 district")
-    if not isinstance(relics, dict) or len(relics) < 3:
-        raise ValueError("content_catalog.json must define at least 3 relics")
+    if not isinstance(districts, list) or len(districts) < 10:
+        raise ValueError("catalog_v2.json must define at least 10 districts")
+    if not isinstance(relics, dict) or len(relics) < 60:
+        raise ValueError("catalog_v2.json must define at least 60 relics")
 
     for key, r in relics.items():
         if not re.match(r'^[a-z0-9_]+$', key):
             raise ValueError(f"Invalid relic key '{key}': must be snake_case")
-        assert r.get('restorationProcess','basic') in ('basic','fasteners','kintsugi','precision'), key
+        fam = r.get('materialFamily')
+        if fam not in VALID_FAMILIES:
+            raise ValueError(f"Relic '{key}' invalid materialFamily '{fam}'")
         cat = r.get('category')
         if cat not in VALID_CATEGORIES:
-            raise ValueError(f"Relic '{key}' has unknown category '{cat}'")
+            raise ValueError(f"Relic '{key}' unknown category '{cat}'")
         tex = r.get('texture')
         if not isinstance(tex, str) or not (ROOT / tex).exists():
             raise FileNotFoundError(f"Relic '{key}' texture not found: {tex}")
-        cost = r.get('cost')
-        if not isinstance(cost, (int, float)) or cost <= 0:
-            raise ValueError(f"Relic '{key}' cost must be > 0")
-        fake_val = r.get('fakeVal', 50)
-        if not isinstance(fake_val, (int, float)) or fake_val < 0 or fake_val > cost * 0.45:
-            raise ValueError(f"Relic '{key}' fakeVal ({fake_val}) exceeds economy bound (<= 45% of cost {cost})")
+        start_bid = r.get('startBid', 0)
+        fake_val = r.get('fakeVal', 0)
+        if not isinstance(start_bid, (int, float)) or start_bid <= 0:
+            raise ValueError(f"Relic '{key}' startBid must be > 0")
+        if not isinstance(fake_val, (int, float)) or fake_val <= 0 or fake_val > start_bid * 0.35 + 0.01:
+            raise ValueError(f"Relic '{key}' fakeVal ({fake_val}) exceeds 35% of startBid ({start_bid})")
 
-        for field in ('titles', 'origins', 'lores', 'lockerTags', 'lockerTitles',
-                      'lockerDescs', 'clueDoors', 'clueTags', 'fakeTitle', 'fakeDesc', 'stampName'):
+        for field in ('titles', 'origins', 'lores', 'fakeTitle', 'fakeDesc', 'fakeFlaw', 'stampName'):
             _check_i18n_obj(r.get(field), f"relics.{key}.{field}")
+        fg = r.get('fieldGuide') or {}
+        _check_i18n_obj(fg.get('authenticRule'), f"relics.{key}.fieldGuide.authenticRule")
+        _check_i18n_obj(fg.get('replicaRule'), f"relics.{key}.fieldGuide.replicaRule")
 
-        sp = r.get('stampPos') or {}
-        if not (50 <= sp.get('x', 0) <= 400 and 50 <= sp.get('y', 0) <= 400 and 30 <= sp.get('w', 0) <= 150 and 25 <= sp.get('h', 0) <= 120):
-            raise ValueError(f"Relic '{key}' stampPos out of safe 500x500 canvas bounds: {sp}")
-
-        junk = r.get('salvageJunk') or {}
-        _check_i18n_obj(junk.get('name'), f"relics.{key}.salvageJunk.name")
-        _check_i18n_obj(junk.get('desc'), f"relics.{key}.salvageJunk.desc")
-
-        safe = r.get('mysterySafe') or {}
-        _check_i18n_obj(safe.get('name'), f"relics.{key}.mysterySafe.name")
-        safe_img = safe.get('img')
-        if not isinstance(safe_img, str) or not (ROOT / safe_img).exists():
-            raise FileNotFoundError(f"Relic '{key}' mysterySafe.img not found: {safe_img}")
-        loot = safe.get('loot') or {}
-        _check_i18n_obj(loot.get('name'), f"relics.{key}.mysterySafe.loot.name")
-        _check_i18n_obj(loot.get('desc'), f"relics.{key}.mysterySafe.loot.desc")
-
-        secs = r.get('secondaryItems')
-        if not isinstance(secs, list) or len(secs) < 2:
-            raise ValueError(f"Relic '{key}' must define at least 2 secondaryItems")
-        for idx, sec in enumerate(secs):
-            _check_i18n_obj(sec.get('name'), f"relics.{key}.secondaryItems[{idx}].name")
-            _check_i18n_obj(sec.get('desc'), f"relics.{key}.secondaryItems[{idx}].desc")
-
-    seen_district_ids = set()
-    referenced_relics = set()
+    seen_ids = set()
+    ref_relics = set()
     for idx, dist in enumerate(districts):
         did = dist.get('id')
-        if not isinstance(did, str) or not re.match(r'^[a-z0-9_]+$', did):
-            raise ValueError(f"District[{idx}] has invalid id '{did}'")
-        if did in seen_district_ids:
+        if did in seen_ids:
             raise ValueError(f"Duplicate district id '{did}'")
-        seen_district_ids.add(did)
-        _check_i18n_obj(dist.get('badge'), f"districts[{idx}]({did}).badge")
-        _check_i18n_obj(dist.get('desc'), f"districts[{idx}]({did}).desc")
-        _check_i18n_obj(dist.get('wingMeta'), f"districts[{idx}]({did}).wingMeta")
-        rkeys = dist.get('relicKeys')
-        if not isinstance(rkeys, list) or len(rkeys) < 3:
-            raise ValueError(f"District '{did}' must reference at least 3 relicKeys")
-        for rk in rkeys:
+        seen_ids.add(did)
+        _check_i18n_obj(dist.get('badge'), f"districts[{idx}].badge")
+        _check_i18n_obj(dist.get('desc'), f"districts[{idx}].desc")
+        _check_i18n_obj(dist.get('wingMeta'), f"districts[{idx}].wingMeta")
+        for rk in dist.get('relicKeys', []):
             if rk not in relics:
-                raise ValueError(f"District '{did}' references unknown relicKey '{rk}'")
-            referenced_relics.add(rk)
+                raise ValueError(f"District '{did}' references unknown relic '{rk}'")
+            ref_relics.add(rk)
 
-    unreferenced = set(relics.keys()) - referenced_relics
-    if unreferenced:
-        raise ValueError(f"Orphaned relics not assigned to any district: {sorted(unreferenced)}")
+    if ref_relics != set(relics.keys()):
+        raise ValueError(f"Unassigned relics: {sorted(set(relics.keys()) - ref_relics)}")
+
+    for pid, aff in (catalog.get('provenanceAffixes') or {}).items():
+        _check_i18n_obj(aff.get('label'), f"provenanceAffixes.{pid}.label")
+        _check_i18n_obj(aff.get('note'), f"provenanceAffixes.{pid}.note")
+
+    for cid, cache in (catalog.get('hiddenCaches') or {}).items():
+        _check_i18n_obj(cache.get('title'), f"hiddenCaches.{cid}.title")
+        _check_i18n_obj(cache.get('desc'), f"hiddenCaches.{cid}.desc")
+        ctex = cache.get('texture')
+        if not isinstance(ctex, str) or not (ROOT / ctex).exists():
+            raise FileNotFoundError(f"Hidden cache '{cid}' texture not found: {ctex}")
+
+    for mid, mut in (catalog.get('auctionMutators') or {}).items():
+        _check_i18n_obj(mut.get('label'), f"auctionMutators.{mid}.label")
+        _check_i18n_obj(mut.get('desc'), f"auctionMutators.{mid}.desc")
+
+    for idx, tpl in enumerate(catalog.get('commissionTemplates') or []):
+        _check_i18n_obj(tpl.get('title'), f"commissionTemplates[{idx}].title")
+        _check_i18n_obj(tpl.get('desc'), f"commissionTemplates[{idx}].desc")
 
     _scan_catalog_strings(catalog)
-
-    return {
-        'districts': len(districts),
-        'relics': len(relics)
-    }
+    return {'districts': len(districts), 'relics': len(relics)}
 
 
-def sync_catalog_into_source(source_path: Path, catalog_path: Path) -> tuple[str, dict]:
-    catalog = json.loads(catalog_path.read_text(encoding='utf-8'))
-    stats = validate_content_catalog(catalog)
-    text = source_path.read_text(encoding='utf-8')
-    if CATALOG_START_MARKER not in text or CATALOG_END_MARKER not in text:
-        raise RuntimeError("Missing CONTENT_CATALOG markers in restoration_demo.html")
-    start_idx = text.index(CATALOG_START_MARKER) + len(CATALOG_START_MARKER)
-    end_idx = text.index(CATALOG_END_MARKER, start_idx)
-    catalog_js = f"\n        const CONTENT_CATALOG = {json.dumps(catalog, ensure_ascii=False, indent=2)};\n        "
-    updated_text = text[:start_idx] + catalog_js + text[end_idx:]
-    if updated_text != text:
-        source_path.write_text(updated_text, encoding='utf-8')
-    return updated_text, stats
-
-def _encode_generated_image(img_path: Path, filename: str) -> str:
-    """Encode a generated .jpg, .png, or .webp asset as a data URI without unnecessary recompression."""
-    if not img_path.exists():
-        raise FileNotFoundError(f"Missing generated asset: {img_path}")
-    raw_bytes = img_path.read_bytes()
-    lower_name = filename.lower()
-    if lower_name.endswith('.webp'):
-        with Image.open(io.BytesIO(raw_bytes)) as im:
-            # Curated atlas dimensions must retain their cell boundaries. Runtime
-            # derivatives have already been sized/compressed by pack_generated_art.
-            if filename.startswith('art_v3_'):
-                assert im.format == 'WEBP'
-                return 'data:image/webp;base64,' + base64.b64encode(raw_bytes).decode('ascii')
-            needs_resize = im.width > 768 or im.height > 768
-            if not needs_resize and im.format == 'WEBP':
-                chosen_bytes = raw_bytes
-            else:
-                im_rgba = im.convert('RGBA')
-                if needs_resize:
-                    im_rgba.thumbnail((768, 768), Image.Resampling.LANCZOS)
+def _encode_asset(asset_path: Path) -> str:
+    if not asset_path.exists():
+        raise FileNotFoundError(f"Missing referenced asset: {asset_path}")
+    raw = asset_path.read_bytes()
+    ext = asset_path.suffix.lower()
+    if ext == '.m4a':
+        return 'data:audio/mp4;base64,' + base64.b64encode(raw).decode('ascii')
+    if ext == '.webp':
+        return 'data:image/webp;base64,' + base64.b64encode(raw).decode('ascii')
+    if ext == '.png':
+        with Image.open(io.BytesIO(raw)) as im:
+            if im.width > 1024 or im.height > 1024:
+                im = im.convert('RGBA')
+                im.thumbnail((1024, 1024), Image.Resampling.LANCZOS)
                 buf = io.BytesIO()
-                im_rgba.save(buf, format='WEBP', quality=86, method=6)
-                chosen_bytes = buf.getvalue()
-        b64 = base64.b64encode(chosen_bytes).decode('ascii')
-        return f'data:image/webp;base64,{b64}'
-    if lower_name.endswith('.png'):
-        with Image.open(io.BytesIO(raw_bytes)) as im:
-            needs_resize = im.width > 768 or im.height > 768
-            if not needs_resize and im.format == 'PNG':
-                chosen_bytes = raw_bytes
-            else:
-                im_rgba = im.convert('RGBA')
-                if needs_resize:
-                    im_rgba.thumbnail((768, 768), Image.Resampling.LANCZOS)
+                im.save(buf, format='PNG', optimize=True)
+                raw = buf.getvalue()
+        return 'data:image/png;base64,' + base64.b64encode(raw).decode('ascii')
+    if ext in ('.jpg', '.jpeg'):
+        with Image.open(io.BytesIO(raw)) as im:
+            if im.width > 1280 or im.height > 720:
+                im = im.convert('RGB')
+                im.thumbnail((1280, 720), Image.Resampling.LANCZOS)
                 buf = io.BytesIO()
-                im_rgba.save(buf, format='PNG', optimize=True)
-                chosen_bytes = buf.getvalue()
-        b64 = base64.b64encode(chosen_bytes).decode('ascii')
-        return f'data:image/png;base64,{b64}'
-
-    if filename.startswith('art_v3_'):
-        return 'data:image/jpeg;base64,' + base64.b64encode(raw_bytes).decode('ascii')
-    wide_scenes = {'storage_locker_interior_scene.jpg', 'workbench_wood_bg.jpg', 'workbench_wood_refined.jpg', 'appraisal_counter_bg.jpg'}
-    max_box = (1280, 720) if filename in wide_scenes else (768, 768)
-    with Image.open(io.BytesIO(raw_bytes)) as im:
-        needs_resize = im.width > max_box[0] or im.height > max_box[1]
-        is_clean_jpeg = (im.format == 'JPEG' and im.mode in ('RGB', 'L'))
-        im_rgb = im.convert('RGB')
-        if needs_resize:
-            im_rgb.thumbnail(max_box, Image.Resampling.LANCZOS)
-        buf = io.BytesIO()
-        im_rgb.save(buf, format='JPEG', quality=86, optimize=True)
-        reencoded_bytes = buf.getvalue()
-        # Inline original bytes directly whenever resizing wasn't needed (zero generational PSNR loss or inflation).
-        if not needs_resize and is_clean_jpeg and len(raw_bytes) <= max(len(reencoded_bytes) * 2, 512 * 1024):
-            chosen_bytes = raw_bytes
-        else:
-            chosen_bytes = reencoded_bytes
-    b64 = base64.b64encode(chosen_bytes).decode('ascii')
-    return f'data:image/jpeg;base64,{b64}'
+                im.save(buf, format='JPEG', quality=86, optimize=True)
+                raw = buf.getvalue()
+        return 'data:image/jpeg;base64,' + base64.b64encode(raw).decode('ascii')
+    raise ValueError(f"Unsupported asset extension: {asset_path}")
 
 
-def _encode_audio_asset(audio_path: Path) -> str:
-    """Encode an AAC .m4a audio clip directly as a data:audio/mp4 base64 URI."""
-    if not audio_path.exists():
-        raise FileNotFoundError(f"Missing audio asset: {audio_path}")
-    raw_bytes = audio_path.read_bytes()
-    if not raw_bytes:
-        raise ValueError(f"Empty audio asset: {audio_path}")
-    b64 = base64.b64encode(raw_bytes).decode('ascii')
-    return f'data:audio/mp4;base64,{b64}'
+def bundle_v2_js() -> str:
+    chunks = []
+    for name in MODULE_ORDER:
+        src_path = V2_DIR / 'src' / name
+        txt = src_path.read_text(encoding='utf-8')
+        txt = re.sub(r'^import\s+[\s\S]*?from\s+[\'"][^\'"]+[\'"];?\s*$', '', txt, flags=re.M)
+        txt = re.sub(r'^export\s+(?=(?:async\s+)?(?:function|const|let|class)\b)', '', txt, flags=re.M)
+        chunks.append(f'// === {name} ===\n' + txt)
+    return '(function(){\n"use strict";\n' + '\n'.join(chunks) + '\n})();'
 
 
-def inline_local_assets(text: str) -> str:
-    """Store each image once, resolving JS, CSS and parsed/dynamic image elements.
-
-    A shared data table avoids repeating large base64 strings in the catalog,
-    tool definitions and template literals. The observer also hydrates image
-    attributes inserted by later innerHTML updates, before the next paint.
-    """
-    img_pattern = re.compile(r'assets/resources/items/generated/([a-zA-Z0-9_.-]+\.(?:jpg|png|webp))')
-    audio_pattern = re.compile(r'assets/resources/audio/([a-zA-Z0-9_.-]+\.m4a)')
-    cache = {}
-
-    def register_img(match):
-        filename = match.group(1)
-        key = ('img', filename)
-        if key not in cache:
-            img_path = ROOT / 'assets' / 'resources' / 'items' / 'generated' / filename
-            cache[key] = _encode_generated_image(img_path, filename)
-        return filename
-
-    def repl_audio(match):
-        filename = match.group(1)
-        key = ('audio', filename)
-        if key not in cache:
-            audio_path = ROOT / 'assets' / 'resources' / 'audio' / filename
-            cache[key] = _encode_audio_asset(audio_path)
-        return cache[key]
-
-    filenames = list(dict.fromkeys(img_pattern.findall(text)))
-    for filename in filenames:
-        register_img(img_pattern.search('assets/resources/items/generated/' + filename))
-    css_vars = {}
-    for index, filename in enumerate(filenames):
-        path = 'assets/resources/items/generated/' + filename
-        escaped = re.escape(path)
-        var = f'--packed-image-{index}'
-        css_vars[var] = filename
-        text = re.sub(r'url\([\"\']?' + escaped + r'[\"\']?\)', f'var({var})', text)
-        text = re.sub(r'\bsrc=([\"\'])' + escaped + r'\1', 'data-bundled-src="' + filename + '"', text)
-        text = re.sub(r'([\"\'])' + escaped + r'\1', lambda _: 'GAME_ASSETS[' + json.dumps(filename) + ']', text)
-    assert not img_pattern.search(text), 'Unsupported image-reference context'
-    image_table = {name: cache[('img', name)] for name in filenames}
-    bootstrap = '''<script>
-const GAME_ASSETS = __TABLE__;
-for (const [name, file] of Object.entries(__VARS__)) {
-    document.documentElement.style.setProperty(name, 'url("'+GAME_ASSETS[file]+'")');
-}
-function hydrateBundledImages(root) {
-    if (root.nodeType !== 1 && root.nodeType !== 9) return;
-    const nodes = root.matches?.('[data-bundled-src]') ? [root] : [];
-    nodes.push(...root.querySelectorAll('[data-bundled-src]'));
-    for (const node of nodes) {
-        const src = GAME_ASSETS[node.getAttribute('data-bundled-src')];
-        if (src) { node.src = src; node.removeAttribute('data-bundled-src'); }
-    }
-}
-new MutationObserver(records => {
-    for (const record of records) {
-        if (record.type === 'attributes') hydrateBundledImages(record.target);
-        else for (const node of record.addedNodes) hydrateBundledImages(node);
-    }
-}).observe(document.documentElement, {childList:true, subtree:true, attributes:true, attributeFilter:['data-bundled-src']});
-</script>'''.replace('__TABLE__', json.dumps(image_table, separators=(',', ':'))).replace('__VARS__', json.dumps(css_vars))
-    text = text.replace('<head>', '<head>\n' + bootstrap, 1)
-    text = audio_pattern.sub(repl_audio, text)
-    return text
+def _short_asset_key(rel_path: str) -> str:
+    if rel_path.startswith('assets/v2/'):
+        return 'v2/' + rel_path[len('assets/v2/'):]
+    return Path(rel_path).name
 
 
-def inline_local_images(text: str) -> str:
-    """Backwards-compatible alias that inlines generated images (.jpg/.png) and audio (.m4a)."""
-    return inline_local_assets(text)
+def _build_superseded_map(catalog: dict | None) -> dict[str, str]:
+    assets_txt = (V2_DIR / 'src' / 'assets.js').read_text(encoding='utf-8')
+    m = re.search(r'export const V2_ART_OVERRIDES = (\{[\s\S]*?\});', assets_txt)
+    if not m:
+        return {}
+    try:
+        overrides = json.loads(m.group(1))
+    except Exception:
+        return {}
+    superseded: dict[str, str] = {}
+    relics = (catalog or {}).get('relics') or {}
+    caches = (catalog or {}).get('hiddenCaches') or {}
+    for k, target_rel in overrides.items():
+        if not isinstance(target_rel, str) or not (ROOT / target_rel).exists():
+            continue
+        if k.startswith('assets/') and k != target_rel:
+            superseded[k] = target_rel
+        elif k.startswith('relic_') and k[6:] in relics:
+            old_tex = relics[k[6:]].get('texture')
+            if isinstance(old_tex, str) and old_tex != target_rel:
+                superseded[old_tex] = target_rel
+        elif k.startswith('cache_') and k[6:] in caches:
+            old_tex = caches[k[6:]].get('texture')
+            if isinstance(old_tex, str) and old_tex != target_rel:
+                superseded[old_tex] = target_rel
+    return superseded
+
+
+def inline_assets_into_bundle(js_text: str, catalog: dict | None = None) -> tuple[str, str]:
+    pattern = re.compile(r'assets/(?:resources|v2)/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png|m4a)')
+    paths = list(dict.fromkeys(pattern.findall(js_text)))
+    superseded_map = _build_superseded_map(catalog)
+    inline_map: dict[str, str] = {}
+    rel_to_key: dict[str, str] = {}
+
+    for rel in paths:
+        eff_rel = superseded_map.get(rel, rel)
+        if not (ROOT / eff_rel).exists():
+            eff_rel = rel
+        short_key = _short_asset_key(eff_rel)
+        if short_key not in inline_map:
+            inline_map[short_key] = _encode_asset(ROOT / eff_rel)
+        rel_to_key[rel] = short_key
+
+    js_text = pattern.sub(lambda match: rel_to_key[match.group(0)], js_text)
+    assert not pattern.search(js_text), 'Un-inlined local asset path remaining in bundled JS!'
+    preamble = f'window.__SH_INLINE_ASSETS__ = {json.dumps(inline_map, separators=(",", ":"))};'
+    return preamble, js_text
+
 
 def main():
-    source = ROOT/'restoration_demo.html'
-    catalog_path = ROOT/'data'/'content_catalog.json'
-    text, catalog_stats = sync_catalog_into_source(source, catalog_path)
-    assert 'https://sdk.crazygames.com/crazygames-sdk-v3.js' in text
-    assert 'showMockAdPlayer' not in text
-    assert 'modal-multiplayer' not in text
-    for ip_term in FORBIDDEN_IP_TERMS:
-        assert ip_term not in text, f"Forbidden trademark/IP term remaining in source: {ip_term}"
-    assert text.count('crazyGames.happytime()') <= 4, f"Too many happytime() calls ({text.count('crazyGames.happytime()')})"
-    assert not EMOJI_RE.search(text), 'Native OS emoji remaining in source'
-    assert re.search(r"const RELEASE_MODE\s*=\s*'basic'", text), 'Release must remain Basic'
-    scripts = re.findall(r'<script[^>]+src=[\"\']([^\"\']+)', text)
-    assert scripts == ['https://sdk.crazygames.com/crazygames-sdk-v3.js'], scripts
-    # Inline dictionaries, including template literals, must keep en/es free of CJK.
-    for lang, _, value in re.findall(r'\b(en|es)\s*:\s*([\"\'`])((?:\\.|(?!\2).)*?)\2', text, re.S):
-        assert not CJK_RE.search(value), f'CJK in {lang} source text: {value[:80]}'
-    text = inline_local_assets(text)
-    assert 'assets/resources/' not in text, "Un-inlined local asset path remaining!"
-    html = text.encode('utf-8')
-    # The entry is self-contained except for the official SDK. No Cocos engine is needed.
-    assert len(html) < 18 * 1024 * 1024, f"Standalone HTML exceeded 18 MB budget ({len(html)} bytes)"
-    build = ROOT/'crazygames_build'
-    build.mkdir(exist_ok=True)
-    (build/'index.html').write_bytes(html)
-    output = ROOT/f'storage_hunter_crazygames_v{VERSION}.zip'
-    with ZipFile(output, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
-        archive.writestr('index.html', html)
-    with ZipFile(output) as archive:
-        assert archive.namelist() == ['index.html']
-        assert archive.testzip() is None
-        assert archive.read('index.html') == html
-    manifest = {'version':VERSION,'engine':'HTML5 / Canvas 2D', 'launchMode':'Basic Launch (ads disabled)', 'archive':output.name,
-                'districts': catalog_stats['districts'], 'relics': catalog_stats['relics'],
-                'archiveBytes':output.stat().st_size,'uncompressedBytes':len(html),'fileCount':1,
-                'entrySha256':sha256(html).hexdigest()}
-    (ROOT/'submission'/'build-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    print(json.dumps(manifest,indent=2))
+    catalog = json.loads((V2_DIR / 'data' / 'catalog_v2.json').read_text(encoding='utf-8'))
+    catalog_stats = validate_v2_catalog(catalog)
 
-if __name__ == '__main__': main()
+    html_tpl = (V2_DIR / 'index.html').read_text(encoding='utf-8')
+    css_text = (V2_DIR / 'styles' / 'main.css').read_text(encoding='utf-8')
+    js_bundle = bundle_v2_js()
+
+    preamble, js_bundle = inline_assets_into_bundle(js_bundle, catalog)
+
+    # Validate rules before HTML assembly
+    assert 'https://sdk.crazygames.com/crazygames-sdk-v3.js' in html_tpl
+    assert re.search(r"const RELEASE_MODE\s*=\s*'basic'", js_bundle), 'Release must remain Basic'
+    assert js_bundle.count('crazyBridge.happytime()') <= 4, 'Too many happytime() calls'
+    for ip_term in FORBIDDEN_IP_TERMS:
+        assert ip_term not in js_bundle and ip_term not in html_tpl, f'Forbidden IP term: {ip_term}'
+    assert not EMOJI_RE.search(js_bundle) and not EMOJI_RE.search(html_tpl), 'Emoji found!'
+
+    for lang, _, value in re.findall(r'\b(en|es)\s*:\s*(["\'`])((?:\\.|(?!\2).)*?)\2', js_bundle, re.S):
+        assert not CJK_RE.search(value), f'CJK in {lang} text: {value[:80]}'
+
+    # Escape </script if ever present in JSON literals
+    safe_preamble = preamble.replace('</script', '<\\/script')
+    safe_bundle = js_bundle.replace('</script', '<\\/script')
+
+    html_out = html_tpl.replace(
+        '<link rel="stylesheet" href="styles/main.css" />',
+        f'<style>\n{css_text}\n</style>',
+        1,
+    )
+    html_out = html_out.replace(
+        '<script type="module" src="src/main.js"></script>',
+        f'<script>\n{safe_preamble}\n</script>\n<script>\n{safe_bundle}\n</script>',
+        1,
+    )
+
+    scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', html_out)
+    assert scripts == ['https://sdk.crazygames.com/crazygames-sdk-v3.js'], scripts
+    asset_path_re = r'assets/(?:resources|v2)/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png|m4a)'
+    assert not re.search(asset_path_re, html_out), 'Un-inlined local asset path remaining in built HTML!'
+
+    html_bytes = html_out.encode('utf-8')
+    assert len(html_bytes) < 18 * 1024 * 1024, f'Standalone HTML exceeded 18 MB budget ({len(html_bytes)} bytes)'
+
+    build_dir = ROOT / 'crazygames_build'
+    build_dir.mkdir(exist_ok=True)
+    (build_dir / 'index.html').write_bytes(html_bytes)
+
+    zip_path = ROOT / f'storage_hunter_crazygames_v{ZIP_VERSION}.zip'
+    with ZipFile(zip_path, 'w', ZIP_DEFLATED, compresslevel=9) as zf:
+        zf.writestr('index.html', html_bytes)
+    with ZipFile(zip_path) as zf:
+        assert zf.namelist() == ['index.html']
+        assert zf.testzip() is None
+        assert zf.read('index.html') == html_bytes
+
+    manifest = {
+        'version': VERSION,
+        'engine': 'HTML5 / Canvas 2D',
+        'launchMode': 'Basic Launch (ads disabled)',
+        'archive': zip_path.name,
+        'districts': catalog_stats['districts'],
+        'relics': catalog_stats['relics'],
+        'archiveBytes': zip_path.stat().st_size,
+        'uncompressedBytes': len(html_bytes),
+        'fileCount': 1,
+        'entrySha256': sha256(html_bytes).hexdigest(),
+    }
+    (ROOT / 'submission' / 'build-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(manifest, indent=2))
+
+
+if __name__ == '__main__':
+    main()
