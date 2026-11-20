@@ -30,9 +30,9 @@ python3 client/tests/test_crazygames.py
 ### 交付物路径清单（当前实测规格）
 | 用途 | 路径 | 实测规格（低于平台上限） |
 | :--- | :--- | :--- |
-| **Step 1 后台直传游戏文件（Basic 提审）** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `14,804,892 bytes` / `14.12 MiB`，远低于 18 MiB 上限） |
+| **Step 1 后台直传游戏文件（Basic 提审）** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `14,805,308 bytes` / `14.12 MiB`，远低于 18 MiB 上限） |
 | **商业全广告版本（Full Launch）** | `client/crazygames_build/index_full_ads.html` | `--full` 模式单文件（开启全套激励视频与局间插屏冷却体系） |
-| **备用完整压缩包（Basic）** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `10,677,861 bytes` / `10.18 MiB`） |
+| **备用完整压缩包（Basic）** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `10,690,122 bytes` / `10.19 MiB`） |
 | **横版主封面 (16:9)** | `client/submission/cover_landscape_1920x1080.png` | `1920×1080` PNG（左上角预留平台角标安全暗区） |
 | **列表缩略图 (16:9)** | `client/submission/cover_800x450.png` | `800×450` PNG |
 | **竖版封面 (2:3)** | `client/submission/cover_portrait_800x1200.png` | `800×1200` PNG |
@@ -76,23 +76,23 @@ python3 client/tests/test_crazygames.py
 
 ### 2. Short Description
 ```text
-Shine your flashlight into abandoned lockers, outsmart rival hunters, restore 60 relics from mud to museum splendor, and haggle at the counter.
+Sweep your flashlight into abandoned lockers, outbid rival hunters, restore 60 relics by hand, and haggle for top dollar at the counter.
 ```
 
 ### 3. Description \*（纯文本）
 ```text
-Hunt for 60 cultural, mechanical, maritime, fine-art and futuristic relics across 10 progressive warehouse chapters—from Suburban Storage Yards and Seaport Lockers to Imperial Vaults, Grand Automatons and Celestial Reliquaries.
+Hunt down 60 vintage, maritime, fine-art, and high-tech relics across 10 storage yards and vaults. Shine your flashlight into dark units to spot physical clues, adapt to auction twists like Blackout Vaults and Blitz Gavels, and read three rival bidders—Scrapper Joe, Curator Elena, and Wildcard Tex. Spot a bad unit in time and pass to trap a rival into overpaying for a smart-fold bounty.
 
-Sweep your flashlight across shadowy lockers to reveal clues, navigate auction mutators (Blackout Vaults, Blitz Gavels, Double-Haul Crates), and read three recurring rivals: Scrapper Joe, Curator Elena and Wildcard Tex—pass on suspect bays to spring Bluff-Traps for extra bounties! Pull back the tarp on won lots to cash out salvage hardware, then bring your prize to the 90-degree top-down leather restoration workbench.
+Win the unit, clear all three containers to cash out side finds, and haul the main piece to your workshop bench. Scrub off mud, rust, and old varnish without scratching the finish, buff it to a shine, and finish four material-specific repairs: oiling seized mechanisms, gold Kintsugi seam work, solvent varnish cleaning, and circuit soldering with a live power test. Some pieces even hide secret compartments inside.
 
-Scrub thick mud and oxidation with tactile velocity-sensitive brushes without scratching delicate finishes, restore brilliance with mirror buffing, and complete 4 material-specific Micro-Surgeries (oil and latch tests, golden Kintsugi fracture joins, solvent varnish clearing, and circuit soldering with live power-on)—uncovering Hidden Compartments along the way. Focus your brass 2.5x Loupe and UV inspection ring over cleaned hallmarks, stamp Genuine or Replica with wax filigree seals, and haggle against 5 collectors using Bargaining Chips or curate a 60-piece Private Gallery with 3-pedestal Showcase Synergies!
+Inspect cleaned hallmarks under a 2.5x Loupe or UV lamp, stamp Genuine or Replica yourself, and bring the item to your shop counter. Play earned Bargaining Chips to push five distinct buyers higher, sell for cash to upgrade your tools and storefront, or display genuine pieces in your 60-slot Private Gallery for steady ticket income and showcase bonuses.
 ```
 
 ### 4. Controls \*（纯文本）
 ```text
 - Act 1 (Locker Auction): Move mouse or drag inside the locker bay to sweep the flashlight and dwell 0.9s on markers to uncover clues. Use buttons or hotkeys: Space / 1 (Open or Bid), 2 (Jump Bid), B (Instant Buyout), P (Pass / Spring Bluff-Trap).
 - Act 2 (Restoration Workshop): Drag tools across the relic to clean grime (1 Wet Sponge), strip patina (2 Deep Brush/Scalpel/Swab), buff polish (3), execute Micro-Surgery (4), and inspect cleaned marks with 2.5x Loupe (5) or UV Lamp (6). Press F for Field Guide, G / R to Stamp Genuine or Replica, and Space / Enter to proceed.
-- Act 3 (Shop Counter & Gallery): Compare 5 buyers, play Bargaining Chips (1-4), push prices with Steady Ask (Q) or Bold Push (E), Sell (S), or Enshrine in your Private Gallery (K).
+- Act 3 (Shop Counter & Gallery): Compare 5 buyers, play Bargaining Chips (1-4), push prices with Steady Ask (Q) or Bold Push (E), Sell (S), or Display in your Private Gallery (K).
 ```
 
 ### 5. 媒体上传清单

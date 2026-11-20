@@ -352,7 +352,7 @@ function syncRivalFolds(nextBid) {
       if (id === 'elena' && ep.outcome === 'counterfeit') {
         r.mood = 'skeptical';
         r.line = {
-          en: 'Finish looks off... I am out.',
+          en: "Finish looks off... I'm out.",
           es: 'El acabado no cuadra... paso.',
           zh: '这件边缘反光不对劲……我退出了。'
         };
@@ -366,7 +366,7 @@ function syncRivalFolds(nextBid) {
       } else {
         r.mood = 'folded';
         r.line = {
-          en: 'Past my margin. Fold.',
+          en: "Past my margin. I'm out.",
           es: 'Supera mi margen. Paso.',
           zh: '超预算了，不跟。'
         };
@@ -406,7 +406,7 @@ function triggerRivalBid(isOpening) {
     r.mood = 'sweat';
     r.line = {
       en: `$${act1Runtime.currentBid.toLocaleString()}! Who dares top me?!`,
-      es: `¡$${act1Runtime.currentBid.toLocaleString()}! ¿Quién se atreve?!`,
+      es: `¡$${act1Runtime.currentBid.toLocaleString()}! ¿Quién da más?`,
       zh: `我叫 $${act1Runtime.currentBid.toLocaleString()}！有胆跟上来！`
     };
   } else {
@@ -432,7 +432,7 @@ export function playerBid(steps = 1) {
   const target = act1Runtime.currentBid + add;
 
   if (target > gameState.cash) {
-    showNotice(pickText({ en: 'Not enough cash for that bid.', es: 'Efectivo insuficiente.', zh: '手头现金不足以跟这口价。' }), 'warn');
+    showNotice(pickText({ en: 'Not enough cash for that bid.', es: 'Efectivo insuficiente para esa puja.', zh: '手头现金不足以跟这口价。' }), 'warn');
     return;
   }
 
@@ -460,7 +460,7 @@ export function playerBuyout() {
   if (crazyBridge.adPending || !act1Runtime.inProgress || act1Runtime.closing || act1Runtime.stageOverlay !== 'none') return;
   const price = getBuyoutPrice();
   if (price > gameState.cash) {
-    showNotice(pickText({ en: 'Not enough cash for Buyout.', es: 'Efectivo insuficiente.', zh: '现金不足，无法买断。' }), 'warn');
+    showNotice(pickText({ en: 'Not enough cash for Buyout.', es: 'Efectivo insuficiente para la compra directa.', zh: '现金不足，无法买断。' }), 'warn');
     return;
   }
   audioEngine.init();
@@ -579,7 +579,7 @@ export function triggerXrayScan() {
     });
   } else {
     if (gameState.cash < cost) {
-      showNotice(pickText({ en: 'Insufficient cash for scan.', es: 'Efectivo insuficiente.', zh: '现金不足，无法扫描。' }), 'warn');
+      showNotice(pickText({ en: 'Insufficient cash for scan.', es: 'Efectivo insuficiente para escanear.', zh: '现金不足，无法扫描。' }), 'warn');
       return;
     }
     gameState.cash -= cost;

@@ -114,7 +114,7 @@ export function renderGalleryModal() {
 
   document.getElementById('gallery-modal-title').textContent = t('modal.gallery_title', { n: count, max: maxRelics });
   document.getElementById('gallery-modal-sub').textContent =
-    `${t('modal.gallery_sub')} (+$${royaltyPerRound.toLocaleString()}/lot)`;
+    `${t('modal.gallery_sub')} (+$${royaltyPerRound.toLocaleString()}${t('common.per_lot')})`;
 
   const showcaseBox = document.getElementById('gallery-showcase-box');
   if (showcaseBox) {
@@ -202,7 +202,7 @@ export function renderGalleryModal() {
                 <div class="gallery-slot-name">${pickText(relic.titles)}</div>
                 ${
                   owned
-                    ? `<div class="gallery-slot-stats">+$${royalty.toLocaleString()}/lot · $${owned.value.toLocaleString()}</div>
+                    ? `<div class="gallery-slot-stats">+$${royalty.toLocaleString()}${t('common.per_lot')} · $${owned.value.toLocaleString()}</div>
                        <div class="gallery-slot-btns">
                          <button type="button" class="btn-mini-feature ${isFeat ? 'active' : ''}" data-toggle-feature="${rk}">${isFeat ? t('modal.showcase_remove') : t('modal.showcase_add')}</button>
                          <button type="button" class="btn-mini-consign" data-consign-key="${rk}">${t('modal.gallery_sell', { amt: sellVal.toLocaleString() })}</button>
@@ -219,7 +219,7 @@ export function renderGalleryModal() {
         <section class="gallery-wing ${wingDone ? 'wing-complete' : ''}">
           <header class="gallery-wing-head">
             <span class="wing-badge" style="color:${dist.accent}">${pickText(dist.wingMeta)}</span>
-            <span class="wing-progress">${dist.relicKeys.filter((k) => !!gameState.gallery[k]).length}/${wingTotal} ${wingDone ? '+25% SET' : ''}</span>
+            <span class="wing-progress">${dist.relicKeys.filter((k) => !!gameState.gallery[k]).length}/${wingTotal} ${wingDone ? t('modal.wing_set_bonus') : ''}</span>
           </header>
           <div class="gallery-wing-grid">${cards}</div>
         </section>
@@ -315,7 +315,7 @@ export function renderContractsModal() {
               <div class="meter-bar"><div class="fill polish" style="width:${pct}%"></div></div>
             </div>
             <div class="contract-actions">
-              <div class="contract-reward">+$${(c.rewardCash || 0).toLocaleString()} · +${c.rewardSeals || 1} Seals</div>
+              <div class="contract-reward">${t('modal.contract_reward', { cash: (c.rewardCash || 0).toLocaleString(), seals: c.rewardSeals || 1 })}</div>
               <button type="button" class="btn-secondary-slate btn-mini-swap" data-swap-contract="${idx}" ${gameState.cash < swapCost ? 'disabled' : ''}>
                 ${t('modal.contract_refresh', { cost: swapCost.toLocaleString() })}
               </button>

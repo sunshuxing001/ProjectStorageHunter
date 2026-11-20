@@ -172,12 +172,12 @@ EXTRA_DISTRICTS = [
         "badge": {
             "en": "GRAND AUTOMATON & CURIO VAULT",
             "es": "BÓVEDA DE AUTÓMATAS Y CURIOSIDADES",
-            "zh": "奇珍巧器与皇家机关秘藏库 (机关奇物厅)"
+            "zh": "奇珍巧器与机关秘藏库"
         },
         "desc": {
-            "en": "Clockwork collectors' vaults housing illusionist chests, miniature brass cameras, singing-bird automatons & gemstone kaleidoscopes.",
+            "en": "Private clockwork vaults packed with stage illusionist chests, matchbox cameras, singing-bird boxes & brass kaleidoscopes.",
             "es": "Bóvedas de coleccionistas con cofres mágicos, cámaras miniatura, autómatas y caleidoscopios.",
-            "zh": "传奇机关师与大藏家的私人密库，内含魔术师机关百宝箱、发条袖珍相机、宝石鸣鸟盒与棱镜万花筒。"
+            "zh": "机关师与老藏家的私人库房，存有舞台魔术箱、火柴盒相机、机械鸣鸟盒与黄铜万花筒。"
         },
         "wingMeta": {
             "ico": "ODD",
@@ -203,12 +203,12 @@ EXTRA_DISTRICTS = [
         "badge": {
             "en": "CELESTIAL & MYTHIC RELIQUARY",
             "es": "RELICARIO CELESTIAL Y MÍTICO",
-            "zh": "天外陨星与世纪传奇终极秘藏 (传世天花板)"
+            "zh": "天外陨星与古今奇珍库"
         },
         "desc": {
-            "en": "Apex collector vaults safeguarding meteoric star medallions, lunar dust canisters, Renaissance flying-machine folios & imperial sky spheres.",
+            "en": "Top-tier vaults holding meteoric medallions, lunar dust canisters, Renaissance flight folios & imperial sky spheres.",
             "es": "Bóvedas supremas con medallones meteóricos, polvo lunar, códices espejo y esferas reales.",
-            "zh": "全球藏家梦寐以求的终极金库：天铁星盘胸饰、月壤真空样本罐、文艺复兴镜像飞翼手稿与黄金柏拉图天体球。"
+            "zh": "高阶藏家的终极金库，藏有陨铁星盘、月壤样本罐、文艺复兴飞翼手稿与黄金天体仪。"
         },
         "wingMeta": {
             "ico": "MYTH",
@@ -253,7 +253,7 @@ MATERIAL_FAMILY_META = {
         },
         "deepTool": {
             "en": "Brass Brush",
-            "es": "Cepillo Latón",
+            "es": "Cepillo de Latón",
             "zh": "黄铜刷",
         },
     },
@@ -390,14 +390,14 @@ def _extra_relic(
 NEW_RAW_RELICS = {
     "pinball_glass": _extra_relic(
         "pinball_glass", "tech",
-        ("1977 Cosmic Backglass Marquee", "Vidrio Retro Pinball 1977", "1977 星空弹珠机彩绘玻璃"),
+        ("1977 Cosmic Backglass Marquee", "Cristal Retro de Pinball (1977)", "1977 星空弹珠机彩绘玻璃"),
         ("Era: 1977 · Origin: Chicago, USA", "Año: 1977 · Origen: Chicago", "年代：1977 · 产地：美国芝加哥"),
         ("Reverse-painted mirrored arcade cabinet marquee sealed in solid walnut.", "Vidrio pintado al revés en marco de nogal macizo.", "胡桃木框反面手工丝网印彩绘玻璃，当年游艺厅的核心门面。"),
         ("2010 Acrylic Print Sign", "Cartel Acrílico 2010", "2010 亚克力喷绘复制牌"),
         ("Cheap UV-printed plastic sheet glued inside modern plywood.", "Lámina plástica impresa sobre contrachapado moderno.", "现代亚克力板UV喷绘贴片，毫无镜面铝镀层光泽。"),
         ("Halftone inkjet dots & plastic glare along frame seam", "Puntos de impresión moderna y brillo plástico", "边框下可见现代喷绘网点与轻飘亚克力反光"),
         ("1977 Silkscreen Silvered Mirror Layer", "Capa Plateada Serigrafiada 1977", "1977 原厂镜面银镀层与手工套印叠边"),
-        ("Doorway Clue: Glint of cobalt foil & oak corner trim", "Pista: Reflejo de espejo cobalto y roble", "门缝线索：木箱边缘漏出深蓝反光玻璃与胡桃木角铁"),
+        ("Doorway Clue: Cobalt mirror glass framed in dark oak trim", "Pista: Reflejo de espejo cobalto y roble", "门缝线索：木箱边缘漏出深蓝反光玻璃与胡桃木角铁"),
         ("Locker Tag: Amusement Hall Salvage Lot #77", "Etiqueta: Lote Sala Recreativa #77", "遗留标签：77号游艺厅拆机保留牌"),
         ("Loose Relay Coils & Coin Mech", "Bobinas y Monedero Suelto", "老式弹珠机继电器与投币器"),
         ("Spare Steel Pinballs Set", "Juego de Bolas de Acero", "一盒老式抛光钢制弹珠"),
@@ -422,7 +422,7 @@ NEW_RAW_RELICS = {
     ),
     "ship_chronometer": _extra_relic(
         "ship_chronometer", "maritime",
-        ("1892 Brass Gimballed Marine Chronometer", "Cronómetro Marino Cardán 1892", "1892 远洋铜框万向平衡航海天文钟"),
+        ("1892 Brass Gimballed Marine Chronometer", "Cronómetro Marino con Cardán (1892)", "1892 远洋铜框万向平衡航海天文钟"),
         ("Era: 1892 · Origin: Greenwich Dockyard", "Año: 1892 · Origen: Astillero Greenwich", "年代：1892 · 产地：格林威治船厂"),
         ("Dual-axis brass gimballed navigation timepiece with fusee chain movement.", "Reloj naval sobre suspensión cardán de doble eje.", "红木方箱镶嵌万向黄铜平衡环，专为远洋经度测算打造的芝麻链机芯天文钟。"),
         ("Modern Quartz Ship Desk Clock", "Reloj de Cuarzo Moderno", "现代石英机芯工艺摆件"),
@@ -440,7 +440,7 @@ NEW_RAW_RELICS = {
         "whaler_scrimshaw", "maritime",
         ("1848 Engraved Mariner Boxwood Clipper Arc", "Tallado Naval en Boj 1848", "1848 远洋水手微雕黄杨木航海弧牌"),
         ("Era: 1848 · Origin: New Bedford Port", "Año: 1848 · Origen: Puerto New Bedford", "年代：1848 · 产地：新贝德福德老港"),
-        ("Finely stippled period tall-ship voyage scene in aged cream boxwood rubbed with lampblack ink.", "Escena naval punzonada a mano con tinta de hollín sobre boj antiguo.", "老水手用航行闲暇时以针点刻、烟灰填色的古帆船远航图，黄杨木弧牌包浆温润泛黄。"),
+        ("Finely stippled period tall-ship voyage scene in aged boxwood rubbed with lampblack ink.", "Escena naval punzonada a mano con tinta de hollín sobre boj antiguo.", "老水手用航行闲暇时以针点刻、烟灰填色的古帆船远航图，黄杨木弧牌包浆温润泛黄。"),
         ("Cast Polyester Resin Replica Arc", "Réplica en Resina Poliéster", "当代波丽树脂模具浇铸仿品"),
         ("Hollow synthetic resin cast lacking natural close-grained boxwood hatching.", "Molde hueco de resina sin veta orgánica.", "轻飘无沉手感，在紫光灯下整件呈强荧光反应。"),
         ("Uniform mold parting seam & synthetic pigment pooling", "Línea de molde y pigmento plástico uniforme", "底部合模线笔直生硬，无天然细密黄杨木微纹"),
@@ -454,8 +454,8 @@ NEW_RAW_RELICS = {
     ),
     "royal_chess_clock": _extra_relic(
         "royal_chess_clock", "luxury",
-        ("1885 Grandmaster Twin-Dial Brass Chess Clock", "Reloj de Ajedrez Gran Maestro 1885", "1885 维多利亚大师赛双钟面黄铜胡桃木国际象棋钟"),
-        ("Era: 1885 · Origin: London Chess Congress", "Año: 1885 · Origen: Congreso de Londres", "年代：1885 · 产地：伦敦百年棋联大师工坊"),
+        ("1885 Grandmaster Twin-Dial Brass Chess Clock", "Reloj de Ajedrez Gran Maestro 1885", "1885 伦敦双面黄铜象棋钟"),
+        ("Era: 1885 · Origin: London Chess Congress", "Año: 1885 · Origen: Congreso de Londres", "年代：1885 · 产地：英国伦敦"),
         ("Burled walnut tournament timer fitted with twin brass seesaw escapements & blued hands.", "Temporizador de torneo en nogal y latón con doble esfera mecánica.", "雀眼胡桃木盒搭配纯手工黄铜跷跷板止动杆，双表盘红宝石微调擒纵机芯走时滴答清脆。"),
         ("Quartz Wooden Tournament Souvenir Clock", "Reloj Cuarzo Decorativo de Ajedrez", "当代石英机芯棋社工艺摆件"),
         ("Molded plywood box driven by two battery quartz ticking modules behind glued dials.", "Caja de contrachapado con módulos de cuarzo a pilas.", "撬开后盖赫然是两节七号电池与廉价石英机芯，跷跷板连动拨片也是粘死的！"),
@@ -477,7 +477,7 @@ NEW_RAW_RELICS = {
         ("Repainted vintage portable typewriter dressed with dummy brass wheels.", "Máquina de escribir repintada con ruedas falsas.", "借旧式打字机改装外壳，黄铜转轮并无独立触点引脚。"),
         ("Dummy fixed rotor teeth & glued modern bulb sockets", "Dientes fijos falsos y portalámparas pegados", "转轮实为不可拆卸固定件，灯泡座为热熔胶黏合"),
         ("26-Contact Brass Rotor Pins & Embossed Wiring", "Pines de Latón y Cableado Original", "26 针弹簧镀金触点转轮与原厂蜡封编织线束"),
-        ("Doorway Clue: Olive-grey steel crate with leather carry strap", "Pista: Caja de acero con correa cuero", "门缝线索：重型铁盒露出老旧皮提手与三颗精致铜锁扣"),
+        ("Doorway Clue: Olive-grey steel crate with leather carry strap", "Pista: Caja de acero con correa de cuero", "门缝线索：重型铁盒露出老旧皮提手与三颗精致铜锁扣"),
         ("Locker Tag: Telegraph Archive Box #41", "Etiqueta: Archivo Telégrafos #41", "遗留标签：老电报局机电设备封存箱 #41"),
         ("Bakelite Desk Telegraph Key", "Manipulador Telegráfico Bakelita", "老式电木越洋电报敲击电键"),
         ("Aluminum Frequency Spare Box", "Caja Metálica de Repuestos", "铝制备用信号灯泡防震盒"),
@@ -486,7 +486,7 @@ NEW_RAW_RELICS = {
     ),
     "celadon_incense": _extra_relic(
         "celadon_incense", "oriental",
-        ("Song-Kiln Ge-Glaze Tripod Censer", "Incensario Celadón Dinastía Song", "宋窑哥釉金丝铁线三足鼎式香炉"),
+        ("Song-Kiln Ge-Glaze Tripod Censer", "Incensario Celadón de la Dinastía Song", "宋窑哥釉金丝铁线三足鼎式香炉"),
         ("Era: 13th C. · Origin: Longquan Imperial Kiln", "Año: S. XIII · Origen: Horno Longquan", "年代：南宋 · 产地：龙泉窑官作遗址"),
         ("Lustrous celadon jade glaze covered with natural golden-thread and iron-wire crackle.", "Esmalte verde jade con craquelado natural oro y hierro.", "釉质肥润如堆脂，开片呈现自然错落的“金丝铁线”官窑气韵。"),
         ("20th-Century Tea-Dyed Tourist Censer", "Copia Teñida con Té del S. XX", "近代茶水浸泡做旧仿古炉"),
@@ -502,14 +502,14 @@ NEW_RAW_RELICS = {
     ),
     "lacquer_screen": _extra_relic(
         "lacquer_screen", "oriental",
-        ("1760 Coromandel Cinnabar Lacquer Screen", "Biombo Laca Cinabrio 1760", "1760 乾隆款剔红嵌螺钿四扇围屏"),
+        ("1760 Coromandel Cinnabar Lacquer Screen", "Biombo de Laca Cinabrio (1760)", "1760 乾隆款剔红嵌螺钿四扇围屏"),
         ("Era: 1760 · Origin: Yangzhou Lacquer Guild", "Año: 1760 · Origen: Gremio Yangzhou", "年代：1760 · 产地：扬州漆器作坊"),
         ("Four-panel carved cinnabar lacquer folding table screen inlaid with mother-of-pearl.", "Biombo de laca roja tallada con nácar.", "朱红厚漆堆剔山水楼阁，点缀幻彩螺钿云霞，原为公使馆书斋雅玩。"),
-        ("Molded Polyester Lacquer Knockoff", "Imitación en Resina Moldeada", "当代模压树酯涂红工艺屏"),
+        ("Molded Polyester Lacquer Knockoff", "Imitación en Resina Moldeada", "当代模压树脂涂红工艺屏"),
         ("Cast plastic panels painted brick-red over MDF core.", "Paneles de resina sobre tablero moderno.", "立体感全由塑料模具压出，刀口钝圆无手工雕漆层次。"),
-        ("Bubble pinholes in red resin ridges & flat foil pearl", "Burbujas en relieve de resina", "紫光灯下可见红色树酯反光与贴纸假螺钿"),
+        ("Bubble pinholes in red resin ridges & flat foil pearl", "Burbujas en relieve de resina", "紫光灯下可见红色树脂反光与贴纸假螺钿"),
         ("Hundred-Layer Carved Cinnabar Strata & Iridescent Shell", "Capas Talladas de Cinabrio y Nácar", "百层剔红剖面叠漆纹与天然贝母五彩反光"),
-        ("Doorway Clue: Hinge glint of gilt brass on deep red wood", "Pista: Bisagra de latón dorado y laca roja", "门缝线索：立框边缘可见朱红漆底与错金铜合页"),
+        ("Doorway Clue: Gilt brass hinge against deep red lacquer", "Pista: Bisagra de latón dorado y laca roja", "门缝线索：立框边缘可见朱红漆底与错金铜合页"),
         ("Locker Tag: Treaty Port Curio Chest", "Etiqueta: Arcón de Puerto Antiguo", "遗留标签：旧租界洋行托运红木箱"),
         ("Patinated Brass Cabinet Hinges", "Bisagras de Latón Patinado", "拆余旧铜活合页与挂钩组"),
         ("Bamboo Scholar Brush Stand", "Portapinceles de Bambú Tallado", "老包浆竹刻文房笔山"),
@@ -534,14 +534,14 @@ NEW_RAW_RELICS = {
     ),
     "artdeco_tiara": _extra_relic(
         "artdeco_tiara", "luxury",
-        ("1926 Platinum & Sapphire Jazz Tiara", "Tiara Platino y Zafiros 1926", "1926 装饰艺术风格铂金蓝宝冕冠"),
-        ("Era: 1926 · Origin: Place Vendome Atelier", "Año: 1926 · Origen: Taller Parisino", "年代：1926 · 产地：巴黎老牌高定珠宝坊"),
+        ("1926 Platinum & Sapphire Jazz Tiara", "Tiara de Platino y Zafiros (1926)", "1926 装饰艺术风格铂金蓝宝冕冠"),
+        ("Era: 1926 · Origin: Place Vendôme Atelier", "Año: 1926 · Origen: Taller Parisino", "年代：1926 · 产地：巴黎老牌高定珠宝坊"),
         ("Geometric platinum millegrain lattice set with old-mine cut sapphires.", "Platino geométrico con zafiros talla antigua.", "几何放射状铂金细珠边工艺，镶嵌旧式枕形切割克什米尔色蓝宝石。"),
         ("1980s Rhodium-Plated Paste Crown", "Corona Plateada con Vidrio", "上世纪镀铑合金水钻戏服冠"),
         ("Foil-backed blue glass stones glued onto stamped brass frame.", "Cristales pegados sobre latón bañado.", "背面带锡箔衬底的玻璃仿钻，用透明胶黏在冲压空心铜托上。"),
         ("Foil-backed paste glue ring & yellow base-metal wear", "Pegamento en cristales y desgaste amarillo", "放大镜下宝石亭部可见银箔背衬与卡爪溢出残胶"),
         ("Open-Back Azurage Piercing & French Eagle Platinum Mark", "Calado Posterior y Punzón Platino", "开放式透光蜂巢底托与巴黎鹰头铂金检验暗印"),
-        ("Doorway Clue: Crushed navy silk box with tiny brass clasp", "Pista: Estuche seda azul con cierre latón", "门缝线索：深蓝丝绒首饰盒口透出冷冽铂金几何锐角"),
+        ("Doorway Clue: Crushed navy silk box with tiny brass clasp", "Pista: Estuche de seda azul con cierre de latón", "门缝线索：深蓝丝绒首饰盒口透出冷冽铂金几何锐角"),
         ("Locker Tag: Estate Jewelry Freeport Hold", "Etiqueta: Joyería de Bóveda", "遗留标签：欧洲银行保税箱私人首饰匣"),
         ("Mother-of-Pearl Opera Glasses", "Gemelos de Ópera en Nácar", "贝母镶铜歌剧院观剧望远镜"),
         ("Sterling Silver Evening Minaudiere", "Bolso de Mano en Plata", "老式纯银玑镂纹晚宴手包"),
@@ -550,11 +550,11 @@ NEW_RAW_RELICS = {
     ),
     "inca_sun_disk": _extra_relic(
         "inca_sun_disk", "tribal",
-        ("1510 Hammered Andean Gold Sun Disk", "Disco Solar Andino Oro 1510", "1510 安第斯捶揲纯金太阳神圆盘"),
+        ("1510 Hammered Andean Gold Sun Disk", "Disco Solar Andino de Oro (1510)", "1510 安第斯捶揲纯金太阳神圆盘"),
         ("Era: 1510 · Origin: Highland Ceremonial Sanctuary", "Año: 1510 · Origen: Santuario Andino", "年代：1510 · 产地：安第斯高地太阳神庙遗存"),
         ("High-karat alluvial gold disk hammered with 20 radiant solar rays.", "Disco ceremonial martillado en oro aluvial.", "纯手工捶揲而成的安第斯高纯度沙金太阳圆盘，镶嵌天然绿松石眼珠。"),
         ("Electroformed Brass Museum Souvenir", "Copia Galvanoplástica de Museo", "电铸镀金黄铜纪念盘"),
-        ("Thin electroplated copper shell backed with dark resin weight.", "Capa fina electroformada con relleno oscuro.", "极薄电铸铜壳背面灌注现代黑树酯增重，毫无捶揲锻打锤痕。"),
+        ("Thin electroplated copper shell backed with dark resin weight.", "Capa fina electroformada con relleno oscuro.", "极薄电铸铜壳背面灌注现代黑树脂增重，毫无捶揲锻打锤痕。"),
         ("Smooth electro-cast rim & lack of hammer planishing marks", "Borde liso sin marcas de martillado", "盘缘平滑如机械车削，背面不见手工敲击凹痕"),
         ("Hand-Planished Hammer Dimples & Natural Gold Patina", "Marcas de Martillado Manual y Pátina", "背板均匀分布细密手工石锤敲击凹痕与古红金氧化膜"),
         ("Doorway Clue: Dull warm-amber metal edge protruding from cloth", "Pista: Borde metálico dorado mate bajo tela", "门缝线索：麻布包裹下露出锯齿状温润赤金太阳射线边缘"),
@@ -566,14 +566,14 @@ NEW_RAW_RELICS = {
     ),
     "persian_astrolabe": _extra_relic(
         "persian_astrolabe", "ancient",
-        ("1680 Engraved Planispheric Brass Astrolabe", "Astrolabio Planisférico Latón 1680", "1680 波斯星盘黄铜天体测算仪"),
+        ("1680 Engraved Planispheric Brass Astrolabe", "Astrolabio Planisférico de Latón (1680)", "1680 波斯星盘黄铜天体测算仪"),
         ("Era: 1680 · Origin: Isfahan Workshop Guild", "Año: 1680 · Origen: Gremio de Isfahán", "年代：1680 · 产地：伊斯法罕古典仪器作坊"),
         ("Multi-plate engraved celestial brass instrument with ornate pierced rete star pointer.", "Instrumento astronómico con placas y araña calada.", "附带多枚可替换不同纬度星图铜盘的古典天文星盘，刻工精细入微。"),
         ("1970s Acid-Etched Bazaar Tourist Copy", "Copia Ácida de Bazar 1970", "现代强酸蚀刻市集工艺品"),
         ("Etched spun-brass sheet lacking beveled sight vane and precision altitude arcs.", "Latón estampado con grabado ácido plano.", "纯手工药水咬花，线槽浅浮且中心轴钉过于纤细松垮。"),
         ("Shallow chemical-etched grooves & crude stamped shackle", "Surcos químicos poco profundos", "放大镜下刻线呈蜂窝状酸蚀毛边，无手工錾刀锐角"),
         ("Crisp Chisel-Burin Engraving & Hand-Fitted Climate Plates", "Grabado a Buril y Placas Ajustadas", "V形锐利手工錾刀刻线与贴合严密的纬度替换星盘"),
-        ("Doorway Clue: Pierced brass fretwork dial visible in velvet slot", "Pista: Esfera calada de latón en funda terciopelo", "门缝线索：皮套开口处透出精致镂空黄铜黄道星圈"),
+        ("Doorway Clue: Pierced brass fretwork dial visible in velvet slot", "Pista: Esfera calada de latón en funda de terciopelo", "门缝线索：皮套开口处透出精致镂空黄铜黄道星圈"),
         ("Locker Tag: Astronomic Survey Crate 1680", "Etiqueta: Caja Astronómica 1680", "遗留标签：古天文学考据器材专箱"),
         ("Spare Latitude Bronze Tympans", "Placas de Latitud en Bronce", "备用双面黄铜纬度星图板三枚"),
         ("Pocket Brass Dividers & Plumb", "Compás y Plomada de Latón", "古典天文黄铜测角分规"),
@@ -583,7 +583,7 @@ NEW_RAW_RELICS = {
     "alchemist_codex": _extra_relic(
         "alchemist_codex", "ancient",
         ("1598 Illuminated Vellum Star Geometry Codex", "Códice Celestial Iluminado en Vitela 1598", "1598 羊皮纸金箔天体几何星图典"),
-        ("Era: 1598 · Origin: Prague Court Scriptorium", "Año: 1598 · Origen: Escriptorio de Praga", "年代：1598 · 产地：布拉格古典宫廷抄书房"),
+        ("Era: 1598 · Origin: Prague Court Scriptorium", "Año: 1598 · Origen: Scriptorium de Praga", "年代：1598 · 产地：布拉格古典宫廷抄书房"),
         ("Pigskin-bound rag & vellum codex with burnished 23k gold-leaf astronomical & botanical plates.", "Manuscrito en vitela con diagramas estelares en pan de oro.", "小羊皮精装原抄本，内绘多幅贴金箔天体运行与古典植物星图，装帧保存完好。"),
         ("19th-Century Lithographed Fakery Folio", "Litografía Falsificada S. XIX", "十九世纪做旧石印翻版孤本"),
         ("Wood-pulp paper artificially foxed with chicory wash and brass-foil ink.", "Papel de pulpa teñido con tinta metálica.", "底纸实为机制木浆纸染咖啡渍做旧，金圈无真实金箔凹凸肌理。"),
@@ -605,7 +605,7 @@ NEW_RAW_RELICS = {
         ("Empty anodized drum wrapped in crinkled party gold foil.", "Tambor vacío envuelto en papel dorado.", "空心铝罐缠绕聚酯金色包装纸，焊点粗大无航空密封口。"),
         ("Plastic heat-shrink tape & unpainted aluminum flange", "Cinta plástica y brida sin tratar", "黄金箔片实为普通装饰纸，法兰盘无航空镀金插针"),
         ("Aerospace Gold Circular Connector & Engraved Inspection Tag", "Conector Dorado Espacial y Placa", "航天多芯纯金航空插头与工程备份号暗记"),
-        ("Doorway Clue: Shock-mount flight crate gleaming with gold Kapton film", "Pista: Caja de vuelo con reflejo de lámina dorada", "门缝线索：重型防震航空运输箱内泛出金色热防护膜反光"),
+        ("Doorway Clue: Shock-mount flight crate lined with gold Kapton foil", "Pista: Caja de vuelo con reflejo de lámina dorada", "门缝线索：重型防震航空运输箱内泛出金色热防护膜反光"),
         ("Locker Tag: Flight Hardware Archive Lot #70", "Etiqueta: Hardware Espacial #70", "遗留标签：航天工程归档备件箱 #70"),
         ("Beryllium Balance Calibration Weights", "Pesas de Calibración Berilio", "实验室级铜铍合金校准砝码套"),
         ("Thermal Blanket Kapton Swatches", "Muestras de Lámina Térmica", "备用航空多层黄金隔热膜卷"),
@@ -614,7 +614,7 @@ NEW_RAW_RELICS = {
     ),
     "magnetic_core_plane": _extra_relic(
         "magnetic_core_plane", "tech",
-        ("1964 Hand-Strung Ferrite Core Memory Plane", "Matriz Memoria Núcleos Ferrita 1964", "1964 手工穿线铁氧体磁芯存储矩阵"),
+        ("1964 Hand-Strung Ferrite Core Memory Plane", "Matriz de Memoria de Ferrita (1964)", "1964 手工穿线铁氧体磁芯存储矩阵"),
         ("Era: 1964 · Origin: Cambridge Computer Lab", "Año: 1964 · Origen: Laboratorio Cambridge", "年代：1964 · 产地：剑桥早期大型机实验室"),
         ("Microscopic copper X/Y/Sense wires hand-threaded by artisans through thousands of ferrite rings.", "Cables de cobre tejidos a mano por anillos de ferrita.", "计算机早期由熟练技师用显微针手工一根根穿行于数千颗微米磁环中的存储平面。"),
         ("Etched Decorative Wall-Art Grid Replica", "Réplica Decorativa Grabada", "近代蚀刻装饰用墙面工艺盘"),
@@ -637,7 +637,7 @@ NEW_RAW_RELICS = {
         ("Lightweight gold-anodized aluminum replica milled without cryo vacuum feedthroughs.", "Aluminio anodizado hueco sin conectores criogénicos.", "重量远轻于实心无氧铜，表面是廉价黄色阳极氧化膜而非纯金电镀。"),
         ("Brushed aluminum thread galling & fake SMA brass plugs", "Roscas de aluminio y conectores falsos", "接头螺纹发白露出铝本色，射频线实为无芯铜丝"),
         ("OFHC Gold-Plate Mirror Finish & Superconducting Coax Matrix", "Oro sobre Cobre Puro y Coaxiales", "无氧铜镀金沉重质感与成组精密非磁性射频同轴座"),
-        ("Doorway Clue: Heavy vacuum flange glowing deep 24k gold", "Pista: Brida pesada de oro 24k", "门缝线索：重型洁净室真空密封桶里漏出刺眼纯金多孔圆盘"),
+        ("Doorway Clue: Heavy vacuum flange plated in 24k gold", "Pista: Brida pesada de oro 24k", "门缝线索：重型洁净室真空密封桶里漏出刺眼纯金多孔圆盘"),
         ("Locker Tag: Research Auction Lot · Cryo Lab", "Etiqueta: Lote Laboratorio Criogénico", "遗留标签：前沿物理研究所破产清算设备 #Q01"),
         ("Sapphire Optical Attenuator Set", "Atenuadores Ópticos de Zafiro", "低温蓝宝石同轴衰减器一套"),
         ("Indium Vacuum Gasket Wire Spool", "Rollo de Sellado de Indio", "高纯度真空密封铟丝盘"),
@@ -648,13 +648,13 @@ NEW_RAW_RELICS = {
     "buried_proto_cart": _extra_relic(
         "buried_proto_cart", "tech",
         ("1982 Desert-Buried Gold Prototype Cartridge", "Cartucho Dorado Enterrado 1982", "1982 沙漠掩埋事件黄金测试游戏卡带"),
-        ("Era: 1982 · Origin: Mojave Landfill Dig", "Año: 1982 · Origen: Excavación Mojave", "年代：1982 · 产地：莫哈韦传奇填埋场遗址"),
-        ("Uncrushed development gold ROM cartridge rescued from the famous 1983 desert burial pit.", "Cartucho prototipo dorado rescatado del famoso entierro en el desierto.", "传说中连夜被水泥封埋进沙漠坑中的绝版黄金工程试作卡带，外壳仍沾着沙漠矿粉！"),
+        ("Era: 1982 · Origin: Mojave Landfill Dig", "Año: 1982 · Origen: Excavación Mojave", "年代：1982 · 产地：美国莫哈韦沙漠"),
+        ("Uncrushed development gold ROM cartridge rescued from the famous 1983 desert burial pit.", "Cartucho prototipo dorado rescatado del famoso entierro en el desierto.", "1983 年沙漠填埋场挖出的黄金工程试作卡带，壳缝里还夹着干涸砂粉。"),
         ("3D-Printed Metallic Spray Shelf Dummy", "Maqueta Impresa 3D Pintada", "当代 3D 打印喷金工艺仿制摆件"),
         ("Hollow plastic shell with molded non-conducting gold-painted bottom pins.", "Carcasa hueca con pines pintados no conductores.", "底部金手指实为油漆涂黄的塑料牙槽，内部毫无当年掩埋版双 EPROM 芯片。"),
         ("3D print layer lines & painted yellow plastic edge fingers", "Líneas 3D y pines plásticos pintados", "底座可见 3D 打印层纹，金手指毫无铜箔磨损反光"),
         ("Hand-Labeled Masked ROM Window & Raw Desert Cement Trace", "Ventana ROM Original y Cemento Seco", "手写工程标签槽与卡缝间夹带的莫哈韦干涸砂浆痕"),
-        ("Doorway Clue: Glint of gold anodized shell dusted in pale desert sand", "Pista: Reflejo dorado cubierto de arena pálida", "门缝线索：破旧纸箱露出沾满沙漠细砂的暗金色方形卡壳"),
+        ("Doorway Clue: Gold anodized shell dusted in pale desert sand", "Pista: Reflejo dorado cubierto de arena pálida", "门缝线索：破旧纸箱露出沾满沙漠细砂的暗金色方形卡壳"),
         ("Locker Tag: Urban Legend Salvage · Lot 1983", "Etiqueta: Leyenda Urbana · Lote 1983", "遗留标签：都市传说挖掘物证袋 #1983"),
         ("Bent Vintage Aluminum Joystick", "Palanca de Aluminio Vintage", "80年代老式单键铝杆街机摇杆"),
         ("Sun-Bleached Manual Fragment", "Folleto Antiguo Decolorado", "沙漠出土残损工程手册纸页"),
@@ -663,8 +663,8 @@ NEW_RAW_RELICS = {
     ),
     "sunken_watch_0220": _extra_relic(
         "sunken_watch_0220", "maritime",
-        ("1912 Ocean-Liner Salvaged 02:20 Gold Pocket Watch", "Reloj Oceánico 1912 Parado a las 02:20", "1912 深海打捞停摆 02:20 纯金航海怀表"),
-        ("Era: 1912 · Origin: North Atlantic Recovery", "Año: 1912 · Origen: Atlántico Norte", "年代：1912 · 产地：北大西洋深海海事打捞档案"),
+        ("1912 Ocean-Liner Salvaged 02:20 Gold Pocket Watch", "Reloj Oceánico 1912 Parado a las 02:20", "1912 沉船停摆 02:20 纯金怀表"),
+        ("Era: 1912 · Origin: North Atlantic Recovery", "Año: 1912 · Origen: Atlántico Norte", "年代：1912 · 产地：北大西洋打捞区"),
         ("Salt-water mineral-ringed 18k open-face watch whose balance halted at exact salvage record 02:20.", "Reloj de bolsillo detenido con marca mineral marina a las 02:20.", "乳白珐琅盘左下留着柔和海蓝海水矿化晕痕，烤蓝指针永远定格在凌晨 02:20 的远洋时刻。"),
         ("Engraved Harbour Novelty Quartz Reproduction", "Copia Cuarzo Conmemorativa de Puerto", "旅游港口售卖的做旧石英纪念怀表"),
         ("Modern battery timepiece intentionally stopped at two-twenty to mimic provenance.", "Reloj moderno detenido adrede sin óxido salino.", "机芯实为现代廉价黄铜片，绿锈也是药水滴涂上去的。"),
@@ -681,7 +681,7 @@ NEW_RAW_RELICS = {
         "trick_padlock_puzzle", "oddity",
         ("1914 Seven-Spring Brass Trick Challenge Lock", "Candado Secreto de Siete Resortes 1914", "1914 大师手作七簧迷宫黄铜机关锁"),
         ("Era: 1914 · Origin: Boston Vaudeville Stage", "Año: 1914 · Origen: Teatro de Boston", "年代：1914 · 产地：波士顿百年杂耍舞台魔术坊"),
-        ("Heavy rotary brass puzzle vault padlock concealing an eccentric dual-dial spring release under its cap.", "Candado teatral pesado con mecanismo oculto de siete muelles.", "外观看似牢不可破的厚重黄铜机关锁，旋动底盖两枚隐蔽同心小齿轮，即可悄无声息滑开暗闩！"),
+        ("Heavy rotary brass puzzle vault padlock concealing an eccentric dual-dial spring release under its cap.", "Candado teatral pesado con mecanismo oculto de siete muelles.", "厚重黄铜机关锁，旋动底盖两枚隐蔽同心小齿轮即可滑开暗闩。"),
         ("Museum Gift-Shop Cast Iron Lock Copy", "Copia Decorativa de Tienda", "景区地牢主题店铸铁装饰挂锁"),
         ("Ordinary cast steel block lock milled with fake static decorative wheels.", "Candado macizo sin mecanismo interno.", "实心生铁模具一体浇铸，正面同心圆轮是焊死装饰片，根本转不动。"),
         ("Solid peened fake rivets & rough black spray paint", "Remaches macizos falsos y pintura negra", "铆钉头敲扁焊死，缺乏舞台机构特有的偏心细槽"),
@@ -695,9 +695,9 @@ NEW_RAW_RELICS = {
     ),
     "nine_dragon_cup": _extra_relic(
         "nine_dragon_cup", "oriental",
-        ("1750 Imperial Nine-Dragon Siphon Trick Jade Cup", "Copa Sifón Nueve Dragones 1750", "1750 御制九龙倒流机关公道杯"),
+        ("1750 Imperial Nine-Dragon Siphon Trick Jade Cup", "Copa Sifón de Nueve Dragones (1750)", "1750 御制九龙倒流机关公道杯"),
         ("Era: 1750 · Origin: Jingdezhen Palace Kiln", "Año: 1750 · Origen: Horno Imperial", "年代：1750 · 产地：景德镇督陶官窑"),
-        ("Cobalt-blue porcelain trick goblet containing an internal porcelain siphon spire—overfill by a drop and all wine drains!", "Copa imperial con sifón oculto que vacía todo el vino si se llena de más.", "寓意“满招损、谦受益”的传奇公道杯！内柱藏精密虹吸瓷管，酌满八分正好，若贪满溢出则会整杯漏光！"),
+        ("Cobalt-blue porcelain goblet with an internal siphon spire; overfill by a drop and the whole cup drains.", "Copa imperial con sifón oculto que vacía todo el vino si se llena de más.", "内柱藏有虹吸瓷管的青花公道杯，酌至八分刚好，贪满便会整杯漏尽。"),
         ("2015 Souvenir Ceramic Siphon Mug", "Taza Sifón Turística Moderna", "现代旅游区机器灌浆公道杯"),
         ("Slip-cast modern porcelain pierced with a straight silicone straw.", "Porcelana de molde con tubo moderno.", "胎壁厚呆青白，底部灌浆孔粗糙，里面粘了一节透明胶管冒充瓷心。"),
         ("Slip-cast interior mold seam & bright cobalt chemical tint", "Costura de molde interior y azul químico", "内柱底部可见现代注浆接缝，钴蓝青花发紫漂浮"),
@@ -711,14 +711,14 @@ NEW_RAW_RELICS = {
     ),
     "lumiere_cinema_cam": _extra_relic(
         "lumiere_cinema_cam", "fineart",
-        ("1896 Walnut & Brass Pioneer Cinematograph", "Cinematógrafo Pionero Nogal y Latón 1896", "1896 银幕先驱胡桃木黄铜手摇电影放映机"),
+        ("1896 Walnut & Brass Pioneer Cinematograph", "Cinematógrafo Pionero de Nogal y Latón (1896)", "1896 银幕先驱胡桃木黄铜手摇电影放映机"),
         ("Era: 1896 · Origin: Lyon Film Atelier", "Año: 1896 · Origen: Taller de Lyon", "年代：1896 · 产地：法国里昂初代胶片工坊"),
-        ("French polished walnut hand-cranked silent-era motion projector with dual brass 35mm spools.", "Proyector cinematográfico manual de 1896 con bobinas de latón.", "百年光影传奇的真实起点！法国胡桃木机身镶嵌纯黄铜双卷片盘与手摇马尔他十字机芯，镜头光洁如初。"),
+        ("French polished walnut hand-cranked silent-era motion projector with dual brass 35mm spools.", "Proyector cinematográfico manual de 1896 con bobinas de latón.", "1896 年里昂工坊出品的手摇 35 毫米电影放映机，胡桃木机身配黄铜双卷片盘与马尔他十字间歇机构。"),
         ("Gift-Shop Tin Movie Camera Model", "Modelo Decorativo de Cine en Hojalata", "文创铁皮怀旧电影机模型摆件"),
         ("Hollow painted pine box glued with stamped tin plates and plastic lens rings.", "Caja de pino pintada con lente de plástico.", "看似油亮胡桃木，实则空心轻木壳配亚克力假镜头片，摇把根本带不动棘轮。"),
         ("Fixed stamped tin film sprockets & painted lacquer veneer", "Engranajes falsos y madera chapada", "拉近放大镜可见亚克力玻璃镜片与胶水固定的死卷片轴"),
-        ("Hand-Cut Geneva Drive Maltase Cross & French Serial Plate", "Cruz de Malta Mecánica y Placa", "高精度手工切磨铜制马尔他间歇棘轮组与 1896 巴黎工坊暗刻铭牌"),
-        ("Doorway Clue: Polished walnut box & twin glinting brass reels", "Pista: Caja de nogal con dos bobinas de latón", "门缝线索：贴着老电影胶片标的丝绒箱内显出双黄铜卷盘轮廓"),
+        ("Hand-Cut Geneva Drive Maltese Cross & French Serial Plate", "Cruz de Malta Mecánica y Placa", "高精度手工切磨铜制马尔他间歇棘轮组与 1896 巴黎工坊暗刻铭牌"),
+        ("Doorway Clue: Polished walnut cabinet and twin brass 35mm spools", "Pista: Caja de nogal con dos bobinas de latón", "门缝线索：贴着老电影胶片标的丝绒箱内显出双黄铜卷盘轮廓"),
         ("Locker Tag: Silent Cinema Studio Lot '96", "Etiqueta: Estudio Cine Mudo '96", "遗留标签：百年老制片厂典藏道具室 #96"),
         ("Nickel-Plated 35mm Film Rewinder", "Rebobinador 35mm Niquelado", "老式手摇 35 毫米胶卷倒带铜曲柄"),
         ("Hand-Tinted Glass Magic Lantern Slides", "Placas de Vidrio Pintadas a Mano", "19世纪手工彩绘玻璃幻灯片一盒"),
@@ -727,14 +727,14 @@ NEW_RAW_RELICS = {
     ),
     "amber_dino_tail": _extra_relic(
         "amber_dino_tail", "ancient",
-        ("Cretaceous Feathered Plume in Burmese Honey Amber", "Pluma Emplumada en Ámbar 99M", "白垩纪罕见带羽毛古生物羽翎红琥珀标本"),
+        ("Cretaceous Feathered Plume in Burmese Honey Amber", "Pluma Prehistórica en Ámbar Birmano", "白垩纪羽翎琥珀标本"),
         ("Era: 99M Years · Origin: Hukawng Valley Specimen", "Año: 99M años · Origen: Valle Hukawng", "年代：九千九百万年前 · 产地：缅甸克钦邦古矿床"),
-        ("Golden-honey fossil amber encapsulating delicate prehistoric feathered plumage filaments.", "Ámbar dorado con filamentos emplumados prehistóricos auténticos.", "史诗级博物奇珍！宛如凝固阳光的蜜色天然琥珀中，清晰可见保存完好的史前羽毛状原生纤维与植物碎屑！"),
+        ("Honey-colored fossil amber preserving prehistoric feathered filaments and plant debris.", "Ámbar dorado con filamentos emplumados prehistóricos auténticos.", "通透蜜色缅甸天然琥珀，内部封存着清晰可见的史前羽状纤维与植物碎屑。"),
         ("Cooked Pine-Resin Insect Forgery Slab", "Resina Moderna con Pluma Incrustada", "当代柯巴树脂加热镶嵌现代鸟毛伪造块"),
         ("Soft modern copal resin containing a trimmed pigeon feather dyed brown.", "Copal blando con pluma moderna teñida.", "整块紫光灯下呈刺眼乳蓝浑浊光，内部那根实为染棕色的现代鸽子绒毛，根部有机械剪断截面！"),
         ("Clipped modern feather shaft & cloudy UV copal halo", "Tallo cortado moderno y halo azul UV", "紫光灯下呈强烈现代表层荧光，放大镜下羽轴末端明显是被斜口剪剪断"),
         ("Micro-Pyrite Prehistoric Inclusions & Saltwater Float Density", "Inclusiones de Pirita y Densidad Natural", "天然古微裂流纹、伴生原始蚋虫碎屑与真品黄铁矿结晶星点"),
-        ("Doorway Clue: Velvet museum cube glowing honey-orange in torchbeam", "Pista: Estuche con brillo ámbar miel", "门缝线索：丝绒标本盒内透出宛若融化蜜糖般的通透橘红宝石光"),
+        ("Doorway Clue: Velvet museum cube with honey-amber glow", "Pista: Estuche con brillo ámbar miel", "门缝线索：丝绒标本盒内透出蜜色通透的琥珀矿石"),
         ("Locker Tag: Paleontology Private Vault Lot #99", "Etiqueta: Paleontología Privada #99", "遗留标签：古生物私人标本保险箱封件 #99"),
         ("Brass Gemological Polarization Filter", "Filtro Polarizador de Gemólogo", "便携式古宝石鉴定偏光黄铜小镜片"),
         ("Kachin Slate Matrix Companion Stone", "Matriz Mineral de Yacimiento", "伴生白垩纪原矿层暗灰色页岩切片"),
@@ -743,12 +743,12 @@ NEW_RAW_RELICS = {
     ),
     "antikythera_orrery": _extra_relic(
         "antikythera_orrery", "ancient",
-        ("80 BC Aegean Bronze Eclipse Gear Calculator", "Mecanismo Astronómico de Bronce 80 a.C.", "公元前 80 年爱琴海沉船青铜天文齿轮盘残件"),
-        ("Era: 80 BC · Origin: Mediterranean Deep Recovery", "Año: 80 a.C. · Origen: Mar Egeo", "年代：公元前 80 年 · 产地：爱琴海古老沉船遗珍"),
-        ("Corroded triangular bronze geared celestial computer predicting solar eclipses & Olympiad cycles.", "Computadora mecánica antigua de engranajes para eclipses.", "失落两千年的古代“机械计算机”！覆盖海盐绿锈的三角形青铜齿轮咬合着精密行星与日食预测周期！"),
+        ("80 BC Aegean Bronze Eclipse Gear Calculator", "Mecanismo Astronómico de Bronce 80 a.C.", "前80年 爱琴海青铜天文齿盘"),
+        ("Era: 80 BC · Origin: Mediterranean Deep Recovery", "Año: 80 a.C. · Origen: Mar Egeo", "年代：公元前80年 · 产地：爱琴海沉船遗址"),
+        ("Corroded triangular bronze geared celestial computer predicting solar eclipses & Olympiad cycles.", "Computadora mecánica antigua de engranajes para eclipses.", "沉没两千年的古代青铜天文计算残件，覆盖海盐绿锈的三角形齿盘曾用来推算日食与历法周期。"),
         ("Modern Museum Electrotype Copper Cast", "Copia Moderna de Bronce Museo", "现代科研复原展品电铸仿古青铜盘"),
         ("Uniform brown patinated modern bronze with laser-cut 21st-century gear teeth.", "Bronce moderno con dientes cortados por máquina.", "齿轮模数极其工整均匀，锯齿内侧清晰可见现代数控机床铣刀螺旋纹！"),
-        ("CNC milled uniform involute gear teeth & chemical wax patina", "Dientes CNC uniformes y pátina de cera", "放大镜下每个齿轮牙尖弧度全完一模一样，为现代 CNC 渐开线齿形"),
+        ("CNC milled uniform involute gear teeth & chemical wax patina", "Dientes CNC uniformes y pátina de cera", "放大镜下每个齿轮牙尖弧度完全一模一样，为现代 CNC 渐开线齿形"),
         ("Hand-Filed 223-Tooth Prime Gear & Mineralized Seabed Crust", "Engranaje Tallado a Mano y Costra Marina", "手工错落锉磨的素数大齿轮与天然两千年深海铜矿共生结晶层"),
         ("Doorway Clue: Encrusted triangular olive-green bronze plate", "Pista: Placa triangular de bronce verdoso", "门缝线索：防震丝绵盒里露出海蚀孔洞遍布的三角形青铜齿盘"),
         ("Locker Tag: Aegean Marine Antiquity Hold #80BC", "Etiqueta: Antigüedad Marina #80aC", "遗留标签：地中海古老水下考古保密托管箱"),
@@ -759,14 +759,14 @@ NEW_RAW_RELICS = {
     ),
     "cyber_glove_proto": _extra_relic(
         "cyber_glove_proto", "tech",
-        ("1989 Fiber-Optic Cybernetic VR Data-Glove", "Guante Ciberespacial Fibra Óptica 1989", "1989 元祖级光纤姿态感应虚拟现实手套"),
+        ("1989 Fiber-Optic Cybernetic VR Data-Glove", "Guante de Realidad Virtual con Fibra Óptica (1989)", "1989 元祖级光纤姿态感应虚拟现实手套"),
         ("Era: 1989 · Origin: Palo Alto Research Lab", "Año: 1989 · Origen: Laboratorio Palo Alto", "年代：1989 · 产地：帕罗奥图前瞻交互实验室"),
-        ("Early virtual reality tactile controller sewn with glowing hair-thin optical bend sensors.", "Controlador temprano de realidad virtual con sensores de fibra óptica.", "赛博朋克黄金时代的真实起点！尼龙指节背面精密编织了五根高敏度激光测弯光纤与早期空间追踪盒！"),
+        ("Early virtual reality tactile controller sewn with hair-thin optical bend sensors.", "Controlador temprano de realidad virtual con sensores de fibra óptica.", "1989 年前瞻交互实验室的早期虚拟现实手套，尼龙指背手缝五根测弯光纤，配空间追踪接口。"),
         ("Plastic Toy Motion-Control Accessory Shell", "Accesorio Juguete de Plástico Ochentero", "当年批量零售的塑料玩具感应手套壳"),
         ("Molded hard grey consumer toy lacking glass-core fiber sensors.", "Plástico rígido de consumo sin fibra óptica real.", "硬质廉价灰塑料玩具壳，背面的电线只是印了白线的普通铜皮线。"),
         ("Cast plastic knuckle bridge & missing optical transceiver box", "Puente plástico rígido sin caja óptica", "指节处实为一体注塑塑料条，毫无真实玻璃纤芯光束通道"),
         ("Precision Micro-Bent Fiber Leads & Aerospace Telemetry Plug", "Fibras Ópticas y Conector Aeroespacial", "原厂手缝激光微弯传感器通道与军工级 D 型多针空间追踪插头"),
-        ("Doorway Clue: Matte black cybernetic glove wired in blue fiber", "Pista: Guante negro cableado en fibra azul", "门缝线索：防静电袋里透出一只缀满纤细蓝光的科幻黑尼龙机械手套"),
+        ("Doorway Clue: Matte black cybernetic glove wired in blue fiber", "Pista: Guante negro cableado en fibra azul", "门缝线索：防静电袋里透出一只缀满细蓝光纤的黑尼龙手套"),
         ("Locker Tag: Spatial Lab Archive · Batch '89", "Etiqueta: Laboratorio Espacial '89", "遗留标签：人机交互先驱实验室清理封条 #89"),
         ("LED Ultrasonic Head-Tracking Bar", "Barra Ultrasónica de Rastreo", "同期配套超声波空间头部定位发射棒"),
         ("3D Stereoscopic Shutter Goggles", "Gafas Estéreo Ochenta", "早期液晶交错快门 VR 分光老眼镜"),
@@ -777,12 +777,12 @@ NEW_RAW_RELICS = {
         "illusionist_chest", "oddity",
         ("1888 Grand Stage Illusionist Velvet Coffret", "Cofre de Ilusionismo en Terciopelo 1888", "1888 维多利亚大魔术师紫绒机关百宝箱"),
         ("Era: 1888 · Origin: Budapest Illusion Guild", "Año: 1888 · Origen: Gremio de Budapest", "年代：1888 · 产地：中欧皇家魔术幻术行会"),
-        ("Period ebony & royal purple velvet performer trunk inlaid with linking brass rings, coin cylinders & secret mirrors.", "Cofre teatral en ébano y terciopelo púrpura con cilindros y espejos secretos.", "紫丝绒精装黑檀木幻术宝箱！内部规整嵌入连环纯银魔术圆环、弹簧消失硬币铜柱与光学棱镜折光玻璃盏！"),
+        ("Period ebony & royal purple velvet performer trunk inlaid with linking brass rings, coin cylinders & secret mirrors.", "Cofre teatral en ébano y terciopelo púrpura con cilindros y espejos secretos.", "黑檀木紫绒魔术师道具箱，内嵌连环金属魔术环、弹簧硬币铜柱与斜边水银幻觉镜。"),
         ("1990s Plastic Kids Magic Trick Set", "Juego de Magia Infantil Moderno", "近代儿童塑料魔术礼盒仿装件"),
         ("Stained pine tray holding hollow plastic rings and tin-foil painted tubes.", "Bandeja de pino teñido con aros huecos plásticos.", "底木其实是涂黑漆的白松木，所谓纯银魔术环重量极轻且有明显注塑合模边！"),
         ("Stained pine tray & electroplated plastic stage rings", "Pino teñido y aros plásticos cromados", "紫绒背面胶水印粗糙，金属圆环实为轻飘塑料电镀件"),
         ("Weighted Brass Coin Slides & Hand-Beveled Stage Mirrors", "Cilindros de Latón y Espejos Biselados", "重力阻尼微音弹簧硬币暗滑道与手工斜磨银背水银幻觉反射镜"),
-        ("Doorway Clue: Brass-cornered ebony coffret glowing deep royal purple", "Pista: Cofre con esquineras de latón y terciopelo púrpura", "门缝线索：舞台铁箱角落放着一具雕花铜角紫丝绒机关箱"),
+        ("Doorway Clue: Brass-cornered ebony coffret lined in royal purple velvet", "Pista: Cofre con esquineras de latón y terciopelo púrpura", "门缝线索：舞台铁箱角落放着一具雕花铜角紫丝绒机关箱"),
         ("Locker Tag: Grand Illusion Society Lot #88", "Etiqueta: Sociedad Ilusionismo #88", "遗留标签：百年舞台幻术收藏家托管密箱 #88"),
         ("Silvered Mirror Pocket Rosette", "Espejo de Bolsillo en Plata", "随箱附赠的纯银水银斜边幻觉袖珍圆镜"),
         ("Boxwood Turned Magician Wand", "Varita Torneada de Boj y Latón", "原配黄杨木镶纯铜端头精密机关手杖"),
@@ -793,7 +793,7 @@ NEW_RAW_RELICS = {
         "submini_brass_camera", "tech",
         ("1958 Clockwork Matchbox Brass Pocket Camera", "Cámara Miniatura Mecánica de Latón 1958", "1958 精密发条火柴盒黄铜袖珍相机"),
         ("Era: 1958 · Origin: Zurich Optical Micro-Works", "Año: 1958 · Origen: Taller Óptico Zúrich", "年代：1958 · 产地：瑞士苏黎世微机械光学作坊"),
-        ("Palm-sized clockwork precision brass matchbox camera with 16mm silent focal-plane optics.", "Cámara de relojería tamaño caja de cerillas en latón.", "仅有火柴盒大小却自带精密发条卷片的微机械巅峰神机！旋开暗盖可露出五片式静音微距镜头组！"),
+        ("Palm-sized clockwork precision brass matchbox camera with 16mm silent focal-plane optics.", "Cámara de relojería tamaño caja de cerillas en latón.", "火柴盒大小的瑞士发条黄铜袖珍相机，旋开暗盖可见五片式静音微距快门与 16 毫米胶片仓。"),
         ("Pocket Novelty Brass Lighter Shell", "Encendedor Decorativo de Latón", "复古纪念店改造黄铜火机模型壳"),
         ("Hollow brass case fitted with dead plastic magnifier lens and zero shutter leaves.", "Lente plástica sin láminas de obturador reales.", "里面只有一片塑料透镜，毫无瑞士级五片式微金属静音光圈与卷片齿轮！"),
         ("Hollow brass shell & glued dummy plastic iris disc", "Caja hueca sin obturador funcional", "镜头环实为固定涂黑塑料片，胶片槽无高精度抓片齿"),
@@ -807,14 +807,14 @@ NEW_RAW_RELICS = {
     ),
     "automaton_bird": _extra_relic(
         "automaton_bird", "luxury",
-        ("1785 Geneva Jeweled Singing-Bird Automaton Box", "Cajita Pájaro Autómata 1785", "1785 日内瓦皇室宝石珐琅机械鸣鸟鼻烟盒"),
-        ("Era: 1785 · Origin: Geneva Master Horologists", "Año: 1785 · Origen: Maestros de Ginebra", "年代：1785 · 产地：日内瓦古董机关钟表巅峰工坊"),
-        ("Royal blue guilloche gold snuffbox—press the pearl catch and a feathered hummingbird rises and whistles!", "Cajita de oro y esmalte con colibrí mecánico cantor real.", "极度梦幻的十八世纪奇迹！推动珍珠暗扣，椭圆形镀金雕花盖会自己弹开，跃出一只煽动真翠鸟羽毛并吹响风箱旋律的机关微鸟！"),
+        ("1785 Geneva Jeweled Singing-Bird Automaton Box", "Cajita de Pájaro Autómata (1785)", "1785 日内瓦珐琅机械鸣鸟盒"),
+        ("Era: 1785 · Origin: Geneva Master Horologists", "Año: 1785 · Origen: Maestros de Ginebra", "年代：1785 · 产地：瑞士日内瓦"),
+        ("Royal blue guilloché gold snuffbox; slide the pearl catch and a feathered miniature bird rises to whistle.", "Cajita de oro y esmalte con colibrí mecánico cantor real.", "蓝珐琅金雕鼻烟盒，拨动珍珠暗扣后椭圆形盖片弹开，内藏羽毛机械鸣鸟并由微型风箱发声。"),
         ("1970s Repro Wind-Up Music Tin Box", "Cajita Musical Moderna Años 70", "七十年代仿制普通八音盒金属盒"),
         ("Stamped sheet brass box driven by an off-the-shelf 18-note comb music movement.", "Mecanismo común de peine musical moderno.", "发条拧响后只会叮当响普通八音片旋律，小鸟也是塑料片压死不会扇翅膀！"),
         ("Stamped thin sheet rim & rigid painted plastic bird wings", "Borde estampado y alas plásticas fijas", "机械鸟实为塑料硬壳涂漆，体内无微型蛇皮拉风箱机关"),
         ("Chamois Mini-Bellows Piston & True Iridescent Plumage", "Fuelle de Gamuza y Plumaje Auténtico", "纯手工微型麂皮活塞鸣笛风箱与真蜂鸟虹彩羽毛翅膀"),
-        ("Doorway Clue: Royal blue enamel glint wrapped in quilted silk", "Pista: Esmalte azul real envuelto en seda", "门缝线索：高级羊皮囊内隐现深海蓝宝珐琅金雕细盒"),
+        ("Doorway Clue: Royal blue enamel box wrapped in quilted silk", "Pista: Esmalte azul real envuelto en seda", "门缝线索：软羊皮囊内隐现蓝宝珐琅金雕细盒"),
         ("Locker Tag: Palatine Estate Treasure #1785", "Etiqueta: Tesoro Palatino #1785", "遗留标签：日内瓦皇室银行百年托管首饰箱 #1785"),
         ("Gold-Tipped Bird Key Pin", "Llave de Oro para Cuerda", "带蓝宝尖顶的原装黄铜上链小钥匙"),
         ("Spare Hummingbird Feather Vial", "Frasco de Plumas de Repuesto", "瑞士工坊原藏备用天然彩羽密封小玻璃管"),
@@ -823,14 +823,14 @@ NEW_RAW_RELICS = {
     ),
     "emerald_mariner_compass": _extra_relic(
         "emerald_mariner_compass", "maritime",
-        ("1715 Sunken Galleon Emerald Sunburst Compass", "Brújula Esmeralda Galeón 1715", "1715 沉船宝库祖母绿镶金太阳纹航海罗盘"),
+        ("1715 Sunken Galleon Emerald Sunburst Compass", "Brújula de Galeón con Esmeraldas (1715)", "1715 沉船宝库祖母绿镶金太阳纹航海罗盘"),
         ("Era: 1715 · Origin: Lisbon Maritime Fleet Archive", "Año: 1715 · Origen: Flota Marítima Lisboa", "年代：1715 · 产地：大航海时代远洋旗舰船长库"),
-        ("Sunburst 18k gold maritime azimuth compass rimmed with emerald cabochons & deep malachite dial.", "Brújula dorada marítima engastada con esmeraldas naturales.", "璀璨太阳金雕框嵌八颗天然哥伦比亚祖母绿宝石，孔雀绿宝石盘面中心以红宝石支起珍珠母贝八芒星罗盘！"),
+        ("Sunburst 18k gold maritime azimuth compass rimmed with emerald cabochons & deep malachite dial.", "Brújula dorada marítima engastada con esmeraldas naturales.", "18K 太阳纹金框嵌八颗哥伦比亚祖母绿，孔雀石盘面中央以红宝石轴承托起母贝罗盘针。"),
         ("Fantasy Film Cast Pewter Compass Replica", "Brújula de Peltre Fantasía", "奇幻电影主题商城锡合金工艺模型"),
         ("Hollow blackened zinc shell painted gold with fake glued resin compass card.", "Aleación peltre hueca con tarjeta pegada.", "外壳只是锡铝浇铸涂金漆，珍珠母星花居然是塑料贴纸！"),
         ("Plastic emerald resin beads & paper compass rose sticker", "Cuentas plásticas y rosa de papel", "边框绿宝石实为绿色玻璃塑料粘胶，星盘背面留有合模浇口砂粒"),
         ("Natural Jardin Emerald Flaws & Hand-Lapped Magnetite Needle", "Esmeraldas Naturales y Aguja de Magnetita", "天然祖母绿包裹体微裂、螺钿母贝虹彩与红宝石轴承指针"),
-        ("Doorway Clue: Glinting gold compass ring rimmed with green gems", "Pista: Anillo dorado engastado con gemas verdes", "门缝线索：珊瑚礁盐碱木盒里露出镶满璀璨祖母绿的太阳纹金罗盘"),
+        ("Doorway Clue: Gold compass bezel rimmed with green cabochons", "Pista: Anillo dorado engastado con gemas verdes", "门缝线索：盐碱木盒里露出镶有绿宝石的太阳纹金罗盘"),
         ("Locker Tag: Spanish Fleet Salvage Charter #1715", "Etiqueta: Salvamento Flota #1715", "遗留标签：大航海打捞船长遗物清单 #1715"),
         ("Wreckage Silver Cob Mint Coin", "Moneda Antigua de Plata Recortada", "同期大航海打捞手工剁切古银币"),
         ("Carved Boxwood Chart Marker Divider", "Compás de Cartografía en Boj", "古代海图黄杨木镶铜精细分规"),
@@ -839,14 +839,14 @@ NEW_RAW_RELICS = {
     ),
     "rosewood_puzzle_sphere": _extra_relic(
         "rosewood_puzzle_sphere", "oddity",
-        ("1850 Rosewood & Gold Zodiac Puzzle Sphere", "Esfera Rompecabezas Palisandro y Oro 1850", "1850 紫檀嵌金丝十二星宫鲁班机关球"),
-        ("Era: 1850 · Origin: Kyoto & Suzhou Curio Guild", "Año: 1850 · Origen: Gremio de Ebanistería", "年代：1850 · 产地：东亚宫廷顶级巧匠奇器坊"),
-        ("Twelve interlocking aged purple rosewood puzzle wedges hiding a golden astrolabe gear core inside!", "Doce piezas entrelazadas de palisandro que ocultan engranajes de oro.", "丝丝入扣的十二块紫檀燕尾榫球体！按特定方位推滑错开裂缝后，竟露出一枚精密啮合的纯金天文齿轮球芯！"),
+        ("1850 Rosewood & Gold Zodiac Puzzle Sphere", "Esfera Rompecabezas de Palisandro y Oro (1850)", "1850 紫檀嵌金丝十二星宫鲁班机关球"),
+        ("Era: 1850 · Origin: Kyoto & Suzhou Curio Guild", "Año: 1850 · Origen: Gremio de Ebanistería", "年代：1850 · 产地：京都·苏州作坊"),
+        ("Twelve interlocking rosewood wedges concealing a solid gold astrolabe gear core inside.", "Doce piezas entrelazadas de palisandro que ocultan engranajes de oro.", "十二块紫檀燕尾榫拼合的机关球，按顺序推滑错位后露出内藏的纯金天文齿轮芯。"),
         ("Hollow Glue-Joined Mahogany Craft Ball", "Esfera Decorativa Moderna Encolada", "普通机器车制粘合仿古木工艺球"),
         ("Cheap lacquered cherry-wood sphere glued shut over plastic clock wheels.", "Madera moderna sellada con engranajes falsos.", "看似精巧的榫卯缝隙实为雕刻机刻出的假凹槽，里面只是粘死的塑料齿轮片！"),
         ("CNC chisel grooves & white wood-glue traces inside seam", "Surcos CNC y restos de cola blanca", "内部无顺滑燕尾木隼滑道，紫光灯下接缝处露出白乳胶反光"),
         ("Zero-Clearance Rosewood Dovetails & Solid Gold Inner Ring", "Ensamblaje Perfecto y Anillo de Oro Macizo", "毫厘不差的紫檀榫卯错位滑槽与实心纯金天文内齿圈"),
-        ("Doorway Clue: Polished dark rosewood orb gleaming gold inside seam", "Pista: Esfera de palisandro con brillo dorado", "门缝线索：丝绒方盒里一颗浑厚紫檀圆球缝隙中透出耀眼金轮光芒"),
+        ("Doorway Clue: Dark rosewood orb showing a thin gold inner ring", "Pista: Esfera de palisandro con brillo dorado", "门缝线索：丝绒方盒里一颗紫檀圆球缝隙透出金色内环"),
         ("Locker Tag: Master Cabinetmaker Treasury #1850", "Etiqueta: Tesoro Ebanista #1850", "遗留标签：宫廷奇巧木工鲁班藏品箱 #1850"),
         ("Boxwood Puzzle Unlocking Pin Key", "Llave de Boj para Apertura", "原配细磨黄杨木微推机关解榫小棒"),
         ("Handmade Silk Cushion Display Ring", "Cojín Anular de Seda", "手工盘龙锦缎圆球防滚底座环"),
@@ -855,14 +855,14 @@ NEW_RAW_RELICS = {
     ),
     "jeweled_kaleidoscope": _extra_relic(
         "jeweled_kaleidoscope", "oddity",
-        ("1872 Victorian Stained-Glass Brass Kaleidoscope", "Caleidoscopio Victoriano Joyas 1872", "1872 维多利亚宝石花窗棱镜万花筒"),
+        ("1872 Victorian Stained-Glass Brass Kaleidoscope", "Caleidoscopio Victoriano con Gemas (1872)", "1872 维多利亚宝石花窗棱镜万花筒"),
         ("Era: 1872 · Origin: Brewster Optical Salon, Edinburgh", "Año: 1872 · Origen: Salón Óptico Edimburgo", "年代：1872 · 产地：爱丁堡皇家光学沙龙"),
-        ("Hand-engraved walnut & brass dual-wheel optical kaleidoscope filled with natural ruby, emerald & sapphire chips.", "Caleidoscopio óptico en nogal y latón con gemas auténticas.", "贵族沙龙争相传看的光学美学珍品！手雕黄铜双转盘端盖里装载着天然红蓝宝石碎粒与威尼斯威尼西亚彩玻璃棱镜！"),
+        ("Hand-engraved walnut & brass dual-wheel optical kaleidoscope filled with natural ruby, emerald & sapphire chips.", "Caleidoscopio óptico en nogal y latón con gemas auténticas.", "胡桃木配雕花黄铜双转盘万花筒，物镜舱内装有天然红蓝宝石碎粒与威尼斯彩玻璃片。"),
         ("Cardboard Toy Mirror Tube Reproduction", "Caleidoscopio de Cartón Moderno", "当代纪念馆纸筒贴金箔万花筒工艺品"),
         ("Paperboard cylinder wrapped in faux walnut vinyl containing plastic beads and aluminum mirrors.", "Tubo de cartón con cuentas de plástico y espejo común.", "端头里摇晃的是普通彩色亚克力塑料珠，内部镜面实为普通铝膜片！"),
         ("Rolled paper seam & foggy plastic acrylic confetti chips", "Junta de cartón y virutas plásticas", "紫光灯下物镜舱泛起塑料珠强烈荧光，金属底座为轻锌镀漆"),
         ("Three-Mirror First-Surface Silver Prisms & Natural Gem Cell", "Prismas de Plata Real y Celda de Gemas", "三面全表面高反镀银玻璃棱镜与油封天然宝石碎片微调转盘"),
-        ("Doorway Clue: Twin stained-glass gem wheels on heavy brass stand", "Pista: Ruedas de cristal teñido y latón pesado", "门缝线索：锦布滑开露出黄铜雕花望远筒与瑰丽彩宝双转轮"),
+        ("Doorway Clue: Twin stained-glass gem wheels on heavy brass stand", "Pista: Ruedas de cristal teñido y latón pesado", "门缝线索：锦布滑开露出黄铜雕花望远筒与双片彩宝转轮"),
         ("Locker Tag: Optical Salon Collection #1872", "Etiqueta: Salón Óptico #1872", "遗留标签：维多利亚皇家光学沙龙拍卖箱 #1872"),
         ("Turned Mahogany Saddle Cradle Stand", "Base Cuna de Caoba Torneada", "原装手工车制桃花心木底座托架"),
         ("Spare Glass Oil-Chamber Gem Capsule", "Cápsula Óptica de Repuesto", "备用天然石榴石油封替换透明物镜盒"),
@@ -871,14 +871,14 @@ NEW_RAW_RELICS = {
     ),
     "meteorite_star_medallion": _extra_relic(
         "meteorite_star_medallion", "ancient",
-        ("Ancient Meteoric Iron & Gold Sunburst Medallion", "Medallón Hierro Meteórico y Oro", "远古王室天外陨铁维斯台登纹纯金星盘坠"),
-        ("Era: 1350 BC · Origin: Royal Tomb Observatory", "Año: 1350 a.C. · Origen: Colección Real", "年代：公元前 1350 · 产地：古文明王室观星秘宝"),
-        ("Forged straight from a fallen meteorite before Iron Age smelting, mounted in granulated 24k gold!", "Forjado directamente de un meteorito antes de la fundición del hierro.", "比人类掌握炼铁术更早一千年的外星神迹！历经三千年竟丝毫不锈的天外铁陨石圆盘，在光下浮现神秘交叉“魏德曼星花晶纹”！"),
+        ("Ancient Meteoric Iron & Gold Sunburst Medallion", "Medallón de Hierro Meteórico y Oro", "前1350年 陨铁纯金星盘坠"),
+        ("Era: 1350 BC · Origin: Royal Tomb Observatory", "Año: 1350 a.C. · Origen: Colección Real", "年代：公元前1350年 · 产地：古近东王室墓藏"),
+        ("Forged from meteoric iron before Iron Age smelting and set in granulated 24k gold.", "Forjado directamente de un meteorito antes de la fundición del hierro.", "早于铁器冶炼时代以天外陨铁锻制的圆盘，外镶 24K 金粒边框，表面可见天然交错星花晶纹。"),
         ("Acid-Etched Pattern Steel Museum Replica", "Copia Acero Grabada al Ácido", "现代强酸蚀刻图案不锈钢仿制胸章"),
         ("Standard nickel-steel medallion chemically etched with artificial geometric hatch lines.", "Acero níquel grabado químicamente al ácido.", "用磁铁和镍分析就能露馅：所谓陨铁花纹完全浮于浅表，毫无天然太空缓冷百万年的深层晶界。"),
         ("Shallow chemical acid etch & cast modern copper bezel glue", "Grabado ácido superficial y pegamento", "放大镜下晶纹浅如印染，金框背脊处溢出当代焊锡熔流线"),
-        ("Natural Octahedrite Widmanstatten Grain & Granulated Gold", "Grano Natural Octaedrita y Oro Granulado", "天外陨石特有的交错八面体天然星花铁镍晶纹与黄金微粒焊球"),
-        ("Doorway Clue: Granulated gold celestial rim framing silvery-blue iron", "Pista: Marco de oro granulado e hierro azulado", "门缝线索：雪松宝箱边缘露出一枚璀璨金粒嵌宝石星盘胸坠"),
+        ("Natural Octahedrite Widmanstätten Grain & Granulated Gold", "Grano Natural Octaedrita y Oro Granulado", "天外陨石特有的交错八面体天然星花铁镍晶纹与黄金微粒焊球"),
+        ("Doorway Clue: Granulated gold celestial rim framing silvery-blue iron", "Pista: Marco de oro granulado e hierro azulado", "门缝线索：雪松宝箱边缘露出一枚金粒嵌宝石星盘胸坠"),
         ("Locker Tag: Supreme Relic Clearing #1350BC", "Etiqueta: Reliquia Suprema #1350aC", "遗留标签：跨世纪古天文王室遗物保险柜"),
         ("Matching Fallen Chondrite Pebble", "Fragmento Condrita Meteorítica", "同源落星坠落带原始黑色球粒陨石标本"),
         ("Carved Lapis Lazuli Star Cabochon", "Cabujón Tallado en Lapislázuli", "原配阿富汗青金石雕纹中心星珠"),
@@ -887,9 +887,9 @@ NEW_RAW_RELICS = {
     ),
     "lunar_dust_canister": _extra_relic(
         "lunar_dust_canister", "space",
-        ("1971 Vacuum-Sealed Lunar Regolith Canister", "Cápsula Sellada Polvo Lunar 1971", "1971 真空密封月面玄武岩尘样本钛合金罐"),
+        ("1971 Vacuum-Sealed Lunar Regolith Canister", "Cápsula Sellada de Polvo Lunar (1971)", "1971 真空月壤样本钛罐"),
         ("Era: 1971 · Origin: Aerospace Cleanroom Archive", "Año: 1971 · Origen: Sala Limpia Espacial", "年代：1971 · 产地：深空探月工程洁净室遗档"),
-        ("Machined pure titanium vacuum canister containing basalt regolith grains behind quartz glass.", "Contenedor de titanio al vacío con regolito lunar real.", "航天狂热者圣杯级藏品！重型高纯钛合金密封仓厚水晶窗后，封存着来自静海基地之外、未曾接触地球大气的暗灰色月壤！"),
+        ("Machined pure titanium vacuum canister containing basalt regolith grains behind quartz glass.", "Contenedor de titanio al vacío con regolito lunar real.", "纯钛高真空密封样本罐，厚石英视窗后封存着未曾接触地球大气的暗灰色月面玄武岩尘。"),
         ("Pumice-Filled Aluminum Training Cylinder", "Cilindro Aluminio Entrenamiento con Pómez", "早期宇航员地面模拟测试加火山灰浮石罐"),
         ("Earthbound basalt dust sealed inside brushed aluminum demo canister.", "Polvo terrestre en aluminio de demostración.", "外圈居然用铝合金而非纯钛合金密封，里面的灰沙经放大颗粒圆润如地球风化砂！"),
         ("Rounded terrestrial wind-worn silica grains & aluminum flange", "Granos redondeados terrestres en aluminio", "放大镜下砂粒棱角磨圆，非零大气微陨石撞击形成的尖锐月壤微珠"),
@@ -903,14 +903,14 @@ NEW_RAW_RELICS = {
     ),
     "mirror_codex_leaf": _extra_relic(
         "mirror_codex_leaf", "fineart",
-        ("1506 Mirror-Script Flying Machine Codex Folio", "Folio Códice Espejo Máquinas Voladoras 1506", "1506 文艺复兴左手镜像飞翼手稿珍页"),
-        ("Era: 1506 · Origin: Florence Workshop Vault", "Año: 1506 · Origen: Archivo de Florencia", "年代：1506 · 产地：佛罗伦萨黄金时代大师秘藏"),
-        ("Authentic iron-gall ink sketches of articulated ornithopter wings accompanied by backward mirror-script notes.", "Bocetos en tinta de alas mecánicas con escritura en espejo.", "文艺复兴巅峰灵光的活化石！泛黄亚麻手稿纸上用茶褐色铁胆墨水画满精巧鸟翼齿轮，旁边留有独特“左撇子镜像倒写笔迹”！"),
+        ("1506 Mirror-Script Flying Machine Codex Folio", "Folio del Códice Espejo de Vuelo (1506)", "1506 文艺复兴左手镜像飞翼手稿珍页"),
+        ("Era: 1506 · Origin: Florence Workshop Vault", "Año: 1506 · Origen: Archivo de Florencia", "年代：1506 · 产地：意大利佛罗伦萨"),
+        ("Authentic iron-gall ink sketches of articulated ornithopter wings accompanied by backward mirror-script notes.", "Bocetos en tinta de alas mecánicas con escritura en espejo.", "文艺复兴时期的亚麻手稿残页，以铁胆墨水绘有鸟翼机械结构图，旁注左手镜像倒写文字。"),
         ("1960s Museum Facsimile Lithograph Print", "Litografía Facsímil de Museo 1960", "上世纪美术馆精印纪念铜版复刻手稿"),
         ("High-resolution offset print artificially tea-stained and framed behind UV glass.", "Impresión offset teñida artificialmente.", "放大镜下所谓墨水线条竟由细微印刷网点构成，纸纤维表面平滑发冷！"),
         ("Lithographic screen dots & flat modern chemical paper sheen", "Puntos litográficos y brillo papel químico", "放大镜下墨迹无自然羽毛渗透毛细现象，可见规则平印网点"),
         ("Corrosive Iron-Gall Ink Bite & Laid Mould Watermark Wire", "Mordida Tinta Ferrogálica y Verjura Antigua", "百年铁胆墨水微微蚀透纸背的真迹笔痕与手抄麻纸水印帘纹"),
-        ("Doorway Clue: Archival leather folio glowing ochre in torchlight", "Pista: Carpeta de cuero con papel ocre antiguo", "门缝线索：防潮恒温密封夹展露两页满是飞行齿轮线稿的古老褐纸"),
+        ("Doorway Clue: Archival leather folio with ochre vellum leaves", "Pista: Carpeta de cuero con papel ocre antiguo", "门缝线索：防潮密封夹展露两页满是飞行齿轮线稿的古老褐纸"),
         ("Locker Tag: Old Master Codex Vault #1506", "Etiqueta: Bóveda Maestros #1506", "遗留标签：跨国老牌私人珍本库托管令 #1506"),
         ("Silverpoint Metal Stylus Pencil", "Estilete de Punta de Plata", "文艺复兴大师素描专用复古纯银线笔"),
         ("Hand-Carved Magnifying Inspection Mirror", "Espejo de Inspección Tallado", "方便正读镜像古文的配套雕刻铜框小镜"),
@@ -919,14 +919,14 @@ NEW_RAW_RELICS = {
     ),
     "peacock_clock_egg": _extra_relic(
         "peacock_clock_egg", "luxury",
-        ("1902 Rock-Crystal & Gold Mechanical Peacock Egg", "Huevo Cristal Roca Pavo Real Automático 1902", "1902 冬宫御制白水晶开屏金孔雀钟蛋"),
-        ("Era: 1902 · Origin: Northern Capital Goldsmith Guild", "Año: 1902 · Origen: Gremio Imperial Norte", "年代：1902 · 产地：帝国首都巅峰御用金匠坊"),
-        ("Transparent carved rock crystal ovoid housing a wind-up 24k gold peacock that fans emerald-set plumage.", "Huevo de cristal transparente con pavo real mecánico de oro.", "皇家奇幻工艺的终极浪漫！天然整块雕磨透明白水晶卵壳内，静卧一只嵌满祖母绿的 24K 纯金孔雀，上链后会优雅展开尾屏并报时！"),
+        ("1902 Rock-Crystal & Gold Mechanical Peacock Egg", "Huevo de Cristal de Roca con Pavo Real (1902)", "1902 冬宫御制白水晶开屏金孔雀钟蛋"),
+        ("Era: 1902 · Origin: Northern Capital Goldsmith Guild", "Año: 1902 · Origen: Gremio Imperial Norte", "年代：1902 · 产地：俄国圣彼得堡"),
+        ("Transparent carved rock crystal ovoid housing a wind-up 24k gold peacock that fans emerald-set plumage.", "Huevo de cristal transparente con pavo real mecánico de oro.", "整块白水晶雕磨而成的卵形钟壳，内藏 24K 黄金与祖母绿机械孔雀，上链后可展开尾屏报时。"),
         ("Bohemian Leaded Glass Costume Egg", "Huevo Cristal Plomo Decorativo", "现代铅玻璃粘镶廉价绿玻璃碎水钻工艺蛋"),
         ("Split molded glass shell glued at equator holding static plated brass bird.", "Vidrio moldeado partido con ave fija.", "把蛋壳合缝仔细照一照就能发现胶水溢出痕，而且水晶体内完全不见天然棉絮冰裂与时钟主发条盒！"),
         ("Equatorial epoxy glue ring & dead static crystal beads", "Anillo de pegamento en ecuador e imitación", "接缝藏胶且孔雀尾羽是焊死的铁皮，内部毫无机械擒纵轮组"),
         ("Natural Rock-Crystal Needle Veils & Enamel Plume Joints", "Vetas Cristal de Roca y Bisagras Esmalte", "纯天然水晶内部丝状微晶絮纹与孔雀每片尾羽独立铰链工艺"),
-        ("Doorway Clue: Sparkling rock-crystal egg nested in royal emerald case", "Pista: Huevo de cristal tallado en estuche esmeralda", "门缝线索：深绿绒宝匣中心透出水晶卵壳与闪烁翠绿金雀光泽"),
+        ("Doorway Clue: Carved rock-crystal egg nested in an emerald case", "Pista: Huevo de cristal tallado en estuche esmeralda", "门缝线索：深绿绒宝匣中心透出水晶卵壳与翡翠光泽"),
         ("Locker Tag: Imperial Treasury Private Claim #1902", "Etiqueta: Tesoro Imperial #1902", "遗留标签：冬宫流散皇室绝品秘密委托箱"),
         ("Rose-Cut Diamond Key Brooch", "Broche Llave con Diamante", "原配玫瑰切割小钻饰黄金报时拨针钥匙"),
         ("Guilloche Pearl Ring Base Stand", "Base de Anillo Perlas y Oro", "镶小天然珍珠的紫金四爪卵壳托圈"),
@@ -935,14 +935,14 @@ NEW_RAW_RELICS = {
     ),
     "mars_stereo_cam": _extra_relic(
         "mars_stereo_cam", "space",
-        ("1997 Mars Lander Stereo Mast-Camera Spare", "Cámara Estéreo Marciana de Reserva 1997", "1997 火星着陆器“旅居”双目立体相机工程备机"),
+        ("1997 Mars Lander Stereo Mast-Camera Spare", "Cámara Estéreo Marciana de Reserva 1997", "1997 火星车双目相机备机"),
         ("Era: 1997 · Origin: Deep Space Vision Lab", "Año: 1997 · Origen: Laboratorio Visión Espacial", "年代：1997 · 产地：行星际深空光学工程组"),
-        ("Twin radiation-hardened titanium optical eyes paired identically to the ones that sent Earth first Mars panoramas.", "Doble cámara óptica espacial de titanio idéntica a la de Marte.", "人类望向红色荒漠的真实双眸！两颗经过极端温差与辐射加固的防尘纯钛广角光学主镜头，专门用于地面同步演练火星车越障拍摄！"),
+        ("Twin radiation-hardened titanium optical cameras built as the ground spare for the first Mars rover panoramas.", "Doble cámara óptica espacial de titanio idéntica a la de Marte.", "两颗防辐射纯钛广角光学镜头，曾作为火星着陆器地面同步测试备机使用。"),
         ("Painted Aluminum Studio Props Rig", "Maqueta Aluminio de Estudio Cine", "好莱坞火星题材剧组铝合金木头改造拍摄模型"),
         ("Twin security-camera lenses screwed inside machined foam-core housing.", "Lentes comunes en carcasa cinematográfica.", "外壳看似航天级涂白漆，拆看插头竟是普通监视器 BNC 同轴线！"),
         ("Common commercial glass lens threads & missing aero harness", "Rosca comercial común sin cableado espacial", "镜筒内部无特殊防赤铁尘磁铁圈与航天温控加热陶瓷环"),
         ("Dust-Magnet Titanium Bezel & Aerospace Gold Umbilical Socket", "Bisel Anti-Polvo y Conector Espacial Oro", "独家防氧化铁吸附磁环与航天纯金伞状通信接口"),
-        ("Doorway Clue: Cleanroom thermal box flashing twin matte optics", "Pista: Caja térmica con doble óptica espacial", "门缝线索：恒温洁净航空桶里卧着一架形似小机器人的双目白钛镜头头颅"),
+        ("Doorway Clue: Cleanroom thermal box housing twin matte titanium optics", "Pista: Caja térmica con doble óptica espacial", "门缝线索：恒温洁净航空桶里卧着一架双目白钛镜头模组"),
         ("Locker Tag: Planetary Rover Engineering Lot #97", "Etiqueta: Ingeniería Planetaria #97", "遗留标签：深空探测工程大学科研资产拍卖品 #97"),
         ("Martian Chromatic Color Calibration Sundial", "Reloj Solar Calibración Cromática", "著名的火星彩色标靶校准小日晷工程试样"),
         ("Gold-Coated Optical Sapphire Filter Pair", "Filtros Ópticos Dorados de Zafiro", "原装防强太阳辐射镀金红外滤色片一对"),
@@ -951,14 +951,14 @@ NEW_RAW_RELICS = {
     ),
     "platonic_orrery": _extra_relic(
         "platonic_orrery", "luxury",
-        ("1612 Imperial Nested Platonic Celestial Sphere", "Esfera Platónica Celestial de Oro 1612", "1612 神圣罗马帝国“柏拉图五正多面体”纯金天体仪"),
-        ("Era: 1612 · Origin: Prague Imperial Kunstkammer", "Año: 1612 · Origen: Kunstkammer Praga", "年代：1612 · 产地：布拉格皇家奇珍室巅峰镇馆杰作"),
-        ("Solid 24k gold zodiac rings nesting faceted polyhedral orbs uniting Renaissance astronomy and sacred math.", "Anillos zodiacales en oro macizo anidando poliedros sagrados.", "理性与皇权融合的终极神品！层层相套运转的 24K 实心纯金黄道十二宫浑天圈内，托起代表古希腊宇宙和谐比例的精致多面体星辰枢机！"),
+        ("1612 Imperial Nested Platonic Celestial Sphere", "Esfera Platónica Celestial de Oro 1612", "1612 柏拉图多面体纯金天体仪"),
+        ("Era: 1612 · Origin: Prague Imperial Kunstkammer", "Año: 1612 · Origen: Kunstkammer Praga", "年代：1612 · 产地：布拉格皇家奇珍室"),
+        ("Solid 24k gold zodiac rings nesting faceted polyhedral orbs uniting Renaissance astronomy and sacred math.", "Anillos zodiacales en oro macizo anidando poliedros sagrados.", "24K 实心纯金黄道十二宫浑天圈层层相套，内部托起象征古典天文学比例的正多面体星环。"),
         ("Brass Tourist Desk Globe Reproduction", "Globo Decorativo de Latón Moderno", "现代家居店售卖的空心镀铜地球仪"),
         ("Spun-brass hollow rings soldered poorly around dyed blue agate bead.", "Anillos huecos de latón sobre ágata teñida.", "圈环一捏轻微变形，所谓实心黄金不过是薄黄铜片涂电泳金漆，转轴生涩卡顿！"),
         ("Lead-tin modern solder blobs & electroplated brass tarnish", "Soldadura plomo moderna y latón bañado", "星环焊点发暗显出现代锡铅疤痕，星座刻槽浅滑如机印"),
         ("24k Fire-Gilt Engraved Zodiac Glyphs & Hidden Gear Escapement", "Zodiaco Grabado al Fuego y Escape Oculto", "真品水银鎏金极锐手工錾刀黄道刻符与核心内藏微发条擒纵齿列"),
-        ("Doorway Clue: Nested golden planetary rings gleaming inside ebony box", "Pista: Anillos planetarios dorados en caja de ébano", "门缝线索：重锁铁杉宝箱缓缓打开，层层炫目纯金天球仪折出璀璨星芒"),
+        ("Doorway Clue: Nested golden planetary rings resting inside an ebony box", "Pista: Anillos planetarios dorados en caja de ébano", "门缝线索：铁杉宝箱开启后露出层层相套的纯金天球仪"),
         ("Locker Tag: Kunstkammer Private Estate #1612", "Etiqueta: Colección Real Praga #1612", "遗留标签：中欧古王室秘密珍宝库终极拍号 #1612"),
         ("Carved Boxwood Zodiac Tuning Key", "Llave de Boj para Esfera", "黄杨木雕星座微调小扳手与发条钥匙"),
         ("Lapis Celestial Star Chart Disk", "Disco Estelar de Lapislázuli", "阿富汗青金石镶金星座对照基座底盘"),
@@ -999,7 +999,7 @@ PROVENANCE_AFFIXES = {
         "grantsChip": True,
         "buyerBias": "arthur",
         "label": {"en": "Pre-Series #003 Stamp", "es": "Sello Prototipo #003", "zh": "试制原型编号 #003"},
-        "note": {"en": "Pre-production serial number! Collectors prize +68% provenance.", "es": "Serie prototipo previa a producción (+68%).", "zh": "量产前内部试验 003 号试作品！估值暴涨 +68%。"},
+        "note": {"en": "Pre-production serial number! Collectors pay +68% for this rarity.", "es": "Serie prototipo previa a producción (+68%).", "zh": "量产前内部试验 003 号试作品！估值暴涨 +68%。"},
     },
     "master_signed": {
         "id": "master_signed",
@@ -1021,7 +1021,7 @@ PROVENANCE_AFFIXES = {
         "grantsChip": True,
         "buyerBias": "helena",
         "label": {"en": "1952 Exhibition Tag", "es": "Etiqueta de Museo 1952", "zh": "馆藏老编目纸签"},
-        "note": {"en": "Archived exhibition provenance adds +48% value & extra Reputation XP.", "es": "Registro de exhibición añade +48% de valor y fama.", "zh": "曾入公立展馆借展的铁证！身价 +48% 且额外暴涨声望经验。"},
+        "note": {"en": "Archived exhibition provenance adds +48% value & bonus Reputation XP.", "es": "Registro de exhibición añade +48% de valor y fama.", "zh": "曾入公立展馆借展的铁证！身价 +48% 且额外暴涨声望经验。"},
     },
     "expedition_tag": {
         "id": "expedition_tag",
@@ -1043,7 +1043,7 @@ PROVENANCE_AFFIXES = {
         "grantsChip": True,
         "buyerBias": None,
         "label": {"en": "Double-Die Error Mark", "es": "Error de Acuñación Raro", "zh": "绝版错版叠打印记"},
-        "note": {"en": "Famous factory misstrike! Nearly doubles collector appraisal (1.95x).", "es": "¡Error de fábrica célebre! Casi duplica la tasación.", "zh": "千年一遇的原厂错版重打标记！藏家狂热追捧（1.95x）。"},
+        "note": {"en": "Famous factory misstrike! Nearly doubles collector appraisal (1.95x).", "es": "¡Error de fábrica célebre! Casi duplica la tasación.", "zh": "罕见的原厂错版重打标记，藏家追捧（1.95x）。"},
     },
     "amateur_patch": {
         "id": "amateur_patch",
@@ -1055,7 +1055,7 @@ PROVENANCE_AFFIXES = {
         "grantsChip": True,
         "buyerBias": None,
         "label": {"en": "Sloppy Old Glue Repair", "es": "Reparación Chapucera Antigua", "zh": "前人拙劣补胶暗病"},
-        "note": {"en": "Starts at -12%, but completing Micro-Surgery reverses it to +34%!", "es": "Inicia -12%, pero tu Microcirugía lo revierte a +34%.", "zh": "原本遭老店主拙劣修补折价 -12%，但只要亲手完成精修反而翻升至 +34%！"},
+        "note": {"en": "Starts at -12%, but completing Micro-Surgery reverses it to +34%!", "es": "Empieza en -12%, pero tu Microcirugía lo revierte a +34%.", "zh": "原本遭老店主拙劣修补折价 -12%，但只要亲手完成精修反而翻升至 +34%！"},
     },
     "grey_provenance": {
         "id": "grey_provenance",
@@ -1076,8 +1076,8 @@ PROVENANCE_AFFIXES = {
         "xpBonus": 35,
         "grantsChip": True,
         "buyerBias": "victoria",
-        "label": {"en": "Reclusive Inventor's Vault Lot", "es": "Colección Secreta de Inventor", "zh": "隐世发明家传奇秘藏 (+72%)"},
-        "note": {"en": "Provenance from an eccentric horologist's private vault makes collectors crave +72%!", "es": "Procedencia de bóveda secreta que dispara el interés un +72%.", "zh": "出自传奇隐世机关发明家私人密室的珍稀孤品！猎奇大藏家愿掏 +72% 溢价抢购！"},
+        "label": {"en": "Reclusive Inventor's Vault Lot", "es": "Colección Secreta de Inventor", "zh": "隐世发明家秘藏 (+72%)"},
+        "note": {"en": "From a reclusive horologist's private vault—drives collector bids up +72%!", "es": "Procedencia de bóveda secreta que dispara el interés un +72%.", "zh": "出自隐世钟表发明家的私人库房，藏家愿出 +72% 溢价。"},
     },
     "heist_recovery": {
         "id": "heist_recovery",
@@ -1087,8 +1087,8 @@ PROVENANCE_AFFIXES = {
         "xpBonus": 50,
         "grantsChip": True,
         "buyerBias": "raven",
-        "label": {"en": "Unclaimed Cold-Case Vault Recovery", "es": "Botín Recuperado de Caso Sin Resolver", "zh": "陈年失窃大案重现真身 (+85%)"},
-        "note": {"en": "Long-lost heirloom missing for decades—fetches 1.85x headline value!", "es": "Pieza desaparecida durante décadas; multiplica su valor x1.85.", "zh": "苦寻数十年的世纪档案失物再现江湖，拍界轰动估值暴涨 1.85 倍！"},
+        "label": {"en": "Unclaimed Cold-Case Vault Recovery", "es": "Botín Recuperado de Caso Sin Resolver", "zh": "陈年失窃档案重现 (+85%)"},
+        "note": {"en": "Long-lost heirloom missing for decades—fetches 1.85x headline value!", "es": "Pieza desaparecida durante décadas; multiplica su valor x1.85.", "zh": "失踪数十年的档案失物重现市场，估值提升至 1.85 倍。"},
     },
     "cinema_hero_prop": {
         "id": "cinema_hero_prop",
@@ -1122,7 +1122,7 @@ HIDDEN_CACHES = {
         "id": "microfilm_capsule",
         "texture": "assets/v2/cache_microfilm_capsule.webp",
         "bonusRatio": 0.30,
-        "title": {"en": "Brass Microfilm Blueprint Capsule", "es": "Cápsula de Microfilme Latón", "zh": "微型胶卷密封黄铜管"},
+        "title": {"en": "Brass Microfilm Blueprint Capsule", "es": "Cápsula de Microfilme de Latón", "zh": "微型胶卷密封黄铜管"},
         "desc": {"en": "Sealed neatly inside the lower chassis seam!", "es": "¡Sellada dentro del chasis inferior!", "zh": "补焊清理底盘接缝时发现原装图纸缩微胶卷管！"},
     },
     "wax_signet": {
@@ -1136,7 +1136,7 @@ HIDDEN_CACHES = {
         "id": "meteor_shard",
         "texture": "assets/v2/cache_meteor_shard.webp",
         "bonusRatio": 0.44,
-        "title": {"en": "Gemstone Olivine Meteorite Slice", "es": "Fragmento Meteorito Pallasita", "zh": "伴生橄榄陨铁星石碎片"},
+        "title": {"en": "Gemstone Olivine Meteorite Slice", "es": "Fragmento de Meteorito Palasita", "zh": "伴生橄榄陨铁星石碎片"},
         "desc": {"en": "Rattled out from inside the padded inner lining!", "es": "¡Salió del forro interior acolchado!", "zh": "揭开衬垫夹缝时掉出一块闪烁翠绿橄榄石晶的太空陨石片！"},
     },
     "silk_cipher_scroll": {
@@ -1144,7 +1144,7 @@ HIDDEN_CACHES = {
         "texture": "assets/v2/cache_silk_cipher_scroll.webp",
         "bonusRatio": 0.38,
         "title": {"en": "Vintage Mulberry-Silk Cipher Scroll", "es": "Pergamino de Seda Cifrado", "zh": "复古桑蚕丝暗纹密卷"},
-        "desc": {"en": "Sewn inside the false satin seam under 2.5x inspection!", "es": "¡Cosida dentro de la costura oculta!", "zh": "清理缝隙时挑出一段缀满精密几何暗码图纹的老桑蚕丝卷轴！"},
+        "desc": {"en": "Sewn inside the false satin seam under 2.5x inspection!", "es": "¡Cosido dentro de la costura oculta!", "zh": "清理缝隙时挑出一段缀满精密几何暗码图纹的老桑蚕丝卷轴！"},
     },
 }
 
@@ -1175,7 +1175,7 @@ AUCTION_MUTATORS = {
         "weight": 0.12,
         "minChapter": 2,
         "label": {"en": "VIP Estate Lot (+Sleeper Odds)", "es": "Lote VIP (+Prob. Joya)", "zh": "遗产封存精仓（必出捡漏/传世货）"},
-        "desc": {"en": "Rivals bid fiercer, yet genuine items roll Sleeper or Mythic.", "es": "Rivales duros, pero los reales garantizan joya rara.", "zh": "对手预算更凶猛，但只要开出真品必定为罕见捡漏或传世大漏！"},
+        "desc": {"en": "Rivals bid fiercer, yet genuine items roll Sleeper or Mythic.", "es": "Rivales más duros, pero las piezas auténticas garantizan joya rara.", "zh": "对手预算更凶猛，但只要开出真品必定为罕见捡漏或传世大漏！"},
     },
     "double_haul": {
         "id": "double_haul",
@@ -1197,7 +1197,7 @@ COMMISSION_TEMPLATES = [
         "rewardCashMult": 1.45,
         "rewardSeals": 1,
         "title": {"en": "Horology & Precision Mechanics", "es": "Mecánica de Precisión", "zh": "精密机械定向急单"},
-        "desc": {"en": "Sell 2 genuine Mechanical relics at Grade B+.", "es": "Vende 2 reliquias Mecánicas reales grado B+.", "zh": "向柜台售出 2 件 B 级以上【精密机械】认证真品。"},
+        "desc": {"en": "Sell 2 genuine Mechanical relics at Grade B+.", "es": "Vende 2 reliquias mecánicas auténticas de grado B+.", "zh": "向柜台售出 2 件 B 级以上【精密机械】认证真品。"},
     },
     {
         "id": "mat_ceramic_jade",
@@ -1209,7 +1209,7 @@ COMMISSION_TEMPLATES = [
         "rewardCashMult": 1.65,
         "rewardSeals": 2,
         "title": {"en": "Museum Porcelain & Jade Request", "es": "Porcelana y Jade de Museo", "zh": "馆长急收瓷玉御窑器"},
-        "desc": {"en": "Deliver 2 genuine Ceramic/Jade relics at Grade A+.", "es": "Entrega 2 piezas Cerámica/Jade grado A+.", "zh": "精修并售出 2 件 A 级以上【陶瓷玉器】真品。"},
+        "desc": {"en": "Deliver 2 genuine Ceramic/Jade relics at Grade A+.", "es": "Entrega 2 piezas auténticas de cerámica o jade de grado A+.", "zh": "精修并售出 2 件 A 级以上【陶瓷玉器】真品。"},
     },
     {
         "id": "mat_canvas_wood",
@@ -1221,7 +1221,7 @@ COMMISSION_TEMPLATES = [
         "rewardCashMult": 1.50,
         "rewardSeals": 1,
         "title": {"en": "Fine Woodwork & Canvas Restorer", "es": "Artesanía y Lienzos", "zh": "传世木雕书画修复单"},
-        "desc": {"en": "Sell or Enshrine 2 genuine Canvas/Wood pieces at Grade B+.", "es": "Vende o expón 2 obras Madera/Lienzo grado B+.", "zh": "成功修复并成交或入馆 2 件 B 级以上【书画木作】真品。"},
+        "desc": {"en": "Sell or display 2 genuine Canvas/Wood pieces at Grade B+.", "es": "Vende o expón 2 obras auténticas de madera o lienzo de grado B+.", "zh": "成功修复并成交或入馆 2 件 B 级以上【书画木作】真品。"},
     },
     {
         "id": "mat_electronics",
@@ -1232,8 +1232,8 @@ COMMISSION_TEMPLATES = [
         "minChapter": 0,
         "rewardCashMult": 1.45,
         "rewardSeals": 1,
-        "title": {"en": "Retro Signal Hardware Hunter", "es": "Buscador Electrónica Retro", "zh": "复古电子仪器寻宝单"},
-        "desc": {"en": "Power on & sell 2 genuine Electronics units at Grade B+.", "es": "Enciende y vende 2 Electrónicas grado B+.", "zh": "点亮并成交 2 件 B 级以上【复古电子】真品。"},
+        "title": {"en": "Retro Signal Hardware Hunter", "es": "Cazador de Electrónica Retro", "zh": "复古电子仪器寻宝单"},
+        "desc": {"en": "Power on & sell 2 genuine Electronics units at Grade B+.", "es": "Enciende y vende 2 equipos electrónicos auténticos de grado B+.", "zh": "点亮并成交 2 件 B 级以上【复古电子】真品。"},
     },
     {
         "id": "zero_scratch",
@@ -1244,7 +1244,7 @@ COMMISSION_TEMPLATES = [
         "rewardCashMult": 1.75,
         "rewardSeals": 2,
         "title": {"en": "Zero-Scratch Archival Standard", "es": "Estándar Cero Arañazos", "zh": "无痕零损伤大师委托"},
-        "desc": {"en": "Finish & sell 2 genuine relics with 0 scratches and Grade A+.", "es": "Vende 2 reales grado A+ con 0 arañazos.", "zh": "连续达成 2 件【0 划伤 + A 级以上】真品完美交货。"},
+        "desc": {"en": "Finish & sell 2 genuine relics with 0 scratches and Grade A+.", "es": "Vende 2 piezas auténticas de grado A+ con 0 arañazos.", "zh": "连续达成 2 件【0 划伤 + A 级以上】真品完美交货。"},
     },
     {
         "id": "honest_replica",
@@ -1255,7 +1255,7 @@ COMMISSION_TEMPLATES = [
         "rewardCashMult": 1.35,
         "rewardSeals": 1,
         "title": {"en": "Film Studio Honest Prop Scout", "es": "Atrezzo Honesto para Cine", "zh": "剧组急购高仿教学道具"},
-        "desc": {"en": "Spot a counterfeit, stamp Replica honestly & sell cleanly.", "es": "Detecta una copia, séllala Réplica y véndela.", "zh": "识别一件高仿赝品，诚实盖【仿品章】后卖给道具商。"},
+        "desc": {"en": "Spot a counterfeit, stamp Replica honestly & sell cleanly.", "es": "Detecta una falsificación, séllala como Réplica y véndela.", "zh": "识别一件高仿赝品，诚实盖【仿品章】后卖给道具商。"},
     },
     {
         "id": "bluff_hunter",
@@ -1299,76 +1299,234 @@ def _build_field_guide(relic: dict, family: str) -> dict:
 
     return {
         "authenticRule": {
-            "en": f"Genuine sign: {stamp['en']}. {family_tip['en']}",
-            "es": f"Señal auténtica: {stamp['es']}. {family_tip['es']}",
-            "zh": f"真品铁律：{stamp['zh']}。{family_tip['zh']}",
+            "en": f"Look for: {stamp['en']}. {family_tip['en']}",
+            "es": f"Clave auténtica: {stamp['es']}. {family_tip['es']}",
+            "zh": f"真品特征：{stamp['zh']}。{family_tip['zh']}",
         },
         "replicaRule": {
-            "en": f"Watch for forgery tell: {flaw['en']}.",
-            "es": f"Pista de réplica: {flaw['es']}.",
+            "en": f"Red flag: {flaw['en']}.",
+            "es": f"Señal de alerta: {flaw['es']}.",
             "zh": f"常见破绽：{flaw['zh']}。",
         },
     }
 
 
-def _build_auction_clues(relic: dict, family: str) -> dict:
+def _build_auction_clues(key: str, relic: dict, family: str) -> dict:
+    idx = sum(ord(c) * (i + 1) for i, c in enumerate(key))
     door = relic["clueDoors"]
     tag = relic["clueTags"]
-    crate_authentic = {
-        "mechanical": {
-            "en": "Heavy oiled timber crate; dull brass glint under canvas.",
-            "es": "Caja de madera aceitada; brillo tenue de latón bajo la lona.",
-            "zh": "沉重油纸木箱，帆布缝隙透出厚实金属反光。",
-        },
-        "ceramic_jade": {
-            "en": "Straw-cushioned export crate; cool mineral silhouette inside.",
-            "es": "Caja acolchada con paja; silueta mineral fría en el interior.",
-            "zh": "防震稻草衬垫木箱，内隐温润器物轮廓。",
-        },
-        "canvas_wood": {
-            "en": "Climate-sealed timber frame; faint aroma of cedar and linseed.",
-            "es": "Marco sellado de madera; leve aroma a cedro y linaza.",
-            "zh": "密封红木框箱，隐约飘出陈年松节油与老木气味。",
-        },
-        "electronics": {
-            "en": "Anti-static foam crate; heavy transformer weight shift.",
-            "es": "Caja con espuma antiestática; peso sólido de transformador.",
-            "zh": "防潮泡沫箱封存，箱底沉重如带老式变压器。",
-        },
-    }[family]
 
-    crate_replica = {
-        "en": "Slightly warped crate lid; faint sweet resin scent near seal.",
-        "es": "Tapa algo combada; ligero olor a resina cerca del precinto.",
-        "zh": "箱盖略微轻飘，封蜡边缘似有淡淡现代树脂味。",
+    crate_authentic_pools = {
+        "mechanical": [
+            {
+                "en": "Heavy oiled timber crate; dull brass hardware under the canvas.",
+                "es": "Caja pesada de madera aceitada; herrajes de latón bajo la lona.",
+                "zh": "油纸木箱分量沉手，帆布下露出暗哑铜件。",
+            },
+            {
+                "en": "Dense wooden case with dovetail corners and faint machine-oil scent.",
+                "es": "Caja de madera con esquinas en cola de milano y olor a aceite.",
+                "zh": "燕尾榫厚木箱，缝隙飘出陈年机油气味。",
+            },
+            {
+                "en": "Reinforced crate bolted with slotted iron screws and waxed twine.",
+                "es": "Caja reforzada con tornillos ranurados de hierro y cordel encerado.",
+                "zh": "旧一字铁钉加固的木箱，麻绳打着老式蜡结。",
+            },
+            {
+                "en": "Padded transit box; solid mechanical heft shifts slowly inside.",
+                "es": "Caja de transporte acolchada; el peso interior apenas cede al moverla.",
+                "zh": "衬垫运输箱手感压手，内里机件重心极稳。",
+            },
+        ],
+        "ceramic_jade": [
+            {
+                "en": "Straw-packed export crate; cool glazed rim visible through the slats.",
+                "es": "Caja de exportación con paja; se asoma un borde esmaltado frío.",
+                "zh": "稻草防震老木箱，木条缝间可见温润釉面。",
+            },
+            {
+                "en": "Silk-lined cedar box resting heavy on its base; dry wood aroma.",
+                "es": "Caja de cedro forrada en seda, pesada en la base.",
+                "zh": "旧锦缎衬里的楠木匣，底盘沉实稳重。",
+            },
+            {
+                "en": "Tightly lashed camphor crate cushioned with aged rice paper.",
+                "es": "Arcón de alcanfor atado con fuerza y acolchado con papel viejo.",
+                "zh": "樟木箱绑扎紧实，夹层垫着发黄老棉纸。",
+            },
+            {
+                "en": "Double-walled shipping crate; dense mineral chill radiates from inside.",
+                "es": "Caja de doble pared; se percibe un interior mineral denso y frío.",
+                "zh": "双层护壁旧箱，凑近透出玉石瓷器的清凉质感。",
+            },
+        ],
+        "canvas_wood": [
+            {
+                "en": "Sealed timber crate; faint scent of old cedar and linseed oil.",
+                "es": "Caja sellada de madera; ligero olor a cedro viejo y linaza.",
+                "zh": "密封红木框箱，隐约闻到老木与亚麻籽油气味。",
+            },
+            {
+                "en": "Felt-padded art crate with aged linen backing visible at one corner.",
+                "es": "Caja de arte acolchada; se distingue lino envejecido en una esquina.",
+                "zh": "毛毡护角画箱，一角露出泛黄老亚麻衬布。",
+            },
+            {
+                "en": "Bespoke hardwood case joined with wooden pegs and tarnished latches.",
+                "es": "Estuche de madera noble unido con clavijas y cierres oscurecidos.",
+                "zh": "木销榫接的硬木专箱，铜扣已自然发黑。",
+            },
+            {
+                "en": "Climate-wrapped timber frame; darkened wax cord along the lid.",
+                "es": "Marco de madera protegido; cordón de lacre oscurecido en la tapa.",
+                "zh": "防潮旧木框包装，盖沿留着发暗的老封蜡绳。",
+            },
+        ],
+        "electronics": [
+            {
+                "en": "Anti-static foam crate; heavy iron transformer shifts near the base.",
+                "es": "Caja con espuma antiestática; peso sólido de transformador al fondo.",
+                "zh": "防静电泡沫箱，箱底沉重如带老式变压器。",
+            },
+            {
+                "en": "Bench-tested lab case with yellowed poly wrap and braided cabling.",
+                "es": "Maletín de laboratorio con plástico amarillento y cables trenzados.",
+                "zh": "仪器老箱内垫发黄防尘袋，可见旧编织线束。",
+            },
+            {
+                "en": "Metal flight case with worn foam cutouts and stamped asset plate.",
+                "es": "Maleta metálica con espuma gastada y placa de inventario troquelada.",
+                "zh": "金属机箱内衬泡沫发黄，侧面铆着旧资产铭牌。",
+            },
+            {
+                "en": "Heavy insulated chassis carton; faint smell of vintage rosin flux.",
+                "es": "Caja aislante pesada; ligero olor a resina de soldadura antigua.",
+                "zh": "厚重防震纸箱，细闻有老松香助焊剂气味。",
+            },
+        ],
     }
-    crate_empty = {
-        "en": "Hollow scrape when shifted; torn twine and loose packing straw.",
-        "es": "Suena hueco al moverlo; cuerda rota y paja suelta.",
-        "zh": "货箱轮廓单薄，地面散落撕开的麻绳与干草。",
+
+    crate_counterfeit_pools = {
+        "mechanical": [
+            {
+                "en": "Crate shifts too easily; bright zinc screws hold the back panel.",
+                "es": "La caja cede demasiado fácil; tornillos brillantes de zinc atrás.",
+                "zh": "木箱轻飘易晃，背板拧着亮闪闪的现代镀锌螺丝。",
+            },
+            {
+                "en": "Fresh spray-lacquer odor clings to the burlap wrap.",
+                "es": "Un olor a laca en aerosol recién aplicada se pega a la arpillera.",
+                "zh": "旧麻布缝里透出一股刺鼻的新喷漆味。",
+            },
+            {
+                "en": "Thin plywood crate; metallic rattle sounds hollow and tinny.",
+                "es": "Caja de contrachapado fino; el ruido metálico suena a lata.",
+                "zh": "薄胶合板木箱，晃动时里头传出单薄铁皮声。",
+            },
+        ],
+        "ceramic_jade": [
+            {
+                "en": "Slightly warped lid; sweet epoxy resin scent near the wax seal.",
+                "es": "Tapa algo combada; ligero olor dulce a resina cerca del precinto.",
+                "zh": "箱盖略微轻飘，封蜡边闻得到淡淡现代树脂味。",
+            },
+            {
+                "en": "Modern bubble wrap tucked carelessly beneath decorative straw.",
+                "es": "Plástico de burbujas moderno asomando bajo la paja.",
+                "zh": "防震稻草底下不小心露出一角现代气泡膜。",
+            },
+            {
+                "en": "Packing foam shavings cling to a suspiciously glossy rim.",
+                "es": "Virutas de espuma blanca pegadas a un borde demasiado brillante.",
+                "zh": "箱沿沾着白色泡沫碎屑，器表釉光显得浮亮。",
+            },
+        ],
+        "canvas_wood": [
+            {
+                "en": "Strong chemical stain smell; shiny steel staples along the frame.",
+                "es": "Olor fuerte a tinte químico; grapas de acero brillantes en el marco.",
+                "zh": "框边飘出刺鼻染色剂味，背面钉着亮锃锃的钢订书钉。",
+            },
+            {
+                "en": "Plywood crate smells of fresh sawdust despite heavy surface dust.",
+                "es": "Pese al polvo exterior, la caja huele a serrín recién cortado.",
+                "zh": "表面积灰很厚，凑近却能闻到新锯木屑味。",
+            },
+            {
+                "en": "Uniformly distressed burlap with crisp modern barcode sticker inside.",
+                "es": "Arpillera envejecida de forma uniforme con una pegatina moderna dentro.",
+                "zh": "旧麻布做旧太均匀，折角里黏着半张现代条码贴纸。",
+            },
+        ],
+        "electronics": [
+            {
+                "en": "Light corrugated carton; crisp polybag crinkles under old dust.",
+                "es": "Cartón ligero; cruje una bolsa de plástico nueva bajo el polvo.",
+                "zh": "纸箱分量偏轻，浮灰底下垫着哗啦响的新塑料袋。",
+            },
+            {
+                "en": "Harsh modern solder-mask smell; zip-ties bundle the loose cables.",
+                "es": "Olor a placa moderna; cables atados con bridas de plástico.",
+                "zh": "箱里飘出新电路板味，线束竟用现代尼龙扎带捆着。",
+            },
+            {
+                "en": "Lightweight casing with clean molded foam inserts inside.",
+                "es": "Carcasa ligera encajada en moldes de espuma nuevos.",
+                "zh": "机壳分量单薄，里头是崭新开模的白色泡沫托。",
+            },
+        ],
     }
+
+    tag_anomalies = [
+        ("ink smudged along the margin", "tinta corrida en el borde", "边角字迹略有晕染"),
+        ("stamp ink looks unusually fresh", "la tinta del sello parece muy reciente", "印泥色泽偏鲜新"),
+        ("perforated edge looks machine-cut", "borde perforado demasiado uniforme", "边缘齿孔整齐如机裁"),
+        ("uneven tea-stain streaks on the corners", "manchas de té irregulares en las esquinas", "四角留有刻意茶渍做旧痕"),
+        ("modern ballpoint number scribbled below", "número en bolígrafo moderno debajo", "下方有圆珠笔补写编号"),
+        ("glossy self-adhesive backing peeking out", "asoma un reverso autoadhesivo brillante", "背面露出光面不干胶底纸"),
+        ("date numerals slightly misaligned", "dígitos de la fecha algo desalineados", "年份数字略显错位"),
+        ("paper feels crisp and overly bleached", "papel rígido y demasiado blanqueado", "纸质挺括且底色过白"),
+    ]
+
+    empty_sets = [
+        [
+            {"en": "Dusty shelving; crate straps already unbuckled.", "es": "Estantes polvorientos; las correas ya están sueltas.", "zh": "货架积灰很厚，木箱绑带早已松开。"},
+            {"en": "Hollow thud when nudged; torn twine and loose packing straw.", "es": "Suena hueco al moverlo; cuerda rota y paja suelta.", "zh": "货箱轮廓单薄，地面散落撕开的麻绳与干草。"},
+            {"en": "Faded transit slip dated years ago, marked 'Cleared'.", "es": "Albarán descolorido de hace años con sello de 'Retirado'.", "zh": "泛黄旧转运单据，盖着模糊的清仓章。"},
+        ],
+        [
+            {"en": "Dragged floor marks leading straight out to the roller door.", "es": "Marcas de arrastre en el suelo hacia la persiana.", "zh": "地面留着一路拖往卷帘门外的重物划痕。"},
+            {"en": "Collapsed cardboard dividers and a lone bent padlock hasp.", "es": "Cartones aplastados y un cerrojo doblado.", "zh": "散落的塌陷纸隔板旁，只剩一只歪斜的旧搭扣。"},
+            {"en": "Torn inventory stub listing only household sundries.", "es": "Talón rasgado que solo lista enseres domésticos.", "zh": "残缺的清点存根，上面只登记了日常杂物。"},
+        ],
+        [
+            {"en": "Pushed-aside tarp revealing stacked milk crates and tangled wire.", "es": "Lona apartada que deja ver cajas de plástico y cables sueltos.", "zh": "掀开半边的帆布下只见杂乱塑料筐和缠绕旧电线。"},
+            {"en": "Light wooden chest tilts easily with a single tap.", "es": "El baúl de madera cede con un ligero toque.", "zh": "木箱轻飘飘的，轻轻一碰就晃动。"},
+            {"en": "Old auction sticker peeled halfway off the side rail.", "es": "Vieja pegatina de subasta medio arrancada del lateral.", "zh": "侧面旧拍场贴纸已被撕去一半。"},
+        ],
+        [
+            {"en": "Cobwebs stretch unbroken across an almost bare rear rack.", "es": "Telarañas intactas cubren la estantería trasera casi despejada.", "zh": "后排货架布满完整蛛网，架面上没什么大件。"},
+            {"en": "Rattling tin box of loose washers, rags, and old newsprint.", "es": "Caja metálica con arandelas sueltas, trapos y periódicos viejos.", "zh": "铁盒里晃动着零散垫片、旧抹布和发黄报纸。"},
+            {"en": "Storage receipt stamped 'Partial Removal' two winters back.", "es": "Recibo sellado como 'Retirada parcial' hace dos inviernos.", "zh": "两年前的入库回执上盖着“已分批提货”印章。"},
+        ],
+    ]
+
+    auth_pool = crate_authentic_pools[family]
+    fake_pool = crate_counterfeit_pools[family]
+    crate_authentic = auth_pool[idx % len(auth_pool)]
+    crate_replica = fake_pool[(idx // 3) % len(fake_pool)]
+    ano = tag_anomalies[(idx // 5) % len(tag_anomalies)]
     tag_ambiguous = {
-        "en": f"{tag['en']} (ink smudged on corner)",
-        "es": f"{tag['es']} (tinta borrosa en la esquina)",
-        "zh": f"{tag['zh']}（边角字迹略有晕染）",
+        "en": f"{tag['en']} ({ano[0]})",
+        "es": f"{tag['es']} ({ano[1]})",
+        "zh": f"{tag['zh']}（{ano[2]}）",
     }
 
     return {
         "authentic": [door, crate_authentic, tag],
         "counterfeit": [door, crate_replica, tag_ambiguous],
-        "empty_junk": [
-            {
-                "en": "Dusty shelf space; crate straps already unbuckled.",
-                "es": "Estante polvoriento; correas de caja ya sueltas.",
-                "zh": "货架积灰较厚，木箱绑带显得松垮。",
-            },
-            crate_empty,
-            {
-                "en": "Faded transit slip dated years ago; stamped 'Cleared'.",
-                "es": "Albarán antiguo descolorido; sello borroso.",
-                "zh": "泛黄旧转运单据，印章字迹已难辨认。",
-            },
-        ],
+        "empty_junk": empty_sets[idx % len(empty_sets)],
         "hotspots": DEFAULT_HOTSPOTS,
     }
 
@@ -1429,7 +1587,7 @@ def _convert_relic_entry(key: str, r: dict, is_raw_src: bool) -> dict:
         "flawPos": flaw_pos_720,
         "salvage": salvage,
         "secondaryItems": secondaries,
-        "auctionClues": _build_auction_clues(r, family),
+        "auctionClues": _build_auction_clues(key, r, family),
         "fieldGuide": _build_field_guide(r, family),
     }
 
@@ -1450,6 +1608,7 @@ LEGACY_SANITIZE_RULES = [
     ("十字军", "古典比武骑士"),
     ("gilded brass cross", "fluted brass trim"),
     ("riveted brass cross", "fluted brass trim crest"),
+    ("Cruz de latón", "Cresta de latón"),
     ("cruz de latón", "cresta de latón"),
     ("brass cross", "brass crest"),
     ("黄铜十字徽章", "黄铜浮雕骑士徽章"),
@@ -1466,16 +1625,189 @@ LEGACY_SANITIZE_RULES = [
     ("Royal Ivory Queen Mother", "Royal Boxwood Court"),
     ("de Marfil Reina Madre", "de Boj de la Corte"),
     ("象牙镶珊瑚祭祀面具", "黄杨木镶红珊瑚礼仪面具"),
-    ("ivory", "aged cream boxwood"),
+    ("ivory", "aged boxwood"),
     ("marfil", "madera de boj"),
-    ("Ivory", "Aged Cream Boxwood"),
+    ("Marfil", "Madera de boj"),
+    ("arcoiris", "arcoíris"),
+    ("Ivory", "Aged Boxwood"),
     ("Schreger ", "natural "),
     ("牙雕", "木雕"),
+    ("牙质", "木质"),
+    ("象徴", "象征"),
     ("象牙", "古老黄杨木"),
     ("祭祀", "宫廷礼仪"),
     ("武器库", "典藏兵器与勋章厅"),
     ("imperial sabres", "parade dress hilts"),
 ]
+
+LEGACY_DISTRICT_OVERRIDES = {
+    "beverly_vault": {
+        "badge": {"zh": "欧陆贵族庄园典藏库"},
+    },
+    "legation_1900": {
+        "badge": {
+            "en": "1900 MARITIME SILK-ROAD MERCHANT VAULT",
+            "es": "BÓVEDA MARÍTIMA RUTA DE LA SEDA 1900",
+            "zh": "1900 海上丝路商馆樟木秘箱",
+        },
+        "desc": {
+            "en": "Sealed camphorwood tea-clipper chests holding Ming porcelain, imperial jade seals, archaic bronzes & trick goblets.",
+            "es": "Baúles marítimos de alcanfor con porcelana Ming, sellos de jade imperial y bronces Shang.",
+            "zh": "古老商馆地库封存的远洋樟木秘箱，藏有永乐青花梅瓶、乾隆碧玉宝玺、商代青铜方鼎与九龙公道杯。",
+        },
+    },
+    "louvre_freeport": {
+        "badge": {"zh": "巴黎·阿姆斯特丹艺术保税库"},
+        "desc": {
+            "en": "Climate-controlled art vaults holding Dutch Golden Age portraits, Impressionist canvases, and convincing forgeries.",
+            "zh": "欧洲艺术品保税画库，存有荷兰黄金时代肖像、印象派油画与宫廷彩蛋，也混杂着难辨真假的高仿品。",
+        },
+    },
+    "explorer_guild": {
+        "badge": {"zh": "皇家地理学会探险遗箱"},
+        "desc": {
+            "en": "Expedition trunks packed with Benin carved boxwood masks, Aztec turquoise idols, and Polynesian chief totems.",
+            "zh": "探险家尘封百年的随行木箱，装着贝宁黄杨木面具、阿兹特克绿松石面具与波利尼西亚铁木图腾。",
+        },
+    },
+    "supreme_archive": {
+        "badge": {"zh": "开罗·休斯敦档案秘库"},
+    },
+    "silicon_archive": {
+        "badge": {"zh": "硅谷数字遗产档案馆"},
+        "desc": {
+            "en": "Nitrogen-sealed units holding pioneering microprocessors, hand-soldered circuit boards, and 3nm silicon wafers.",
+        },
+    },
+}
+
+LEGACY_RELIC_OVERRIDES = {
+    "mechanic": {
+        "titles": {"es": "Radiocasete Retro de Doble Pletina (1984)"},
+    },
+    "collector": {
+        "titles": {
+            "es": "Gran Yelmo de Torneo del Siglo XII",
+            "zh": "12世纪比武骑士巨盔",
+        },
+        "clueDoors": {"en": "Doorway Clue: Brass crest edge visible behind an iron visor"},
+    },
+    "gramophone": {
+        "clueDoors": {"en": "Doorway Clue: Flared brass horn resting under heavy dust"},
+    },
+    "leica": {
+        "titles": {"es": "Cámara Telemétrica Wetzlar M-III (1954)"},
+        "lores": {"zh": "首批次双拨片过片威兹勒 M-III，配 50mm f/1.5 大光圈镜头，清理蒙皮与顶盖后工艺历历在目。"},
+    },
+    "diving": {
+        "titles": {"zh": "1928 Mark V 纯铜重潜头盔"},
+    },
+    "faberge": {
+        "lores": {"zh": "钴蓝玑镂珐琅打底，24K 黄金花丝镶嵌玫瑰切工钻石、红宝石与祖母绿，出自圣彼得堡宫廷作坊。"},
+    },
+    "arcade": {
+        "titles": {"es": "Placa Madre Arcade Star Invader (1978)"},
+        "lores": {"zh": "早期街机原厂音频与主控板，积满烟渍与老松香结晶。擦净后可见陶封芯片、红色拨码开关与镀金触点。"},
+    },
+    "sextant": {
+        "lores": {"zh": "封存在老船长海运木箱深处，表面凝结青绿铜锈与盐垢。清理后露出镂空雕花铜架与老黄杨木刻度弧。"},
+    },
+    "sabre": {
+        "titles": {
+            "en": "1805 Ceremonial Gilt-Filigree Parade Sabre",
+            "es": "Sable Ceremonial Dorado de Desfile (1805)",
+            "zh": "1805 凡尔赛鎏金礼仪佩刀",
+        },
+        "lores": {
+            "en": "Carried for European royal court parades in 1805. Features blued-steel filigree scrollwork and swept brass hilt.",
+            "es": "Pieza ceremonial de desfile con empuñadura barroca en latón dorado.",
+            "zh": "1805 年欧洲宫廷礼仪配刀，刀鞘配重均衡，护手铸有鎏金月桂卷草纹。",
+        },
+        "clueDoors": {"en": "Doorway Clue: Gilded eagle hilt peeking out from velvet cloth"},
+    },
+    "ming_vase": {
+        "titles": {"es": "Jarrón Meiping Ming Yongle con Dragón (1415)"},
+        "lores": {"zh": "1900 年装箱封存的景德镇官窑梅瓶。表层覆满煤烟与老封蜡，洗净后苏麻离青色泽沉郁，五爪云龙纹清晰可见。"},
+    },
+    "jade_seal": {
+        "titles": {
+            "es": "Sello Imperial de Jade de Qianlong (1790)",
+            "zh": "1790 乾隆碧玉交龙钮宝玺",
+        },
+        "lores": {"zh": "整块和田菠菜绿碧玉雕琢交龙印钮，线条挺拔。洗去干涸的朱砂印泥与灰垢后，玉质温润凝脂。"},
+    },
+    "bronze_ding": {
+        "lores": {"zh": "商代晚期王室礼器，外壁凝结三千年黄土钙化层与孔雀石绿锈。剔除浮土后，饕餮兽面纹与错金铭文清晰显现。"},
+    },
+    "rembrandt": {
+        "titles": {"zh": "1655《戴金盔的贵族》油画"},
+        "lores": {
+            "en": "1655 Dutch Golden Age chiaroscuro oil on Baltic oak panel. Obscured by centuries of yellowed linseed varnish and hearth soot.",
+            "zh": "1655 年荷兰黄金时代明暗法木板油画。画面被发黑的氧化清漆与壁炉烟垢遮蔽，溶剂清洗后金盔厚涂笔触重新浮现。",
+        },
+    },
+    "water_lilies": {
+        "titles": {"zh": "1899《吉维尼睡莲与木桥》油画"},
+        "lores": {
+            "en": "Painted en plein air beside the water garden at Giverny. Stored in a damp cellar and dulled by coal smoke; cleaning restores crisp emerald and violet brushwork.",
+            "zh": "作于吉维尼水上花园的印象派油画。曾在巴黎地下室受潮蒙尘，清洗老污后恢复清透的翠绿池水与睡莲笔触。",
+        },
+    },
+    "benin_mask": {
+        "titles": {"zh": "1550 贝宁黄杨木珊瑚面具"},
+        "lores": {"zh": "16 世纪贝宁王室为纪念伊迪亚皇太后由御作坊雕制，冠部镶嵌红珊瑚珠与铜丝，洗净红土与油垢后显出温润蜜色木质。"},
+    },
+    "aztec_mask": {
+        "titles": {"zh": "1480 阿兹特克绿松石羽蛇面具"},
+        "lores": {"zh": "雪松木胎上以松脂密镶上千片蓝绿松石、刺牡蛎壳与金片眼圈。洗去火山灰与泥垢后色彩依旧明艳。"},
+    },
+    "tiki_totem": {
+        "titles": {"zh": "1770 波利尼西亚铁木图腾像"},
+        "lores": {
+            "en": "Carved from dense sinker ironwood using traditional shell and tooth adzes, with abalone eyes and bone rings. Scrubbing clears coral lime and oil soot.",
+            "zh": "沉水级黑铁木手工雕出螺旋图腾，双目嵌鲍鱼贝螺钿与金环。洗净珊瑚灰垢后木色黝黑沉实。",
+        },
+    },
+    "scarab_amulet": {
+        "titles": {
+            "es": "Pectoral Faraónico de Escarabajo en Oro y Lapislázuli",
+            "zh": "前1330年 法老青金石圣甲虫胸饰",
+        },
+        "lores": {"zh": "古埃及第十八王朝法老随葬胸饰，努比亚 24K 金胎嵌青金石、绿松石与红玉髓，象征太阳神重生。洗去泡碱结晶与沥青后金石生辉。"},
+        "clueDoors": {"en": "Doorway Clue: 24K gold wings and deep lapis inlay under linen"},
+    },
+    "genesis_vault": {
+        "titles": {"zh": "2009 创世区块硬件冷存库"},
+        "lores": {"zh": "拉丝钛合金与黄铜装甲冷存硬盘柜，配镀金总线接口与蓝宝石视窗。清掉硬化导热硅脂与机房积灰后结构利落扎实。"},
+    },
+    "intel_4004": {
+        "titles": {"zh": "1971 C4004 微处理器与晶圆"},
+        "lores": {"zh": "早期商用单片微处理器，连同两英寸原版硅晶圆封存在胡桃木盒中。清净陈年松香与发黑树脂后，金线引脚清晰完好。"},
+    },
+    "apple_1": {
+        "titles": {"zh": "1976 手工主板 #01-0042"},
+        "lores": {
+            "en": "One of roughly 200 early boards hand-assembled in a Los Altos garage. Mounted on walnut with a gold edge connector beneath yellowed flux crust.",
+            "zh": "早期车库小批量手工焊制的个人电脑主板，蓝色大电容与镀金边缘接口排列规整，洗净氧化松香后成色极佳。",
+        },
+    },
+    "euv_wafer": {
+        "titles": {"zh": "300mm 3nm EUV 先导硅晶圆"},
+        "lores": {
+            "en": "300mm monocrystalline silicon master wafer etched with dense 3nm die grids. Clearing transit wax and cleanroom film reveals sharp prismatic diffraction.",
+            "zh": "十二英寸超纯单晶硅先导晶圆，密布 3nm 光刻微电路。除净封蜡与保护膜后，表面呈现清晰的棱镜衍射光纹。",
+        },
+        "clueDoors": {"en": "Doorway Clue: Prismatic rainbow diffraction catching the beam through a dark gap"},
+    },
+}
+
+
+def _apply_dict_overrides(target: dict, overrides: dict):
+    for field, fval in overrides.items():
+        if isinstance(fval, dict) and isinstance(target.get(field), dict):
+            target[field] = {**target[field], **fval}
+        else:
+            target[field] = fval
 
 
 def _sanitize_legacy_obj(obj):
@@ -1514,35 +1846,21 @@ def main() -> None:
                 "unlockRule": rule,
             }
         )
-        if d_entry["id"] == "legation_1900":
-            d_entry["badge"] = {
-                "en": "1900 MARITIME SILK-ROAD MERCHANT VAULT",
-                "es": "BÓVEDA MARÍTIMA RUTA DE LA SEDA 1900",
-                "zh": "1900 海上丝路古商馆樟木秘箱 (东方遗珍)",
-            }
-            d_entry["desc"] = {
-                "en": "Sealed camphorwood tea-clipper chests holding Ming porcelain, imperial jade seals, archaic bronzes & trick goblets.",
-                "es": "Baúles marítimos de alcanfor con porcelana Ming, sellos de jade imperial y bronces Shang.",
-                "zh": "古老商馆地库封存的多口远洋樟木秘箱，惊现永乐青花梅瓶、乾隆碧玉宝玺、商代青铜方鼎与九龙公道杯！",
-            }
+        d_ov = LEGACY_DISTRICT_OVERRIDES.get(d_entry["id"])
+        if d_ov:
+            _apply_dict_overrides(d_entry, d_ov)
         districts.append(d_entry)
     for ed in EXTRA_DISTRICTS:
         districts.append(ed)
 
     relics = {}
     for key, r in raw["relics"].items():
-        converted = _sanitize_legacy_obj(_convert_relic_entry(key, r, is_raw_src=True))
+        sanitized = _sanitize_legacy_obj(dict(r))
+        r_ov = LEGACY_RELIC_OVERRIDES.get(key)
+        if r_ov:
+            _apply_dict_overrides(sanitized, r_ov)
+        converted = _convert_relic_entry(key, sanitized, is_raw_src=True)
         if key == "sabre":
-            converted["titles"] = {
-                "en": "1805 Ceremonial Gilt-Filigree Parade Sabre",
-                "es": "Sable Ceremonial Dorado de Desfile 1805",
-                "zh": "1805 欧洲皇家金丝珐琅礼仪佩饰军刀",
-            }
-            converted["lores"] = {
-                "en": "Carried for European royal court parades in 1805. Features blued-steel filigree scrollwork and swept brass hilt.",
-                "es": "Pieza ceremonial de desfile con empuñadura barroca en latón dorado.",
-                "zh": "1805 年欧洲宫廷盛装游行典礼配剑工艺珍品，刀鞘配重平衡优雅，护手铸有鎏金繁复月桂花纹。",
-            }
             for s in converted.get("secondaryItems", []):
                 if s.get("id") == "sec_cavalry_pistol":
                     s["id"] = "sec_cavalry_pocket_watch"

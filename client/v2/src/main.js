@@ -139,7 +139,7 @@ function updateHud() {
   document.getElementById('hud-menu-summary').textContent = t('hud.menu');
   document.getElementById('menu-lang-label').textContent = t('menu.lang');
   document.getElementById('btn-menu-bgm').textContent =
-    `${t('menu.bgm')}: ${audioEngine.bgmEnabled ? 'ON' : 'OFF'}`;
+    `${t('menu.bgm')}: ${audioEngine.bgmEnabled ? t('menu.on') : t('menu.off')}`;
   document.getElementById('btn-menu-tutorial').textContent = t('menu.tutorial');
   document.getElementById('btn-menu-reset').textContent = t('menu.reset');
 

@@ -640,7 +640,7 @@ export function renderAct3UI() {
         <div class="recap-row"><span>${t('act3.recap_cost')}</span><strong class="neg">-$${ep.winningCost.toLocaleString()}</strong></div>
         <div class="recap-row"><span>${t('act3.recap_scrap')}</span><strong class="pos">+$${(ep.scrapEarned + ep.bountyEarned).toLocaleString()}</strong></div>
         <div class="recap-row"><span>${t('act3.recap_sale')}</span><strong class="${c.disposition === 'gallery' || c.saleAmount >= 0 ? 'pos' : 'neg'}">${c.disposition === 'gallery' ? t('hud.gallery') : c.saleAmount >= 0 ? `+$${c.saleAmount.toLocaleString()}` : `-$${Math.abs(c.saleAmount).toLocaleString()}`}</strong></div>
-        <div class="recap-row"><span>${t('act3.recap_royalty')}</span><strong class="pos">+$${c.royaltyEarned.toLocaleString()} (${nextRoyalty > 0 ? `$${nextRoyalty}/lot` : '$0'})</strong></div>
+        <div class="recap-row"><span>${t('act3.recap_royalty')}</span><strong class="pos">+$${c.royaltyEarned.toLocaleString()} (${nextRoyalty > 0 ? `$${nextRoyalty}${t('common.per_lot')}` : '$0'})</strong></div>
         ${commEarned > 0 ? `<div class="recap-row"><span>${t('act3.recap_commission')}</span><strong class="pos">+$${commEarned.toLocaleString()}</strong></div>` : ''}
         <div class="recap-row total"><span>${t('act3.recap_net')}</span><strong class="${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' : '-'}$${Math.abs(net).toLocaleString()}</strong></div>
       </div>

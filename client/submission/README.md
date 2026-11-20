@@ -2,13 +2,13 @@
 
 ## Upload files
 
-- Game: `../crazygames_build/index.html` — 14,804,892 bytes (14.80 MB / 14.12 MiB), one standalone HTML file (Basic Launch). Run `python3 client/tools/build_crazygames.py --full` to generate `../crazygames_build/index_full_ads.html` (and `../storage_hunter_crazygames_v2.0.0-full-ads.zip`) for Full Launch commercial IAA builds (rewarded + midgame interstitials enabled). Only the official CrazyGames SDK v3 loads externally.
-- Backup archive: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 10,677,861 bytes (10.18 MiB). The portal HTML5 upload field takes `index.html`, not the ZIP.
+- Game: `../crazygames_build/index.html` — 14,805,308 bytes (14.81 MB / 14.12 MiB), one standalone HTML file (Basic Launch). Run `python3 client/tools/build_crazygames.py --full` to generate `../crazygames_build/index_full_ads.html` (and `../storage_hunter_crazygames_v2.0.0-full-ads.zip`) for Full Launch commercial IAA builds (rewarded + midgame interstitials enabled). Only the official CrazyGames SDK v3 loads externally.
+- Backup archive: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 10,690,122 bytes (10.19 MiB). The portal HTML5 upload field takes `index.html`, not the ZIP.
 - Covers: `cover_landscape_1920x1080.png`, `cover_800x450.png`, `cover_portrait_800x1200.png`, `cover_square_800x800.png`.
 - Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.162 seconds, 4,445,645 bytes.
 - Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.196 seconds, 9,096,537 bytes.
 
-Build outputs (`crazygames_build/`, `.zip`, `build-manifest.json`) are ignored by git. Run `python3 client/tools/build_crazygames.py` to regenerate the Basic standalone HTML, ZIP and authoritative `build-manifest.json` (SHA256 `4e61365ae846c5b2c4db2d7faea2efdc998bac47c5156f59d9b48efc565eb8ad`), or pass `--full` for the Full Ads commercial build. Submit as HTML5 / Canvas 2D.
+Build outputs (`crazygames_build/`, `.zip`, `build-manifest.json`) are ignored by git. Run `python3 client/tools/build_crazygames.py` to regenerate the Basic standalone HTML, ZIP and authoritative `build-manifest.json` (SHA256 `787f605425504e3ebc8d8218fcb5f3d75e817477a01eb493c64d84ce8a87c185`), or pass `--full` for the Full Ads commercial build. Submit as HTML5 / Canvas 2D.
 
 `RELEASE_MODE = 'basic'` disables ad requests by default (`?ads=1` enables QA simulation for SDK integration checks; `--full` builds `RELEASE_MODE = 'full'`). Optional X-Ray probes, empty-locker 80% insurance, workshop scratch repair, buyer walkout rescue, fraud fine waiver, 2x gallery ticket vault claims, free contract swaps, VIP bailout backing, counter curator boosts, and capped midgame interstitials (3-round / 180s cooldown, reset on rewarded ad completion) power pure-IAA monetization with zero real-money purchases. Starting cash is $1,200. Platform mute, document visibility and ad mute share one audio pipeline, and SDK `gameplayStart`/`gameplayStop` transitions respect CrazyGames's 1-second throttle window with trailing state synchronization.
 
@@ -16,19 +16,19 @@ Build outputs (`crazygames_build/`, `.zip`, `build-manifest.json`) are ignored b
 
 **Title:** Storage Hunter: Clean & Flip
 
-**Short description:** Shine your flashlight into abandoned lockers, outsmart rival hunters, restore 60 relics from mud to museum splendor, and haggle at the counter.
+**Short description:** Sweep your flashlight into abandoned lockers, outbid rival hunters, restore 60 relics by hand, and haggle for top dollar at the counter.
 
-**Description:** Hunt for 60 cultural, mechanical, maritime, fine-art and futuristic relics across 10 progressive warehouse chapters—from Suburban Storage Yards and Seaport Lockers to Imperial Vaults, Grand Automatons and Celestial Reliquaries.
+**Description:** Hunt down 60 vintage, maritime, fine-art, and high-tech relics across 10 storage yards and vaults. Shine your flashlight into dark units to spot physical clues, adapt to auction twists like Blackout Vaults and Blitz Gavels, and read three rival bidders—Scrapper Joe, Curator Elena, and Wildcard Tex. Spot a bad unit in time and pass to trap a rival into overpaying for a smart-fold bounty.
 
-Sweep your flashlight across shadowy lockers to uncover 3 inspection markers, spot auction mutators (Blackout Vaults, Blitz Gavels, Double-Haul Crates) and read Scrapper Joe, Curator Elena and Wildcard Tex—pass on suspect bays to spring lucrative Bluff-Traps! Pull back the tarp on won lockers to salvage bonus hardware, then carry your treasure to the 90-degree top-down walnut & saddle-leather restoration workbench.
+Win the unit, clear all three containers to cash out side finds, and haul the main piece to your workshop bench. Scrub off mud, rust, and old varnish without scratching the finish, buff it to a shine, and finish four material-specific repairs: oiling seized mechanisms, gold Kintsugi seam work, solvent varnish cleaning, and circuit soldering with a live power test. Some pieces even hide secret compartments inside.
 
-Scrub surface grime with real-time soap foam without scratching with heavy tools, strip oxidation and varnish, buff to mirror luster, and perform 4 material-specific Micro-Surgeries (oil & latch testing on mechanics, gold Kintsugi vein joining on ceramics, solvent varnish stripping on canvases, and soldering + power-on for electronics)—sometimes cracking open Hidden Compartments! Focus the brass 2.5x Loupe and UV inspection bezel over cleaned hallmarks, stamp Genuine or Replica with wax filigree seals, and negotiate with 5 distinct collectors at the Front Counter using earned Bargaining Chips—or enshrine originals in your 60-slot Private Gallery with 3-pedestal Showcase Synergies, Guild Contracts and Prestige Charters.
+Inspect cleaned hallmarks under a 2.5x Loupe or UV lamp, stamp Genuine or Replica yourself, and bring the item to your shop counter. Play earned Bargaining Chips to push five distinct buyers higher, sell for cash to upgrade your tools and storefront, or display genuine pieces in your 60-slot Private Gallery for steady ticket income and showcase bonuses.
 
 **Controls:**
 
 - **Act 1 — Blind Locker Auction:** Move mouse or drag inside the locker viewport to sweep your flashlight and hold 0.9s over markers to reveal clues. Bid with buttons or `Space` / `1` (Open/Bid), `2` (Jump Bid), `B` (Instant Buyout), `P` (Pass / Bluff-Trap).
 - **Act 2 — Top-Down Restoration Workshop:** Drag across the relic to scrub grime (`1` Wet Sponge), clear patina (`2` Deep Brush/Scalpel/Swab), buff polish (`3`), perform material Micro-Surgery (`4`), and hover 2.5x Loupe (`5`) or UV Lamp (`6`) over cleaned marks. Toggle Field Guide (`F`), stamp Genuine (`G`) or Replica (`R`), and carry to counter (`Space` / `Enter`).
-- **Act 3 — Front Shop Counter & Gallery:** Select from 5 buyers, play Strategic Bargaining Chips (`1`–`4`), negotiate with Steady Ask (`Q`) or Bold Push (`E`), Accept & Sell (`S`), or Enshrine in Gallery (`K`).
+- **Act 3 — Front Shop Counter & Gallery:** Select from 5 buyers, play Strategic Bargaining Chips (`1`–`4`), negotiate with Steady Ask (`Q`) or Bold Push (`E`), Accept & Sell (`S`), or Display in Gallery (`K`).
 
 **Category:** Casual / Simulation
 
