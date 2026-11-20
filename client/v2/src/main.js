@@ -37,6 +37,8 @@ import {
   openShopModal,
   openContractsModal,
   claimBailout,
+  claimBailoutAd,
+  claimTicketVault,
   syncCoachDock,
   renderGalleryModal,
   renderShopModal,
@@ -50,6 +52,7 @@ import {
   playerBuyout,
   playerPass,
   triggerXrayScan,
+  requestEmptyLockerRefundAd,
   startNewAuctionInChapter,
   handleAct1Keydown
 } from './act1_auction.js';
@@ -59,6 +62,7 @@ import {
   renderAct2UI,
   scrubSurfaceAt,
   selectWorkshopTool,
+  requestWorkshopScratchRepairAd,
   stampRelicDecision,
   completeWorkshopToCounter,
   toggleFieldGuide,
@@ -75,6 +79,8 @@ import {
   playBargainingChip,
   submitCounterAsk,
   requestCuratorAdBoost,
+  requestBuyerRescueAd,
+  requestFraudWaiverAd,
   finalizeCounterSale,
   finalizeCounterEnshrine,
   proceedAfterCounterRecap,
@@ -120,8 +126,9 @@ function updateHud() {
   document.getElementById('btn-hud-contracts').innerHTML =
     `${iconSvg('scroll')} <span>${t('hud.contracts')}</span><em class="hud-count-badge">${gameState.commissions.length}</em>`;
   document.getElementById('btn-hud-shop').innerHTML = `${iconSvg('shop')} <span>${t('hud.shop')}</span>`;
-  document.getElementById('btn-hud-gallery').innerHTML =
-    `${iconSvg('vault')} <span>${t('hud.gallery')}</span><em class="hud-count-badge">${getGalleryCount()}/${getTotalRelicCount()}</em>`;
+  const galBtn = document.getElementById('btn-hud-gallery');
+  galBtn.innerHTML = `${iconSvg('vault')} <span>${t('hud.gallery')}</span><em class="hud-count-badge">${getGalleryCount()}/${getTotalRelicCount()}</em>`;
+  galBtn.classList.toggle('has-vault', (gameState.ext?.ticketBoxCash || 0) >= 50);
 
   const muteBtn = document.getElementById('btn-hud-mute');
   if (muteBtn) {
@@ -169,6 +176,7 @@ function switchActScreen(actName) {
 function applyLanguage(lang) {
   setLang(lang);
   document.documentElement.lang = lang;
+  clearTransientFeedback();
   updateHud();
   if (gameState.act === 'act1') renderAct1UI();
   else if (gameState.act === 'act2') renderAct2UI();
@@ -222,6 +230,7 @@ function bindGlobalEvents() {
     });
   });
   document.getElementById('btn-claim-bailout')?.addEventListener('click', claimBailout);
+  document.getElementById('btn-claim-bailout-ad')?.addEventListener('click', claimBailoutAd);
   document.getElementById('btn-coach-skip')?.addEventListener('click', () => {
     gameState.tutorialDone = true;
     syncCoachDock();
@@ -237,6 +246,7 @@ function bindGlobalEvents() {
 
   // Act 2 buttons
   document.getElementById('btn-act2-guide-toggle')?.addEventListener('click', toggleFieldGuide);
+  document.getElementById('btn-act2-repair-ad')?.addEventListener('click', requestWorkshopScratchRepairAd);
   document.getElementById('btn-stamp-genuine')?.addEventListener('click', () => stampRelicDecision('genuine'));
   document.getElementById('btn-stamp-replica')?.addEventListener('click', () => stampRelicDecision('replica'));
   document.getElementById('btn-act2-counter')?.addEventListener('click', completeWorkshopToCounter);
@@ -245,6 +255,7 @@ function bindGlobalEvents() {
   document.getElementById('btn-act3-steady')?.addEventListener('click', () => submitCounterAsk(false));
   document.getElementById('btn-act3-bold')?.addEventListener('click', () => submitCounterAsk(true));
   document.getElementById('btn-act3-ad')?.addEventListener('click', requestCuratorAdBoost);
+  document.getElementById('btn-act3-rescue')?.addEventListener('click', requestBuyerRescueAd);
   document.getElementById('btn-act3-sell')?.addEventListener('click', finalizeCounterSale);
   document.getElementById('btn-act3-keep')?.addEventListener('click', finalizeCounterEnshrine);
 
@@ -367,9 +378,11 @@ window.__SH_V2__ = {
   playerBid,
   playerBuyout,
   playerPass,
+  requestEmptyLockerRefundAd,
   selectWorkshopTool,
   scrubSurfaceAt,
   isPointOnRelic,
+  requestWorkshopScratchRepairAd,
   triggerSurgeryFinalAction,
   getWorkshopSurgeryTargets,
   stampRelicDecision,
@@ -377,9 +390,12 @@ window.__SH_V2__ = {
   selectCounterBuyer,
   playBargainingChip,
   submitCounterAsk,
+  requestBuyerRescueAd,
+  requestFraudWaiverAd,
   finalizeCounterSale,
   finalizeCounterEnshrine,
   proceedAfterCounterRecap,
+  claimTicketVault,
   openGalleryModal,
   openShopModal,
   openContractsModal,

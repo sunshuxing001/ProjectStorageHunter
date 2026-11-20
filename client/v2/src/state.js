@@ -10,8 +10,8 @@ import {
 export const STATE_RANK_XP = [
   0, 120, 300, 620, 1100, 1800, 2750, 4000, 5600, 7600, 10200, 13500
 ];
-export const STATE_TOOL_UPGRADE_COSTS = { 1: 450, 2: 1600, 3: 5200, 4: 18000, 5: 56000 };
-export const STATE_SHOP_UPGRADE_COSTS = { 1: 650, 2: 2800, 3: 11000, 4: 42000, 5: 135000 };
+export const STATE_TOOL_UPGRADE_COSTS = { 1: 450, 2: 1600, 3: 5800, 4: 22000, 5: 72000 };
+export const STATE_SHOP_UPGRADE_COSTS = { 1: 650, 2: 2800, 3: 12500, 4: 48000, 5: 155000 };
 
 export const STATE_VARIANCE_TABLE = [
   { id: 'standard', mult: 1.0, weight: 0.60 },
@@ -196,16 +196,36 @@ function getAverageStartBidForChapter(chIdx) {
   return Math.round(sum / dist.relicKeys.length);
 }
 
-function createCommissionFromTemplate(tpl, refChIdx) {
+export function getTodayDateKey() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+export function depositGalleryVisitorTips(roundRoyalties) {
+  if (!roundRoyalties || roundRoyalties <= 0 || !gameState.ext) return 0;
+  const tip = Math.max(15, Math.round((roundRoyalties * 0.35) / 5) * 5);
+  const cap = Math.max(600, roundRoyalties * 18);
+  const prev = gameState.ext.ticketBoxCash || 0;
+  gameState.ext.ticketBoxCash = Math.min(cap, prev + tip);
+  return gameState.ext.ticketBoxCash - prev;
+}
+
+function createCommissionFromTemplate(tpl, refChIdx, isDaily = false) {
   const baseRef = getAverageStartBidForChapter(refChIdx);
-  const rewardCash = Math.max(250, Math.round((baseRef * (tpl.rewardCashMult || 1.4)) / 5) * 5);
+  const baseCash = Math.max(250, Math.round((baseRef * (tpl.rewardCashMult || 1.4)) / 5) * 5);
+  const rewardCash = isDaily ? Math.round((baseCash * 2) / 5) * 5 : baseCash;
+  const rewardSeals = (tpl.rewardSeals || 1) + (isDaily ? 1 : 0);
   return {
     uid: `ctr_${tpl.id}_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
     templateId: tpl.id,
     progress: 0,
     targetCount: tpl.targetCount || 1,
     rewardCash,
-    rewardSeals: tpl.rewardSeals || 1
+    rewardSeals,
+    isDaily: !!isDaily
   };
 }
 
@@ -228,7 +248,18 @@ export function ensureCommissionsPopulated() {
     const candidates = pool.filter((tpl) => !activeIds.has(tpl.id));
     const pickFrom = candidates.length ? candidates : pool;
     const picked = pickFrom[Math.floor(Math.random() * pickFrom.length)];
-    gameState.commissions.push(createCommissionFromTemplate(picked, maxCh));
+    gameState.commissions.push(createCommissionFromTemplate(picked, maxCh, false));
+  }
+
+  const today = getTodayDateKey();
+  if (gameState.ext && gameState.ext.dailyBountyDate !== today && gameState.commissions.length > 0) {
+    const first = gameState.commissions[0];
+    if (!first.isDaily) {
+      first.rewardCash = Math.round(((first.rewardCash || 300) * 2) / 5) * 5;
+      first.rewardSeals = (first.rewardSeals || 1) + 1;
+      first.isDaily = true;
+    }
+    gameState.ext.dailyBountyDate = today;
   }
   return gameState.commissions;
 }
@@ -433,6 +464,7 @@ export function rollNewEpisode(chapterIdx = gameState.currentChapter, forcedReli
 }
 
 export function serializeState() {
+  if (gameState.ext) gameState.ext.lastActiveTs = Date.now();
   return JSON.stringify({
     v: 2,
     cash: gameState.cash,
@@ -506,6 +538,18 @@ export function loadSavedState() {
       gameState.rivalGrudges = { joe: 0, elena: 0, tex: 0 };
     }
     gameState.ext = normalizeExtensionState(data.ext);
+
+    if (getGalleryCount() > 0 && gameState.ext.lastActiveTs > 0) {
+      const elapsedSec = (Date.now() - gameState.ext.lastActiveTs) / 1000;
+      if (elapsedSec >= 300) {
+        const hrs = Math.min(4, elapsedSec / 3600);
+        const perRound = getTotalGalleryRoyaltyPerRound();
+        const offlineCash = Math.max(30, Math.round((perRound * hrs * 3.5) / 5) * 5);
+        const cap = Math.max(600, perRound * 18);
+        gameState.ext.ticketBoxCash = Math.min(cap, (gameState.ext.ticketBoxCash || 0) + offlineCash);
+      }
+    }
+    gameState.ext.lastActiveTs = Date.now();
 
     if (data.episode && data.episode.relicKey && CATALOG_V2.relics[data.episode.relicKey]) {
       const ep = data.episode;

@@ -2,15 +2,15 @@
 
 ## Upload files
 
-- Game: `../crazygames_build/index.html` — 14,783,524 bytes (14.78 MB / 14.10 MiB), one standalone HTML file. Only the official CrazyGames SDK v3 loads externally.
-- Backup archive: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 10,673,183 bytes (10.18 MiB). The portal HTML5 upload field takes `index.html`, not the ZIP.
+- Game: `../crazygames_build/index.html` — 14,804,892 bytes (14.80 MB / 14.12 MiB), one standalone HTML file (Basic Launch). Run `python3 client/tools/build_crazygames.py --full` to generate `../crazygames_build/index_full_ads.html` (and `../storage_hunter_crazygames_v2.0.0-full-ads.zip`) for Full Launch commercial IAA builds (rewarded + midgame interstitials enabled). Only the official CrazyGames SDK v3 loads externally.
+- Backup archive: `../storage_hunter_crazygames_v1.1.0-basic.zip` — 10,677,861 bytes (10.18 MiB). The portal HTML5 upload field takes `index.html`, not the ZIP.
 - Covers: `cover_landscape_1920x1080.png`, `cover_800x450.png`, `cover_portrait_800x1200.png`, `cover_square_800x800.png`.
 - Landscape video: `preview_landscape_1920x1080.mp4` — 1920×1080, 17.162 seconds, 4,445,645 bytes.
 - Portrait video: `preview_portrait_1080x1620.mp4` — 1080×1620, 17.196 seconds, 9,096,537 bytes.
 
-Build outputs (`crazygames_build/`, `.zip`, `build-manifest.json`) are ignored by git. Run `python3 client/tools/build_crazygames.py` to regenerate the standalone HTML, ZIP and authoritative `build-manifest.json` (SHA256 `b3ba27f7edbd2cbda277ad6da7906488c74b430e0a7cdbcea90d999f35d901ac`). Submit as HTML5 / Canvas 2D.
+Build outputs (`crazygames_build/`, `.zip`, `build-manifest.json`) are ignored by git. Run `python3 client/tools/build_crazygames.py` to regenerate the Basic standalone HTML, ZIP and authoritative `build-manifest.json` (SHA256 `4e61365ae846c5b2c4db2d7faea2efdc998bac47c5156f59d9b48efc565eb8ad`), or pass `--full` for the Full Ads commercial build. Submit as HTML5 / Canvas 2D.
 
-`RELEASE_MODE = 'basic'` disables ad requests by default (`?ads=1` enables QA simulation for SDK integration checks). Optional X-Ray probes and counter boosts use earned in-game cash or optional ads when enabled; there are no real-money purchases. Starting cash is $1,200. Platform mute, document visibility and ad mute share one audio pipeline, and SDK `gameplayStart`/`gameplayStop` transitions respect CrazyGames's 1-second throttle window with trailing state synchronization.
+`RELEASE_MODE = 'basic'` disables ad requests by default (`?ads=1` enables QA simulation for SDK integration checks; `--full` builds `RELEASE_MODE = 'full'`). Optional X-Ray probes, empty-locker 80% insurance, workshop scratch repair, buyer walkout rescue, fraud fine waiver, 2x gallery ticket vault claims, free contract swaps, VIP bailout backing, counter curator boosts, and capped midgame interstitials (3-round / 180s cooldown, reset on rewarded ad completion) power pure-IAA monetization with zero real-money purchases. Starting cash is $1,200. Platform mute, document visibility and ad mute share one audio pipeline, and SDK `gameplayStart`/`gameplayStop` transitions respect CrazyGames's 1-second throttle window with trailing state synchronization.
 
 ## Suggested portal metadata
 

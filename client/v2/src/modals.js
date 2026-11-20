@@ -3,6 +3,7 @@ import { getAssetUrlByKey, getRelicImageUrl, isRelicSidewaysFlatlay } from './as
 import { iconSvg } from './icons.js';
 import { t, pickText } from './i18n.js';
 import { audioEngine } from './audio.js';
+import { crazyBridge } from './sdk.js';
 import { getAlignmentSummary } from './extensions.js';
 import {
   gameState,
@@ -42,7 +43,10 @@ export function clearTransientFeedback() {
     noticeTimer = null;
   }
   const toast = document.getElementById('toast-notice');
-  if (toast) toast.classList.remove('show');
+  if (toast) {
+    toast.classList.remove('show');
+    toast.textContent = '';
+  }
   const fxLayer = document.getElementById('fx-float-layer');
   if (fxLayer) fxLayer.innerHTML = '';
 }
@@ -141,7 +145,18 @@ export function renderGalleryModal() {
       synergy.bonusPct > 0
         ? `<div class="showcase-syn-pill">${iconSvg('compass')} ${t('modal.showcase_synergy_active', { desc: `+${synergy.bonusPct}%` })}</div>`
         : '';
+    const vaultCash = gameState.ext?.ticketBoxCash || 0;
+    const vaultHtml = vaultCash > 0 ? `
+      <div class="ticket-vault-banner">
+        <span>${iconSvg('coin')} ${t('modal.ticket_vault_label', { amt: vaultCash.toLocaleString() })}</span>
+        <div class="ticket-vault-btns">
+          <button type="button" id="btn-claim-tickets" class="btn-secondary-slate">${t('modal.ticket_claim_1x', { amt: vaultCash.toLocaleString() })}</button>
+          ${!crazyBridge.adsDisabled ? `<button type="button" id="btn-claim-tickets-ad" class="btn-primary-brass">${iconSvg('video')} ${t('modal.ticket_claim_2x_ad', { amt: (vaultCash * 2).toLocaleString() })}</button>` : ''}
+        </div>
+      </div>
+    ` : '';
     showcaseBox.innerHTML = `
+      ${vaultHtml}
       <div class="showcase-head">
         <div>
           <strong>${iconSvg('pedestal')} ${t('modal.showcase_title')}</strong>
@@ -151,6 +166,8 @@ export function renderGalleryModal() {
       </div>
       <div class="showcase-grid">${slots}</div>
     `;
+    document.getElementById('btn-claim-tickets')?.addEventListener('click', () => claimTicketVault(false));
+    document.getElementById('btn-claim-tickets-ad')?.addEventListener('click', () => claimTicketVault(true));
     showcaseBox.querySelectorAll('[data-feature-key]').forEach((btn) => {
       btn.addEventListener('click', () => {
         toggleShowcaseRelic(btn.getAttribute('data-feature-key'));
@@ -227,6 +244,26 @@ export function renderGalleryModal() {
   });
 }
 
+export function claimTicketVault(useAd = false) {
+  const raw = gameState.ext?.ticketBoxCash || 0;
+  if (raw <= 0) return;
+  const applyClaim = (mult) => {
+    const gain = Math.round(raw * mult);
+    gameState.ext.ticketBoxCash = 0;
+    gameState.cash += gain;
+    audioEngine.playCoin();
+    spawnMoneyFloat(gain, document.getElementById('hud-cash-pill'));
+    saveStateNow();
+    modalsHooks.onHudUpdate();
+    renderGalleryModal();
+  };
+  if (useAd && !crazyBridge.adsDisabled) {
+    crazyBridge.requestRewardedAd({ onFinished: () => applyClaim(2) });
+  } else {
+    applyClaim(1);
+  }
+}
+
 export function openGalleryModal() {
   clearTransientFeedback();
   renderGalleryModal();
@@ -273,7 +310,7 @@ export function renderContractsModal() {
         return `
           <div class="contract-card">
             <div class="contract-meta">
-              <div class="contract-title">${iconSvg('scroll')} ${pickText(tpl.title)} <strong>(${c.progress}/${c.targetCount})</strong></div>
+              <div class="contract-title">${iconSvg('scroll')} ${c.isDaily ? `<span class="daily-bounty-pill">${t('act1.daily_tag')}</span>` : ''}${pickText(tpl.title)} <strong>(${c.progress}/${c.targetCount})</strong></div>
               <div class="contract-desc">${pickText(tpl.desc)}</div>
               <div class="meter-bar"><div class="fill polish" style="width:${pct}%"></div></div>
             </div>
@@ -282,6 +319,7 @@ export function renderContractsModal() {
               <button type="button" class="btn-secondary-slate btn-mini-swap" data-swap-contract="${idx}" ${gameState.cash < swapCost ? 'disabled' : ''}>
                 ${t('modal.contract_refresh', { cost: swapCost.toLocaleString() })}
               </button>
+              ${!crazyBridge.adsDisabled ? `<button type="button" class="btn-primary-indigo btn-mini-swap" data-swap-contract-ad="${idx}">${iconSvg('video')} ${t('modal.contract_refresh_ad')}</button>` : ''}
             </div>
           </div>
         `;
@@ -301,6 +339,22 @@ export function renderContractsModal() {
           modalsHooks.onHudUpdate();
           renderContractsModal();
         }
+      });
+    });
+
+    listEl.querySelectorAll('[data-swap-contract-ad]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-swap-contract-ad'));
+        crazyBridge.requestRewardedAd({
+          onFinished: () => {
+            if (refreshCommissionSlot(idx)) {
+              audioEngine.playTone(620, 0.08, 'triangle', 0.12);
+              saveStateNow();
+              modalsHooks.onHudUpdate();
+              renderContractsModal();
+            }
+          }
+        });
       });
     });
   }
@@ -365,6 +419,9 @@ export function renderShopModal() {
 
   const toolCost = STATE_TOOL_UPGRADE_COSTS[gameState.toolTier];
   const shopCost = STATE_SHOP_UPGRADE_COSTS[gameState.shopTier];
+  const showCharter = gameState.toolTier >= 4 || gameState.shopTier >= 4 || gameState.cash >= 60000;
+  const pTier = gameState.ext?.prestigeTier || 0;
+  const pCost = getCharterCost();
 
   const list = document.getElementById('shop-upgrades-list');
   list.innerHTML = `
@@ -388,7 +445,30 @@ export function renderShopModal() {
         ${shopCost ? t('modal.upgrade_btn', { cost: shopCost.toLocaleString() }) : t('modal.maxed')}
       </button>
     </div>
+    ${showCharter ? `
+    <div class="upgrade-card">
+      <div class="upgrade-ico">${iconSvg('flame')}</div>
+      <div class="upgrade-info">
+        <h4>${t('modal.prestige_title', { tier: pTier })}</h4>
+        <p>${t('modal.prestige_desc')}</p>
+      </div>
+      <button type="button" id="btn-shop-buy-charter" class="btn-primary-brass" ${gameState.cash < pCost ? 'disabled' : ''}>
+        ${t('modal.prestige_btn', { cost: pCost.toLocaleString() })}
+      </button>
+    </div>` : ''}
   `;
+
+  document.getElementById('btn-shop-buy-charter')?.addEventListener('click', (e) => {
+    const charterCost = getCharterCost();
+    if (gameState.cash < charterCost) return;
+    gameState.cash -= charterCost;
+    gameState.ext.prestigeTier = (gameState.ext?.prestigeTier || 0) + 1;
+    audioEngine.playFanfare();
+    spawnMoneyFloat(-charterCost, e.currentTarget);
+    saveStateNow();
+    modalsHooks.onHudUpdate();
+    renderShopModal();
+  });
 
   document.getElementById('btn-upgrade-tool')?.addEventListener('click', (e) => {
     const cost = STATE_TOOL_UPGRADE_COSTS[gameState.toolTier];
@@ -436,6 +516,11 @@ export function checkAndShowBailout() {
   document.getElementById('bailout-title').textContent = t('bailout.title');
   document.getElementById('bailout-body').textContent = t('bailout.body');
   document.getElementById('btn-claim-bailout').textContent = t('bailout.btn');
+  const adBtn = document.getElementById('btn-claim-bailout-ad');
+  if (adBtn) {
+    adBtn.hidden = crazyBridge.adsDisabled;
+    adBtn.innerHTML = `${iconSvg('video')} ${t('bailout.btn_ad')}`;
+  }
   modal.classList.add('active');
   modalsHooks.onSyncGameplay();
   return true;
@@ -449,6 +534,21 @@ export function claimBailout() {
   scheduleSave();
   modalsHooks.onHudUpdate();
   modalsHooks.onSyncGameplay();
+}
+
+export function claimBailoutAd() {
+  if (crazyBridge.adsDisabled) return;
+  crazyBridge.requestRewardedAd({
+    onFinished: () => {
+      gameState.cash += 1600;
+      audioEngine.playCoin();
+      spawnMoneyFloat(1600, document.getElementById('hud-cash-pill'));
+      document.getElementById('modal-bailout')?.classList.remove('active');
+      scheduleSave();
+      modalsHooks.onHudUpdate();
+      modalsHooks.onSyncGameplay();
+    }
+  });
 }
 
 export function syncCoachDock() {

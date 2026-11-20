@@ -14,7 +14,8 @@ python3 client/tools/generate_v2_catalog.py
 python3 client/tools/check_js.py
 
 # 2. 构建 CrazyGames 独立单文件（内联全部图片与音频）及备用 ZIP
-python3 client/tools/build_crazygames.py
+python3 client/tools/build_crazygames.py         # 默认生成 Basic 无广告提审包
+python3 client/tools/build_crazygames.py --full  # 生成 Full Launch 全广告变现商业包（激励视频 + 局间插屏）
 
 # 3. 录制横竖版 17 秒 V2 实机预览视频
 python3 client/tools/record_previews.py
@@ -29,8 +30,9 @@ python3 client/tests/test_crazygames.py
 ### 交付物路径清单（当前实测规格）
 | 用途 | 路径 | 实测规格（低于平台上限） |
 | :--- | :--- | :--- |
-| **Step 1 后台直传游戏文件** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `14,783,524 bytes` / `14.10 MiB`，远低于 18 MiB 上限） |
-| **备用完整压缩包** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `10,673,183 bytes` / `10.18 MiB`） |
+| **Step 1 后台直传游戏文件（Basic 提审）** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `14,804,892 bytes` / `14.12 MiB`，远低于 18 MiB 上限） |
+| **商业全广告版本（Full Launch）** | `client/crazygames_build/index_full_ads.html` | `--full` 模式单文件（开启全套激励视频与局间插屏冷却体系） |
+| **备用完整压缩包（Basic）** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `10,677,861 bytes` / `10.18 MiB`） |
 | **横版主封面 (16:9)** | `client/submission/cover_landscape_1920x1080.png` | `1920×1080` PNG（左上角预留平台角标安全暗区） |
 | **列表缩略图 (16:9)** | `client/submission/cover_800x450.png` | `800×450` PNG |
 | **竖版封面 (2:3)** | `client/submission/cover_portrait_800x1200.png` | `800×1200` PNG |
@@ -44,7 +46,7 @@ python3 client/tests/test_crazygames.py
 
 ## 二、Step 1: Upload（上传与基础配置）
 
-- **发布模式**：选择 **`Basic`**（`RELEASE_MODE = 'basic'`，无广告请求；`?ads=1` 可用于 QA 测试广告钩子）
+- **发布模式**：首次过审选择 **`Basic`**（`RELEASE_MODE = 'basic'`，无广告请求；`?ads=1` 可用于 QA 测试全部广告点位）；过审开放变现后使用 `--full` 构建 **`Full`** 模式（启用激励视频与局间插屏）
 - **Game name \***：`Storage Hunter: Clean & Flip`
 - **Game engine \***：`HTML5`
 - **Does your game save progress? \***：**`Yes, using the Data Module from the CrazyGames SDK`**

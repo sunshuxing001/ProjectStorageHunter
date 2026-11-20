@@ -11,6 +11,9 @@ export function createDefaultExtensionState() {
     orthodoxPts: 0,
     syndicatePts: 0,
     prestigeTier: 0,
+    ticketBoxCash: 0,
+    lastActiveTs: Date.now(),
+    dailyBountyDate: '',
     advancedTools: []
   };
 }
@@ -22,6 +25,9 @@ export function normalizeExtensionState(rawExt) {
     orthodoxPts: Number.isFinite(rawExt.orthodoxPts) ? Math.max(0, Math.round(rawExt.orthodoxPts)) : 0,
     syndicatePts: Number.isFinite(rawExt.syndicatePts) ? Math.max(0, Math.round(rawExt.syndicatePts)) : 0,
     prestigeTier: Number.isFinite(rawExt.prestigeTier) ? Math.max(0, Math.min(99, Math.round(rawExt.prestigeTier))) : 0,
+    ticketBoxCash: Number.isFinite(rawExt.ticketBoxCash) ? Math.max(0, Math.round(rawExt.ticketBoxCash)) : 0,
+    lastActiveTs: Number.isFinite(rawExt.lastActiveTs) && rawExt.lastActiveTs > 0 ? Math.round(rawExt.lastActiveTs) : Date.now(),
+    dailyBountyDate: typeof rawExt.dailyBountyDate === 'string' ? rawExt.dailyBountyDate.slice(0, 16) : '',
     advancedTools: Array.isArray(rawExt.advancedTools)
       ? rawExt.advancedTools.filter((t) => typeof t === 'string')
       : []

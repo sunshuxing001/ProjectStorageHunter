@@ -642,11 +642,37 @@ export function pullTarpOpen() {
   scheduleSave();
 }
 
+export function requestEmptyLockerRefundAd() {
+  const ep = gameState.episode;
+  if (!ep || ep.outcome !== 'empty_junk' || ep.emptyRefunded || !ep.winningCost || crazyBridge.adsDisabled) return;
+  const refundAmt = Math.max(40, Math.round((ep.winningCost * 0.80) / 5) * 5);
+  crazyBridge.requestRewardedAd({
+    onFinished: () => {
+      ep.emptyRefunded = true;
+      ep.bountyEarned = (ep.bountyEarned || 0) + refundAmt;
+      gameState.cash += refundAmt;
+      audioEngine.playCoin();
+      spawnMoneyFloat(refundAmt, document.getElementById('hud-cash-pill'));
+      showNotice(t('act1.empty_refund_done', { amt: refundAmt.toLocaleString() }), 'success');
+      act1Hooks.onHudUpdate();
+      renderAct1UI();
+      scheduleSave();
+    }
+  });
+}
+
 export function proceedFromAct1() {
   const ep = gameState.episode;
   if (!ep) return;
   if (ep.outcome === 'empty_junk' || act1Runtime.stageOverlay === 'lost') {
-    startNewAuctionInChapter(gameState.currentChapter);
+    if (ep.outcome === 'empty_junk') crazyBridge.notifyEpisodeCompleted();
+    if (crazyBridge.canShowMidgameAd(gameState.totalEpisodes)) {
+      crazyBridge.requestMidgameAd({
+        onFinished: () => startNewAuctionInChapter(gameState.currentChapter)
+      });
+    } else {
+      startNewAuctionInChapter(gameState.currentChapter);
+    }
     return;
   }
   act1Hooks.onEnterWorkshop();
@@ -812,7 +838,8 @@ export function renderAct1UI() {
     const firstCtr = gameState.commissions[0];
     const tpl = firstCtr && (CATALOG_V2.commissionTemplates || []).find((x) => x.id === firstCtr.templateId);
     if (firstCtr && tpl) {
-      contractBar.innerHTML = `${iconSvg('scroll')} <span>${t('act1.contract_strip', {
+      const dailyBadge = firstCtr.isDaily ? `<span class="daily-bounty-pill">${t('act1.daily_tag')}</span> ` : '';
+      contractBar.innerHTML = `${iconSvg('scroll')} ${dailyBadge}<span>${t('act1.contract_strip', {
         title: pickText(tpl.title),
         cur: firstCtr.progress,
         tgt: firstCtr.targetCount
@@ -913,13 +940,17 @@ export function renderAct1UI() {
     } else if (act1Runtime.stageOverlay === 'tarp_revealed') {
       overlay.hidden = false;
       if (ep.outcome === 'empty_junk') {
+        const showEmptyAd = !crazyBridge.adsDisabled && !ep.emptyRefunded && ep.winningCost > 0;
+        const refundAmt = showEmptyAd ? Math.max(40, Math.round((ep.winningCost * 0.80) / 5) * 5) : 0;
         overlay.innerHTML = `
           <div class="tarp-card">
             <div class="tarp-badge">${iconSvg('warn')} ${t('act1.tarp_empty_title')}</div>
             <p class="tarp-desc">${t('act1.tarp_empty_body', { scrap: ep.scrapEarned.toLocaleString() })}</p>
+            ${showEmptyAd ? `<button type="button" id="btn-act1-empty-refund" class="btn-primary-indigo">${iconSvg('video')} ${t('act1.btn_empty_refund_ad', { amt: refundAmt.toLocaleString() })}</button>` : ''}
             <button type="button" id="btn-proceed-act1" class="btn-primary-brass">${iconSvg('arrow_right')} ${t('act1.next_unit')}</button>
           </div>
         `;
+        document.getElementById('btn-act1-empty-refund')?.addEventListener('click', requestEmptyLockerRefundAd);
       } else {
         const varLabel = t(`act1.variance.${ep.varianceId}`);
         const rotCls = isRelicSidewaysFlatlay(ep.relicKey) ? 'relic-upright-rot' : '';

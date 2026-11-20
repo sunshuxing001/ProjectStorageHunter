@@ -391,7 +391,7 @@ def main():
             assert page.evaluate("() => window.__SH_V2__.gameState.toolTier") == 2, "Tool tier did not persist across reload"
             assert page.evaluate("() => Object.keys(window.__SH_V2__.gameState.gallery).length") == 1, "Gallery did not persist across reload"
 
-            # ?ads=1 mode check
+            # ?ads=1 mode check (rewarded placements + midgame interstitial cooldown pacing)
             page.goto(base_url + '?ads=1', wait_until='domcontentloaded')
             wait_boot(page)
             page.evaluate("() => { window.__SH_V2__.startNewAuctionInChapter(0); window.__SH_V2__.switchActScreen('act1'); }")
@@ -401,6 +401,94 @@ def main():
             page.wait_for_timeout(120)
             ads_req = page.evaluate("() => window.__cgCalls.adsRequested")
             assert 'rewarded' in ads_req, f"?ads=1 rewarded ad did not fire: {ads_req}"
+
+            # Act 2 Scratch Repair Ad
+            page.evaluate("""() => {
+              const s = window.__SH_V2__;
+              s.gameState.episode.workshop.scratches = 2;
+              s.gameState.episode.workshop.polishPct = 40;
+              s.gameState.episode.workshop.adScratchFixed = false;
+              s.switchActScreen('act2');
+            }""")
+            page.wait_for_timeout(120)
+            assert page.locator('#btn-act2-repair-ad').is_visible(), "Scratch repair ad button not visible in ?ads=1"
+            page.click('#btn-act2-repair-ad')
+            page.wait_for_timeout(120)
+            w_fixed = page.evaluate("() => window.__SH_V2__.gameState.episode.workshop")
+            assert w_fixed['scratches'] == 0 and w_fixed['polishPct'] == 100, f"Scratch repair ad failed: {w_fixed}"
+
+            # Act 3 Buyer Walkout Rescue Ad
+            page.evaluate("""() => {
+              const s = window.__SH_V2__;
+              s.gameState.episode.outcome = 'authentic';
+              s.gameState.episode.workshop.playerStamp = 'genuine';
+              s.gameState.episode.counter = null;
+              s.switchActScreen('act3');
+              const c = s.gameState.episode.counter;
+              c.buyers[c.selectedBuyer].walked = true;
+              c.buyers[c.selectedBuyer].patience = 0;
+              c.buyers[c.selectedBuyer].mood = 'walked';
+              s.switchActScreen('act3');
+            }""")
+            page.wait_for_timeout(100)
+            assert page.locator('#btn-act3-rescue').is_visible(), "Buyer rescue ad button not visible"
+            page.click('#btn-act3-rescue')
+            page.wait_for_timeout(120)
+            rescued_b = page.evaluate("() => { const c = window.__SH_V2__.gameState.episode.counter; return c.buyers[c.selectedBuyer]; }")
+            assert rescued_b['walked'] is False and rescued_b['patience'] >= 2, f"Buyer rescue ad failed: {rescued_b}"
+
+            # Act 3 Fraud Fine Waiver Ad + Recap Near-Miss Goal box
+            page.evaluate("""() => {
+              const s = window.__SH_V2__;
+              s.gameState.cash = 1000;
+              s.gameState.reputationXp = 200;
+              s.gameState.episode.outcome = 'counterfeit';
+              s.gameState.episode.workshop.playerStamp = 'genuine';
+              s.gameState.episode.counter.settled = true;
+              s.gameState.episode.counter.disposition = 'sell';
+              s.gameState.episode.counter.fraudCaughtFine = 120;
+              s.gameState.episode.counter.fraudWaived = false;
+              s.gameState.episode.counter.saleAmount = -120;
+              s.gameState.episode.counter.fraudMsg = 'Fraud caught test';
+              s.switchActScreen('act3');
+            }""")
+            page.wait_for_timeout(100)
+            assert page.locator('.recap-goal-box').is_visible(), "Recap near-miss goal progress box missing"
+            assert page.locator('#btn-act3-waive-fine').is_visible(), "Fraud waiver ad button not visible"
+            page.click('#btn-act3-waive-fine')
+            page.wait_for_timeout(120)
+            waived = page.evaluate("() => ({ cash: window.__SH_V2__.gameState.cash, xp: window.__SH_V2__.gameState.reputationXp, c: window.__SH_V2__.gameState.episode.counter })")
+            assert waived['cash'] == 1120 and waived['xp'] == 245 and waived['c']['fraudWaived'] is True, f"Fraud waiver ad failed: {waived}"
+
+            # Gallery Ticket Vault 2x Ad
+            page.evaluate("""() => {
+              const s = window.__SH_V2__;
+              s.gameState.ext.ticketBoxCash = 200;
+              s.saveStateNow();
+            }""")
+            page.click('#btn-hud-gallery')
+            page.wait_for_timeout(100)
+            assert page.locator('#btn-claim-tickets-ad').is_visible(), "Gallery 2x ticket ad button not visible"
+            cash_pre_vault = page.evaluate("() => window.__SH_V2__.gameState.cash")
+            page.click('#btn-claim-tickets-ad')
+            page.wait_for_timeout(120)
+            post_vault = page.evaluate("() => ({ cash: window.__SH_V2__.gameState.cash, box: window.__SH_V2__.gameState.ext.ticketBoxCash })")
+            assert post_vault['cash'] == cash_pre_vault + 400 and post_vault['box'] == 0, f"Ticket vault 2x claim failed: {post_vault}"
+            page.click('#modal-gallery [data-close-modal]')
+
+            # Midgame Ad cooldown reset & trigger after 3 episodes + 180s
+            page.evaluate("() => { window.__SH_V2__.gameState.totalEpisodes = 5; }")
+            assert page.evaluate("() => window.__SH_V2__.crazyBridge.canShowMidgameAd(5)") is False, "Midgame ad did not respect rewarded ad cooldown reset"
+            page.evaluate("""() => {
+              const s = window.__SH_V2__;
+              s.crazyBridge._lastMidgameTs = Date.now() - 200000;
+              s.crazyBridge._episodesSinceMidgame = 2;
+              s.proceedAfterCounterRecap();
+            }""")
+            page.wait_for_timeout(150)
+            ads_after_mid = page.evaluate("() => window.__cgCalls.adsRequested")
+            assert 'midgame' in ads_after_mid, f"Midgame ad failed to fire when eligible: {ads_after_mid}"
+
             print("[Check 4 PASS] Act 3 chip haggling, zero spoilers, distinct buyers, gallery, upgrades, reload & ?ads=1")
 
             # =========================================================
@@ -415,7 +503,8 @@ def main():
                     assert not overflow, f"Horizontal overflow at {vw}x{vh} ({lang})"
                     if lang in ('en', 'es'):
                         body_txt = page.evaluate("() => document.body.innerText")
-                        assert not CJK_RE.search(body_txt), f"CJK leak in {lang} at {vw}x{vh}"
+                        m = CJK_RE.search(body_txt)
+                        assert not m, f"CJK leak in {lang} at {vw}x{vh}: {body_txt[max(0, m.start()-20):m.end()+20]!r}"
 
                 # Audit Contracts & Gallery modals on each viewport in EN & ZH
                 for modal_btn, modal_sel in [('#btn-hud-contracts', '#modal-contracts'), ('#btn-hud-gallery', '#modal-gallery')]:

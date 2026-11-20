@@ -6,8 +6,13 @@ import { audioEngine } from './audio.js';
 import { crazyBridge } from './sdk.js';
 import {
   gameState,
+  STATE_TOOL_UPGRADE_COSTS,
+  STATE_SHOP_UPGRADE_COSTS,
   addReputationXp,
+  getGalleryCount,
+  isChapterUnlocked,
   getTotalGalleryRoyaltyPerRound,
+  depositGalleryVisitorTips,
   evaluateCommissions,
   decrementRivalGrudges,
   getShowcaseSynergy,
@@ -303,6 +308,49 @@ export function requestCuratorAdBoost() {
   });
 }
 
+export function requestBuyerRescueAd() {
+  const ep = gameState.episode;
+  if (!ep || !ep.counter || ep.counter.settled || crazyBridge.adsDisabled) return;
+  const buyer = ep.counter.buyers[ep.counter.selectedBuyer];
+  if (!buyer || !buyer.walked || buyer.rescuedByAd) return;
+
+  crazyBridge.requestRewardedAd({
+    onFinished: () => {
+      buyer.walked = false;
+      buyer.rescuedByAd = true;
+      buyer.patience = Math.min(buyer.maxPatience || 3, 2);
+      buyer.mood = 'curious';
+      audioEngine.playLoupeReveal(1.08);
+      showNotice(t('act3.rescue_success', { name: t(`buyer.${buyer.id}.name`) }), 'success');
+      renderAct3UI();
+      scheduleSave();
+    }
+  });
+}
+
+export function requestFraudWaiverAd() {
+  const ep = gameState.episode;
+  const c = ep?.counter;
+  if (!c || !c.settled || !c.fraudCaughtFine || c.fraudWaived || crazyBridge.adsDisabled) return;
+
+  crazyBridge.requestRewardedAd({
+    onFinished: () => {
+      const fine = c.fraudCaughtFine;
+      c.fraudWaived = true;
+      c.saleAmount = 0;
+      gameState.cash += fine;
+      addReputationXp(45);
+      c.fraudMsg = t('act3.fraud_waived_note');
+      audioEngine.playCoin();
+      spawnMoneyFloat(fine, document.getElementById('hud-cash-pill'));
+      showNotice(c.fraudMsg, 'success');
+      act3Hooks.onHudUpdate();
+      renderAct3UI();
+      saveStateNow();
+    }
+  });
+}
+
 export function finalizeCounterSale() {
   const ep = gameState.episode;
   if (!ep || !ep.counter || ep.counter.settled) return;
@@ -314,6 +362,7 @@ export function finalizeCounterSale() {
 
   let saleAmount = allWalked ? Math.max(15, Math.round(relic.fakeVal * 0.75)) : buyer.offer;
   let fraudMsg = '';
+  let fraudCaughtFine = 0;
   let xpGain = allWalked ? 10 : ep.workshop.grade === 'S' ? 85 : ep.workshop.grade === 'A' ? 60 : 35;
 
   // Fraud check if counterfeit was stamped genuine
@@ -324,6 +373,7 @@ export function finalizeCounterSale() {
       const penaltyBase = Math.max(ep.startBid || 0, ep.winningCost || 0);
       const fine = Math.max(80, Math.round((penaltyBase * 0.45) / 5) * 5);
       saleAmount = -fine;
+      fraudCaughtFine = fine;
       xpGain = -45;
       fraudMsg = t('act3.fraud_caught', {
         name: t(`buyer.${buyer.id}.name`),
@@ -350,6 +400,7 @@ export function finalizeCounterSale() {
   }
 
   const royalties = getTotalGalleryRoyaltyPerRound();
+  if (royalties > 0) depositGalleryVisitorTips(royalties);
   gameState.cash = Math.max(0, gameState.cash + saleAmount + royalties);
 
   if (ep.outcome !== 'counterfeit' && ep.workshop.inspected) {
@@ -387,6 +438,8 @@ export function finalizeCounterSale() {
   c.royaltyEarned = royalties;
   c.commissionEarned = commissionBonus;
   c.fraudMsg = fraudMsg;
+  c.fraudCaughtFine = fraudCaughtFine;
+  c.fraudWaived = false;
 
   const totalCashDelta = saleAmount + royalties + commissionBonus;
   if (totalCashDelta !== 0) {
@@ -429,6 +482,7 @@ export function finalizeCounterEnshrine() {
   }
 
   if (prevRoyalties > 0) {
+    depositGalleryVisitorTips(prevRoyalties);
     gameState.cash += prevRoyalties;
     spawnMoneyFloat(prevRoyalties, document.getElementById('hud-cash-pill'));
   }
@@ -460,7 +514,43 @@ export function finalizeCounterEnshrine() {
 }
 
 export function proceedAfterCounterRecap() {
-  act3Hooks.onNextEpisode();
+  crazyBridge.notifyEpisodeCompleted();
+  if (crazyBridge.canShowMidgameAd(gameState.totalEpisodes)) {
+    crazyBridge.requestMidgameAd({ onFinished: () => act3Hooks.onNextEpisode() });
+  } else {
+    act3Hooks.onNextEpisode();
+  }
+}
+
+function buildRecapGoalHtml() {
+  const toolCost = STATE_TOOL_UPGRADE_COSTS[gameState.toolTier];
+  const shopCost = STATE_SHOP_UPGRADE_COSTS[gameState.shopTier];
+  const nextTool = toolCost ? { cost: toolCost, target: t('modal.tool_tier', { lv: gameState.toolTier + 1 }) } : null;
+  const nextShop = shopCost ? { cost: shopCost, target: t('modal.shop_tier', { lv: gameState.shopTier + 1 }) } : null;
+  const picked = nextTool && nextShop
+    ? (nextTool.cost <= nextShop.cost ? nextTool : nextShop)
+    : (nextTool || nextShop);
+
+  if (picked) {
+    const pct = Math.max(4, Math.min(100, Math.round((gameState.cash / Math.max(1, picked.cost)) * 100)));
+    const left = Math.max(0, picked.cost - gameState.cash);
+    const label = left === 0
+      ? t('act3.goal_upgrade_ready', { target: picked.target })
+      : t('act3.goal_upgrade_left', { target: picked.target, left: left.toLocaleString(), pct });
+    return `<div class="recap-goal-box"><div>${iconSvg('star')} ${label}</div><div class="recap-goal-bar"><div class="recap-goal-fill" style="width:${pct}%"></div></div></div>`;
+  }
+
+  for (let i = 0; i < CATALOG_V2.districts.length; i++) {
+    if (!isChapterUnlocked(i)) {
+      const dist = CATALOG_V2.districts[i];
+      const rule = dist.unlockRule || { rank: i + 1, gallery: i * 3 };
+      const leftGal = Math.max(1, rule.gallery - getGalleryCount());
+      const pct = Math.max(4, Math.min(100, Math.round((getGalleryCount() / Math.max(1, rule.gallery)) * 100)));
+      const label = t('act3.goal_chapter_left', { name: pickText(dist.wingMeta), left: leftGal, rank: rule.rank });
+      return `<div class="recap-goal-box"><div>${iconSvg('star')} ${label}</div><div class="recap-goal-bar"><div class="recap-goal-fill" style="width:${pct}%"></div></div></div>`;
+    }
+  }
+  return '';
 }
 
 export function renderAct3UI() {
@@ -541,9 +631,11 @@ export function renderAct3UI() {
     const commEarned = c.commissionEarned || 0;
     const net = ep.scrapEarned + ep.bountyEarned + c.saleAmount + c.royaltyEarned + commEarned - ep.winningCost;
     const nextRoyalty = getTotalGalleryRoyaltyPerRound();
+    const canWaive = c.fraudCaughtFine > 0 && !c.fraudWaived && !crazyBridge.adsDisabled;
     recapPanel.innerHTML = `
       <div class="recap-head">${iconSvg('coin')} ${t('act3.recap_title')}</div>
       ${c.fraudMsg ? `<div class="recap-fraud">${c.fraudMsg}</div>` : ''}
+      ${canWaive ? `<button type="button" id="btn-act3-waive-fine" class="btn-primary-indigo">${iconSvg('video')} ${t('act3.btn_waive_fine_ad', { fine: c.fraudCaughtFine.toLocaleString() })}</button>` : ''}
       <div class="recap-rows">
         <div class="recap-row"><span>${t('act3.recap_cost')}</span><strong class="neg">-$${ep.winningCost.toLocaleString()}</strong></div>
         <div class="recap-row"><span>${t('act3.recap_scrap')}</span><strong class="pos">+$${(ep.scrapEarned + ep.bountyEarned).toLocaleString()}</strong></div>
@@ -552,8 +644,10 @@ export function renderAct3UI() {
         ${commEarned > 0 ? `<div class="recap-row"><span>${t('act3.recap_commission')}</span><strong class="pos">+$${commEarned.toLocaleString()}</strong></div>` : ''}
         <div class="recap-row total"><span>${t('act3.recap_net')}</span><strong class="${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' : '-'}$${Math.abs(net).toLocaleString()}</strong></div>
       </div>
+      ${buildRecapGoalHtml()}
       <button type="button" id="btn-act3-next-ep" class="btn-primary-emerald">${iconSvg('arrow_right')} ${t('act3.recap_next')}</button>
     `;
+    document.getElementById('btn-act3-waive-fine')?.addEventListener('click', requestFraudWaiverAd);
     document.getElementById('btn-act3-next-ep')?.addEventListener('click', proceedAfterCounterRecap);
     return;
   }
@@ -637,6 +731,7 @@ export function renderAct3UI() {
   const btnSteady = document.getElementById('btn-act3-steady');
   const btnBold = document.getElementById('btn-act3-bold');
   const btnAd = document.getElementById('btn-act3-ad');
+  const btnRescue = document.getElementById('btn-act3-rescue');
   const btnSell = document.getElementById('btn-act3-sell');
   const btnKeep = document.getElementById('btn-act3-keep');
 
@@ -652,6 +747,11 @@ export function renderAct3UI() {
     const showAd = !crazyBridge.adsDisabled && !buyer.adBoosted && !buyer.walked;
     btnAd.hidden = !showAd;
     btnAd.innerHTML = `${iconSvg('video')} ${t('act3.btn_curator_ad')}`;
+  }
+  if (btnRescue) {
+    const showRescue = !crazyBridge.adsDisabled && buyer.walked && !buyer.rescuedByAd;
+    btnRescue.hidden = !showRescue;
+    btnRescue.innerHTML = `${iconSvg('video')} ${t('act3.btn_rescue_ad', { name: t(`buyer.${buyer.id}.name`) })}`;
   }
   if (btnSell) {
     const allWalked = Object.values(c.buyers).every((b) => b.walked);

@@ -8,6 +8,7 @@ import base64
 import io
 import json
 import re
+import sys
 from hashlib import sha256
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -266,6 +267,7 @@ def inline_assets_into_bundle(js_text: str, catalog: dict | None = None) -> tupl
 
 
 def main():
+    full_mode = '--full' in sys.argv
     catalog = json.loads((V2_DIR / 'data' / 'catalog_v2.json').read_text(encoding='utf-8'))
     catalog_stats = validate_v2_catalog(catalog)
 
@@ -277,7 +279,11 @@ def main():
 
     # Validate rules before HTML assembly
     assert 'https://sdk.crazygames.com/crazygames-sdk-v3.js' in html_tpl
-    assert re.search(r"const RELEASE_MODE\s*=\s*'basic'", js_bundle), 'Release must remain Basic'
+    if full_mode:
+        js_bundle, swapped = re.subn(r"const RELEASE_MODE\s*=\s*'basic'", "const RELEASE_MODE = 'full'", js_bundle, count=1)
+        assert swapped == 1 and re.search(r"const RELEASE_MODE\s*=\s*'full'", js_bundle), 'Failed to switch RELEASE_MODE to full'
+    else:
+        assert re.search(r"const RELEASE_MODE\s*=\s*'basic'", js_bundle), 'Release must remain Basic'
     assert js_bundle.count('crazyBridge.happytime()') <= 4, 'Too many happytime() calls'
     for ip_term in FORBIDDEN_IP_TERMS:
         assert ip_term not in js_bundle and ip_term not in html_tpl, f'Forbidden IP term: {ip_term}'
@@ -311,9 +317,10 @@ def main():
 
     build_dir = ROOT / 'crazygames_build'
     build_dir.mkdir(exist_ok=True)
-    (build_dir / 'index.html').write_bytes(html_bytes)
+    out_html_name = 'index_full_ads.html' if full_mode else 'index.html'
+    (build_dir / out_html_name).write_bytes(html_bytes)
 
-    zip_path = ROOT / f'storage_hunter_crazygames_v{ZIP_VERSION}.zip'
+    zip_path = ROOT / ('storage_hunter_crazygames_v2.0.0-full-ads.zip' if full_mode else f'storage_hunter_crazygames_v{ZIP_VERSION}.zip')
     with ZipFile(zip_path, 'w', ZIP_DEFLATED, compresslevel=9) as zf:
         zf.writestr('index.html', html_bytes)
     with ZipFile(zip_path) as zf:
@@ -322,9 +329,9 @@ def main():
         assert zf.read('index.html') == html_bytes
 
     manifest = {
-        'version': VERSION,
+        'version': '2.0.0-full' if full_mode else VERSION,
         'engine': 'HTML5 / Canvas 2D',
-        'launchMode': 'Basic Launch (ads disabled)',
+        'launchMode': 'Full Launch (IAA rewarded + midgame ads enabled)' if full_mode else 'Basic Launch (ads disabled)',
         'archive': zip_path.name,
         'districts': catalog_stats['districts'],
         'relics': catalog_stats['relics'],
@@ -333,7 +340,8 @@ def main():
         'fileCount': 1,
         'entrySha256': sha256(html_bytes).hexdigest(),
     }
-    (ROOT / 'submission' / 'build-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    if not full_mode:
+        (ROOT / 'submission' / 'build-manifest.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(manifest, indent=2))
 
 

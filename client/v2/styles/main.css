@@ -196,6 +196,10 @@ html, body {
 .hud-btn:hover {
   border-color: var(--brass-bright);
 }
+.hud-btn.has-vault {
+  border-color: #fde68a;
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.35);
+}
 .hud-count-badge {
   font-style: normal;
   font-size: 11px;
@@ -932,9 +936,37 @@ button:disabled {
 .fill.grime { background: #f59e0b; }
 .fill.patina { background: #38bdf8; }
 .fill.polish { background: #34d399; }
+.scratch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-height: 20px;
+}
 .scratch-line {
   font-size: 12px;
   color: var(--parchment-dim);
+}
+.btn-mini-ad {
+  padding: 2px 7px;
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 6px;
+  border: 1px solid #a78bfa;
+  background: linear-gradient(135deg, #4c1d95, #312e81);
+  color: #f5f3ff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.btn-mini-ad[hidden] {
+  display: none;
+}
+.btn-mini-ad .sh-ico {
+  width: 12px;
+  height: 12px;
 }
 
 .guide-rule {
@@ -1424,6 +1456,72 @@ button:disabled {
   padding-top: 8px;
   border-top: 1px solid var(--border-brass);
   font-size: 17px;
+}
+.recap-goal-box {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(224, 179, 84, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--brass-bright);
+  font-weight: 700;
+}
+.recap-goal-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.recap-goal-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--brass), var(--emerald-hi));
+  transition: width 0.25s ease;
+}
+.bailout-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.daily-bounty-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #120e0b;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+  flex-shrink: 0;
+}
+.ticket-vault-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(34, 24, 14, 0.92);
+  border: 1px solid var(--brass-bright);
+  font-size: 12px;
+  color: var(--brass-bright);
+  font-weight: 800;
+}
+.ticket-vault-btns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ticket-vault-btns button {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 11.5px;
 }
 .pos { color: var(--emerald-hi); }
 .neg { color: var(--danger-soft); }

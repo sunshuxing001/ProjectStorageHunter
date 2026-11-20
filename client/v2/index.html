@@ -172,7 +172,10 @@
                 <div class="meter-bar"><div id="act2-polish-bar" class="fill polish"></div></div>
               </div>
             </div>
-            <div id="act2-scratches-txt" class="scratch-line">Scratches: 0</div>
+            <div class="scratch-row">
+              <div id="act2-scratches-txt" class="scratch-line">Scratches: 0</div>
+              <button type="button" id="btn-act2-repair-ad" class="btn-mini-ad" hidden></button>
+            </div>
           </div>
 
           <div class="guide-card">
@@ -260,6 +263,7 @@
               <button type="button" id="btn-act3-steady" class="btn-secondary-slate"></button>
               <button type="button" id="btn-act3-bold" class="btn-primary-brass"></button>
               <button type="button" id="btn-act3-ad" class="btn-primary-indigo full-span" hidden></button>
+              <button type="button" id="btn-act3-rescue" class="btn-primary-brass full-span" hidden></button>
             </div>
 
             <div class="disposition-btns">
@@ -322,7 +326,10 @@
     <div class="modal-card compact">
       <h3 id="bailout-title">GUILD CREDIT</h3>
       <p id="bailout-body" class="modal-sub"></p>
-      <button type="button" id="btn-claim-bailout" class="btn-primary-emerald"></button>
+      <div class="bailout-btns">
+        <button type="button" id="btn-claim-bailout" class="btn-primary-emerald"></button>
+        <button type="button" id="btn-claim-bailout-ad" class="btn-primary-brass" hidden></button>
+      </div>
     </div>
   </div>
 

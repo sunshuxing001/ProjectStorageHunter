@@ -996,6 +996,26 @@ function handleInspectionHover(x, y, dtMs) {
   }
 }
 
+export function requestWorkshopScratchRepairAd() {
+  const ep = gameState.episode;
+  if (!ep || crazyBridge.adsDisabled || ep.workshop.scratches <= 0 || ep.workshop.adScratchFixed) return;
+  crazyBridge.requestRewardedAd({
+    onFinished: () => {
+      ep.workshop.scratches = 0;
+      ep.workshop.adScratchFixed = true;
+      act2Runtime.scratchesList = [];
+      act2Runtime.polishGrid.fill(1);
+      act2Runtime.shineSweep = 1.0;
+      redrawCleanLayer();
+      recomputeWorkshopMetrics();
+      audioEngine.playAutoFinishSweep();
+      showNotice(t('act2.repair_ad_done'), 'success');
+      renderAct2UI();
+      scheduleSave();
+    }
+  });
+}
+
 export function selectWorkshopTool(tool) {
   act2Runtime.activeTool = tool;
   audioEngine.stopScrub();
@@ -1366,7 +1386,15 @@ function renderWorkshopMeters() {
   document.getElementById('act2-polish-label').textContent = t('act2.polish');
   document.getElementById('act2-polish-pct').textContent = `${w.polishPct}%`;
   document.getElementById('act2-polish-bar').style.width = `${w.polishPct}%`;
-  document.getElementById('act2-scratches-txt').textContent = t('act2.scratches', { n: w.scratches });
+  const scrEl = document.getElementById('act2-scratches-txt');
+  if (scrEl) scrEl.textContent = t('act2.scratches', { n: w.scratches });
+
+  const btnRepair = document.getElementById('btn-act2-repair-ad');
+  if (btnRepair) {
+    const showRepair = !crazyBridge.adsDisabled && w.scratches > 0 && !w.adScratchFixed;
+    btnRepair.hidden = !showRepair;
+    btnRepair.innerHTML = `${iconSvg('video')} ${t('act2.btn_repair_ad')}`;
+  }
 
   const gradeEl = document.getElementById('act2-grade-badge');
   if (gradeEl) {

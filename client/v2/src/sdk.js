@@ -18,6 +18,10 @@ export class CrazyGamesBridge {
     this._resyncTimer = null;
     this._onMuteChange = null;
     this._onGameLock = null;
+    this._lastMidgameTs = Date.now();
+    this._episodesSinceMidgame = 0;
+    this.midgameCooldownMs = 180000;
+    this.minEpisodesForMidgame = 3;
   }
 
   bindListeners({ onMuteChange, onGameLock }) {
@@ -161,6 +165,58 @@ export class CrazyGamesBridge {
     }
   }
 
+  notifyEpisodeCompleted() {
+    this._episodesSinceMidgame += 1;
+  }
+
+  canShowMidgameAd(totalEpisodes = 0) {
+    if (!this.available || this.adsDisabled || this.adPending) return false;
+    if (totalEpisodes < 2) return false;
+    if (this._episodesSinceMidgame < this.minEpisodesForMidgame) return false;
+    if (Date.now() - this._lastMidgameTs < this.midgameCooldownMs) return false;
+    return true;
+  }
+
+  requestMidgameAd({ onStarted, onFinished } = {}) {
+    if (this.adPending || !this.available || this.adsDisabled) {
+      if (onFinished) onFinished();
+      return Promise.resolve(false);
+    }
+    this.adPending = true;
+    this.gameplayStop();
+    if (this._onGameLock) this._onGameLock(true);
+    if (this._onMuteChange) this._onMuteChange(true);
+
+    return new Promise((resolve) => {
+      let settled = false;
+      const done = (err) => {
+        if (settled) return;
+        settled = true;
+        this.adPending = false;
+        this._lastMidgameTs = Date.now();
+        this._episodesSinceMidgame = 0;
+        if (this._onGameLock) this._onGameLock(false);
+        if (this._onMuteChange) this._onMuteChange(this.isEffectivelyMuted());
+        if (err && err.code === 'adsDisabled') this.adsDisabled = true;
+        if (onFinished) onFinished();
+        resolve(!err);
+      };
+
+      try {
+        const res = this.sdk.ad.requestAd('midgame', {
+          adStarted: () => {
+            if (onStarted) onStarted();
+          },
+          adFinished: () => done(null),
+          adError: (e) => done(e || { code: 'adError' })
+        });
+        if (res && typeof res.catch === 'function') res.catch(done);
+      } catch (e) {
+        done(e);
+      }
+    });
+  }
+
   requestRewardedAd({ onStarted, onFinished, onError } = {}) {
     if (this.adPending) return Promise.resolve(false);
     if (!this.available || this.adsDisabled) {
@@ -185,6 +241,8 @@ export class CrazyGamesBridge {
           if (onError) onError(err);
           resolve(false);
         } else {
+          this._lastMidgameTs = Date.now();
+          this._episodesSinceMidgame = 0;
           if (onFinished) onFinished();
           resolve(true);
         }
