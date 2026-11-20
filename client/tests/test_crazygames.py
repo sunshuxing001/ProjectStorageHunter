@@ -151,7 +151,7 @@ def main():
             after_open = page.evaluate("() => window.__cgCalls")
             assert after_open['gameplayStop'] > prev_stops, "Opening modal must trigger gameplayStop"
             page.click('#modal-shop [data-close-modal]')
-            page.wait_for_timeout(80)
+            page.wait_for_timeout(1100)
             after_close = page.evaluate("() => window.__cgCalls")
             assert after_close['gameplayStart'] > cg_calls['gameplayStart'], "Closing modal must resume gameplayStart"
 
@@ -160,7 +160,37 @@ def main():
             assert page.evaluate("() => window.__SH_V2__.audioEngine.externalMuted") is True
             page.evaluate("() => window.__triggerCgMute(false)")
             assert page.evaluate("() => window.__SH_V2__.audioEngine.externalMuted") is False
-            print("[Check 1 PASS] Boot, SDK Basic compliance, gameplayStart/Stop & mute sync")
+
+            # Also verify unbundled native ES Module entry (/v2/index.html) has 0 missing imports / 404s
+            esm_page = context.new_page()
+            esm_errors = []
+            esm_page.on('pageerror', lambda err: esm_errors.append(f'esm.pageerror: {err}'))
+            esm_page.on('console', lambda msg: esm_errors.append(f'esm.{msg.type}: {msg.text}') if msg.type == 'error' else None)
+            esm_page.on('response', lambda r: esm_errors.append(f'esm.http.{r.status}: {r.url}') if r.status >= 400 else None)
+            esm_url = f"http://127.0.0.1:{server.server_port}/v2/index.html"
+            esm_page.goto(esm_url, wait_until='domcontentloaded')
+            wait_boot(esm_page)
+            for mbtn, mclose in [('#btn-hud-contracts', '#modal-contracts [data-close-modal]'), ('#btn-hud-shop', '#modal-shop [data-close-modal]'), ('#btn-hud-gallery', '#modal-gallery [data-close-modal]')]:
+                esm_page.click(mbtn)
+                esm_page.wait_for_timeout(40)
+                esm_page.click(mclose)
+            audio_info = page.evaluate("""async () => {
+                const eng = window.__SH_V2__.audioEngine;
+                eng.init();
+                await eng.decodedPromise;
+                const keys = Object.keys(eng.buffers);
+                const durs = {};
+                for (const k of ['bgm_auction', 'bgm_workshop', 'bgm_salon', 'sfx_stamp', 'sfx_loupe', 'sfx_surgery', 'sfx_chip', 'sfx_fanfare']) {
+                    durs[k] = eng.buffers[k] ? eng.buffers[k].duration : 0;
+                }
+                return { count: keys.length, durs };
+            }""")
+            assert audio_info['count'] == 15, f"Expected 15 decoded audio clips, got {audio_info}"
+            for k, d in audio_info['durs'].items():
+                assert d > 0.4, f"Audio clip {k} invalid duration: {d}"
+            assert len(esm_errors) == 0, f"ESM /v2/ dev errors: {esm_errors}"
+            esm_page.close()
+            print("[Check 1 PASS] Boot, SDK Basic compliance, gameplayStart/Stop, mute sync & ESM /v2/ zero-error check")
 
             # =========================================================
             # CHECK 2: Act 1 Flashlight Hotspots, Elena Counterfeit Tell & Bluff-Trap
@@ -394,6 +424,14 @@ def main():
                     ov_m = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
                     assert not ov_m, f"Modal {modal_sel} overflow at {vw}x{vh}"
                     page.click(f'{modal_sel} [data-close-modal]')
+
+            # Verify Act 1 above-the-fold fit on Desktop (1280x720) and CrazyGames Embed (907x510)
+            for vp_w, vp_h in [(1280, 720), (907, 510)]:
+                page.set_viewport_size({'width': vp_w, 'height': vp_h})
+                page.evaluate("() => { window.__SH_V2__.applyLanguage('en'); window.__SH_V2__.switchActScreen('act1'); }")
+                page.wait_for_timeout(120)
+                bid_box = page.locator('#btn-act1-bid1').bounding_box()
+                assert bid_box and bid_box['y'] + bid_box['height'] <= vp_h, f"Act 1 bid button below fold at {vp_w}x{vp_h}: {bid_box}"
 
             # Capture compact 360x540 Act 2 screenshot & verify zero-scroll single-screen layout
             page.set_viewport_size({'width': 360, 'height': 540})

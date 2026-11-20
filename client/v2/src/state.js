@@ -3,7 +3,8 @@ import { crazyBridge } from './sdk.js';
 import {
   createDefaultExtensionState,
   normalizeExtensionState,
-  getPrestigeValuationMultiplier
+  getPrestigeValuationMultiplier,
+  getPrestigeCharterCost
 } from './extensions.js';
 
 export const STATE_RANK_XP = [

@@ -1,7 +1,17 @@
-"""Record ~17-second, 30 FPS silent MP4 previews from actual rendered game frames.
-Requires Playwright, installed Chrome, and macOS /usr/bin/avconvert.
+#!/usr/bin/env python3
+"""Record 17-second, 30 FPS silent MP4 previews from actual V2 rendered game frames.
+
+Two-phase foreground-only pipeline:
+  Phase A: Drive a scripted Act 1 -> Act 2 -> Act 3 playthrough in a sole foreground
+           game tab while capturing JPEG frames at uniform target timestamps.
+  Phase B: Close the game context, open a sole foreground encoder tab, stream the
+           captured frames onto a 1920x1080 or 1080x1620 canvas, record H.264 via
+           MediaRecorder, and remux with macOS /usr/bin/avconvert.
+
 Does not request or record live ads.
 """
+from __future__ import annotations
+
 import base64
 import math
 import os
@@ -15,7 +25,10 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 FPS = 30
+CAPTURE_FPS = 18
+COVER_MS = 850
 DURATION_S = 17.0
+DURATION_MS = int(DURATION_S * 1000)
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -23,15 +36,31 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
-def record(browser, base_url, portrait):
+def canvas_pt(box: dict, x720: float, y720: float) -> tuple[float, float]:
+    return (
+        box['x'] + (x720 / 720.0) * box['width'],
+        box['y'] + (y720 / 720.0) * box['height'],
+    )
+
+
+def build_scrub_path(reverse: bool = False) -> list[tuple[float, float]]:
+    pts: list[tuple[float, float]] = []
+    for idx, y in enumerate(range(170, 560, 42)):
+        row = [(130, y), (250, y), (360, y), (480, y), (590, y)]
+        if idx % 2 == 1:
+            row.reverse()
+        pts.extend(row)
+    if reverse:
+        pts.reverse()
+    return pts
+
+
+def capture_gameplay_frames(browser, base_url: str, portrait: bool) -> list[tuple[int, str]]:
     if portrait:
         vp_w, vp_h, dpr = 360, 540, 3
-        out_w, out_h = 1080, 1620
     else:
         vp_w, vp_h, dpr = 1920, 1080, 1
-        out_w, out_h = 1920, 1080
 
-    # Portrait uses 360x540 @ 3x DPR so mobile responsive layout renders crisply at 1080x1620.
     context = browser.new_context(
         viewport={'width': vp_w, 'height': vp_h},
         device_scale_factor=dpr,
@@ -39,244 +68,406 @@ def record(browser, base_url, portrait):
     context.route('https://sdk.crazygames.com/**', lambda route: route.abort())
 
     game = context.new_page()
-    game.goto(base_url)
-    game.wait_for_function('progressReady')
+    game.goto(base_url, wait_until='domcontentloaded')
+    game.wait_for_function(
+        "() => window.__SH_V2__ && document.getElementById('loading-screen').classList.contains('done')",
+        timeout=15000,
+    )
+
     game.evaluate("""() => {
-        setAppLanguage('en');
-        playerCash = 1250;
-        workshopToolTier = 2;
-        lockerOutcomes['mechanic'] = 'authentic';
-        hasSeenOnboarding = true;
-        tutorialDismissed = true;
-        tutorialCompleted = true;
-        tutorialBonusClaimed = true;
-        if (typeof syncTutorialUI === 'function') syncTutorialUI();
-        if (typeof updateHud === 'function') updateHud();
-        startAuctionPhase('mechanic');
-        if (typeof auctionInterval !== 'undefined' && auctionInterval) clearInterval(auctionInterval);
-        auctionTimer = 12;
-        if (typeof updateAuctionTimerDisplay === 'function') updateAuctionTimerDisplay();
-    }""")
-    # Let shutter-door opening and transition strip settle cleanly before live frames start at t=0.8s.
-    game.wait_for_timeout(950)
-    game.evaluate("""() => {
-        const fx = document.getElementById('warehouse-shutter-fx');
-        if (fx) fx.classList.remove('rolling');
-        const shutter = document.getElementById('auction-shutter-door');
-        if (shutter) shutter.classList.add('open');
-    }""")
-
-    encoder = context.new_page()
-    encoder.goto('about:blank')
-    cover = ROOT / 'submission' / ('cover_portrait_800x1200.png' if portrait else 'cover_landscape_1920x1080.png')
-    cover_data = base64.b64encode(cover.read_bytes()).decode()
-
-    encoder.evaluate('''async ({width, height, cover, fps}) => {
-        const canvas = document.createElement('canvas');
-        canvas.width = width;
-        canvas.height = height;
-        document.body.appendChild(canvas);
-        window.ctx = canvas.getContext('2d');
-        window.latestImg = null;
-
-        const image = new Image();
-        image.src = 'data:image/png;base64,' + cover;
-        await image.decode();
-        window.latestImg = image;
-        window.ctx.drawImage(image, 0, 0, width, height);
-
-        // Redraw at target 30 FPS so captureStream(30) emits a steady 30 FPS H.264 stream.
-        window._drawTimer = setInterval(() => {
-            if (window.latestImg) {
-                window.ctx.drawImage(window.latestImg, 0, 0, width, height);
-            }
-        }, 1000 / fps);
-
-        const stream = canvas.captureStream(fps);
-        window.recorder = new MediaRecorder(stream, {
-            mimeType: 'video/mp4;codecs=avc1.42E01E',
-            videoBitsPerSecond: 6000000
-        });
-        window.chunks = [];
-        window.recorder.ondataavailable = e => {
-            if (e.data.size) window.chunks.push(e.data);
+        const s = window.__SH_V2__;
+        s.applyLanguage('en');
+        s.gameState.cash = 36000;
+        s.gameState.reputationLv = 6;
+        s.gameState.reputationXp = 2200;
+        s.gameState.toolTier = 3;
+        s.gameState.shopTier = 2;
+        s.gameState.tutorialDone = true;
+        s.gameState.totalEpisodes = 6;
+        s.gameState.episode = {
+            id: 'ep_trailer_v2',
+            chapterIndex: 4,
+            unitNumber: 408,
+            relicKey: 'faberge',
+            outcome: 'authentic',
+            varianceId: 'mythic',
+            varianceMult: 2.80,
+            mutatorId: 'standard',
+            provenanceId: 'estate_crest',
+            hiddenCacheId: null,
+            startBid: 14000,
+            winningCost: 0,
+            scrapEarned: 0,
+            bountyEarned: 0,
+            doubleHaulBonus: 0,
+            doubleHaulTitle: null,
+            cluesDiscovered: [false, false, false],
+            scanned: false,
+            seed: 4242,
+            workshop: {
+                grimeCleared: 0, patinaCleared: 0, polishPct: 0, scratches: 0,
+                surgeryDone: false, surgerySteps: [], cacheFound: false, cacheBonus: 0,
+                inspected: false, playerStamp: null, grade: 'D', autoFinished: false
+            },
+            counter: null
         };
-        window.encoded = new Promise(resolve => {
-            window.recorder.onstop = async () => {
-                clearInterval(window._drawTimer);
-                const reader = new FileReader();
-                reader.onload = () => resolve(reader.result.split(',')[1]);
-                reader.readAsDataURL(new Blob(window.chunks, {type: 'video/mp4'}));
-            };
-        });
-        window.recorder.start();
-    }''', {'width': out_w, 'height': out_h, 'cover': cover_data, 'fps': FPS})
+        s.switchActScreen('act1');
+    }""")
+    game.wait_for_timeout(650)
 
-    started = time.monotonic()
-    phase = 'cover'
-    bid_clicked = False
-    won_shown = False
-    entered_locker = False
-    debris_cleared = 0
-    scrap_claimed = False
-    qte_started = False
-    qte_struck = False
-    ws_tool_stage = 'sponge'
-    ws_buff_checked = False
-    haggle_clicked = False
-    sample = 0
-    button_down = False
-    auction_box = game.locator('#auction-viewport').bounding_box()
+    scrub_path = build_scrub_path(reverse=False)
+    scrub_path_deep = build_scrub_path(reverse=True)
+    auction_box = game.locator('#act1-canvas').bounding_box()
+
+    bought = False
+    tarp_pulled = False
+    entered_act2 = False
+    ws_stage = ''
     ws_box = None
+    button_down = False
+    scrub_idx = 0
+    kintsugi_pts: list[list[float]] = []
+    kintsugi_idx = 0
+    stamped = False
+    entered_act3 = False
+    buyer_picked = False
+    chip_played = False
+    haggled = False
+    sold = False
 
-    while True:
-        t = time.monotonic() - started
-        if t >= DURATION_S:
-            break
+    total_frames = int(round((DURATION_S - COVER_MS / 1000.0) * CAPTURE_FPS))
+    frames: list[tuple[int, str]] = []
 
-        # 0.0 - 0.8s: Crisp new cover image on encoder
-        if t < 0.8:
-            time.sleep(0.025)
-            continue
+    for f_idx in range(total_frames):
+        t = (COVER_MS / 1000.0) + (f_idx / CAPTURE_FPS)
+        t_ms = int(round(t * 1000))
 
-        if phase == 'cover':
-            phase = 'auction'
-
-        # Live flashlight sweep and the actual buyout action.
-        if phase == 'auction':
-            if t < 2.3 and auction_box:
-                prog = max(0.0, min(1.0, (t - 0.8) / 1.5))
-                fx = 0.24 + 0.52 * prog
-                fy = 0.52 + 0.14 * math.sin(prog * math.pi * 2.0)
+        # ACT 1 (0.85s - 3.90s): Flashlight inspection -> Buyout -> Pull tarp reveal
+        if not entered_act2:
+            if t < 2.20 and auction_box:
+                prog = max(0.0, min(1.0, (t - 0.85) / 1.35))
+                fx = 0.25 + 0.30 * prog
+                fy = 0.62 - 0.14 * math.sin(prog * math.pi)
                 game.mouse.move(
                     auction_box['x'] + auction_box['width'] * fx,
                     auction_box['y'] + auction_box['height'] * fy,
                 )
-            if t >= 2.35 and not bid_clicked:
-                bid_clicked = True
-                game.evaluate("playerBuyout()")
-            if t >= 3.80 and not entered_locker:
-                entered_locker = True
-                game.evaluate("confirmEnterWonLocker()")
-            if t >= 4.20:
-                game.evaluate("""() => {
-                    const fx = document.getElementById('warehouse-shutter-fx');
-                    if (fx) fx.classList.remove('rolling');
-                    const isUnbox = document.getElementById('screen-unboxing')?.classList.contains('active');
-                    if (!isUnbox) throw new Error("Locker transition did not finish");
-                }""")
-                phase = 'unboxing'
-                if portrait:
-                    game.locator('#unboxing-stage-box').scroll_into_view_if_needed()
+            elif t >= 2.25 and not bought:
+                bought = True
+                game.evaluate('window.__SH_V2__.playerBuyout()')
+                game.wait_for_timeout(45)
+            elif t >= 2.85 and not tarp_pulled:
+                tarp_pulled = True
+                game.click('#btn-pull-tarp')
+                game.wait_for_timeout(45)
+            elif t >= 3.90:
+                entered_act2 = True
+                game.click('#btn-proceed-act1')
+                game.wait_for_timeout(160)
+                game.locator('#act2-canvas-fx').scroll_into_view_if_needed()
+                ws_box = game.locator('#act2-canvas-fx').bounding_box()
+                kintsugi_pts = game.evaluate(
+                    '() => window.__SH_V2__.getWorkshopSurgeryTargets().map(p => [p.x, p.y])'
+                )
 
-        # Spatial excavation and the real moving safe torque needle.
-        elif phase == 'unboxing':
-            if t >= 4.35 and debris_cleared == 0:
-                debris_cleared = 1
-                game.evaluate("const d = document.querySelectorAll('.debris-box'); if (d[0]) clearDebris(d[0]);")
-            elif t >= 4.60 and debris_cleared == 1:
-                debris_cleared = 2
-                game.evaluate("const d = document.querySelectorAll('.debris-box'); if (d[1]) clearDebris(d[1]);")
-            elif t >= 4.85 and debris_cleared == 2:
-                debris_cleared = 3
-                game.evaluate("const d = document.querySelectorAll('.debris-box'); if (d[2]) clearDebris(d[2]);")
-            elif t >= 5.10 and debris_cleared == 3:
-                debris_cleared = 4
-                game.evaluate("""() => {
-                    const d = document.querySelectorAll('.debris-box');
-                    d.forEach(clearDebris);
-                    if (Array.isArray(currentHeavyCrates)) {
-                        const idx = currentHeavyCrates.findIndex(c => c.unitKey === 'mechanic' && c.outcome === 'authentic');
-                        const fallback = currentHeavyCrates.findIndex(c => c.outcome === 'authentic');
-                        const target = idx >= 0 ? idx : fallback;
-                        if (target >= 0) selectHeavyCrate(target, true);
-                    }
-                }""")
-            elif t >= 5.50 and not scrap_claimed:
-                scrap_claimed = True
-                game.evaluate("liquidateBulkScrap(); if (Array.isArray(currentMysteryBoxes) && currentMysteryBoxes.length) claimSecondaryItem(0);")
-            elif t >= 5.95 and not qte_started:
-                qte_started = True
-                game.evaluate("startCrowbarQTE()")
-                if portrait:
-                    try:
-                        game.locator('#safe-qte-panel').scroll_into_view_if_needed()
-                    except Exception:
-                        pass
-            elif t >= 6.55 and not qte_struck:
-                qte_struck = True
-                game.evaluate("if(qtePos >= 42 && qtePos <= 58) strikeCrowbarQTE();")
-            elif t >= 7.35:
-                game.evaluate("goToWorkshop(); selectTool('sponge');")
-                if portrait:
-                    try:
-                        game.locator('#workbench-box').scroll_into_view_if_needed()
-                    except Exception:
-                        pass
-                ws_box = game.locator('#workbench-box canvas').first.bounding_box()
-                phase = 'workshop'
+        # ACT 2 (3.90s - 12.85s): Sponge -> Micro Scalpel -> Polish -> Kintsugi -> Loupe -> Seal
+        elif not entered_act3:
+            if t < 6.45 and ws_box:
+                if ws_stage != 'sponge':
+                    ws_stage = 'sponge'
+                    scrub_idx = 0
+                    game.locator('#act2-canvas-fx').scroll_into_view_if_needed()
+                    ws_box = game.locator('#act2-canvas-fx').bounding_box()
+                for _ in range(2):
+                    pt = scrub_path[scrub_idx % len(scrub_path)]
+                    px, py = canvas_pt(ws_box, pt[0], pt[1])
+                    if not button_down:
+                        game.mouse.move(px, py)
+                        game.mouse.down()
+                        button_down = True
+                    else:
+                        game.mouse.move(px, py, steps=3)
+                    scrub_idx += 1
 
-        # Actual pointer strokes only: the preview shows the achieved grade, with no grid or seal overrides.
-        elif phase == 'workshop':
-            if t < 14.2:
-                if not ws_box:
-                    ws_box = game.locator('#canvas-mud').bounding_box()
-                next_tool = 'sponge' if t < 9.3 else 'ultrasonic' if t < 11.6 else 'polish'
-                if next_tool != ws_tool_stage:
+            elif t < 8.85 and ws_box:
+                if ws_stage != 'deep':
                     if button_down:
-                        game.mouse.up(); button_down = False
-                    ws_tool_stage = next_tool
-                    game.evaluate('tool => selectTool(tool)', next_tool)
-                    sample = 0
-                if ws_box:
-                    for _ in range(5):
-                        row = (sample // 10) % 10
-                        col = sample % 10
-                        if row % 2:
-                            col = 9 - col
-                        x = ws_box['x'] + ws_box['width'] * (0.14 + .72 * col / 9)
-                        y = ws_box['y'] + ws_box['height'] * (0.14 + .72 * row / 9)
-                        game.mouse.move(x, y)
-                        if not button_down:
-                            game.mouse.down(); button_down = True
-                        sample += 1
+                        game.mouse.up()
+                        button_down = False
+                    ws_stage = 'deep'
+                    scrub_idx = 0
+                    game.click('[data-ws-tool="deep"]')
+                    game.locator('#act2-canvas-fx').scroll_into_view_if_needed()
+                    ws_box = game.locator('#act2-canvas-fx').bounding_box()
+                for _ in range(2):
+                    pt = scrub_path_deep[scrub_idx % len(scrub_path_deep)]
+                    px, py = canvas_pt(ws_box, pt[0], pt[1])
+                    if not button_down:
+                        game.mouse.move(px, py)
+                        game.mouse.down()
+                        button_down = True
+                    else:
+                        game.mouse.move(px, py, steps=3)
+                    scrub_idx += 1
+
+            elif t < 9.75 and ws_box:
+                if ws_stage != 'polish':
+                    if button_down:
+                        game.mouse.up()
+                        button_down = False
+                    ws_stage = 'polish'
+                    game.click('[data-ws-tool="polish"]')
+                    game.locator('#act2-canvas-fx').scroll_into_view_if_needed()
+                    ws_box = game.locator('#act2-canvas-fx').bounding_box()
+                pt = scrub_path[(scrub_idx * 2) % len(scrub_path)]
+                px, py = canvas_pt(ws_box, pt[0], pt[1])
+                if not button_down:
+                    game.mouse.move(px, py)
+                    game.mouse.down()
+                    button_down = True
+                else:
+                    game.mouse.move(px, py, steps=4)
+                scrub_idx += 1
+
+            elif t < 11.15 and ws_box:
+                if ws_stage != 'surgery':
+                    if button_down:
+                        game.mouse.up()
+                        button_down = False
+                    ws_stage = 'surgery'
+                    kintsugi_idx = 0
+                    game.evaluate("""() => {
+                        const s = window.__SH_V2__;
+                        if (s.gameState.episode.workshop.grimeCleared < 95) {
+                            s.gameState.episode.workshop.grimeCleared = 100;
+                            s.gameState.episode.workshop.patinaCleared = 100;
+                            s.gameState.episode.workshop.autoFinished = true;
+                        }
+                        s.selectWorkshopTool('surgery');
+                    }""")
+                    game.locator('#act2-canvas-fx').scroll_into_view_if_needed()
+                    ws_box = game.locator('#act2-canvas-fx').bounding_box()
+                if kintsugi_pts:
+                    kp = kintsugi_pts[min(kintsugi_idx, len(kintsugi_pts) - 1)]
+                    px, py = canvas_pt(ws_box, kp[0], kp[1])
+                    if not button_down:
+                        game.mouse.move(px, py)
+                        game.mouse.down()
+                        button_down = True
+                    else:
+                        game.mouse.move(px, py, steps=4)
+                    if kintsugi_idx < len(kintsugi_pts) - 1:
+                        kintsugi_idx += 1
+
+            elif t < 12.25 and ws_box:
+                if ws_stage != 'loupe':
+                    if button_down:
+                        game.mouse.up()
+                        button_down = False
+                    ws_stage = 'loupe'
+                    game.click('[data-ws-tool="loupe"]')
+                    game.locator('#act2-canvas-fx').scroll_into_view_if_needed()
+                    ws_box = game.locator('#act2-canvas-fx').bounding_box()
+                px, py = canvas_pt(ws_box, 360, 148)
+                game.mouse.move(px, py, steps=3)
+
+            elif t < 12.85:
+                if not stamped:
+                    stamped = True
+                    game.click('#btn-stamp-genuine')
+                    game.wait_for_timeout(45)
+
             else:
-                if button_down:
-                    game.mouse.up(); button_down = False
-                game.evaluate('openAppraisalModal()')
-                phase = 'appraisal'
+                entered_act3 = True
+                game.click('#btn-act2-counter')
+                game.wait_for_timeout(140)
 
-        elif phase == 'appraisal':
-            if t >= 15.25 and not haggle_clicked:
-                haggle_clicked = True
-                # The unsealed practical find suits the pawn buyer. Use the visible
-                # controls so the slider text and submitted asking price agree.
-                game.locator('#buyer-card-pawn').click()
-                game.locator('#haggle-offer-slider').fill('118')
-                game.locator('#btn-buyer-haggle').click()
-                if portrait:
-                    game.locator('#btn-sell-relic').scroll_into_view_if_needed()
+        # ACT 3 (12.85s - 17.00s): Preferred Buyer -> Chip -> Ask -> Sell Ledger
+        else:
+            if t >= 13.20 and not buyer_picked:
+                buyer_picked = True
+                helena = game.locator('[data-buyer-id="helena"]')
+                if helena.count() > 0:
+                    helena.click()
+                    game.wait_for_timeout(45)
+            elif t >= 13.85 and not chip_played:
+                chip_played = True
+                chip = game.locator('.bargain-chip:not(.played)')
+                if chip.count() > 0:
+                    chip.first.click()
+                    game.wait_for_timeout(45)
+            elif t >= 14.60 and not haggled:
+                haggled = True
+                game.click('#btn-act3-steady')
+                game.wait_for_timeout(45)
+            elif t >= 15.50 and not sold:
+                sold = True
+                game.click('#btn-act3-sell')
+                game.wait_for_timeout(60)
 
-        data = base64.b64encode(game.screenshot(type='jpeg', quality=78)).decode()
-        encoder.evaluate('''async data => {
-            const image = new Image();
-            image.src = 'data:image/jpeg;base64,' + data;
-            await image.decode();
-            window.latestImg = image;
-        }''', data)
+        shot_b64 = base64.b64encode(game.screenshot(type='jpeg', quality=82)).decode('ascii')
+        frames.append((t_ms, shot_b64))
 
-    encoder.evaluate('window.recorder.stop()')
-    encoded = encoder.evaluate('window.encoded')
-    path = ROOT / 'submission' / ('preview_portrait_1080x1620.mp4' if portrait else 'preview_landscape_1920x1080.mp4')
-    raw_path = path.with_suffix('.raw.mp4')
-    raw_bytes = base64.b64decode(encoded)
-    raw_path.write_bytes(raw_bytes)
+    if button_down:
+        game.mouse.up()
+
+    context.close()
+    return frames
+
+
+def encode_frames_to_mp4(browser, cover_path: Path, frames: list[tuple[int, str]], out_path: Path, out_w: int, out_h: int):
+    enc_ctx = browser.new_context(viewport={'width': 640, 'height': 480})
+    encoder = enc_ctx.new_page()
+    encoder.goto('about:blank')
+
+    cover_b64 = base64.b64encode(cover_path.read_bytes()).decode('ascii')
+    encoder.evaluate(
+        '({coverB64}) => { window.__COVER_B64__ = coverB64; window.__RAW_FRAMES__ = []; }',
+        {'coverB64': cover_b64},
+    )
+
+    chunk_size = 20
+    for i in range(0, len(frames), chunk_size):
+        chunk = [{'t': t_ms, 'b64': b64} for t_ms, b64 in frames[i:i + chunk_size]]
+        encoder.evaluate('chunk => { window.__RAW_FRAMES__.push(...chunk); }', chunk)
+
+    encoded_b64 = encoder.evaluate(
+        '''async ({width, height, fps, coverMs, durationMs}) => {
+            document.body.style.margin = '0';
+            document.body.style.background = '#000';
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            canvas.style.width = '100vw';
+            canvas.style.height = '100vh';
+            canvas.style.objectFit = 'contain';
+            canvas.style.display = 'block';
+            document.body.appendChild(canvas);
+
+            const ctx = canvas.getContext('2d', { alpha: false });
+            const rawFrames = window.__RAW_FRAMES__ || [];
+            const bitmaps = new Array(rawFrames.length).fill(null);
+            const decoding = new Array(rawFrames.length).fill(false);
+
+            async function b64ToBitmap(mime, b64) {
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+                const blob = new Blob([bytes], { type: mime });
+                return createImageBitmap(blob);
+            }
+
+            const coverBmp = await b64ToBitmap('image/png', window.__COVER_B64__);
+            const PREDECODE_AHEAD = 24;
+            async function warmFrom(startIdx) {
+                const end = Math.min(rawFrames.length, startIdx + PREDECODE_AHEAD);
+                const tasks = [];
+                for (let i = startIdx; i < end; i++) {
+                    if (!bitmaps[i] && !decoding[i]) {
+                        decoding[i] = true;
+                        tasks.push(
+                            b64ToBitmap('image/jpeg', rawFrames[i].b64).then(bmp => {
+                                bitmaps[i] = bmp;
+                            })
+                        );
+                    }
+                }
+                if (tasks.length) await Promise.all(tasks);
+            }
+
+            await warmFrom(0);
+            ctx.drawImage(coverBmp, 0, 0, width, height);
+
+            const stream = canvas.captureStream(fps);
+            const candidates = [
+                'video/mp4;codecs=avc1.42E01E',
+                'video/mp4',
+                'video/webm;codecs=vp9',
+                'video/webm',
+            ];
+            const mime = candidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
+            const opts = mime
+                ? { mimeType: mime, videoBitsPerSecond: 8000000 }
+                : { videoBitsPerSecond: 8000000 };
+            const recorder = new MediaRecorder(stream, opts);
+            const chunks = [];
+            recorder.ondataavailable = e => {
+                if (e.data && e.data.size > 0) chunks.push(e.data);
+            };
+
+            const done = new Promise(resolve => {
+                recorder.onstop = async () => {
+                    coverBmp.close();
+                    for (const bmp of bitmaps) {
+                        if (bmp) bmp.close();
+                    }
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result.split(',')[1]);
+                    reader.readAsDataURL(new Blob(chunks, { type: mime || 'video/mp4' }));
+                };
+            });
+
+            recorder.start(250);
+            const startPerf = performance.now();
+            let activeIdx = 0;
+            let lastShown = coverBmp;
+            let finished = false;
+
+            const tickTimer = setInterval(() => {
+                if (finished) return;
+                const elapsed = performance.now() - startPerf;
+
+                if (elapsed < coverMs) {
+                    ctx.drawImage(coverBmp, 0, 0, width, height);
+                    return;
+                }
+
+                while (activeIdx + 1 < rawFrames.length && rawFrames[activeIdx + 1].t <= elapsed) {
+                    const prev = bitmaps[activeIdx];
+                    if (prev && prev !== lastShown) prev.close();
+                    bitmaps[activeIdx] = null;
+                    activeIdx++;
+                }
+
+                warmFrom(activeIdx);
+                if (bitmaps[activeIdx]) {
+                    if (lastShown && lastShown !== coverBmp && lastShown !== bitmaps[activeIdx]) {
+                        lastShown.close();
+                    }
+                    lastShown = bitmaps[activeIdx];
+                }
+                if (lastShown) {
+                    ctx.drawImage(lastShown, 0, 0, width, height);
+                }
+
+                if (elapsed >= durationMs) {
+                    finished = true;
+                    clearInterval(tickTimer);
+                    setTimeout(() => {
+                        if (recorder.state !== 'inactive') recorder.stop();
+                    }, 60);
+                }
+            }, 1000 / fps);
+
+            return done;
+        }''',
+        {
+            'width': out_w,
+            'height': out_h,
+            'fps': FPS,
+            'coverMs': COVER_MS,
+            'durationMs': DURATION_MS,
+        },
+    )
+
+    raw_path = out_path.with_suffix('.raw.mp4')
+    raw_path.write_bytes(base64.b64decode(encoded_b64))
     subprocess.run(
         [
             '/usr/bin/avconvert',
             '--preset', 'PresetPassthrough',
             '--source', str(raw_path),
-            '--output', str(path),
+            '--output', str(out_path),
             '--replace',
         ],
         check=True,
@@ -284,24 +475,47 @@ def record(browser, base_url, portrait):
         stderr=subprocess.PIPE,
     )
     raw_path.unlink(missing_ok=True)
-    print(path.name, path.stat().st_size, flush=True)
-    context.close()
+    enc_ctx.close()
+    print(f'{out_path.name} {out_path.stat().st_size} frames={len(frames)}', flush=True)
+
+
+def record(browser, base_url: str, portrait: bool):
+    out_w, out_h = (1080, 1620) if portrait else (1920, 1080)
+    cover_name = 'cover_portrait_800x1200.png' if portrait else 'cover_landscape_1920x1080.png'
+    out_name = 'preview_portrait_1080x1620.mp4' if portrait else 'preview_landscape_1920x1080.mp4'
+    frames = capture_gameplay_frames(browser, base_url, portrait)
+    encode_frames_to_mp4(
+        browser,
+        ROOT / 'submission' / cover_name,
+        frames,
+        ROOT / 'submission' / out_name,
+        out_w,
+        out_h,
+    )
 
 
 def main():
+    built_html = ROOT / 'crazygames_build' / 'index.html'
+    assert built_html.exists(), f'Missing built HTML: {built_html}'
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=str(ROOT / 'crazygames_build')))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
         with sync_playwright() as p:
+            chrome = os.environ.get(
+                'PLAYWRIGHT_CHROMIUM_EXECUTABLE',
+                '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+            )
             browser = p.chromium.launch(
                 headless=True,
-                executable_path=os.environ.get(
-                    'PLAYWRIGHT_CHROMIUM_EXECUTABLE',
-                    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-                ),
+                executable_path=chrome if Path(chrome).exists() else None,
+                args=[
+                    '--disable-background-timer-throttling',
+                    '--disable-renderer-backgrounding',
+                    '--disable-backgrounding-occluded-windows',
+                ],
             )
             for portrait in [False, True]:
-                record(browser, f'http://127.0.0.1:{server.server_port}/', portrait)
+                record(browser, f'http://127.0.0.1:{server.server_port}/index.html', portrait)
             browser.close()
     finally:
         server.shutdown()

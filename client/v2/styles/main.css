@@ -151,7 +151,22 @@ html, body {
   border-color: rgba(52, 211, 153, 0.45);
 }
 .rank-pill {
+  position: relative;
+  overflow: hidden;
   color: var(--brass-bright);
+}
+.rank-pill::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--brass), var(--brass-bright));
+  transform-origin: left center;
+  width: calc((100% - 16px) * var(--rank-pct, 10) / 100);
+  transition: width 0.28s ease;
 }
 .hud-actions {
   display: flex;
@@ -306,7 +321,7 @@ button:disabled {
 .game-shell {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 10px 14px 24px;
+  padding: 8px 14px 10px;
 }
 .act-screen {
   display: none;
@@ -663,13 +678,43 @@ button:disabled {
   border: 1px solid var(--border-brass);
   flex-shrink: 0;
 }
+.rival-card.bid-pop {
+  animation: shBidPop 0.28s ease;
+}
+@keyframes shBidPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
 .rival-info {
+  flex: 1;
   min-width: 0;
+}
+.rival-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
 }
 .rival-name {
   font-size: 13px;
   font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+.rival-status-tag {
+  font-size: 10px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 99px;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+.rival-status-tag.lead { background: rgba(247, 217, 139, 0.2); color: var(--brass-bright); border: 1px solid var(--brass); }
+.rival-status-tag.sweat { background: rgba(251, 146, 60, 0.2); color: #fdba74; border: 1px solid #fb923c; }
+.rival-status-tag.skeptic { background: rgba(248, 113, 113, 0.2); color: #fca5a5; border: 1px solid #f87171; }
+.rival-status-tag.fold { background: rgba(255, 255, 255, 0.08); color: var(--parchment-dim); border: 1px solid rgba(255, 255, 255, 0.16); }
 .rival-role {
   font-size: 11px;
   color: var(--brass);
@@ -677,9 +722,11 @@ button:disabled {
 .rival-speech {
   font-size: 12px;
   color: var(--parchment-dim);
-  white-space: nowrap;
+  line-height: 1.28;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .act1-bid-dock {
@@ -1003,11 +1050,11 @@ button:disabled {
 
 /* ACT 3: Counter */
 #screen-act3.active {
-  min-height: calc(100dvh - 82px);
+  min-height: 0;
   background-size: cover;
   background-position: center;
   border-radius: 14px;
-  padding: 14px;
+  padding: 12px 14px;
   border: 1px solid var(--border-brass);
   box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.65);
 }
@@ -1094,7 +1141,23 @@ button:disabled {
   object-fit: cover;
   flex-shrink: 0;
 }
+.buyer-meta { min-width: 0; flex: 1; }
+.buyer-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .buyer-name { font-size: 13px; font-weight: 800; }
+.buyer-match-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(224, 179, 84, 0.16);
+  border: 1px solid rgba(224, 179, 84, 0.55);
+  color: var(--brass-bright);
+  flex-shrink: 0;
+}
+.buyer-match-pill .sh-ico { width: 10px; height: 10px; }
 .buyer-tag { font-size: 11px; color: var(--parchment-dim); }
 .buyer-offer-line { font-size: 13px; font-weight: 900; color: var(--emerald-hi); margin-top: 2px; }
 
@@ -1896,17 +1959,123 @@ button:disabled {
   }
 }
 
-@media (max-height: 520px) and (min-width: 600px) {
+@media (max-height: 580px) and (min-width: 721px) {
   .top-hud {
-    padding: 4px 10px;
+    padding: 4px max(10px, calc((100% - 1212px) / 2));
+    gap: 6px;
   }
-  .game-shell {
-    padding: 6px 10px 46px;
+  .hud-brand strong { font-size: 13px; }
+  .hud-brand span { display: none; }
+  .hud-pill { padding: 3px 8px; font-size: 11.5px; }
+  .hud-btn { min-height: 30px; padding: 3px 8px; font-size: 11.5px; }
+  .hud-btn.icon-only { width: 30px; padding: 3px; }
+  .coach-dock { margin-top: 3px; padding: 3px 10px; }
+  .coach-text { font-size: 11.5px; }
+  .btn-coach-skip { min-height: 22px; padding: 2px 8px; font-size: 11px; }
+  .game-shell { padding: 4px 10px 6px; }
+  .act-screen.active { gap: 4px; }
+
+  /* Compact Embed Act 1 */
+  .chapter-strip {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 2px;
   }
-  .act1-viewport {
-    max-width: 480px;
+  .chapter-chip { min-height: 24px; padding: 2px 8px; font-size: 11px; }
+  .ch-num { width: 16px; height: 16px; font-size: 10px; }
+  .act1-stage-wrap { padding: 5px 8px; gap: 4px; }
+  .act1-bay-header { gap: 6px; }
+  .lot-badge { padding: 2px 7px; font-size: 11px; }
+  .auctioneer-thumb { width: 24px; height: 24px; }
+  .auctioneer-line { font-size: 11.5px; }
+  .timer-pill { padding: 2px 8px; font-size: 12px; }
+  .act1-stage-body {
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 8px;
+    align-items: stretch;
   }
+  .bay-hint-pill { display: none; }
+  .act1-intel-col { gap: 4px; justify-content: space-between; }
+  .act1-intel-col .clues-strip { grid-template-columns: 1fr; gap: 4px; }
+  .act1-intel-col .clue-pill { min-height: 28px; padding: 3px 8px; font-size: 11px; }
+  .contract-strip-btn { min-height: 28px; padding: 3px 8px; font-size: 11px; }
+  .act1-rivals-grid { gap: 6px; }
+  .rival-card { padding: 4px 8px; gap: 6px; }
+  .rival-avatar { width: 30px; height: 30px; }
+  .rival-role { display: none; }
+  .rival-name { font-size: 11.5px; }
+  .rival-speech { font-size: 10.5px; -webkit-line-clamp: 1; }
+  .act1-bid-dock { padding: 4px 10px; gap: 8px; }
+  .bid-num { font-size: 18px; }
+  .bid-buttons { gap: 5px; }
+  .bid-buttons button { min-height: 32px; padding: 4px 9px; font-size: 11.5px; }
+
+  /* Compact Embed Act 2 */
+  .act2-layout {
+    grid-template-columns: 210px minmax(0, 1fr) 210px;
+    gap: 8px;
+  }
+  .act2-left-panel, .act2-right-panel { gap: 5px; }
   .bench-square {
-    width: min(100%, calc(100dvh - 110px));
+    width: min(100%, calc(100dvh - 82px), 370px);
+    border-radius: 12px;
   }
+  .relic-header-card, .guide-card, .ws-surgery-box, .ws-stamp-box { padding: 6px 8px; gap: 4px; }
+  .relic-title { font-size: 13px; }
+  .relic-origin { display: none; }
+  .grade-badge { width: 28px; height: 28px; font-size: 15px; }
+  .meters-grid { gap: 4px; }
+  .meter-row, .scratch-line { font-size: 10.5px; }
+  .ws-toolbox { gap: 4px; }
+  .ws-tool-btn {
+    min-height: 38px;
+    flex-direction: row;
+    justify-content: flex-start;
+    padding: 3px 6px;
+    font-size: 10.5px;
+    gap: 5px;
+    text-align: left;
+  }
+  .ws-tool-img { width: 20px; height: 20px; flex-shrink: 0; }
+  .btn-stamp, #btn-act2-counter { min-height: 32px; padding: 3px 6px; font-size: 11px; }
+  .inspect-obs, .affix-obs { padding: 5px; font-size: 10.5px; }
+
+  /* Compact Embed Act 3 */
+  #screen-act3.active { padding: 6px 10px; min-height: 0; }
+  .act3-banner { font-size: 11.5px; }
+  .act3-layout { gap: 8px; }
+  .act3-showcase-col, .act3-deal-col { gap: 5px; }
+  .act3-relic-card { padding: 6px 8px; gap: 8px; }
+  .act3-relic-img { width: 52px; height: 52px; }
+  .act3-title-row h2 { font-size: 13px; }
+  .buyers-grid { gap: 5px; }
+  .buyer-card { padding: 4px 6px; gap: 6px; }
+  .buyer-portrait { width: 34px; height: 38px; }
+  .buyer-name, .buyer-offer-line { font-size: 11.5px; }
+  .buyer-tag { font-size: 10px; }
+  .deal-desk, .recap-ledger { padding: 7px 9px; gap: 5px; }
+  .buyer-hero-stage { padding: 5px 8px; gap: 8px; }
+  .buyer-hero-portrait { width: 48px; height: 54px; }
+  .buyer-hero-quote { font-size: 11.5px; }
+  .offer-hero { padding-bottom: 5px; }
+  .offer-num { font-size: 22px; }
+  .bargain-chip { min-height: 28px; padding: 3px 8px; font-size: 11px; }
+  .haggle-btns button, .disposition-btns button { min-height: 32px; padding: 4px 8px; font-size: 11.5px; }
+}
+
+@media (max-height: 430px) and (min-width: 721px) {
+  .coach-dock { display: none !important; }
+  .act1-stage-body { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); }
+  .act1-bay-header { gap: 4px; }
+  .act1-rivals-grid { gap: 4px; }
+  .rival-card { padding: 3px 6px; }
+  .rival-avatar { width: 26px; height: 26px; }
+  .bench-square { width: min(100%, calc(100dvh - 54px), 320px); }
+  .guide-card { padding: 4px 6px; }
+  .guide-head { display: none; }
+  .ws-tool-btn { min-height: 32px; font-size: 10px; }
+  .buyer-hero-portrait { width: 40px; height: 44px; }
+  .offer-num { font-size: 19px; }
 }

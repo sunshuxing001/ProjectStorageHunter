@@ -12,6 +12,10 @@ export class CrazyGamesBridge {
     this.platformMuted = false;
     this.sdkLocale = null;
     this._lastHappyTs = 0;
+    this._lastStartTs = 0;
+    this._lastStopTs = 0;
+    this._sdkLastSent = null;
+    this._resyncTimer = null;
     this._onMuteChange = null;
     this._onGameLock = null;
   }
@@ -57,19 +61,69 @@ export class CrazyGamesBridge {
     return !!(this.platformMuted || this.adPending || (typeof document !== 'undefined' && document.hidden));
   }
 
+  _scheduleThrottleResync(waitMs = 1040) {
+    if (this._resyncTimer) clearTimeout(this._resyncTimer);
+    this._resyncTimer = setTimeout(() => {
+      this._resyncTimer = null;
+      if (!this.available || !this.sdk?.game) return;
+      const now = Date.now();
+      try {
+        if (this.playing && !this.adPending) {
+          if (now - this._lastStartTs < 1020) {
+            this._scheduleThrottleResync(1040 - (now - this._lastStartTs));
+            return;
+          }
+          if (this._sdkLastSent !== true) {
+            this._lastStartTs = now;
+            this._sdkLastSent = true;
+            this.sdk.game.gameplayStart?.();
+          }
+        } else {
+          if (now - this._lastStopTs < 1020) {
+            this._scheduleThrottleResync(1040 - (now - this._lastStopTs));
+            return;
+          }
+          if (this._sdkLastSent !== false) {
+            this._lastStopTs = now;
+            this._sdkLastSent = false;
+            this.sdk.game.gameplayStop?.();
+          }
+        }
+      } catch (_) {}
+    }, Math.max(20, waitMs));
+  }
+
   gameplayStart() {
     if (this.playing || this.adPending) return;
     this.playing = true;
+    if (!this.available) return;
+    const now = Date.now();
+    const wait = 1030 - (now - this._lastStartTs);
+    if (wait > 0) {
+      this._scheduleThrottleResync(wait);
+      return;
+    }
+    this._lastStartTs = now;
+    this._sdkLastSent = true;
     try {
-      if (this.available) this.sdk.game?.gameplayStart?.();
+      this.sdk.game?.gameplayStart?.();
     } catch (_) {}
   }
 
   gameplayStop() {
     if (!this.playing) return;
     this.playing = false;
+    if (!this.available) return;
+    const now = Date.now();
+    const wait = 1030 - (now - this._lastStopTs);
+    if (wait > 0) {
+      this._scheduleThrottleResync(wait);
+      return;
+    }
+    this._lastStopTs = now;
+    this._sdkLastSent = false;
     try {
-      if (this.available) this.sdk.game?.gameplayStop?.();
+      this.sdk.game?.gameplayStop?.();
     } catch (_) {}
   }
 

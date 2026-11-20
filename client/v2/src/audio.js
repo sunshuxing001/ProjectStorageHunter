@@ -11,6 +11,7 @@ export class TactileAudioEngine {
     this.externalMuted = false;
     this.bgmEnabled = true;
     this.currentMood = 'auction';
+    this.playingClipKey = null;
     this.bgmSource = null;
 
     // Velocity-modulated scrub state
@@ -132,7 +133,8 @@ export class TactileAudioEngine {
   startBgm(mood = 'auction') {
     this.currentMood = mood;
     if (!this.ctx || !this.bgmEnabled || this.isMuted) return;
-    const clipKey = mood === 'workshop' ? 'bgm_workshop' : 'bgm_auction';
+    const clipKey = mood === 'salon' ? 'bgm_salon' : (mood === 'workshop' ? 'bgm_workshop' : 'bgm_auction');
+    if (this.bgmSource && this.playingClipKey === clipKey) return;
     const buf = this.buffers[clipKey];
     if (!buf) return;
     this.stopBgm();
@@ -143,10 +145,12 @@ export class TactileAudioEngine {
       src.connect(this.bgmGain);
       src.start(0);
       this.bgmSource = src;
+      this.playingClipKey = clipKey;
     } catch (_) {}
   }
 
   stopBgm() {
+    this.playingClipKey = null;
     if (this.bgmSource) {
       try {
         this.bgmSource.stop();
@@ -227,17 +231,75 @@ export class TactileAudioEngine {
 
   playScratchWarn() {
     this.init();
-    this.playTone(190, 0.22, 'sawtooth', 0.2, 110);
+    this.playTone(235, 0.16, 'triangle', 0.16, 125);
+    if (!this.ctx || this.isMuted || !this.noiseBuffer) return;
+    try {
+      const now = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.setValueAtTime(2200, now);
+      bp.Q.value = 1.8;
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      src.connect(bp);
+      bp.connect(g);
+      g.connect(this.masterGain);
+      src.start(now);
+      src.stop(now + 0.15);
+    } catch (_) {}
   }
 
   playStamp() {
     this.init();
-    this.playTone(130, 0.14, 'square', 0.22, 55);
-    setTimeout(() => this.playTone(340, 0.08, 'triangle', 0.14), 35);
+    if (this._playBuffer('sfx_stamp', 0.68)) return;
+    this.playTone(128, 0.18, 'sine', 0.3, 42);
+    setTimeout(() => this.playTone(520, 0.07, 'triangle', 0.12, 260), 45);
+    if (!this.ctx || this.isMuted || !this.noiseBuffer) return;
+    try {
+      const now = this.ctx.currentTime;
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      const lp = this.ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(380, now);
+      const g = this.ctx.createGain();
+      g.gain.setValueAtTime(0.32, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      src.connect(lp);
+      lp.connect(g);
+      g.connect(this.masterGain);
+      src.start(now);
+      src.stop(now + 0.1);
+    } catch (_) {}
+  }
+
+  playLoupeReveal(rate = 1.0) {
+    this.init();
+    if (!this._playBuffer('sfx_loupe', 0.58, rate)) {
+      this.playTone(1046, 0.14, 'sine', 0.14);
+    }
+  }
+
+  playChipSlide(rate = 1.0) {
+    this.init();
+    if (!this._playBuffer('sfx_chip', 0.58, rate)) {
+      this.playTone(760, 0.09, 'triangle', 0.14);
+    }
+  }
+
+  playFanfare() {
+    this.init();
+    if (!this._playBuffer('sfx_fanfare', 0.62)) {
+      this.playAutoFinishSweep();
+    }
   }
 
   playAutoFinishSweep() {
     this.init();
+    if (this._playBuffer('sfx_surgery', 0.56, 1.06)) return;
     [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
       setTimeout(() => this.playTone(f, 0.22, 'sine', 0.14), idx * 55);
     });
@@ -245,6 +307,10 @@ export class TactileAudioEngine {
 
   playSurgeryCue(family, isFinal = false) {
     this.init();
+    if (isFinal) {
+      const rate = family === 'ceramic_jade' ? 1.08 : family === 'electronics' ? 0.96 : 1.0;
+      if (this._playBuffer('sfx_surgery', 0.62, rate)) return;
+    }
     if (family === 'mechanical') {
       if (isFinal) {
         for (let i = 0; i < 4; i++) {

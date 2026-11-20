@@ -5,7 +5,7 @@ import { t, pickText } from './i18n.js';
 import { audioEngine } from './audio.js';
 import { crazyBridge } from './sdk.js';
 import { gameState, scheduleSave } from './state.js';
-import { showNotice, spawnMoneyFloat } from './modals.js';
+import { showNotice, spawnMoneyFloat, isAnyModalOpen } from './modals.js';
 
 export const ACT2_SIZE = 720;
 const ACT2_PAD = 60;
@@ -974,12 +974,20 @@ function handleInspectionHover(x, y, dtMs) {
     const gy = Math.max(0, Math.min(ACT2_GRID - 1, Math.floor((cy - ACT2_PAD) / ACT2_CELL_PX)));
     const idx = gy * ACT2_GRID + gx;
     const gRatio = act2Runtime.grimeMax[idx] > 0 ? act2Runtime.grimeCur[idx] / act2Runtime.grimeMax[idx] : 0;
-    if (gRatio > 0.45) return;
+    if (gRatio > 0.45) {
+      act2Runtime.inspectHoldMs = 0;
+      const now = performance.now();
+      if (now - (act2Runtime.lastDirtyWarnTs || 0) > 2400) {
+        act2Runtime.lastDirtyWarnTs = now;
+        showNotice(t('act2.inspect_dirty_warn'), 'warn');
+      }
+      return;
+    }
 
     act2Runtime.inspectHoldMs += dtMs;
     if (act2Runtime.inspectHoldMs >= 320) {
       ep.workshop.inspected = true;
-      audioEngine.playTone(1046, 0.14, 'sine', 0.14);
+      audioEngine.playLoupeReveal(1.05);
       renderAct2UI();
       scheduleSave();
     }
@@ -1199,7 +1207,15 @@ function drawAct2FxLayer(now) {
       }
     }
 
-    if (Math.hypot(px - scx, py - scy) <= 68 && ep.workshop.inspected) {
+    if (!ep.workshop.inspected && act2Runtime.inspectHoldMs > 0 && revealImg) {
+      const fPct = Math.min(1, act2Runtime.inspectHoldMs / 320);
+      const rSz = 118 - fPct * 64;
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = 0.45 + fPct * 0.52;
+      ctx.drawImage(revealImg, 256, 0, 256, 256, px - rSz * 0.5, py - rSz * 0.5, rSz, rSz);
+      ctx.restore();
+    } else if (Math.hypot(px - scx, py - scy) <= 68 && ep.workshop.inspected) {
       if (ep.outcome === 'authentic') {
         const coreDecal = getLoadedImage(getAssetUrlByKey('decal_core_sample'));
         if (coreDecal) {
@@ -1542,4 +1558,56 @@ export function toggleFieldGuide() {
 
 export function getWorkshopSurgeryTargets() {
   return act2Runtime.surgeryTargets.map((p) => ({ x: p.x, y: p.y }));
+}
+
+export function handleAct2Keydown(e) {
+  if (gameState.act !== 'act2' || isAnyModalOpen()) return false;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return false;
+  const tag = e.target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return false;
+
+  const toolMap = {
+    Digit1: 'sponge',
+    Digit2: 'deep',
+    Digit3: 'polish',
+    Digit4: 'surgery',
+    Digit5: 'loupe',
+    Digit6: 'uv'
+  };
+  if (toolMap[e.code]) {
+    e.preventDefault();
+    selectWorkshopTool(toolMap[e.code]);
+    return true;
+  }
+  if (e.code === 'KeyF') {
+    e.preventDefault();
+    toggleFieldGuide();
+    return true;
+  }
+  if (e.code === 'KeyG') {
+    e.preventDefault();
+    stampRelicDecision('genuine');
+    return true;
+  }
+  if (e.code === 'KeyR') {
+    e.preventDefault();
+    stampRelicDecision('replica');
+    return true;
+  }
+  if (e.code === 'Space' || e.code === 'Enter') {
+    const ep = gameState.episode;
+    if (!ep) return false;
+    const allPtsDone = act2Runtime.surgeryDoneFlags.length > 0 && act2Runtime.surgeryDoneFlags.every(Boolean);
+    if (!ep.workshop.surgeryDone && allPtsDone) {
+      e.preventDefault();
+      triggerSurgeryFinalAction();
+      return true;
+    }
+    if (ep.workshop.playerStamp) {
+      e.preventDefault();
+      completeWorkshopToCounter();
+      return true;
+    }
+  }
+  return false;
 }

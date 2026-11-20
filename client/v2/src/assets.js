@@ -41,13 +41,19 @@ export const ASSET_FILES = {
 export const AUDIO_FILES = {
   bgm_auction: 'assets/resources/audio/bgm_auction_tension.m4a',
   bgm_workshop: 'assets/resources/audio/bgm_workshop_chill.m4a',
+  bgm_salon: 'assets/resources/audio/bgm_counter_salon.m4a',
   sfx_gavel: 'assets/resources/audio/sfx_gavel_strike.m4a',
   sfx_crate: 'assets/resources/audio/sfx_crate_crack.m4a',
   sfx_shutter: 'assets/resources/audio/sfx_shutter_roll.m4a',
   sfx_coin: 'assets/resources/audio/sfx_coin_cash.m4a',
   sfx_sponge: 'assets/resources/audio/sfx_scrub_sponge.m4a',
   sfx_brush: 'assets/resources/audio/sfx_scrub_brush.m4a',
-  sfx_polish: 'assets/resources/audio/sfx_scrub_polish.m4a'
+  sfx_polish: 'assets/resources/audio/sfx_scrub_polish.m4a',
+  sfx_stamp: 'assets/resources/audio/sfx_stamp_wax.m4a',
+  sfx_loupe: 'assets/resources/audio/sfx_loupe_chime.m4a',
+  sfx_surgery: 'assets/resources/audio/sfx_surgery_complete.m4a',
+  sfx_chip: 'assets/resources/audio/sfx_chip_slide.m4a',
+  sfx_fanfare: 'assets/resources/audio/sfx_fanfare_mythic.m4a'
 };
 
 // Optional V2 external art overrides populated by client/tools/integrate_v2_art.py

@@ -342,7 +342,7 @@ export function renderContractsModal() {
       if (gameState.cash < charterCost) return;
       gameState.cash -= charterCost;
       gameState.ext.prestigeTier = (gameState.ext?.prestigeTier || 0) + 1;
-      audioEngine.playAutoFinishSweep();
+      audioEngine.playFanfare();
       spawnMoneyFloat(-charterCost, e.currentTarget);
       saveStateNow();
       modalsHooks.onHudUpdate();

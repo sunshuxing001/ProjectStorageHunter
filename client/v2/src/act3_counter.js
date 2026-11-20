@@ -15,7 +15,7 @@ import {
   saveStateNow,
   scheduleSave
 } from './state.js';
-import { showNotice, spawnMoneyFloat } from './modals.js';
+import { showNotice, spawnMoneyFloat, isAnyModalOpen } from './modals.js';
 
 let act3Hooks = {
   onHudUpdate: () => {},
@@ -126,7 +126,7 @@ function buildEarnedChips(ep) {
 export function initAct3Stage() {
   const ep = gameState.episode;
   if (!ep) return;
-  audioEngine.startBgm('workshop');
+  audioEngine.startBgm('salon');
 
   if (!ep.counter) {
     const relic = CATALOG_V2.relics[ep.relicKey];
@@ -243,7 +243,7 @@ export function playBargainingChip(chipId) {
   if (buyer.mood === 'cold') buyer.mood = 'curious';
   else if (buyer.mood === 'curious') buyer.mood = 'eager';
 
-  audioEngine.playCoin();
+  audioEngine.playChipSlide(isFav ? 1.08 : 1.0);
   spawnMoneyFloat(addOffer, document.getElementById('act3-offer-val'));
   renderAct3UI();
   scheduleSave();
@@ -263,7 +263,7 @@ export function submitCounterAsk(isBold = false) {
   if (askPrice <= buyer.cap) {
     buyer.offer = askPrice;
     buyer.mood = askPrice >= buyer.cap * 0.92 ? 'maxed' : 'eager';
-    audioEngine.playTone(880, 0.12, 'sine', 0.16);
+    audioEngine.playChipSlide(isBold ? 1.14 : 1.04);
     spawnMoneyFloat(askPrice - Math.round(askPrice / mult), document.getElementById('act3-offer-val'));
   } else {
     buyer.patience = Math.max(0, buyer.patience - patienceHit);
@@ -338,7 +338,11 @@ export function finalizeCounterSale() {
     xpGain += 25;
     audioEngine.playCoin();
   } else {
-    audioEngine.playCoin();
+    if (ep.workshop.grade === 'S' || ep.varianceMult >= 2.0) {
+      audioEngine.playFanfare();
+    } else {
+      audioEngine.playCoin();
+    }
   }
 
   const royalties = getTotalGalleryRoyaltyPerRound();
@@ -433,7 +437,7 @@ export function finalizeCounterEnshrine() {
   if (!gameState.tutorialDone) gameState.tutorialDone = true;
   decrementRivalGrudges();
   if (isFirstUnlock) crazyBridge.happytime();
-  audioEngine.playAutoFinishSweep();
+  audioEngine.playFanfare();
 
   c.settled = true;
   c.disposition = 'gallery';
@@ -491,14 +495,21 @@ export function renderAct3UI() {
       .map((bId) => {
         const b = c.buyers[bId];
         const sel = c.selectedBuyer === bId;
+        const isReplicaStamped = ep.workshop.playerStamp === 'replica';
+        const isPref = isReplicaStamped
+          ? bId === 'marcus' || bId === 'raven'
+          : BUYER_PROFILES[bId]?.favors.includes(relic.materialFamily) || (ep.provenanceId === 'grey_provenance' && bId === 'raven');
         return `
           <button type="button"
-            class="buyer-card ${sel ? 'selected' : ''} ${b.walked ? 'walked' : ''}"
+            class="buyer-card ${sel ? 'selected' : ''} ${b.walked ? 'walked' : ''} ${isPref ? 'preferred' : ''}"
             data-buyer-id="${bId}"
             ${c.settled ? 'disabled' : ''}>
             <img class="buyer-portrait" src="${getAssetUrlByKey(`buyer_${bId}`)}" alt="${t(`buyer.${bId}.name`)}" />
             <div class="buyer-meta">
-              <div class="buyer-name">${t(`buyer.${bId}.name`)}</div>
+              <div class="buyer-name-row">
+                <span class="buyer-name">${t(`buyer.${bId}.name`)}</span>
+                ${isPref ? `<span class="buyer-match-pill">${iconSvg('star')} ${t('act3.buyer_match')}</span>` : ''}
+              </div>
               <div class="buyer-tag">${t(`buyer.${bId}.tag`)}</div>
               <div class="buyer-offer-line">${b.walked ? t('act3.mood_walked') : `$${b.offer.toLocaleString()}`}</div>
             </div>
@@ -647,4 +658,53 @@ export function renderAct3UI() {
     btnKeep.disabled = !canKeep;
     btnKeep.innerHTML = `${iconSvg('vault')} ${t('act3.btn_keep', { royalty: estRoyalty.toLocaleString() })}`;
   }
+}
+
+export function handleAct3Keydown(e) {
+  if (gameState.act !== 'act3' || isAnyModalOpen()) return false;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return false;
+  const tag = e.target?.tagName;
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || e.target?.isContentEditable) return false;
+
+  const ep = gameState.episode;
+  if (!ep || !ep.counter) return false;
+  if (ep.counter.settled) {
+    if (e.code === 'Space' || e.code === 'Enter') {
+      e.preventDefault();
+      proceedAfterCounterRecap();
+      return true;
+    }
+    return false;
+  }
+
+  const chipIdxMap = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3 };
+  if (chipIdxMap[e.code] !== undefined) {
+    const ch = ep.counter.chips[chipIdxMap[e.code]];
+    if (ch && !ch.played) {
+      e.preventDefault();
+      playBargainingChip(ch.id);
+      return true;
+    }
+  }
+  if (e.code === 'KeyQ') {
+    e.preventDefault();
+    submitCounterAsk(false);
+    return true;
+  }
+  if (e.code === 'KeyE') {
+    e.preventDefault();
+    submitCounterAsk(true);
+    return true;
+  }
+  if (e.code === 'KeyS') {
+    e.preventDefault();
+    finalizeCounterSale();
+    return true;
+  }
+  if (e.code === 'KeyK') {
+    e.preventDefault();
+    finalizeCounterEnshrine();
+    return true;
+  }
+  return false;
 }

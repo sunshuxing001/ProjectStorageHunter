@@ -16,6 +16,8 @@ import { audioEngine } from './audio.js';
 import { registerExpansionPack, getRegisteredExpansions } from './extensions.js';
 import {
   gameState,
+  STATE_RANK_XP,
+  getNextRankXpTarget,
   getGalleryCount,
   getTotalRelicCount,
   getShowcaseSynergy,
@@ -28,6 +30,7 @@ import {
 import {
   configureModalHooks,
   clearTransientFeedback,
+  showNotice,
   isAnyModalOpen,
   closeAllModals,
   openGalleryModal,
@@ -61,7 +64,8 @@ import {
   toggleFieldGuide,
   triggerSurgeryFinalAction,
   getWorkshopSurgeryTargets,
-  isPointOnRelic
+  isPointOnRelic,
+  handleAct2Keydown
 } from './act2_workshop.js';
 import {
   configureAct3Hooks,
@@ -73,8 +77,11 @@ import {
   requestCuratorAdBoost,
   finalizeCounterSale,
   finalizeCounterEnshrine,
-  proceedAfterCounterRecap
+  proceedAfterCounterRecap,
+  handleAct3Keydown
 } from './act3_counter.js';
+
+let lastRenderedRankLv = 1;
 
 function syncGameplayState() {
   const locked = isAnyModalOpen() || crazyBridge.adPending;
@@ -91,8 +98,24 @@ function updateHud() {
   const loadStatus = document.getElementById('loading-status-txt');
   if (loadStatus) loadStatus.textContent = t('app.loading');
   document.getElementById('hud-cash-val').textContent = `$${gameState.cash.toLocaleString()}`;
-  document.getElementById('hud-rank-pill').innerHTML =
-    `<span class="rank-lv">${t('hud.rank', { lv: gameState.reputationLv })}</span><span class="rank-sep"> · </span><span class="rank-name">${t(`rank.${gameState.reputationLv}`)}</span>`;
+  const rankPill = document.getElementById('hud-rank-pill');
+  const lv = gameState.reputationLv || 1;
+  const curFloor = STATE_RANK_XP[lv - 1] || 0;
+  const nextXp = getNextRankXpTarget();
+  const xpPct = nextXp ? Math.max(4, Math.min(100, Math.round(((gameState.reputationXp - curFloor) / Math.max(1, nextXp - curFloor)) * 100))) : 100;
+  rankPill.style.setProperty('--rank-pct', `${xpPct}%`);
+  rankPill.title = nextXp ? `${gameState.reputationXp}/${nextXp} XP` : `${gameState.reputationXp} XP (MAX)`;
+  rankPill.innerHTML =
+    `<span class="rank-lv">${t('hud.rank', { lv })}</span><span class="rank-sep"> · </span><span class="rank-name">${t(`rank.${lv}`)}</span>`;
+
+  if (lv > lastRenderedRankLv) {
+    lastRenderedRankLv = lv;
+    showNotice(t('hud.rank_up', { lv, title: t(`rank.${lv}`) }), 'success');
+    audioEngine.playFanfare();
+    crazyBridge.happytime();
+  } else {
+    lastRenderedRankLv = lv;
+  }
 
   document.getElementById('btn-hud-contracts').innerHTML =
     `${iconSvg('scroll')} <span>${t('hud.contracts')}</span><em class="hud-count-badge">${gameState.commissions.length}</em>`;
@@ -235,7 +258,7 @@ function bindGlobalEvents() {
       closeAllModals();
       return;
     }
-    handleAct1Keydown(e);
+    handleAct1Keydown(e) || handleAct2Keydown(e) || handleAct3Keydown(e);
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -253,8 +276,11 @@ async function bootstrap() {
   setLang(detectInitialLang());
   document.documentElement.lang = getLang();
 
+  const emblemUrl = getAssetUrlByKey('emblem');
   const loadEmblem = document.getElementById('loading-emblem');
-  if (loadEmblem) loadEmblem.src = getAssetUrlByKey('emblem');
+  if (loadEmblem) loadEmblem.src = emblemUrl;
+  const appFav = document.getElementById('app-favicon');
+  if (appFav && emblemUrl) appFav.href = emblemUrl;
   document.getElementById('loading-status-txt').textContent = t('app.loading');
 
   configureModalHooks({
@@ -307,6 +333,7 @@ async function bootstrap() {
     rollNewEpisode(0);
     gameState.act = 'act1';
   }
+  lastRenderedRankLv = gameState.reputationLv || 1;
 
   bindGlobalEvents();
   switchActScreen(gameState.act);

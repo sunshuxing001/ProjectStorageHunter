@@ -292,7 +292,7 @@ function updateHotspotDwell(dt) {
       act1Runtime.dwellTimes[i] = Math.min(0.9, act1Runtime.dwellTimes[i] + dt);
       if (act1Runtime.dwellTimes[i] >= 0.9) {
         ep.cluesDiscovered[i] = true;
-        audioEngine.playTone(960, 0.09, 'sine', 0.14);
+        audioEngine.playLoupeReveal(0.94 + i * 0.06);
         updateAct1ClueList();
         scheduleSave();
       }
@@ -497,7 +497,7 @@ export function playerPass() {
     for (const ct of doneContracts) {
       showNotice(t('modal.contract_complete', { title: pickText(ct.title), cash: ct.cash.toLocaleString(), seals: ct.seals }), 'success');
     }
-    audioEngine.playCoin();
+    audioEngine.playFanfare();
     spawnMoneyFloat(bonus, document.getElementById('hud-cash-pill'));
     act1Runtime.stageOverlay = 'lost';
     renderAct1LostBanner(
@@ -566,7 +566,7 @@ export function triggerXrayScan() {
     // Unlock one undiscovered hotspot
     const nextIdx = ep.cluesDiscovered.findIndex((v) => !v);
     if (nextIdx >= 0) ep.cluesDiscovered[nextIdx] = true;
-    audioEngine.playTone(1120, 0.14, 'sine', 0.16);
+    audioEngine.playLoupeReveal(1.12);
     updateAct1ClueList();
     renderAct1UI();
     scheduleSave();
@@ -675,17 +675,44 @@ function renderRivalCards() {
     if (!card) continue;
     const r = act1Runtime.rivals[id];
     const grudge = gameState.rivalGrudges?.[id] || 0;
+    const wasLeading = card.classList.contains('leading');
     const isLeading = act1Runtime.leader === id;
     card.classList.toggle('leading', isLeading);
     card.classList.toggle('folded', r.folded);
     card.classList.toggle('tell-sweat', r.mood === 'sweat' && !r.folded);
     card.classList.toggle('tell-skeptical', r.mood === 'skeptical');
     card.classList.toggle('vendetta', grudge > 0);
+    if (isLeading && !wasLeading) {
+      card.classList.remove('bid-pop');
+      void card.offsetWidth;
+      card.classList.add('bid-pop');
+    }
 
     const img = card.querySelector('.rival-avatar');
     if (img && !img.src) img.src = getAssetUrlByKey(`rival_${id}`);
     const nameEl = card.querySelector('.rival-name');
     if (nameEl) nameEl.textContent = t(`rival.${id}.name`);
+    const tagEl = card.querySelector('.rival-status-tag');
+    if (tagEl) {
+      let tagText = '';
+      let tagKind = '';
+      if (isLeading) {
+        tagText = t('act1.tag_lead');
+        tagKind = 'lead';
+      } else if (r.mood === 'skeptical') {
+        tagText = t('act1.tag_skeptic');
+        tagKind = 'skeptic';
+      } else if (r.folded) {
+        tagText = t('act1.tag_fold');
+        tagKind = 'fold';
+      } else if (r.mood === 'sweat') {
+        tagText = t('act1.tag_sweat');
+        tagKind = 'sweat';
+      }
+      tagEl.hidden = !tagText;
+      tagEl.textContent = tagText;
+      tagEl.className = `rival-status-tag ${tagKind}`;
+    }
     const roleEl = card.querySelector('.rival-role');
     if (roleEl) {
       roleEl.textContent = grudge > 0
