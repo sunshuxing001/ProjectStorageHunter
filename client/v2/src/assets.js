@@ -21,7 +21,21 @@ export const ASSET_FILES = {
   tool_loupe: 'assets/resources/items/generated/art_v3_tool_loupe.webp',
   tool_uv: 'assets/resources/items/generated/art_v3_tool_uv.webp',
   tool_kintsugi: 'assets/resources/items/generated/art_v3_tool_kintsugi.webp',
-  tool_air: 'assets/resources/items/generated/art_v3_tool_air.webp'
+  tool_air: 'assets/resources/items/generated/art_v3_tool_air.webp',
+  setpiece_shutter: 'assets/resources/items/generated/art_v3_setpiece_shutter.webp',
+  fx_foam: 'assets/resources/items/generated/art_v3_fx_foam.webp',
+  fx_rust_flakes: 'assets/resources/items/generated/art_v3_fx_rust_flakes.webp',
+  fx_polish: 'assets/resources/items/generated/art_v3_fx_polish.webp',
+  fx_scratch: 'assets/resources/items/generated/art_v3_fx_scratch_decals.webp',
+  fx_kintsugi: 'assets/resources/items/generated/art_v3_fx_kintsugi.webp',
+  fx_reveal: 'assets/resources/items/generated/art_v3_fx_reveal.webp',
+  fx_power_contact: 'assets/resources/items/generated/art_v3_fx_power_contact.webp',
+  fx_hallmarks: 'assets/resources/items/generated/art_v3_fx_hallmark_decals.webp',
+  stamp_seal_genuine: 'assets/v2/stamp_seal_genuine.webp',
+  stamp_seal_replica: 'assets/v2/stamp_seal_replica.webp',
+  ui_loupe_bezel: 'assets/v2/ui_loupe_bezel.webp',
+  ui_loupe_uv_bezel: 'assets/v2/ui_loupe_uv_bezel.webp',
+  ui_target_pin: 'assets/v2/ui_target_pin.webp'
 };
 
 export const AUDIO_FILES = {
@@ -139,80 +153,29 @@ export const V2_ART_OVERRIDES = {
   "decal_secret_seam": "assets/v2/decal_secret_seam.webp"
 };
 
-function makeBuyerSvgUri(cfg) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 200">
-    <defs>
-      <radialGradient id="bg" cx="35%" cy="25%" r="80%">
-        <stop offset="0%" stop-color="${cfg.bgTop}"/>
-        <stop offset="100%" stop-color="${cfg.bgBot}"/>
-      </radialGradient>
-      <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${cfg.coat}"/>
-        <stop offset="100%" stop-color="#14100d"/>
-      </linearGradient>
-    </defs>
-    <rect width="180" height="200" rx="18" fill="url(#bg)"/>
-    <path d="M24 200c4-44 30-62 66-62s62 18 66 62z" fill="url(#coat)"/>
-    <path d="M74 138h32v28l-16 14-16-14z" fill="${cfg.shirt}"/>
-    <rect x="77" y="114" width="26" height="28" rx="11" fill="${cfg.skinShadow}"/>
-    <ellipse cx="90" cy="84" rx="34" ry="40" fill="${cfg.skin}"/>
-    <path d="${cfg.hairPath}" fill="${cfg.hair}"/>
-    ${cfg.extra}
-    <circle cx="77" cy="83" r="3.4" fill="#1e1712"/>
-    <circle cx="103" cy="83" r="3.4" fill="#1e1712"/>
-    <path d="M68 75c5-4 13-4 17 0M95 75c5-4 13-4 17 0" stroke="${cfg.hair}" stroke-width="3" fill="none" stroke-linecap="round"/>
-    <path d="M88 84l-2 12 6 2" stroke="${cfg.skinShadow}" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-    <path d="${cfg.mouth}" stroke="#4a2c20" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-  </svg>`;
-  return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.replace(/\s+/g, ' '));
+const LOADED_IMAGES = new Map();
+
+export const SIDEWAYS_FLATLAY_RELICS = new Set(['ming_vase', 'faberge']);
+
+export function isRelicSidewaysFlatlay(relicKey) {
+  return SIDEWAYS_FLATLAY_RELICS.has(relicKey);
 }
 
-export const BUYER_PORTRAITS = {
-  marcus: makeBuyerSvgUri({
-    bgTop: '#4a3525', bgBot: '#1d140d', coat: '#6b4423', shirt: '#d6c3a5',
-    skin: '#d9a47f', skinShadow: '#b87f5a', hair: '#3b2b22',
-    hairPath: 'M55 78c0-26 16-42 35-42s35 16 35 42c-6-16-18-24-35-24s-29 8-35 24z',
-    mouth: 'M78 106c7 4 17 4 24 0',
-    extra: '<path d="M62 104c4 14 14 22 28 22s24-8 28-22c-6 6-16 10-28 10s-22-4-28-10z" fill="#3b2b22"/><rect x="64" y="42" width="52" height="10" rx="5" fill="#7c5b3b"/>'
-  }),
-  victoria: makeBuyerSvgUri({
-    bgTop: '#432539', bgBot: '#190e16', coat: '#692241', shirt: '#f4ece1',
-    skin: '#e9bda0', skinShadow: '#c79678', hair: '#2a181c',
-    hairPath: 'M52 92c0-32 16-54 38-54s38 22 38 54c-4-24-16-36-38-36s-34 12-38 36z',
-    mouth: 'M81 106c6 3 12 3 18 0',
-    extra: '<circle cx="55" cy="96" r="5" fill="#e0b354"/><circle cx="125" cy="96" r="5" fill="#e0b354"/><rect x="67" y="76" width="20" height="14" rx="4" fill="none" stroke="#e0b354" stroke-width="2.2"/><rect x="93" y="76" width="20" height="14" rx="4" fill="none" stroke="#e0b354" stroke-width="2.2"/><line x1="87" y1="83" x2="93" y2="83" stroke="#e0b354" stroke-width="2.2"/>'
-  }),
-  arthur: makeBuyerSvgUri({
-    bgTop: '#1f3646', bgBot: '#0d171f', coat: '#1e3a52', shirt: '#e2e8f0',
-    skin: '#e2b293', skinShadow: '#bd8a6a', hair: '#94a3b8',
-    hairPath: 'M56 76c0-25 14-38 34-38s34 13 34 38c-8-14-18-20-34-20s-26 6-34 20z',
-    mouth: 'M79 107h22',
-    extra: '<path d="M74 142l16 12 16-12" fill="#e0b354"/><circle cx="103" cy="83" r="10" fill="none" stroke="#e0b354" stroke-width="2.2"/><line x1="112" y1="88" x2="118" y2="112" stroke="#e0b354" stroke-width="1.5"/>'
-  }),
-  helena: makeBuyerSvgUri({
-    bgTop: '#243a33', bgBot: '#0e1915', coat: '#1e4b3c', shirt: '#f5ead7',
-    skin: '#e7bea1', skinShadow: '#c29779', hair: '#1c1917',
-    hairPath: 'M54 84c0-28 14-46 36-46s36 18 36 46c-5-20-16-30-36-30s-31 10-36 30z',
-    mouth: 'M80 105c5 4 15 4 20 0',
-    extra: '<circle cx="90" cy="34" r="11" fill="#1c1917"/><path d="M68 138c8 12 36 12 44 0" fill="none" stroke="#e0b354" stroke-width="2.6"/>'
-  }),
-  raven: makeBuyerSvgUri({
-    bgTop: '#2b2038', bgBot: '#0e0a14', coat: '#24182e', shirt: '#1a1520',
-    skin: '#d9b59e', skinShadow: '#b08b74', hair: '#18181b',
-    hairPath: 'M52 84c2-30 16-48 38-48s36 18 38 48c-8-18-20-26-38-26s-30 8-38 26z',
-    mouth: 'M79 107c6 2 16 1 22-1',
-    extra: '<path d="M58 144l32 14 32-14-8 44H66z" fill="#3a1c28"/><circle cx="77" cy="83" r="9" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="2"/><circle cx="103" cy="83" r="9" fill="rgba(168,85,247,0.28)" stroke="#c084fc" stroke-width="2"/><circle cx="72" cy="156" r="5" fill="#e0b354"/>'
-  }),
-  inspector_lin: makeBuyerSvgUri({
-    bgTop: '#1e3240', bgBot: '#0b141b', coat: '#1e3547', shirt: '#f5ead7',
-    skin: '#ecc5a7', skinShadow: '#c79b7c', hair: '#1f1b18',
-    hairPath: 'M56 76c0-25 14-38 34-38s34 13 34 38c-7-14-18-20-34-20s-27 6-34 20z',
-    mouth: 'M79 106c6 3 16 3 22 0',
-    extra: '<rect x="65" y="75" width="21" height="14" rx="3" fill="none" stroke="#e0b354" stroke-width="2.2"/><rect x="94" y="75" width="21" height="14" rx="3" fill="none" stroke="#e0b354" stroke-width="2.2"/><line x1="86" y1="82" x2="94" y2="82" stroke="#e0b354" stroke-width="2"/><path d="M84 142l6 10 6-10z" fill="#e0b354"/>'
-  })
-};
-
-const LOADED_IMAGES = new Map();
+export function getWorkshopToolImageUrl(toolId, family) {
+  if (toolId === 'sponge') return getAssetUrlByKey('tool_sponge');
+  if (toolId === 'deep') {
+    if (family === 'ceramic_jade') return getAssetUrlByKey('tool_micro_scalpel');
+    if (family === 'canvas_wood') return getAssetUrlByKey('tool_archival_swab');
+    return getAssetUrlByKey('tool_brush');
+  }
+  if (toolId === 'polish') return getAssetUrlByKey('tool_polish');
+  if (toolId === 'surgery') {
+    if (family === 'ceramic_jade') return getAssetUrlByKey('tool_kintsugi');
+    if (family === 'canvas_wood') return getAssetUrlByKey('tool_archival_swab');
+    return getAssetUrlByKey('tool_air');
+  }
+  return getAssetUrlByKey('tool_loupe');
+}
 
 export function resolveAssetUrl(relPath) {
   const overridePath = V2_ART_OVERRIDES[relPath] || relPath;
@@ -229,17 +192,6 @@ export function resolveAssetUrl(relPath) {
 }
 
 export function getAssetUrlByKey(key) {
-  if (key.startsWith('buyer_')) {
-    const bKey = key.replace('buyer_', '');
-    const customRel = V2_ART_OVERRIDES[key];
-    if (customRel) return resolveAssetUrl(customRel);
-    return BUYER_PORTRAITS[bKey] || BUYER_PORTRAITS.marcus;
-  }
-  if (key === 'char_inspector_lin') {
-    const customRel = V2_ART_OVERRIDES[key];
-    if (customRel) return resolveAssetUrl(customRel);
-    return BUYER_PORTRAITS.inspector_lin;
-  }
   if (V2_ART_OVERRIDES[key]) {
     return resolveAssetUrl(V2_ART_OVERRIDES[key]);
   }
@@ -281,27 +233,50 @@ export function loadImage(url) {
 }
 
 export async function preloadBootAssets(onProgress) {
-  const urls = new Set();
+  const priorityUrls = [];
+  const secondaryUrls = [];
+  const seen = new Set();
+
+  const addUrl = (u, isPriority = true) => {
+    if (!u || seen.has(u)) return;
+    seen.add(u);
+    (isPriority ? priorityUrls : secondaryUrls).push(u);
+  };
+
   for (const rel of Object.values(ASSET_FILES)) {
-    urls.add(resolveAssetUrl(rel));
+    addUrl(resolveAssetUrl(rel), true);
   }
-  for (const rel of Object.values(V2_ART_OVERRIDES)) {
-    if (typeof rel === 'string') urls.add(resolveAssetUrl(rel));
+  const ch0Keys = new Set(CATALOG_V2.districts?.[0]?.relicKeys || []);
+  for (const k of Object.keys(V2_ART_OVERRIDES)) {
+    const rel = V2_ART_OVERRIDES[k];
+    if (typeof rel !== 'string') continue;
+    const isRelic = k.startsWith('relic_');
+    const rk = isRelic ? k.slice(6) : '';
+    addUrl(resolveAssetUrl(rel), !isRelic || ch0Keys.has(rk));
   }
   for (const relicKey of Object.keys(CATALOG_V2.relics)) {
-    urls.add(getRelicImageUrl(relicKey));
+    addUrl(getRelicImageUrl(relicKey), ch0Keys.has(relicKey));
   }
   for (const cacheId of Object.keys(CATALOG_V2.hiddenCaches || {})) {
-    const u = getCacheImageUrl(cacheId);
-    if (u) urls.add(u);
+    addUrl(getCacheImageUrl(cacheId), false);
   }
-  const list = [...urls];
+
+  const ordered = [...priorityUrls, ...secondaryUrls];
+  const total = Math.max(1, ordered.length);
   let done = 0;
-  await Promise.all(
-    list.map(async (u) => {
-      await loadImage(u);
-      done += 1;
-      if (onProgress) onProgress(done / Math.max(1, list.length));
-    })
-  );
+  const BATCH_SIZE = 24;
+
+  for (let i = 0; i < ordered.length; i += BATCH_SIZE) {
+    const batch = ordered.slice(i, i + BATCH_SIZE);
+    await Promise.all(
+      batch.map(async (u) => {
+        await loadImage(u);
+        done += 1;
+        if (onProgress) onProgress(done / total);
+      })
+    );
+    if (i + BATCH_SIZE < ordered.length && typeof requestAnimationFrame === 'function' && !document.hidden) {
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+  }
 }

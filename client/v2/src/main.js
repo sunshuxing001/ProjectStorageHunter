@@ -4,6 +4,8 @@ import {
   getAssetUrlByKey,
   getRelicImageUrl,
   getCacheImageUrl,
+  getWorkshopToolImageUrl,
+  isRelicSidewaysFlatlay,
   getLoadedImage,
   preloadBootAssets
 } from './assets.js';
@@ -75,7 +77,7 @@ import {
 } from './act3_counter.js';
 
 function syncGameplayState() {
-  const locked = isAnyModalOpen() || crazyBridge.adPending || document.hidden;
+  const locked = isAnyModalOpen() || crazyBridge.adPending;
   if (locked) {
     crazyBridge.gameplayStop();
   } else {
@@ -89,8 +91,8 @@ function updateHud() {
   const loadStatus = document.getElementById('loading-status-txt');
   if (loadStatus) loadStatus.textContent = t('app.loading');
   document.getElementById('hud-cash-val').textContent = `$${gameState.cash.toLocaleString()}`;
-  document.getElementById('hud-rank-pill').textContent =
-    `${t('hud.rank', { lv: gameState.reputationLv })} · ${t(`rank.${gameState.reputationLv}`)}`;
+  document.getElementById('hud-rank-pill').innerHTML =
+    `<span class="rank-lv">${t('hud.rank', { lv: gameState.reputationLv })}</span><span class="rank-sep"> · </span><span class="rank-name">${t(`rank.${gameState.reputationLv}`)}</span>`;
 
   document.getElementById('btn-hud-contracts').innerHTML =
     `${iconSvg('scroll')} <span>${t('hud.contracts')}</span><em class="hud-count-badge">${gameState.commissions.length}</em>`;
@@ -238,11 +240,10 @@ function bindGlobalEvents() {
 
   document.addEventListener('visibilitychange', () => {
     audioEngine.setExternalMuted(crazyBridge.isEffectivelyMuted());
-    syncGameplayState();
+    if (document.hidden) audioEngine.stopScrub();
   });
   window.addEventListener('blur', () => {
     audioEngine.stopScrub();
-    crazyBridge.gameplayStop();
   });
   window.addEventListener('pagehide', saveStateNow);
   window.addEventListener('focus', syncGameplayState);
@@ -287,7 +288,14 @@ async function bootstrap() {
 
   const bar = document.getElementById('loading-bar-fill');
   await Promise.all([
-    crazyBridge.init(),
+    crazyBridge.init().then(() => {
+      if (crazyBridge.sdkLocale) {
+        setLang(detectInitialLang(crazyBridge.sdkLocale));
+        document.documentElement.lang = getLang();
+        const st = document.getElementById('loading-status-txt');
+        if (st) st.textContent = t('app.loading');
+      }
+    }),
     preloadBootAssets((ratio) => {
       if (bar) bar.style.width = `${Math.round(15 + ratio * 80)}%`;
     })
@@ -320,6 +328,8 @@ window.__SH_V2__ = {
   getAssetUrlByKey,
   getRelicImageUrl,
   getCacheImageUrl,
+  getWorkshopToolImageUrl,
+  isRelicSidewaysFlatlay,
   getLoadedImage,
   gameState,
   crazyBridge,

@@ -1,5 +1,5 @@
 import { CATALOG_V2 } from './catalog_data.js';
-import { getAssetUrlByKey, getRelicImageUrl } from './assets.js';
+import { getAssetUrlByKey, getRelicImageUrl, isRelicSidewaysFlatlay } from './assets.js';
 import { iconSvg } from './icons.js';
 import { t, pickText } from './i18n.js';
 import { audioEngine } from './audio.js';
@@ -67,8 +67,13 @@ export function spawnMoneyFloat(delta, anchorEl = null) {
   if (anchorEl && typeof anchorEl.getBoundingClientRect === 'function') {
     const r = anchorEl.getBoundingClientRect();
     if (r.width > 0 || r.height > 0) {
-      x = r.left + r.width * 0.5;
-      y = r.top + r.height * 0.3;
+      if (anchorEl.id === 'act3-offer-val') {
+        x = Math.min(window.innerWidth - 70, r.right + 56);
+        y = Math.max(24, r.top + 8);
+      } else {
+        x = r.left + r.width * 0.5;
+        y = Math.max(24, r.top - 22);
+      }
     }
   }
   const el = document.createElement('div');
@@ -109,6 +114,12 @@ export function renderGalleryModal() {
 
   const showcaseBox = document.getElementById('gallery-showcase-box');
   if (showcaseBox) {
+    const galleryBg = getAssetUrlByKey('scene_gallery');
+    if (galleryBg) {
+      showcaseBox.style.backgroundImage = `linear-gradient(180deg, rgba(16, 11, 8, 0.54), rgba(16, 11, 8, 0.88)), url("${galleryBg}")`;
+      showcaseBox.style.backgroundSize = 'cover';
+      showcaseBox.style.backgroundPosition = 'center';
+    }
     const slots = [0, 1, 2]
       .map((idx) => {
         const rk = gameState.curatedShowcase[idx];
@@ -116,9 +127,10 @@ export function renderGalleryModal() {
         if (!relic) {
           return `<div class="showcase-pedestal empty">${iconSvg('pedestal')}<span>${t('modal.showcase_empty')}</span></div>`;
         }
+        const rotCls = isRelicSidewaysFlatlay(rk) ? 'relic-upright-rot' : '';
         return `
           <div class="showcase-pedestal filled">
-            <img src="${getRelicImageUrl(rk)}" alt="${pickText(relic.titles)}" />
+            <img class="${rotCls}" src="${getRelicImageUrl(rk)}" alt="${pickText(relic.titles)}" />
             <div class="showcase-ped-name">${pickText(relic.titles)}</div>
             <button type="button" class="btn-mini-consign" data-feature-key="${rk}">${t('modal.showcase_remove')}</button>
           </div>
@@ -162,10 +174,11 @@ export function renderGalleryModal() {
           const royalty = owned ? getRelicRoyalty(rk) : 0;
           const sellVal = owned ? Math.max(50, Math.round(owned.value * 0.85)) : 0;
           const isFeat = featuredSet.has(rk);
+          const rotCls = isRelicSidewaysFlatlay(rk) ? 'relic-upright-rot' : '';
           return `
             <div class="gallery-slot ${owned ? 'owned' : 'empty'} ${isFeat ? 'featured' : ''}">
               <div class="gallery-slot-thumb">
-                <img src="${getRelicImageUrl(rk)}" alt="${pickText(relic.titles)}" />
+                <img class="${rotCls}" src="${getRelicImageUrl(rk)}" alt="${pickText(relic.titles)}" />
                 ${owned ? `<span class="grade-pill g-${owned.grade.toLowerCase()}">${owned.grade}</span>` : ''}
               </div>
               <div class="gallery-slot-meta">

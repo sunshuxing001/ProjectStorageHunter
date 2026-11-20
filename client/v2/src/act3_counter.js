@@ -1,5 +1,5 @@
 import { CATALOG_V2 } from './catalog_data.js';
-import { getAssetUrlByKey, getRelicImageUrl } from './assets.js';
+import { getAssetUrlByKey, getRelicImageUrl, isRelicSidewaysFlatlay } from './assets.js';
 import { iconSvg } from './icons.js';
 import { t, pickText } from './i18n.js';
 import { audioEngine } from './audio.js';
@@ -30,6 +30,7 @@ const BUYER_PROFILES = {
   marcus: {
     id: 'marcus',
     favors: ['electronics', 'mechanical'],
+    favChips: ['clean', 'cache'],
     detectChance: 0.30,
     basePatience: 3,
     anchorMult: 0.86,
@@ -38,6 +39,7 @@ const BUYER_PROFILES = {
   victoria: {
     id: 'victoria',
     favors: ['canvas_wood', 'ceramic_jade'],
+    favChips: ['clean', 'affix'],
     detectChance: 0.80,
     basePatience: 3,
     anchorMult: 1.04,
@@ -46,6 +48,7 @@ const BUYER_PROFILES = {
   arthur: {
     id: 'arthur',
     favors: ['electronics', 'mechanical'],
+    favChips: ['surgery', 'provenance'],
     detectChance: 0.38,
     basePatience: 4,
     anchorMult: 1.02,
@@ -54,6 +57,7 @@ const BUYER_PROFILES = {
   helena: {
     id: 'helena',
     favors: ['ceramic_jade', 'canvas_wood', 'mechanical', 'electronics'],
+    favChips: ['provenance', 'affix', 'surgery'],
     detectChance: 0.85,
     basePatience: 2,
     anchorMult: 1.10,
@@ -62,6 +66,7 @@ const BUYER_PROFILES = {
   raven: {
     id: 'raven',
     favors: ['electronics', 'mechanical', 'ceramic_jade', 'canvas_wood'],
+    favChips: ['cache', 'affix', 'synergy'],
     detectChance: 0.22,
     basePatience: 3,
     anchorMult: 0.98,
@@ -178,6 +183,8 @@ export function initAct3Stage() {
       baseAnchor,
       selectedBuyer: defaultBuyer,
       chips: buildEarnedChips(ep),
+      chipsPlayedCount: 0,
+      maxChips: gameState.shopTier >= 4 ? 3 : 2,
       buyers,
       settled: false,
       disposition: null,
@@ -186,6 +193,13 @@ export function initAct3Stage() {
       commissionEarned: 0,
       fraudMsg: ''
     };
+  } else {
+    if (!Number.isFinite(ep.counter.chipsPlayedCount)) {
+      ep.counter.chipsPlayedCount = (ep.counter.chips || []).filter((x) => x.played).length;
+    }
+    if (!Number.isFinite(ep.counter.maxChips)) {
+      ep.counter.maxChips = gameState.shopTier >= 4 ? 3 : 2;
+    }
   }
 
   renderAct3UI();
@@ -209,11 +223,21 @@ export function playBargainingChip(chipId) {
   const buyer = c.buyers[c.selectedBuyer];
   if (!buyer || buyer.walked) return;
 
+  const maxChips = c.maxChips || 2;
+  const used = c.chipsPlayedCount || 0;
+  if (used >= maxChips) {
+    showNotice(t('act3.chips_max_reached', { max: maxChips }), 'warn');
+    return;
+  }
+
   const chip = c.chips.find((x) => x.id === chipId);
   if (!chip || chip.played) return;
   chip.played = true;
+  c.chipsPlayedCount = used + 1;
 
-  const addOffer = Math.max(15, Math.round((buyer.offer * chip.boost) / 5) * 5);
+  const isFav = BUYER_PROFILES[buyer.id]?.favChips?.includes(chip.id);
+  const effBoost = isFav ? chip.boost * 1.25 : chip.boost;
+  const addOffer = Math.max(15, Math.round((buyer.offer * effBoost) / 5) * 5);
   buyer.offer += addOffer;
   buyer.cap += Math.round(addOffer * 1.15);
   if (buyer.mood === 'cold') buyer.mood = 'curious';
@@ -433,9 +457,18 @@ export function renderAct3UI() {
   const relic = CATALOG_V2.relics[ep.relicKey];
   const buyer = c.buyers[c.selectedBuyer];
 
+  const act3Screen = document.getElementById('screen-act3');
+  const counterBg = getAssetUrlByKey('scene_counter');
+  if (act3Screen && counterBg) {
+    act3Screen.style.backgroundImage = `linear-gradient(180deg, rgba(16, 12, 9, 0.62), rgba(14, 10, 8, 0.88)), url("${counterBg}")`;
+  }
+
   document.getElementById('act3-title').textContent = t('act3.title');
   const imgEl = document.getElementById('act3-relic-img');
-  if (imgEl) imgEl.src = getRelicImageUrl(ep.relicKey);
+  if (imgEl) {
+    imgEl.src = getRelicImageUrl(ep.relicKey);
+    imgEl.classList.toggle('relic-upright-rot', isRelicSidewaysFlatlay(ep.relicKey));
+  }
   document.getElementById('act3-relic-name').textContent = pickText(relic.titles);
 
   const gBadge = document.getElementById('act3-grade-badge');
@@ -508,6 +541,21 @@ export function renderAct3UI() {
   deskPanel.hidden = false;
   recapPanel.hidden = true;
 
+  // Buyer Hero Stage (large portrait + live reaction quote)
+  const heroStage = document.getElementById('act3-buyer-stage');
+  const heroImg = document.getElementById('act3-hero-portrait');
+  const heroName = document.getElementById('act3-hero-name');
+  const heroQuote = document.getElementById('act3-hero-quote');
+  if (heroStage) {
+    heroStage.className = `buyer-hero-stage mood-${buyer.mood}`;
+  }
+  if (heroImg) {
+    heroImg.src = getAssetUrlByKey(`buyer_${buyer.id}`);
+    heroImg.alt = t(`buyer.${buyer.id}.name`);
+  }
+  if (heroName) heroName.textContent = `${t(`buyer.${buyer.id}.name`)} · ${t(`buyer.${buyer.id}.tag`)}`;
+  if (heroQuote) heroQuote.textContent = t(`buyer.${buyer.id}.line_${buyer.mood}`);
+
   // Active Buyer Thermometer & Patience
   document.getElementById('act3-offer-label').textContent = t('act3.current_offer');
   document.getElementById('act3-offer-val').textContent = buyer.walked ? '—' : `$${buyer.offer.toLocaleString()}`;
@@ -529,21 +577,35 @@ export function renderAct3UI() {
     ).join('');
   }
 
-  // Bargaining Chips
-  document.getElementById('act3-chips-title').textContent = t('act3.chips_title');
+  // Bargaining Chips (tactical limited slots + buyer taste match)
+  const usedChips = c.chipsPlayedCount || 0;
+  const maxChips = c.maxChips || 2;
+  const slotsFull = usedChips >= maxChips;
+  const buyerFavs = BUYER_PROFILES[buyer.id]?.favChips || [];
+  document.getElementById('act3-chips-title').textContent = t('act3.chips_limit_title', {
+    used: usedChips,
+    max: maxChips
+  });
   const chipsWrap = document.getElementById('act3-chips-tray');
   if (chipsWrap) {
     if (c.chips.length === 0) {
       chipsWrap.innerHTML = '<div class="chips-empty">—</div>';
     } else {
       chipsWrap.innerHTML = c.chips
-        .map(
-          (ch) => `
-          <button type="button" class="bargain-chip ${ch.played ? 'played' : ''}" data-chip-id="${ch.id}" ${ch.played || buyer.walked ? 'disabled' : ''}>
-            ${iconSvg('chip')} ${t(ch.labelKey)} (+${Math.round(ch.boost * 100)}%)
+        .map((ch) => {
+          const isFav = buyerFavs.includes(ch.id);
+          const effBoost = isFav ? ch.boost * 1.25 : ch.boost;
+          const disabled = ch.played || buyer.walked || slotsFull;
+          return `
+          <button type="button"
+            class="bargain-chip ${ch.played ? 'played' : ''} ${isFav && !ch.played ? 'fav-match' : ''}"
+            data-chip-id="${ch.id}"
+            ${isFav ? `title="${t('act3.chip_fav_hint')}"` : ''}
+            ${disabled ? 'disabled' : ''}>
+            ${iconSvg(isFav && !ch.played ? 'star' : 'chip')} ${t(ch.labelKey)} (+${Math.round(effBoost * 100)}%)
           </button>
-        `
-        )
+        `;
+        })
         .join('');
       chipsWrap.querySelectorAll('[data-chip-id]').forEach((btn) => {
         btn.addEventListener('click', () => playBargainingChip(btn.getAttribute('data-chip-id')));

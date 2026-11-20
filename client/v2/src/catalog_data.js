@@ -419,7 +419,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 0,
       "category": "tech",
       "materialFamily": "electronics",
-      "texture": "assets/resources/items/generated/art_v3_relic_mechanic_clean.webp",
+      "texture": "assets/v2/relic_mechanic_clean.webp",
       "titles": {
         "en": "1984 Retro Dual-Deck Boombox",
         "es": "Radiocasete Retro Doble Pletina 1984",
@@ -604,7 +604,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 2,
       "category": "luxury",
       "materialFamily": "mechanical",
-      "texture": "assets/resources/items/generated/art_v3_relic_mansion_clean.webp",
+      "texture": "assets/v2/relic_mansion_clean.webp",
       "titles": {
         "en": "Victorian 1888 Royal Skeleton Watch",
         "es": "Reloj de Bolsillo Real Victoriano 1888",
@@ -789,7 +789,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 2,
       "category": "militaria",
       "materialFamily": "mechanical",
-      "texture": "assets/resources/items/generated/art_v3_relic_collector_clean.webp",
+      "texture": "assets/v2/relic_collector_clean.webp",
       "titles": {
         "en": "12th-Century Tournament Knight Great Helm",
         "es": "Gran Yelmo Caballero de Torneo Siglo XII",
@@ -974,7 +974,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 0,
       "category": "luxury",
       "materialFamily": "mechanical",
-      "texture": "assets/resources/items/generated/art_v3_relic_gramophone_clean.webp",
+      "texture": "assets/v2/relic_gramophone_clean.webp",
       "titles": {
         "en": "1915 Grand Concert Brass Horn Phonograph",
         "es": "Fonógrafo Imperial de Bocina de Latón 1915",
@@ -1159,7 +1159,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 1,
       "category": "tech",
       "materialFamily": "mechanical",
-      "texture": "assets/resources/items/generated/art_v3_relic_leica_clean.webp",
+      "texture": "assets/v2/relic_leica_clean.webp",
       "titles": {
         "en": "1954 Wetzlar M-III Chrome Rangefinder",
         "es": "Cámara Telemétrica Wetzlar M-III Cromada 1954",
@@ -1344,7 +1344,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 1,
       "category": "militaria",
       "materialFamily": "mechanical",
-      "texture": "assets/resources/items/generated/art_v3_relic_diving_clean.webp",
+      "texture": "assets/v2/relic_diving_clean.webp",
       "titles": {
         "en": "1928 Naval Mark V Copper Diving Helmet",
         "es": "Casco de Buceo Naval Mark V 1928",
@@ -1529,7 +1529,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 4,
       "category": "luxury",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/resources/items/generated/art_v3_relic_faberge_clean.webp",
+      "texture": "assets/v2/relic_faberge_clean.webp",
       "titles": {
         "en": "1897 Imperial Romanov Guilloché Jeweled Egg",
         "es": "Huevo Imperial Romanov de San Petersburgo 1897",
@@ -1714,7 +1714,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 0,
       "category": "tech",
       "materialFamily": "electronics",
-      "texture": "assets/resources/items/generated/art_v3_relic_arcade_clean.webp",
+      "texture": "assets/v2/relic_arcade_clean.webp",
       "titles": {
         "en": "1978 Star Invader Arcade Master PCB",
         "es": "Placa Madre Arcade Star Invader 1978",
@@ -1899,7 +1899,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 1,
       "category": "maritime",
       "materialFamily": "mechanical",
-      "texture": "assets/resources/items/generated/art_v3_relic_sextant_clean.webp",
+      "texture": "assets/v2/relic_sextant_clean.webp",
       "titles": {
         "en": "1720 Gilded Marine Navigational Sextant",
         "es": "Sextante de Navegación Dorado 1720",
@@ -2084,7 +2084,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 2,
       "category": "militaria",
       "materialFamily": "mechanical",
-      "texture": "assets/resources/items/generated/art_v3_relic_sabre_clean.webp",
+      "texture": "assets/v2/relic_sabre_clean.webp",
       "titles": {
         "en": "1805 Ceremonial Gilt-Filigree Parade Sabre",
         "es": "Sable Ceremonial Dorado de Desfile 1805",
@@ -2269,7 +2269,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 6,
       "category": "space",
       "materialFamily": "mechanical",
-      "texture": "assets/resources/items/generated/art_v3_relic_apollo_clean.webp",
+      "texture": "assets/v2/relic_apollo_clean.webp",
       "titles": {
         "en": "1969 Apollo Moon Lunar Chronograph",
         "es": "Cronógrafo Lunar Apolo 1969",
@@ -2454,7 +2454,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 3,
       "category": "oriental",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/resources/items/generated/art_v3_relic_ming_vase_clean.webp",
+      "texture": "assets/v2/relic_ming_vase_clean.webp",
       "titles": {
         "en": "1415 Ming Yongle Imperial Dragon Meiping Vase",
         "es": "Florero Imperial Meiping Dragón Ming Yongle 1415",
@@ -2639,7 +2639,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 3,
       "category": "oriental",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/resources/items/generated/art_v3_relic_jade_seal_clean.webp",
+      "texture": "assets/v2/relic_jade_seal_clean.webp",
       "titles": {
         "en": "1790 Yuanmingyuan Qianlong Imperial Jade Seal",
         "es": "Sello Imperial de Jade Qianlong Yuanmingyuan 1790",
@@ -2824,7 +2824,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 3,
       "category": "oriental",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/resources/items/generated/art_v3_relic_bronze_ding_clean.webp",
+      "texture": "assets/v2/relic_bronze_ding_clean.webp",
       "titles": {
         "en": "1100 BC Shang Royal Gilded Bronze Taotie Ding",
         "es": "Caldero Real de Bronce Shang Taotie 1100 a.C.",
@@ -3009,7 +3009,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 4,
       "category": "fineart",
       "materialFamily": "canvas_wood",
-      "texture": "assets/resources/items/generated/art_v3_relic_rembrandt_clean.webp",
+      "texture": "assets/v2/relic_rembrandt_clean.webp",
       "titles": {
         "en": "1655 Dutch Golden Age 'Nobleman in Golden Helmet'",
         "es": "Obra Maestra 'Noble con Yelmo de Oro' 1655",
@@ -3194,7 +3194,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 4,
       "category": "fineart",
       "materialFamily": "canvas_wood",
-      "texture": "assets/resources/items/generated/art_v3_relic_water_lilies_clean.webp",
+      "texture": "assets/v2/relic_water_lilies_clean.webp",
       "titles": {
         "en": "1899 Giverny Impressionist 'Water Lilies & Bridge'",
         "es": "Lienzo Impresionista 'Nenúfares en Giverny' 1899",
@@ -3379,7 +3379,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 5,
       "category": "tribal",
       "materialFamily": "canvas_wood",
-      "texture": "assets/resources/items/generated/art_v3_relic_benin_mask_clean.webp",
+      "texture": "assets/v2/relic_benin_mask_clean.webp",
       "titles": {
         "en": "1550 Kingdom of Benin Royal Boxwood Court Mask",
         "es": "Máscara Real de Boj de la Corte de Benín 1550",
@@ -3564,7 +3564,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 5,
       "category": "tribal",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/resources/items/generated/art_v3_relic_aztec_mask_clean.webp",
+      "texture": "assets/v2/relic_aztec_mask_clean.webp",
       "titles": {
         "en": "1480 Aztec Turquoise & Gold Feathered Serpent Mask",
         "es": "Máscara Ceremonial Azteca de Turquesa y Oro 1480",
@@ -3749,7 +3749,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 5,
       "category": "tribal",
       "materialFamily": "canvas_wood",
-      "texture": "assets/resources/items/generated/art_v3_relic_tiki_totem_clean.webp",
+      "texture": "assets/v2/relic_tiki_totem_clean.webp",
       "titles": {
         "en": "1770 Polynesian High Chief Ironwood & Abalone Tiki Staff",
         "es": "Bastón Tótem Tiki de Palo Fierro y Abulón 1770",
@@ -3934,7 +3934,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 6,
       "category": "ancient",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/resources/items/generated/art_v3_relic_scarab_amulet_clean.webp",
+      "texture": "assets/v2/relic_scarab_amulet_clean.webp",
       "titles": {
         "en": "1330 BC Pharaoh Lapis & 24K Gold Winged Scarab Pectoral",
         "es": "Pectoral Faraónico Escarabajo Alado de Oro y Lapislázuli 1330 a.C.",
@@ -4119,7 +4119,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 6,
       "category": "tech",
       "materialFamily": "electronics",
-      "texture": "assets/resources/items/generated/art_v3_relic_genesis_vault_clean.webp",
+      "texture": "assets/v2/relic_genesis_vault_clean.webp",
       "titles": {
         "en": "2009 Genesis Block Cryptographic Hardware Vault",
         "es": "Bóveda Criptográfica en Hardware Genesis 2009",
@@ -4304,7 +4304,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 7,
       "category": "tech",
       "materialFamily": "electronics",
-      "texture": "assets/resources/items/generated/art_v3_relic_intel_4004_clean.webp",
+      "texture": "assets/v2/relic_intel_4004_clean.webp",
       "titles": {
         "en": "1971 Silicon C4004 First Microprocessor & 2-Inch Wafer",
         "es": "Microprocesador Cerámico C4004 de 1971 y Oblea de 2 Pulgadas",
@@ -4489,7 +4489,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 7,
       "category": "tech",
       "materialFamily": "electronics",
-      "texture": "assets/resources/items/generated/art_v3_relic_apple_1_clean.webp",
+      "texture": "assets/v2/relic_apple_1_clean.webp",
       "titles": {
         "en": "1976 Garage-1 Hand-Soldered Personal Computer PCB (#01-0042)",
         "es": "Placa Base Garage-1 Soldada a Mano 1976 (#01-0042)",
@@ -4674,7 +4674,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 7,
       "category": "tech",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/resources/items/generated/art_v3_relic_euv_wafer_clean.webp",
+      "texture": "assets/v2/relic_euv_wafer_clean.webp",
       "titles": {
         "en": "300mm 3nm EUV Silicon Master Wafer in Titanium Ring",
         "es": "Oblea Maestra de Silicio EUV 3nm 300mm en Anillo de Titanio",
@@ -4859,7 +4859,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 0,
       "category": "tech",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_pinball_glass.webp",
+      "texture": "assets/v2/relic_pinball_glass_clean.webp",
       "titles": {
         "en": "1977 Cosmic Backglass Marquee",
         "es": "Vidrio Retro Pinball 1977",
@@ -5044,7 +5044,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 0,
       "category": "luxury",
       "materialFamily": "canvas_wood",
-      "texture": "assets/v2/placeholders/fallback_relic_folk_guitar.webp",
+      "texture": "assets/v2/relic_folk_guitar_clean.webp",
       "titles": {
         "en": "1968 Hand-Voiced Dreadnought Guitar",
         "es": "Guitarra Acústica Artesanal 1968",
@@ -5229,7 +5229,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 1,
       "category": "maritime",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_ship_chronometer.webp",
+      "texture": "assets/v2/relic_ship_chronometer_clean.webp",
       "titles": {
         "en": "1892 Brass Gimballed Marine Chronometer",
         "es": "Cronómetro Marino Cardán 1892",
@@ -5414,7 +5414,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 1,
       "category": "maritime",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/v2/placeholders/fallback_relic_whaler_scrimshaw.webp",
+      "texture": "assets/v2/relic_whaler_scrimshaw_clean.webp",
       "titles": {
         "en": "1848 Engraved Mariner Boxwood Clipper Arc",
         "es": "Tallado Naval en Boj 1848",
@@ -5599,7 +5599,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 2,
       "category": "luxury",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_royal_chess_clock.webp",
+      "texture": "assets/v2/relic_royal_chess_clock_clean.webp",
       "titles": {
         "en": "1885 Grandmaster Twin-Dial Brass Chess Clock",
         "es": "Reloj de Ajedrez Gran Maestro 1885",
@@ -5784,7 +5784,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 2,
       "category": "tech",
       "materialFamily": "electronics",
-      "texture": "assets/v2/placeholders/fallback_relic_cipher_rotor.webp",
+      "texture": "assets/v2/relic_cipher_rotor_clean.webp",
       "titles": {
         "en": "1941 Vintage Telegraph Three-Rotor Box",
         "es": "Máquina de Rotores Telegráfica 1941",
@@ -5969,7 +5969,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 3,
       "category": "oriental",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/v2/placeholders/fallback_relic_celadon_incense.webp",
+      "texture": "assets/v2/relic_celadon_incense_clean.webp",
       "titles": {
         "en": "Song-Kiln Ge-Glaze Tripod Censer",
         "es": "Incensario Celadón Dinastía Song",
@@ -6154,7 +6154,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 3,
       "category": "oriental",
       "materialFamily": "canvas_wood",
-      "texture": "assets/v2/placeholders/fallback_relic_lacquer_screen.webp",
+      "texture": "assets/v2/relic_lacquer_screen_clean.webp",
       "titles": {
         "en": "1760 Coromandel Cinnabar Lacquer Screen",
         "es": "Biombo Laca Cinabrio 1760",
@@ -6339,7 +6339,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 4,
       "category": "fineart",
       "materialFamily": "canvas_wood",
-      "texture": "assets/v2/placeholders/fallback_relic_cremona_violin.webp",
+      "texture": "assets/v2/relic_cremona_violin_clean.webp",
       "titles": {
         "en": "1718 Northern Italian Master Violin",
         "es": "Violín Maestro Italiano 1718",
@@ -6524,7 +6524,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 4,
       "category": "luxury",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/v2/placeholders/fallback_relic_artdeco_tiara.webp",
+      "texture": "assets/v2/relic_artdeco_tiara_clean.webp",
       "titles": {
         "en": "1926 Platinum & Sapphire Jazz Tiara",
         "es": "Tiara Platino y Zafiros 1926",
@@ -6709,7 +6709,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 5,
       "category": "tribal",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_inca_sun_disk.webp",
+      "texture": "assets/v2/relic_inca_sun_disk_clean.webp",
       "titles": {
         "en": "1510 Hammered Andean Gold Sun Disk",
         "es": "Disco Solar Andino Oro 1510",
@@ -6894,7 +6894,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 5,
       "category": "ancient",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_persian_astrolabe.webp",
+      "texture": "assets/v2/relic_persian_astrolabe_clean.webp",
       "titles": {
         "en": "1680 Engraved Planispheric Brass Astrolabe",
         "es": "Astrolabio Planisférico Latón 1680",
@@ -7079,7 +7079,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 6,
       "category": "ancient",
       "materialFamily": "canvas_wood",
-      "texture": "assets/v2/placeholders/fallback_relic_alchemist_codex.webp",
+      "texture": "assets/v2/relic_alchemist_codex_clean.webp",
       "titles": {
         "en": "1598 Illuminated Vellum Star Geometry Codex",
         "es": "Códice Celestial Iluminado en Vitela 1598",
@@ -7264,7 +7264,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 6,
       "category": "space",
       "materialFamily": "electronics",
-      "texture": "assets/v2/placeholders/fallback_relic_lunar_seismometer.webp",
+      "texture": "assets/v2/relic_lunar_seismometer_clean.webp",
       "titles": {
         "en": "1970 Lunar Seismometer Qualification Unit",
         "es": "Sismómetro Lunar de Calificación 1970",
@@ -7449,7 +7449,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 7,
       "category": "tech",
       "materialFamily": "electronics",
-      "texture": "assets/v2/placeholders/fallback_relic_magnetic_core_plane.webp",
+      "texture": "assets/v2/relic_magnetic_core_plane_clean.webp",
       "titles": {
         "en": "1964 Hand-Strung Ferrite Core Memory Plane",
         "es": "Matriz Memoria Núcleos Ferrita 1964",
@@ -7634,7 +7634,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 7,
       "category": "tech",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_quantum_cryo_stage.webp",
+      "texture": "assets/v2/relic_quantum_cryo_stage_clean.webp",
       "titles": {
         "en": "2022 Gold-Plated Cryogenic Dilution Stage",
         "es": "Etapa Criogénica Dorada 2022",
@@ -7819,7 +7819,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 0,
       "category": "tech",
       "materialFamily": "electronics",
-      "texture": "assets/v2/placeholders/fallback_relic_buried_proto_cart.webp",
+      "texture": "assets/v2/relic_buried_proto_cart_clean.webp",
       "titles": {
         "en": "1982 Desert-Buried Gold Prototype Cartridge",
         "es": "Cartucho Dorado Enterrado 1982",
@@ -8004,7 +8004,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 1,
       "category": "maritime",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_sunken_watch_0220.webp",
+      "texture": "assets/v2/relic_sunken_watch_0220_clean.webp",
       "titles": {
         "en": "1912 Ocean-Liner Salvaged 02:20 Gold Pocket Watch",
         "es": "Reloj Oceánico 1912 Parado a las 02:20",
@@ -8189,7 +8189,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 2,
       "category": "oddity",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_trick_padlock_puzzle.webp",
+      "texture": "assets/v2/relic_trick_padlock_puzzle_clean.webp",
       "titles": {
         "en": "1914 Seven-Spring Brass Trick Challenge Lock",
         "es": "Candado Secreto de Siete Resortes 1914",
@@ -8374,7 +8374,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 3,
       "category": "oriental",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/v2/placeholders/fallback_relic_nine_dragon_cup.webp",
+      "texture": "assets/v2/relic_nine_dragon_cup_clean.webp",
       "titles": {
         "en": "1750 Imperial Nine-Dragon Siphon Trick Jade Cup",
         "es": "Copa Sifón Nueve Dragones 1750",
@@ -8559,7 +8559,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 4,
       "category": "fineart",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_lumiere_cinema_cam.webp",
+      "texture": "assets/v2/relic_lumiere_cinema_cam_clean.webp",
       "titles": {
         "en": "1896 Walnut & Brass Pioneer Cinematograph",
         "es": "Cinematógrafo Pionero Nogal y Latón 1896",
@@ -8744,7 +8744,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 5,
       "category": "ancient",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/v2/placeholders/fallback_relic_amber_dino_tail.webp",
+      "texture": "assets/v2/relic_amber_dino_tail_clean.webp",
       "titles": {
         "en": "Cretaceous Feathered Plume in Burmese Honey Amber",
         "es": "Pluma Emplumada en Ámbar 99M",
@@ -8929,7 +8929,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 6,
       "category": "ancient",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_antikythera_orrery.webp",
+      "texture": "assets/v2/relic_antikythera_orrery_clean.webp",
       "titles": {
         "en": "80 BC Aegean Bronze Eclipse Gear Calculator",
         "es": "Mecanismo Astronómico de Bronce 80 a.C.",
@@ -9114,7 +9114,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 7,
       "category": "tech",
       "materialFamily": "electronics",
-      "texture": "assets/v2/placeholders/fallback_relic_cyber_glove_proto.webp",
+      "texture": "assets/v2/relic_cyber_glove_proto_clean.webp",
       "titles": {
         "en": "1989 Fiber-Optic Cybernetic VR Data-Glove",
         "es": "Guante Ciberespacial Fibra Óptica 1989",
@@ -9299,7 +9299,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 8,
       "category": "oddity",
       "materialFamily": "canvas_wood",
-      "texture": "assets/v2/placeholders/fallback_relic_illusionist_chest.webp",
+      "texture": "assets/v2/relic_illusionist_chest_clean.webp",
       "titles": {
         "en": "1888 Grand Stage Illusionist Velvet Coffret",
         "es": "Cofre de Ilusionismo en Terciopelo 1888",
@@ -9484,7 +9484,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 8,
       "category": "tech",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_submini_brass_camera.webp",
+      "texture": "assets/v2/relic_submini_brass_camera_clean.webp",
       "titles": {
         "en": "1958 Clockwork Matchbox Brass Pocket Camera",
         "es": "Cámara Miniatura Mecánica de Latón 1958",
@@ -9669,7 +9669,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 8,
       "category": "luxury",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_automaton_bird.webp",
+      "texture": "assets/v2/relic_automaton_bird_clean.webp",
       "titles": {
         "en": "1785 Geneva Jeweled Singing-Bird Automaton Box",
         "es": "Cajita Pájaro Autómata 1785",
@@ -9854,7 +9854,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 8,
       "category": "maritime",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/v2/placeholders/fallback_relic_emerald_mariner_compass.webp",
+      "texture": "assets/v2/relic_emerald_mariner_compass_clean.webp",
       "titles": {
         "en": "1715 Sunken Galleon Emerald Sunburst Compass",
         "es": "Brújula Esmeralda Galeón 1715",
@@ -10039,7 +10039,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 8,
       "category": "oddity",
       "materialFamily": "canvas_wood",
-      "texture": "assets/v2/placeholders/fallback_relic_rosewood_puzzle_sphere.webp",
+      "texture": "assets/v2/relic_rosewood_puzzle_sphere_clean.webp",
       "titles": {
         "en": "1850 Rosewood & Gold Zodiac Puzzle Sphere",
         "es": "Esfera Rompecabezas Palisandro y Oro 1850",
@@ -10224,7 +10224,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 8,
       "category": "oddity",
       "materialFamily": "canvas_wood",
-      "texture": "assets/v2/placeholders/fallback_relic_jeweled_kaleidoscope.webp",
+      "texture": "assets/v2/relic_jeweled_kaleidoscope_clean.webp",
       "titles": {
         "en": "1872 Victorian Stained-Glass Brass Kaleidoscope",
         "es": "Caleidoscopio Victoriano Joyas 1872",
@@ -10409,7 +10409,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 9,
       "category": "ancient",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_meteorite_star_medallion.webp",
+      "texture": "assets/v2/relic_meteorite_star_medallion_clean.webp",
       "titles": {
         "en": "Ancient Meteoric Iron & Gold Sunburst Medallion",
         "es": "Medallón Hierro Meteórico y Oro",
@@ -10594,7 +10594,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 9,
       "category": "space",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_lunar_dust_canister.webp",
+      "texture": "assets/v2/relic_lunar_dust_canister_clean.webp",
       "titles": {
         "en": "1971 Vacuum-Sealed Lunar Regolith Canister",
         "es": "Cápsula Sellada Polvo Lunar 1971",
@@ -10779,7 +10779,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 9,
       "category": "fineart",
       "materialFamily": "canvas_wood",
-      "texture": "assets/v2/placeholders/fallback_relic_mirror_codex_leaf.webp",
+      "texture": "assets/v2/relic_mirror_codex_leaf_clean.webp",
       "titles": {
         "en": "1506 Mirror-Script Flying Machine Codex Folio",
         "es": "Folio Códice Espejo Máquinas Voladoras 1506",
@@ -10964,7 +10964,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 9,
       "category": "luxury",
       "materialFamily": "ceramic_jade",
-      "texture": "assets/v2/placeholders/fallback_relic_peacock_clock_egg.webp",
+      "texture": "assets/v2/relic_peacock_clock_egg_clean.webp",
       "titles": {
         "en": "1902 Rock-Crystal & Gold Mechanical Peacock Egg",
         "es": "Huevo Cristal Roca Pavo Real Automático 1902",
@@ -11149,7 +11149,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 9,
       "category": "space",
       "materialFamily": "electronics",
-      "texture": "assets/v2/placeholders/fallback_relic_mars_stereo_cam.webp",
+      "texture": "assets/v2/relic_mars_stereo_cam_clean.webp",
       "titles": {
         "en": "1997 Mars Lander Stereo Mast-Camera Spare",
         "es": "Cámara Estéreo Marciana de Reserva 1997",
@@ -11334,7 +11334,7 @@ export const CATALOG_V2 = {
       "chapterIndex": 9,
       "category": "luxury",
       "materialFamily": "mechanical",
-      "texture": "assets/v2/placeholders/fallback_relic_platonic_orrery.webp",
+      "texture": "assets/v2/relic_platonic_orrery_clean.webp",
       "titles": {
         "en": "1612 Imperial Nested Platonic Celestial Sphere",
         "es": "Esfera Platónica Celestial de Oro 1612",
@@ -11749,7 +11749,7 @@ export const CATALOG_V2 = {
   "hiddenCaches": {
     "cipher_ledger": {
       "id": "cipher_ledger",
-      "texture": "assets/v2/placeholders/fallback_cache_cipher_ledger.webp",
+      "texture": "assets/v2/cache_cipher_ledger.webp",
       "bonusRatio": 0.34,
       "title": {
         "en": "Micro-Coded Leather Ledger",
@@ -11764,7 +11764,7 @@ export const CATALOG_V2 = {
     },
     "bullion_coin": {
       "id": "bullion_coin",
-      "texture": "assets/v2/placeholders/fallback_cache_bullion_coin.webp",
+      "texture": "assets/v2/cache_bullion_coin.webp",
       "bonusRatio": 0.42,
       "title": {
         "en": "Forgotten Gold Sovereign Coin",
@@ -11779,7 +11779,7 @@ export const CATALOG_V2 = {
     },
     "microfilm_capsule": {
       "id": "microfilm_capsule",
-      "texture": "assets/v2/placeholders/fallback_cache_microfilm_capsule.webp",
+      "texture": "assets/v2/cache_microfilm_capsule.webp",
       "bonusRatio": 0.3,
       "title": {
         "en": "Brass Microfilm Blueprint Capsule",
@@ -11794,7 +11794,7 @@ export const CATALOG_V2 = {
     },
     "wax_signet": {
       "id": "wax_signet",
-      "texture": "assets/v2/placeholders/fallback_cache_wax_signet.webp",
+      "texture": "assets/v2/cache_wax_signet.webp",
       "bonusRatio": 0.36,
       "title": {
         "en": "Heraldic Gold Wax Signet Ring",
@@ -11809,7 +11809,7 @@ export const CATALOG_V2 = {
     },
     "meteor_shard": {
       "id": "meteor_shard",
-      "texture": "assets/v2/placeholders/fallback_cache_meteor_shard.webp",
+      "texture": "assets/v2/cache_meteor_shard.webp",
       "bonusRatio": 0.44,
       "title": {
         "en": "Gemstone Olivine Meteorite Slice",
@@ -11824,7 +11824,7 @@ export const CATALOG_V2 = {
     },
     "silk_cipher_scroll": {
       "id": "silk_cipher_scroll",
-      "texture": "assets/v2/placeholders/fallback_cache_silk_cipher_scroll.webp",
+      "texture": "assets/v2/cache_silk_cipher_scroll.webp",
       "bonusRatio": 0.38,
       "title": {
         "en": "Vintage Mulberry-Silk Cipher Scroll",

@@ -10,6 +10,7 @@ export class CrazyGamesBridge {
     this.adPending = false;
     this.playing = false;
     this.platformMuted = false;
+    this.sdkLocale = null;
     this._lastHappyTs = 0;
     this._onMuteChange = null;
     this._onGameLock = null;
@@ -26,6 +27,7 @@ export class CrazyGamesBridge {
       if (!this.sdk) return false;
       await this.sdk.init();
       this.available = true;
+      this.sdkLocale = this.sdk?.user?.systemInfo?.locale || null;
       this.sdk.game?.loadingStart?.();
 
       const applySettings = (settings) => {

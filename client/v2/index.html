@@ -78,17 +78,20 @@
           <div class="timer-pill" id="act1-timer-val">00:15</div>
         </div>
 
-        <div class="act1-viewport">
-          <canvas id="act1-canvas" width="760" height="360"></canvas>
-          <div id="act1-hint-text" class="bay-hint-pill"></div>
-          <div id="act1-clues-count" class="bay-count-pill">Clues: 0/3</div>
-          <div id="act1-stage-overlay" class="stage-overlay" hidden></div>
+        <div class="act1-stage-body">
+          <div class="act1-viewport">
+            <canvas id="act1-canvas" width="760" height="360"></canvas>
+            <div id="act1-hint-text" class="bay-hint-pill"></div>
+            <div id="act1-clues-count" class="bay-count-pill">Clues: 0/3</div>
+            <div id="act1-stage-overlay" class="stage-overlay" hidden></div>
+          </div>
+
+          <div class="act1-intel-col">
+            <div id="act1-clues-list" class="clues-strip"></div>
+            <button type="button" id="act1-contract-bar" class="contract-strip-btn"></button>
+          </div>
         </div>
-
-        <div id="act1-clues-list" class="clues-strip"></div>
       </div>
-
-      <button type="button" id="act1-contract-bar" class="contract-strip-btn"></button>
 
       <div class="act1-rivals-grid">
         <div id="rival-card-joe" class="rival-card">
@@ -200,9 +203,9 @@
 
     <!-- ACT 3: Front Shop Counter -->
     <section id="screen-act3" class="act-screen">
+      <div id="act3-title" class="act3-banner">FRONT SHOP COUNTER</div>
       <div class="act3-layout">
         <div class="act3-showcase-col">
-          <div id="act3-title" class="act3-banner">FRONT SHOP COUNTER</div>
           <div class="act3-relic-card">
             <img id="act3-relic-img" class="act3-relic-img" alt="" />
             <div class="act3-relic-meta">
@@ -218,6 +221,13 @@
 
         <div class="act3-deal-col">
           <div id="act3-negotiate-desk" class="deal-desk">
+            <div id="act3-buyer-stage" class="buyer-hero-stage">
+              <img id="act3-hero-portrait" class="buyer-hero-portrait" alt="" />
+              <div class="buyer-hero-dialogue">
+                <div id="act3-hero-name" class="buyer-hero-name"></div>
+                <div id="act3-hero-quote" class="buyer-hero-quote"></div>
+              </div>
+            </div>
             <div class="offer-hero">
               <div>
                 <div id="act3-offer-label" class="offer-lbl">Buyer Offer</div>

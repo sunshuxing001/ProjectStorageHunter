@@ -1,5 +1,5 @@
 import { CATALOG_V2 } from './catalog_data.js';
-import { getAssetUrlByKey, getRelicImageUrl, getLoadedImage } from './assets.js';
+import { getAssetUrlByKey, getRelicImageUrl, isRelicSidewaysFlatlay, getLoadedImage } from './assets.js';
 import { iconSvg } from './icons.js';
 import { t, pickText, getLang } from './i18n.js';
 import { audioEngine } from './audio.js';
@@ -883,9 +883,10 @@ export function renderAct1UI() {
         `;
       } else {
         const varLabel = t(`act1.variance.${ep.varianceId}`);
+        const rotCls = isRelicSidewaysFlatlay(ep.relicKey) ? 'relic-upright-rot' : '';
         overlay.innerHTML = `
           <div class="tarp-card reveal-pop">
-            <img class="tarp-relic-preview" src="${getRelicImageUrl(ep.relicKey)}" alt="${pickText(relic.titles)}" />
+            <img class="tarp-relic-preview ${rotCls}" src="${getRelicImageUrl(ep.relicKey)}" alt="${pickText(relic.titles)}" />
             <div class="tarp-badge">${iconSvg('check')} ${varLabel}</div>
             <div class="tarp-relic-title">${pickText(relic.titles)}</div>
             <p class="tarp-desc">${t('act1.tarp_found_scrap', { scrap: ep.scrapEarned.toLocaleString() })}${
@@ -938,7 +939,13 @@ function drawAct1Canvas(now) {
     const ry = ACT1_H * 0.54 - size * 0.5;
     // Slight dark warehouse tint
     ctx.filter = ep.outcome === 'counterfeit' ? 'brightness(0.76) contrast(1.08)' : 'brightness(0.72)';
-    ctx.drawImage(centerImg, rx, ry, size, size);
+    if (ep.outcome !== 'empty_junk' && isRelicSidewaysFlatlay(ep.relicKey)) {
+      ctx.translate(rx + size * 0.5, ry + size * 0.5);
+      ctx.rotate(-Math.PI / 2);
+      ctx.drawImage(centerImg, -size * 0.5, -size * 0.5, size, size);
+    } else {
+      ctx.drawImage(centerImg, rx, ry, size, size);
+    }
     ctx.restore();
   }
 
@@ -984,8 +991,12 @@ function drawAct1Canvas(now) {
   ctx.fillRect(0, 0, ACT1_W, ACT1_H);
   ctx.restore();
 
-  // 4. Inspection hotspot markers & 0.9s dwell progress ring
+  // 4. Inspection hotspot markers & optical reveal progress (pure raster sprites)
   const hotspots = relic.auctionClues.hotspots;
+  const pinImg = getLoadedImage(getAssetUrlByKey('ui_target_pin'));
+  const revealImg = getLoadedImage(getAssetUrlByKey('fx_reveal'));
+  const contactImg = getLoadedImage(getAssetUrlByKey('fx_power_contact'));
+
   for (let i = 0; i < hotspots.length; i++) {
     const hx = hotspots[i].x * ACT1_W;
     const hy = hotspots[i].y * ACT1_H;
@@ -995,48 +1006,43 @@ function drawAct1Canvas(now) {
     if (!near && !discovered) continue;
 
     ctx.save();
-    ctx.beginPath();
-    ctx.arc(hx, hy, 15, 0, Math.PI * 2);
-    ctx.fillStyle = discovered ? 'rgba(52, 211, 153, 0.28)' : 'rgba(224, 179, 84, 0.22)';
-    ctx.fill();
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = discovered ? '#34d399' : '#e0b354';
-    ctx.stroke();
-
-    if (!discovered && act1Runtime.dwellTimes[i] > 0) {
-      const pct = act1Runtime.dwellTimes[i] / 0.9;
-      ctx.beginPath();
-      ctx.arc(hx, hy, 21, -Math.PI * 0.5, -Math.PI * 0.5 + Math.PI * 2 * pct);
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = '#fde68a';
-      ctx.stroke();
+    if (discovered) {
+      if (contactImg) {
+        ctx.drawImage(contactImg, 768, 0, 256, 256, hx - 22, hy - 22, 44, 44);
+      }
+      if (revealImg) {
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.52;
+        ctx.drawImage(revealImg, 512, 0, 256, 256, hx - 24, hy - 24, 48, 48);
+      }
+    } else {
+      const pulse = 1 + Math.sin(now * 0.006 + i) * 0.06;
+      const pinSz = 38 * pulse;
+      if (pinImg) {
+        ctx.globalAlpha = 0.94;
+        ctx.drawImage(pinImg, hx - pinSz * 0.5, hy - pinSz * 0.5, pinSz, pinSz);
+      }
+      if (act1Runtime.dwellTimes[i] > 0 && revealImg) {
+        const pct = Math.min(1, act1Runtime.dwellTimes[i] / 0.9);
+        const rSz = 26 + pct * 34;
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.45 + pct * 0.55;
+        ctx.drawImage(revealImg, 256, 0, 256, 256, hx - rSz * 0.5, hy - rSz * 0.5, rSz, rSz);
+      }
     }
-
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 11px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(discovered ? 'OK' : String(i + 1), hx, hy);
     ctx.restore();
   }
 
-  // 5. Corrugated shutter roll-up curtain during opening animation
+  // 5. Real painted corrugated shutter roll-up curtain during opening animation
   if (act1Runtime.shutterAnim < 1) {
     const shutH = Math.round(ACT1_H * (1 - act1Runtime.shutterAnim));
-    ctx.save();
-    ctx.fillStyle = '#272a2e';
-    ctx.fillRect(0, 0, ACT1_W, shutH);
-    ctx.strokeStyle = '#181a1c';
-    ctx.lineWidth = 2;
-    for (let y = 8; y < shutH; y += 14) {
-      ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(ACT1_W, y);
-      ctx.stroke();
+    const shutImg = getLoadedImage(getAssetUrlByKey('setpiece_shutter'));
+    if (shutImg && shutH > 0) {
+      const totalH = 712;
+      const srcH = Math.max(2, Math.round(totalH * (shutH / ACT1_H)));
+      const srcY = 28 + totalH - srcH;
+      ctx.drawImage(shutImg, 56, srcY, 400, srcH, 0, 0, ACT1_W, shutH);
     }
-    ctx.fillStyle = '#e0b354';
-    ctx.fillRect(0, Math.max(0, shutH - 6), ACT1_W, 6);
-    ctx.restore();
   }
 }
 

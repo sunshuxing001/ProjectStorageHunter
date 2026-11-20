@@ -395,7 +395,7 @@ def main():
                     assert not ov_m, f"Modal {modal_sel} overflow at {vw}x{vh}"
                     page.click(f'{modal_sel} [data-close-modal]')
 
-            # Capture compact 360x540 Act 2 screenshot
+            # Capture compact 360x540 Act 2 screenshot & verify zero-scroll single-screen layout
             page.set_viewport_size({'width': 360, 'height': 540})
             page.evaluate("""() => {
               const s = window.__SH_V2__;
@@ -405,6 +405,12 @@ def main():
             page.wait_for_timeout(200)
             overflow_360 = page.evaluate("() => document.documentElement.scrollWidth > window.innerWidth + 1")
             assert not overflow_360, "Horizontal overflow on 360x540 Act 2"
+            canvas_box = page.locator('#act2-canvas-fx').bounding_box()
+            sponge_box = page.locator('[data-ws-tool="sponge"]').bounding_box()
+            counter_btn_box = page.locator('#btn-act2-counter').bounding_box()
+            assert canvas_box and canvas_box['y'] + canvas_box['height'] <= 540, f"Act 2 canvas pushed below 540px fold: {canvas_box}"
+            assert sponge_box and sponge_box['y'] + sponge_box['height'] <= 540, f"Act 2 sponge tool pushed below 540px fold: {sponge_box}"
+            assert counter_btn_box and counter_btn_box['y'] + counter_btn_box['height'] <= 540, f"Act 2 counter button clipped below 540px fold: {counter_btn_box}"
             page.screenshot(path=str(SHOT_DIR / 'act2-360x540.png'))
             print("[Check 5 PASS] 7 Viewports x 3 Languages (+ modals), 0 overflow, 0 CJK leaks!")
 
@@ -587,7 +593,7 @@ def main():
                     chapterIndex: 0,
                     category: 'ancient',
                     materialFamily: 'mechanical',
-                    texture: 'assets/v2/placeholders/fallback_relic_persian_astrolabe.webp',
+                    texture: 'assets/v2/relic_persian_astrolabe_clean.webp',
                     titles: { en: 'Brass Armillary', es: 'Esfera Armilar', zh: '黄铜浑天仪' },
                     startBid: 60000,
                     baseAppraised: 185000,

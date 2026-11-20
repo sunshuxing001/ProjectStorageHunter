@@ -1,5 +1,5 @@
 import { CATALOG_V2 } from './catalog_data.js';
-import { getAssetUrlByKey, getRelicImageUrl, getCacheImageUrl, getLoadedImage, loadImage } from './assets.js';
+import { getAssetUrlByKey, getRelicImageUrl, getCacheImageUrl, getWorkshopToolImageUrl, getLoadedImage, loadImage } from './assets.js';
 import { iconSvg } from './icons.js';
 import { t, pickText } from './i18n.js';
 import { audioEngine } from './audio.js';
@@ -36,9 +36,13 @@ const act2Runtime = {
   ctxs: {},
   maskCanvas: null,
   maskCtx: null,
+  specCanvas: null,
+  specCtx: null,
   alphaPixels: null,
   relicImg: null,
   relicRect: [60, 60, 600, 600],
+  particles: [],
+  stampAnim: 0,
 
   // 24x24 pixel-accurate weights
   objCellWeight: new Float64Array(ACT2_CELLS),
@@ -134,6 +138,12 @@ export async function initAct2Stage() {
     act2Runtime.maskCanvas.height = ACT2_SIZE;
     act2Runtime.maskCtx = act2Runtime.maskCanvas.getContext('2d', { willReadFrequently: true });
   }
+  if (!act2Runtime.specCanvas) {
+    act2Runtime.specCanvas = document.createElement('canvas');
+    act2Runtime.specCanvas.width = ACT2_SIZE;
+    act2Runtime.specCanvas.height = ACT2_SIZE;
+    act2Runtime.specCtx = act2Runtime.specCanvas.getContext('2d');
+  }
 
   act2Runtime.activeTool = 'sponge';
   act2Runtime.isDown = false;
@@ -141,6 +151,8 @@ export async function initAct2Stage() {
   act2Runtime.pointerY = -1;
   act2Runtime.inspectHoldMs = 0;
   act2Runtime.shineSweep = 0;
+  act2Runtime.stampAnim = 0;
+  act2Runtime.particles = [];
   act2Runtime.scratchesList = [];
   act2Runtime.surfacesReady = false;
   act2Runtime.surgeryMechanismTested = !!ep.workshop.surgeryDone;
@@ -165,70 +177,11 @@ function drawTopDownCuttingMat() {
   const ctx = act2Runtime.ctxs.mat;
   if (!ctx) return;
 
-  // Walnut bench frame
-  const woodGrad = ctx.createLinearGradient(0, 0, ACT2_SIZE, ACT2_SIZE);
-  woodGrad.addColorStop(0, '#2c1e14');
-  woodGrad.addColorStop(0.5, '#241810');
-  woodGrad.addColorStop(1, '#1a110b');
-  ctx.fillStyle = woodGrad;
-  ctx.fillRect(0, 0, ACT2_SIZE, ACT2_SIZE);
-
-  // Subtle wood grain lines
-  ctx.strokeStyle = 'rgba(0,0,0,0.16)';
-  ctx.lineWidth = 1.5;
-  for (let y = 12; y < ACT2_SIZE; y += 18) {
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.bezierCurveTo(240, y + 3, 480, y - 3, ACT2_SIZE, y + 1);
-    ctx.stroke();
+  ctx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+  const benchImg = getLoadedImage(getAssetUrlByKey('scene_workbench'));
+  if (benchImg) {
+    ctx.drawImage(benchImg, 0, 0, ACT2_SIZE, ACT2_SIZE);
   }
-
-  // Saddle-leather cutting mat inset
-  const m = 28;
-  const mw = ACT2_SIZE - m * 2;
-  const matGrad = ctx.createRadialGradient(260, 220, 40, 360, 360, 440);
-  matGrad.addColorStop(0, '#5a3a26');
-  matGrad.addColorStop(0.6, '#472c1c');
-  matGrad.addColorStop(1, '#342014');
-  ctx.fillStyle = matGrad;
-  roundRectPath(ctx, m, m, mw, mw, 18);
-  ctx.fill();
-
-  // Stitched border
-  ctx.save();
-  ctx.strokeStyle = 'rgba(224, 179, 84, 0.35)';
-  ctx.lineWidth = 1.8;
-  ctx.setLineDash([7, 5]);
-  roundRectPath(ctx, m + 10, m + 10, mw - 20, mw - 20, 12);
-  ctx.stroke();
-  ctx.restore();
-
-  // Subtle 90-degree flat-lay ruler ticks along bottom & left mat edges
-  ctx.save();
-  ctx.strokeStyle = 'rgba(245, 234, 215, 0.16)';
-  ctx.lineWidth = 1;
-  for (let p = m + 36; p <= ACT2_SIZE - m - 36; p += 18) {
-    const major = (p - (m + 36)) % 72 === 0;
-    ctx.beginPath();
-    ctx.moveTo(p, ACT2_SIZE - m - 12);
-    ctx.lineTo(p, ACT2_SIZE - m - (major ? 24 : 18));
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
-function roundRectPath(ctx, x, y, w, h, r) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + w - r, y);
-  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
-  ctx.lineTo(x + w, y + h - r);
-  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
-  ctx.lineTo(x + r, y + h);
-  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
 }
 
 function buildRelicAlphaAndSurfaces(img, ep) {
@@ -293,20 +246,33 @@ function redrawCleanLayer() {
   ctx.drawImage(img, rx, ry, rw, rh);
   ctx.restore();
 
-  // Modular Batch-C Provenance Decal & Hidden-Cache Secret Seam Overlays (underneath patina/grime until scrubbed)
+  // Modular Provenance Decal, Engraved Hallmark & Hidden-Cache Secret Seam Overlays
   if (ep.outcome === 'authentic' && relic.stampPos) {
     const decalKey = getProvenanceDecalKey(ep.provenanceId);
-    const decalImg = decalKey ? getLoadedImage(getAssetUrlByKey(decalKey)) : null;
-    if (decalImg) {
-      const spot = clampSpotInsideRelic(relic.stampPos);
-      const dw = decalKey === 'decal_wax_seal' ? 44 : 52;
-      const dh = decalKey === 'decal_wax_seal' ? 44 : 34;
-      const dx = spot.x + spot.w * 0.5 - dw * 0.5;
-      const dy = spot.y + spot.h * 0.5 - dh * 0.5;
-      ctx.save();
-      ctx.globalAlpha = 0.86;
-      ctx.drawImage(decalImg, dx, dy, dw, dh);
-      ctx.restore();
+    const spot = clampSpotInsideRelic(relic.stampPos);
+    if (decalKey) {
+      const decalImg = getLoadedImage(getAssetUrlByKey(decalKey));
+      if (decalImg) {
+        const dw = decalKey === 'decal_wax_seal' ? 44 : 52;
+        const dh = decalKey === 'decal_wax_seal' ? 44 : 34;
+        const dx = spot.x + spot.w * 0.5 - dw * 0.5;
+        const dy = spot.y + spot.h * 0.5 - dh * 0.5;
+        ctx.save();
+        ctx.globalAlpha = 0.86;
+        ctx.drawImage(decalImg, dx, dy, dw, dh);
+        ctx.restore();
+      }
+    } else {
+      const hallImg = getLoadedImage(getAssetUrlByKey('fx_hallmarks'));
+      if (hallImg) {
+        const idx = (ep.seed >>> 0) % 8;
+        const fx = (idx % 4) * 256;
+        const fy = Math.floor(idx / 4) * 256;
+        ctx.save();
+        ctx.globalAlpha = 0.62;
+        ctx.drawImage(hallImg, fx, fy, 256, 256, spot.x + spot.w * 0.5 - 18, spot.y + spot.h * 0.5 - 18, 36, 36);
+        ctx.restore();
+      }
     }
   }
   if (ep.hiddenCacheId && !ep.workshop.cacheFound && act2Runtime.surgeryTargets.length > 0) {
@@ -332,17 +298,39 @@ function redrawCleanLayer() {
     ctx.restore();
   }
 
-  // Draw any scratch decals permanently onto cClean
-  for (const sc of act2Runtime.scratchesList) {
+  // Real painted surface scratch decals masked to relic silhouette
+  const scratchImg = getLoadedImage(getAssetUrlByKey('fx_scratch'));
+  if (scratchImg && act2Runtime.scratchesList.length > 0) {
+    for (const sc of act2Runtime.scratchesList) {
+      const f = sc.frame || 0;
+      const sx = (f % 4) * 256;
+      const sy = Math.floor(f / 4) * 256;
+      ctx.save();
+      ctx.translate(sc.x, sc.y);
+      ctx.rotate(sc.angle || 0);
+      ctx.globalCompositeOperation = 'source-atop';
+      ctx.globalAlpha = 0.82;
+      ctx.drawImage(scratchImg, sx, sy, 256, 256, -28, -28, 56, 56);
+      ctx.restore();
+    }
+  }
+}
+
+function paintTiledRasterLayer(ctx, img, filterStr, passes) {
+  if (!img) return;
+  for (let i = 0; i < passes.length; i++) {
+    const p = passes[i];
     ctx.save();
-    ctx.strokeStyle = 'rgba(245, 240, 230, 0.65)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(sc.x - 10, sc.y - 6);
-    ctx.lineTo(sc.x + 11, sc.y + 8);
-    ctx.moveTo(sc.x - 6, sc.y + 9);
-    ctx.lineTo(sc.x + 12, sc.y - 5);
-    ctx.stroke();
+    ctx.globalAlpha = p.alpha;
+    if (filterStr) ctx.filter = filterStr;
+    ctx.translate(360 + p.dx, 360 + p.dy);
+    ctx.rotate(p.rot);
+    const tileSz = p.tileSz;
+    for (let y = -tileSz * 2; y < tileSz * 2; y += tileSz) {
+      for (let x = -tileSz * 2; x < tileSz * 2; x += tileSz) {
+        ctx.drawImage(img, x, y, tileSz, tileSz);
+      }
+    }
     ctx.restore();
   }
 }
@@ -372,83 +360,89 @@ function generateProceduralPatinaAndGrime(ep) {
   pCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
   gCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
 
-  // 1. Material-appropriate Patina layer (organic soft-feathered blotches)
-  const paletteRgb = {
-    mechanical: ['128,56,24', '84,42,18', '54,110,92'],
-    ceramic_jade: ['178,168,146', '142,132,110', '202,192,170'],
-    canvas_wood: ['138,94,24', '112,72,16', '164,118,36'],
-    electronics: ['38,34,30', '72,54,34', '54,72,52']
-  }[family];
-
-  pCtx.fillStyle = `rgba(${paletteRgb[0]}, 0.78)`;
-  pCtx.fillRect(ACT2_PAD, ACT2_PAD, ACT2_BOX, ACT2_BOX);
-  for (let i = 0; i < 240; i++) {
-    const cx = ACT2_PAD + rng() * ACT2_BOX;
-    const cy = ACT2_PAD + rng() * ACT2_BOX;
-    const r = 24 + rng() * 68;
-    const col = paletteRgb[i % paletteRgb.length];
-    const grad = pCtx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r);
-    grad.addColorStop(0, `rgba(${col}, 0.85)`);
-    grad.addColorStop(0.55, `rgba(${col}, 0.45)`);
-    grad.addColorStop(1, `rgba(${col}, 0)`);
-    pCtx.fillStyle = grad;
-    pCtx.beginPath();
-    pCtx.arc(cx, cy, r, 0, Math.PI * 2);
-    pCtx.fill();
-  }
+  // 1. Real Raster Patina / Varnish / Oxide Crust (3 multi-rotated passes for seamless organic depth)
   const patImg = getLoadedImage(getAssetUrlByKey(family === 'canvas_wood' ? 'tex_varnish' : 'tex_patina'));
-  if (patImg) {
-    const pat = pCtx.createPattern(patImg, 'repeat');
-    if (pat) {
+  const familyFilter = {
+    mechanical: 'contrast(1.06) brightness(0.92)',
+    ceramic_jade: 'grayscale(0.75) brightness(1.32) sepia(0.28) contrast(0.95)',
+    canvas_wood: 'sepia(0.32) saturate(1.22) brightness(0.9)',
+    electronics: 'grayscale(0.6) brightness(0.68) sepia(0.24) contrast(1.15)'
+  }[family];
+  const rBase = rng() * Math.PI * 2;
+  paintTiledRasterLayer(pCtx, patImg, familyFilter, [
+    { dx: (rng() - 0.5) * 160, dy: (rng() - 0.5) * 160, rot: rBase, tileSz: 360, alpha: 0.94 },
+    { dx: (rng() - 0.5) * 160, dy: (rng() - 0.5) * 160, rot: rBase + Math.PI * 0.52, tileSz: 320, alpha: 0.88 },
+    { dx: (rng() - 0.5) * 160, dy: (rng() - 0.5) * 160, rot: rBase + Math.PI * 1.15, tileSz: 280, alpha: 0.72 }
+  ]);
+
+  // Add real flake encrustation on oxidized mechanical/electronics units
+  const flakeImg = getLoadedImage(getAssetUrlByKey('fx_rust_flakes'));
+  if (flakeImg && (family === 'mechanical' || family === 'electronics')) {
+    const flakeCoords = [[0, 0], [256, 0], [512, 0], [768, 0], [0, 256]];
+    for (let i = 0; i < 20; i++) {
+      const [fx, fy] = flakeCoords[i % flakeCoords.length];
+      const cx = ACT2_PAD + rng() * ACT2_BOX;
+      const cy = ACT2_PAD + rng() * ACT2_BOX;
+      const sz = 48 + rng() * 52;
       pCtx.save();
-      pCtx.globalAlpha = 0.88;
-      pCtx.fillStyle = pat;
-      pCtx.fillRect(ACT2_PAD, ACT2_PAD, ACT2_BOX, ACT2_BOX);
+      pCtx.translate(cx, cy);
+      pCtx.rotate(rng() * Math.PI * 2);
+      pCtx.globalAlpha = family === 'mechanical' ? 0.58 : 0.34;
+      if (family === 'electronics') pCtx.filter = 'grayscale(0.8) brightness(0.55)';
+      pCtx.drawImage(flakeImg, fx, fy, 256, 256, -sz * 0.5, -sz * 0.5, sz, sz);
       pCtx.restore();
     }
   }
-  // Mask patina strictly to object silhouette
+
+  // Mask patina strictly to object silhouette, preserving underlying relief contrast
+  if (act2Runtime.relicImg) {
+    const [rx, ry, rw, rh] = act2Runtime.relicRect;
+    pCtx.save();
+    pCtx.globalCompositeOperation = 'source-atop';
+    pCtx.globalAlpha = 0.26;
+    pCtx.filter = 'contrast(1.3) brightness(0.82)';
+    pCtx.drawImage(act2Runtime.relicImg, rx, ry, rw, rh);
+    pCtx.restore();
+  }
   pCtx.save();
   pCtx.globalCompositeOperation = 'destination-in';
   pCtx.drawImage(act2Runtime.maskCanvas, 0, 0);
   pCtx.restore();
 
-  // 2. Heavy opaque Grime layer (organic radial clouds + granular soil crust)
-  gCtx.fillStyle = 'rgba(72, 52, 34, 0.82)';
-  gCtx.fillRect(ACT2_PAD, ACT2_PAD, ACT2_BOX, ACT2_BOX);
-  const mudRgb = ['56,40,26', '88,64,42', '42,30,22', '108,82,58'];
-  for (let i = 0; i < 320; i++) {
-    const cx = ACT2_PAD + rng() * ACT2_BOX;
-    const cy = ACT2_PAD + rng() * ACT2_BOX;
-    const r = 20 + rng() * 64;
-    const col = mudRgb[i % mudRgb.length];
-    const grad = gCtx.createRadialGradient(cx, cy, r * 0.12, cx, cy, r);
-    grad.addColorStop(0, `rgba(${col}, 0.94)`);
-    grad.addColorStop(0.6, `rgba(${col}, 0.52)`);
-    grad.addColorStop(1, `rgba(${col}, 0)`);
-    gCtx.fillStyle = grad;
-    gCtx.beginPath();
-    gCtx.arc(cx, cy, r, 0, Math.PI * 2);
-    gCtx.fill();
-  }
-  // Irregular granular mud specks & mineral crumbs
-  for (let i = 0; i < 1600; i++) {
-    const sx = ACT2_PAD + rng() * ACT2_BOX;
-    const sy = ACT2_PAD + rng() * ACT2_BOX;
-    const sz = 1 + rng() * 3.5;
-    gCtx.fillStyle = rng() < 0.55 ? 'rgba(32, 22, 14, 0.72)' : 'rgba(138, 112, 82, 0.58)';
-    gCtx.fillRect(sx, sy, sz, sz);
-  }
+  // 2. Real Raster Mud & Soil Grime Crust (3 multi-rotated mud passes + real flake clusters)
   const grimeImg = getLoadedImage(getAssetUrlByKey('tex_grime'));
-  if (grimeImg) {
-    const patG = gCtx.createPattern(grimeImg, 'repeat');
-    if (patG) {
+  const gBase = rng() * Math.PI * 2;
+  paintTiledRasterLayer(gCtx, grimeImg, 'contrast(1.06) brightness(0.92)', [
+    { dx: (rng() - 0.5) * 160, dy: (rng() - 0.5) * 160, rot: gBase, tileSz: 360, alpha: 0.96 },
+    { dx: (rng() - 0.5) * 160, dy: (rng() - 0.5) * 160, rot: gBase + Math.PI * 0.56, tileSz: 300, alpha: 0.92 },
+    { dx: (rng() - 0.5) * 160, dy: (rng() - 0.5) * 160, rot: gBase + Math.PI * 1.18, tileSz: 256, alpha: 0.86 }
+  ]);
+  if (flakeImg) {
+    const flakeCoords = [[0, 0], [256, 0], [512, 0], [768, 0], [0, 256]];
+    for (let i = 0; i < 24; i++) {
+      const [fx, fy] = flakeCoords[i % flakeCoords.length];
+      const cx = ACT2_PAD + rng() * ACT2_BOX;
+      const cy = ACT2_PAD + rng() * ACT2_BOX;
+      const sz = 44 + rng() * 54;
       gCtx.save();
-      gCtx.globalAlpha = 0.9;
-      gCtx.fillStyle = patG;
-      gCtx.fillRect(ACT2_PAD, ACT2_PAD, ACT2_BOX, ACT2_BOX);
+      gCtx.translate(cx, cy);
+      gCtx.rotate(rng() * Math.PI * 2);
+      gCtx.globalAlpha = 0.42;
+      gCtx.filter = 'brightness(0.68) saturate(0.65)';
+      gCtx.drawImage(flakeImg, fx, fy, 256, 256, -sz * 0.5, -sz * 0.5, sz, sz);
       gCtx.restore();
     }
+  }
+
+  // Mix 3D object crevices & highlights via source-atop (preserves alpha while carving 3D relief into mud RGB)
+  if (act2Runtime.relicImg) {
+    const [rx, ry, rw, rh] = act2Runtime.relicRect;
+    gCtx.save();
+    gCtx.globalCompositeOperation = 'source-atop';
+    gCtx.globalAlpha = 0.34;
+    gCtx.filter = 'contrast(1.45) brightness(0.74)';
+    gCtx.drawImage(act2Runtime.relicImg, rx, ry, rw, rh);
+    gCtx.restore();
   }
   // Mask grime strictly to object silhouette
   gCtx.save();
@@ -778,7 +772,12 @@ export function scrubSurfaceAt(x, y, tool = act2Runtime.activeTool, speedPxPerSe
     if (gRatio > 0.55 && performance.now() - act2Runtime.lastScratchTs > 450) {
       act2Runtime.lastScratchTs = performance.now();
       ep.workshop.scratches += 1;
-      act2Runtime.scratchesList.push({ x, y });
+      act2Runtime.scratchesList.push({
+        x,
+        y,
+        frame: Math.floor(Math.random() * 8),
+        angle: (Math.random() - 0.5) * 1.4
+      });
       redrawCleanLayer();
       audioEngine.playScratchWarn();
       showNotice(t('act2.scratch_warn'), 'warn');
@@ -811,9 +810,60 @@ export function scrubSurfaceAt(x, y, tool = act2Runtime.activeTool, speedPxPerSe
   }
 
   audioEngine.updateScrubMotion(speedPxPerSec, tool);
+  spawnScrubParticles(x, y, tool);
   recomputeWorkshopMetrics();
   syncVisibleDirtCanvases();
   renderWorkshopMeters();
+}
+
+function spawnScrubParticles(x, y, tool) {
+  const pool = act2Runtime.particles;
+  const count = tool === 'polish' ? 2 : 3;
+  for (let i = 0; i < count; i++) {
+    if (pool.length >= 44) pool.shift();
+    const ox = (Math.random() - 0.5) * 28;
+    const oy = (Math.random() - 0.5) * 28;
+    if (tool === 'sponge') {
+      pool.push({
+        kind: 'foam',
+        frame: Math.floor(Math.random() * 5),
+        rot: Math.random() * Math.PI * 2,
+        x: x + ox,
+        y: y + oy,
+        vx: (Math.random() - 0.5) * 44,
+        vy: -18 - Math.random() * 34,
+        size: 18 + Math.random() * 14,
+        life: 0.44,
+        maxLife: 0.44
+      });
+    } else if (tool === 'deep') {
+      pool.push({
+        kind: 'crumb',
+        frame: Math.floor(Math.random() * 5),
+        rot: Math.random() * Math.PI * 2,
+        x: x + ox,
+        y: y + oy,
+        vx: (Math.random() - 0.5) * 84,
+        vy: -28 + Math.random() * 24,
+        size: 16 + Math.random() * 12,
+        life: 0.42,
+        maxLife: 0.42
+      });
+    } else {
+      pool.push({
+        kind: 'sparkle',
+        frame: 1 + Math.floor(Math.random() * 4),
+        rot: (Math.random() - 0.5) * 0.9,
+        x: x + ox,
+        y: y + oy,
+        vx: (Math.random() - 0.5) * 24,
+        vy: (Math.random() - 0.5) * 24,
+        size: 20 + Math.random() * 16,
+        life: 0.48,
+        maxLife: 0.48
+      });
+    }
+  }
 }
 
 function eraseCircleOnLayer(ctx, x, y, r, strength) {
@@ -949,6 +999,7 @@ export function stampRelicDecision(choice) {
   const ep = gameState.episode;
   if (!ep || (choice !== 'genuine' && choice !== 'replica')) return;
   ep.workshop.playerStamp = choice;
+  act2Runtime.stampAnim = 1.0;
   audioEngine.playStamp();
   renderAct2UI();
   scheduleSave();
@@ -980,6 +1031,22 @@ function startAct2FxLoop() {
     if (act2Runtime.shineSweep > 0) {
       act2Runtime.shineSweep = Math.max(0, act2Runtime.shineSweep - dt * 1.4);
     }
+    if (act2Runtime.stampAnim > 0) {
+      act2Runtime.stampAnim = Math.max(0, act2Runtime.stampAnim - dt * 3.8);
+    }
+    if (act2Runtime.particles.length > 0) {
+      for (let i = act2Runtime.particles.length - 1; i >= 0; i--) {
+        const pt = act2Runtime.particles[i];
+        pt.life -= dt;
+        if (pt.life <= 0) {
+          act2Runtime.particles.splice(i, 1);
+          continue;
+        }
+        pt.x += pt.vx * dt;
+        pt.y += pt.vy * dt;
+        if (pt.kind === 'crumb') pt.vy += 150 * dt;
+      }
+    }
     if ((act2Runtime.activeTool === 'loupe' || act2Runtime.activeTool === 'uv') && act2Runtime.pointerX >= 0) {
       handleInspectionHover(act2Runtime.pointerX, act2Runtime.pointerY, dt * 1000);
     }
@@ -987,6 +1054,28 @@ function startAct2FxLoop() {
     act2Runtime.fxRaf = requestAnimationFrame(step);
   };
   act2Runtime.fxRaf = requestAnimationFrame(step);
+}
+
+function getFeatheredVarnishStamp() {
+  if (act2Runtime.varnishStamp) return act2Runtime.varnishStamp;
+  const vImg = getLoadedImage(getAssetUrlByKey('tex_varnish'));
+  if (!vImg) return null;
+  const cvs = document.createElement('canvas');
+  cvs.width = 96;
+  cvs.height = 96;
+  const c = cvs.getContext('2d');
+  c.filter = 'sepia(0.45) saturate(1.4) brightness(0.88)';
+  c.drawImage(vImg, 0, 0, 256, 256, 0, 0, 96, 96);
+  c.filter = 'none';
+  c.globalCompositeOperation = 'destination-in';
+  const mask = c.createRadialGradient(48, 48, 8, 48, 48, 46);
+  mask.addColorStop(0, 'rgba(0,0,0,0.88)');
+  mask.addColorStop(0.65, 'rgba(0,0,0,0.45)');
+  mask.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = mask;
+  c.fillRect(0, 0, 96, 96);
+  act2Runtime.varnishStamp = cvs;
+  return cvs;
 }
 
 function drawAct2FxLayer(now) {
@@ -998,84 +1087,76 @@ function drawAct2FxLayer(now) {
   const relic = CATALOG_V2.relics[ep.relicKey];
   const fam = relic.materialFamily;
   const avgClean = (ep.workshop.grimeCleared + ep.workshop.patinaCleared) * 0.5;
+  const pinImg = getLoadedImage(getAssetUrlByKey('ui_target_pin'));
+  const revealImg = getLoadedImage(getAssetUrlByKey('fx_reveal'));
+  const contactImg = getLoadedImage(getAssetUrlByKey('fx_power_contact'));
 
-  // 1. Surgery visual guides / Kintsugi gold lacquer / Solvent zones
+  // 1. Surgery visual guides / Kintsugi gold lacquer / Varnish patches (pure raster sprites)
   if (avgClean >= 85 || ep.workshop.surgeryDone) {
     const pts = act2Runtime.surgeryTargets;
     const flags = act2Runtime.surgeryDoneFlags;
 
     if (fam === 'ceramic_jade' && pts.length > 1) {
-      ctx.save();
-      // Fracture guide line
-      ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-      ctx.strokeStyle = 'rgba(20, 14, 10, 0.72)';
-      ctx.lineWidth = 6;
-      ctx.lineCap = 'round';
-      ctx.stroke();
-
-      // Gold Kintsugi fill across completed segments
-      let doneCount = flags.filter(Boolean).length;
-      if (doneCount > 1) {
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x, pts[0].y);
-        for (let i = 1; i < doneCount; i++) ctx.lineTo(pts[i].x, pts[i].y);
-        ctx.strokeStyle = '#facc15';
-        ctx.shadowColor = '#fbbf24';
-        ctx.shadowBlur = 10;
-        ctx.lineWidth = 5;
-        ctx.stroke();
+      const kintsugiImg = getLoadedImage(getAssetUrlByKey('fx_kintsugi'));
+      if (kintsugiImg) {
+        const doneCount = flags.filter(Boolean).length;
+        const frameIdx = doneCount === 0 ? 0 : doneCount <= 2 ? 2 : doneCount <= 4 ? 4 : 6;
+        const kx = (frameIdx % 4) * 256;
+        const ky = Math.floor(frameIdx / 4) * 256;
+        const p0 = pts[0];
+        const p1 = pts[pts.length - 1];
+        const cx = (p0.x + p1.x) * 0.5;
+        const cy = (p0.y + p1.y) * 0.5;
+        const angle = Math.atan2(p1.y - p0.y, p1.x - p0.x) + Math.PI / 4;
+        const span = Math.max(120, Math.min(220, Math.hypot(p1.x - p0.x, p1.y - p0.y) * 1.15));
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(angle);
+        ctx.filter = 'drop-shadow(0 0 6px rgba(250, 204, 21, 0.55))';
+        ctx.drawImage(kintsugiImg, kx, ky, 256, 256, -span * 0.5, -span * 0.5, span, span);
+        ctx.restore();
       }
-      ctx.restore();
     }
 
     if (!ep.workshop.surgeryDone) {
       const nextIdx = flags.findIndex((v) => !v);
+      const vStamp = fam === 'canvas_wood' ? getFeatheredVarnishStamp() : null;
       pts.forEach((pt, i) => {
         const done = flags[i];
-        if (fam === 'canvas_wood' && !done) {
-          // Murky aged amber varnish patch waiting for solvent wipe
-          ctx.save();
-          const vg = ctx.createRadialGradient(pt.x, pt.y, 4, pt.x, pt.y, 44);
-          vg.addColorStop(0, 'rgba(180, 120, 20, 0.72)');
-          vg.addColorStop(1, 'rgba(180, 120, 20, 0)');
-          ctx.fillStyle = vg;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, 44, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+        if (fam === 'canvas_wood' && !done && vStamp) {
+          ctx.drawImage(vStamp, pt.x - 48, pt.y - 48);
         }
         ctx.save();
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, done ? 10 : 14, 0, Math.PI * 2);
-        ctx.fillStyle = done ? 'rgba(52, 211, 153, 0.85)' : i === nextIdx || fam !== 'ceramic_jade' ? 'rgba(224, 179, 84, 0.85)' : 'rgba(224, 179, 84, 0.35)';
-        ctx.fill();
-        ctx.lineWidth = 2.5;
-        ctx.strokeStyle = '#120e0b';
-        ctx.stroke();
-        ctx.fillStyle = '#120e0b';
-        ctx.font = 'bold 11px system-ui, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(done ? 'OK' : String(i + 1), pt.x, pt.y);
+        if (done) {
+          if (contactImg) ctx.drawImage(contactImg, 768, 0, 256, 256, pt.x - 16, pt.y - 16, 32, 32);
+        } else {
+          const isCurrent = i === nextIdx || fam !== 'ceramic_jade';
+          const pulse = isCurrent ? 1 + Math.sin(now * 0.006 + i) * 0.07 : 0.85;
+          const sz = Math.round(34 * pulse);
+          ctx.globalAlpha = isCurrent ? 0.96 : 0.45;
+          if (pinImg) ctx.drawImage(pinImg, pt.x - sz * 0.5, pt.y - sz * 0.5, sz, sz);
+        }
         ctx.restore();
       });
     }
   }
 
-  // 2. Inspection target marker & live 2.5x Loupe/UV magnifying lens
+  // 2. Inspection target marker & live 2.5x brass Loupe/UV magnifying lens
   const spot = getActiveInspectionSpot();
   const scx = spot.x + spot.w * 0.5;
   const scy = spot.y + spot.h * 0.5;
   if (avgClean >= 45 || act2Runtime.activeTool === 'loupe' || act2Runtime.activeTool === 'uv') {
     ctx.save();
-    ctx.strokeStyle = ep.workshop.inspected
-      ? (ep.outcome === 'counterfeit' ? '#f87171' : '#34d399')
-      : 'rgba(224, 179, 84, 0.65)';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([5, 4]);
-    ctx.strokeRect(spot.x, spot.y, spot.w, spot.h);
+    if (!ep.workshop.inspected) {
+      const activeTool = act2Runtime.activeTool === 'loupe' || act2Runtime.activeTool === 'uv';
+      const pinSz = activeTool ? 44 + Math.sin(now * 0.006) * 3 : 36;
+      ctx.globalAlpha = activeTool ? 0.82 : 0.48;
+      if (pinImg) ctx.drawImage(pinImg, scx - pinSz * 0.5, scy - pinSz * 0.5, pinSz, pinSz);
+    } else if (revealImg && ep.outcome !== 'counterfeit') {
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = 0.55;
+      ctx.drawImage(revealImg, 512, 0, 256, 256, scx - 22, scy - 22, 44, 44);
+    }
     ctx.restore();
   }
 
@@ -1104,7 +1185,7 @@ function drawAct2FxLayer(now) {
 
     // UV violet wash + reveal indicator inside lens
     if (act2Runtime.activeTool === 'uv') {
-      ctx.fillStyle = 'rgba(109, 40, 217, 0.28)';
+      ctx.fillStyle = 'rgba(109, 40, 217, 0.24)';
       ctx.fillRect(px - lensR, py - lensR, lensR * 2, lensR * 2);
       if (ep.outcome === 'counterfeit' && Math.hypot(px - scx, py - scy) <= 78) {
         const uvDecal = getLoadedImage(getAssetUrlByKey('decal_uv_forgery'));
@@ -1123,29 +1204,58 @@ function drawAct2FxLayer(now) {
         const coreDecal = getLoadedImage(getAssetUrlByKey('decal_core_sample'));
         if (coreDecal) {
           ctx.save();
-          ctx.globalAlpha = 0.72;
-          ctx.drawImage(coreDecal, px - 28, py - 28, 56, 56);
+          ctx.globalAlpha = 0.82;
+          ctx.drawImage(coreDecal, px - 30, py - 30, 60, 60);
           ctx.restore();
         }
       }
-      ctx.fillStyle = ep.outcome === 'counterfeit' ? 'rgba(239, 68, 68, 0.45)' : 'rgba(250, 204, 21, 0.45)';
-      ctx.beginPath();
-      ctx.arc(px, py, 26, 0, Math.PI * 2);
-      ctx.fill();
+      if (revealImg) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.65;
+        ctx.drawImage(revealImg, 512, 0, 256, 256, px - 32, py - 32, 64, 64);
+        ctx.restore();
+      }
     }
     ctx.restore();
 
-    // Brass lens rim
+    // Real painted optical brass/UV loupe housing frame aligned to lensR=68 aperture
+    const bezelKey = act2Runtime.activeTool === 'uv' ? 'ui_loupe_uv_bezel' : 'ui_loupe_bezel';
+    const bezelImg = getLoadedImage(getAssetUrlByKey(bezelKey));
+    if (bezelImg) {
+      const bezelSz = act2Runtime.activeTool === 'uv' ? 223 : 226;
+      ctx.save();
+      ctx.filter = 'drop-shadow(3px 6px 8px rgba(0, 0, 0, 0.72))';
+      ctx.drawImage(bezelImg, px - bezelSz * 0.5, py - bezelSz * 0.5, bezelSz, bezelSz);
+      ctx.restore();
+    }
+  }
+
+  // 3. 2.5D dynamic specular sheen when polished & cursor hovering
+  if (avgClean >= 75 && ep.workshop.polishPct >= 20 && act2Runtime.pointerX >= 0 && act2Runtime.specCtx && act2Runtime.maskCanvas) {
+    const sCtx = act2Runtime.specCtx;
+    sCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+    const hx = 360 + (act2Runtime.pointerX - 360) * 0.45;
+    const hy = 360 + (act2Runtime.pointerY - 360) * 0.45;
+    const spGrad = sCtx.createRadialGradient(hx, hy, 12, hx, hy, 170);
+    spGrad.addColorStop(0, 'rgba(255, 244, 210, 0.85)');
+    spGrad.addColorStop(0.55, 'rgba(255, 232, 175, 0.28)');
+    spGrad.addColorStop(1, 'rgba(255, 232, 175, 0)');
+    sCtx.fillStyle = spGrad;
+    sCtx.fillRect(ACT2_PAD, ACT2_PAD, ACT2_BOX, ACT2_BOX);
+    sCtx.save();
+    sCtx.globalCompositeOperation = 'destination-in';
+    sCtx.drawImage(act2Runtime.maskCanvas, 0, 0);
+    sCtx.restore();
+
     ctx.save();
-    ctx.beginPath();
-    ctx.arc(px, py, lensR, 0, Math.PI * 2);
-    ctx.lineWidth = 5;
-    ctx.strokeStyle = act2Runtime.activeTool === 'uv' ? '#a855f7' : '#e0b354';
-    ctx.stroke();
+    ctx.globalCompositeOperation = 'screen';
+    ctx.globalAlpha = 0.22 * (ep.workshop.polishPct / 100);
+    ctx.drawImage(act2Runtime.specCanvas, 0, 0);
     ctx.restore();
   }
 
-  // 3. Golden sweep shimmer on 95% auto-finish or surgery completion
+  // 4. Golden sweep shimmer on 95% auto-finish or surgery completion
   if (act2Runtime.shineSweep > 0) {
     const pos = (1 - act2Runtime.shineSweep) * (ACT2_SIZE + 200) - 100;
     ctx.save();
@@ -1156,6 +1266,71 @@ function drawAct2FxLayer(now) {
     ctx.fillStyle = sg;
     ctx.fillRect(0, 0, ACT2_SIZE, ACT2_SIZE);
     ctx.restore();
+  }
+
+  // 5. Real painted raster scrub particles (soap foam, rust flakes, optical gleams)
+  if (act2Runtime.particles.length > 0) {
+    const foamImg = getLoadedImage(getAssetUrlByKey('fx_foam'));
+    const flakeImg = getLoadedImage(getAssetUrlByKey('fx_rust_flakes'));
+    const polishImg = getLoadedImage(getAssetUrlByKey('fx_polish'));
+    const foamCells = [[0, 0], [256, 0], [512, 0], [768, 0], [0, 256]];
+    const flakeCells = [[256, 0], [512, 0], [768, 0], [0, 256], [256, 256]];
+    for (const pt of act2Runtime.particles) {
+      const alpha = Math.max(0, pt.life / pt.maxLife);
+      const sz = pt.size || 24;
+      ctx.save();
+      ctx.translate(pt.x, pt.y);
+      ctx.rotate(pt.rot || 0);
+      ctx.globalAlpha = alpha;
+      if (pt.kind === 'foam' && foamImg) {
+        const [fx, fy] = foamCells[(pt.frame || 0) % foamCells.length];
+        ctx.drawImage(foamImg, fx, fy, 256, 256, -sz * 0.5, -sz * 0.5, sz, sz);
+      } else if (pt.kind === 'crumb' && flakeImg) {
+        const [fx, fy] = flakeCells[(pt.frame || 0) % flakeCells.length];
+        ctx.drawImage(flakeImg, fx, fy, 256, 256, -sz * 0.5, -sz * 0.5, sz, sz);
+      } else {
+        ctx.globalCompositeOperation = 'screen';
+        if (polishImg) {
+          const [fx, fy] = foamCells[(pt.frame || 1) % foamCells.length];
+          ctx.drawImage(polishImg, fx, fy, 256, 256, -sz * 0.65, -sz * 0.65, sz * 1.3, sz * 1.3);
+        }
+        if (revealImg) {
+          ctx.drawImage(revealImg, 512, 0, 256, 256, -sz * 0.45, -sz * 0.45, sz * 0.9, sz * 0.9);
+        }
+      }
+      ctx.restore();
+    }
+  }
+
+  // 6. Real embossed wax & filigree brass Certification Seal in mat corner
+  if (ep.workshop.playerStamp) {
+    const sealKey = ep.workshop.playerStamp === 'genuine' ? 'stamp_seal_genuine' : 'stamp_seal_replica';
+    const sealImg = getLoadedImage(getAssetUrlByKey(sealKey));
+    if (sealImg) {
+      const sc = 1 + act2Runtime.stampAnim * 0.65;
+      ctx.save();
+      ctx.translate(608, 108);
+      ctx.scale(sc, sc);
+      ctx.rotate(-0.1);
+      ctx.filter = 'drop-shadow(3px 5px 6px rgba(0, 0, 0, 0.7))';
+      ctx.drawImage(sealImg, -46, -46, 92, 92);
+      ctx.restore();
+    }
+  }
+
+  // 7. Physical tool sprite follower during scrub/surgery
+  if (act2Runtime.pointerX >= 0 && ['sponge', 'deep', 'polish', 'surgery'].includes(act2Runtime.activeTool)) {
+    const toolImg = getLoadedImage(getWorkshopToolImageUrl(act2Runtime.activeTool, fam));
+    if (toolImg) {
+      const tilt = act2Runtime.isDown ? Math.sin(now * 0.028) * 0.22 : -0.14;
+      ctx.save();
+      ctx.translate(act2Runtime.pointerX + 20, act2Runtime.pointerY + 18);
+      ctx.rotate(tilt);
+      ctx.globalAlpha = 0.92;
+      ctx.filter = 'drop-shadow(2px 4px 5px rgba(0,0,0,0.6))';
+      ctx.drawImage(toolImg, -24, -24, 48, 48);
+      ctx.restore();
+    }
   }
 }
 
@@ -1205,16 +1380,17 @@ function renderWorkshopToolbox() {
   const box = document.getElementById('act2-toolbox');
   if (!box) return;
   box.innerHTML = tools
-    .map(
-      (tl) => `
+    .map((tl) => {
+      const toolImgUrl = getWorkshopToolImageUrl(tl.id, fam);
+      return `
       <button type="button"
         class="ws-tool-btn ${act2Runtime.activeTool === tl.id ? 'active' : ''} ${tl.locked ? 'locked' : ''}"
         data-ws-tool="${tl.id}">
-        <span class="ws-tool-ico">${iconSvg(tl.ico)}</span>
+        <img class="ws-tool-img ${tl.id === 'uv' ? 'uv-tint' : ''}" src="${toolImgUrl}" alt="" />
         <span class="ws-tool-lbl">${tl.label}</span>
       </button>
-    `
-    )
+    `;
+    })
     .join('');
 
   box.querySelectorAll('[data-ws-tool]').forEach((btn) => {

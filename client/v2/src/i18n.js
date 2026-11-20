@@ -125,6 +125,9 @@ export const I18N_STRINGS = {
   'act3.current_offer': { en: 'Buyer Offer', es: 'Oferta Actual', zh: '当前买家出价' },
   'act3.patience': { en: 'Patience', es: 'Paciencia', zh: '剩余耐心' },
   'act3.chips_title': { en: 'Play Bargaining Chips', es: 'Jugar Fichas de Valor', zh: '打出修复卖点筹码（提升出价与热情）' },
+  'act3.chips_limit_title': { en: 'Play Bargaining Chips ({used}/{max} Slots)', es: 'Jugar Fichas ({used}/{max} Ranuras)', zh: '打出修复卖点筹码（槽位 {used}/{max}）' },
+  'act3.chip_fav_hint': { en: 'Buyer Favorite (+25% Match)', es: 'Favorito (+25% Afinidad)', zh: '契合买家口味 (+25% 暴击)' },
+  'act3.chips_max_reached': { en: 'Max {max} chips played for this deal!', es: '¡Máximo de {max} fichas jugadas!', zh: '本单最多打出 {max} 张卖点筹码！' },
   'act3.chip_clean': { en: 'Mirror Clean', es: 'Limpieza Espejo', zh: '镜面精洗' },
   'act3.chip_surgery': { en: 'Masterwork', es: 'Obra Maestra', zh: '绝活精修' },
   'act3.chip_provenance': { en: 'Certified Mark', es: 'Sello Verificado', zh: '真品封签' },
@@ -160,6 +163,37 @@ export const I18N_STRINGS = {
   'buyer.helena.tag': { en: 'A/S Certified Masterworks', es: 'Obras Maestras A/S', zh: '只爱 S/A 级真品 · 溢价天花板' },
   'buyer.raven.name': { en: 'The Raven Broker', es: 'El Cuervo', zh: '鸦先生 · 暗线经纪' },
   'buyer.raven.tag': { en: 'No-Questions Grey Provenance', es: 'Procedencia Gris Sin Preguntas', zh: '黑市暗线渠道 · 专收灰色来历狠货' },
+
+  // Buyer Hero Stage Quotes
+  'buyer.marcus.line_cold': { en: '"Rough condition, friend. Show me clean prep or I keep my cash."', es: '"Estado flojo, amigo. Muéstrame buena limpieza o guardo mi dinero."', zh: '“品相一般啊老兄，拿不出实打实的洗护水准我可不加价。”' },
+  'buyer.marcus.line_curious': { en: '"Solid everyday hardware. Got a hidden compartment or clean polish?"', es: '"Buena pieza práctica. ¿Trae compartimento oculto o buen pulido?"', zh: '“挺扎实的老物件，要是有镜面精洗或者暗格发现还能再谈。”' },
+  'buyer.marcus.line_eager': { en: '"Now that moves fast on set! Give me one clean closing number."', es: '"¡Eso se vende rápido en rodaje! Dame una buena cifra final."', zh: '“这成色上道具行转手极快！给个痛快价咱们成交！”' },
+  'buyer.marcus.line_maxed': { en: '"Top dollar right there—sign before my prop truck leaves!"', es: '"Es mi tope máximo, ¡cerremos antes de que salga el camión!"', zh: '“这已经是我的底仓极限价了，再加我真得去收下一家了！”' },
+  'buyer.marcus.line_walked': { en: '"Too rich for props. Good luck elsewhere."', es: '"Demasiado caro para atrezzo. Suerte fuera."', zh: '“当道具收太贵了，不奉陪啦。”' },
+
+  'buyer.victoria.line_cold': { en: '"Gallery clients inspect every inch. Prove its pedigree to me."', es: '"Mis clientes revisan cada detalle. Demuéstrame su pedigrí."', zh: '“画廊老主顾挑剔得很，让我看到它的出身与光泽再说话。”' },
+  'buyer.victoria.line_curious': { en: '"Lovely restoration texture. Tell me the story behind this piece."', es: '"Hermosa textura restaurada. Cuéntame la historia de esta pieza."', zh: '“修复质感不错，这件器物背后有什么身世故事吗？”' },
+  'buyer.victoria.line_eager': { en: '"Exquisite presence! It belongs in a velvet display case."', es: '"¡Presencia exquisita! Merece una vitrina de terciopelo."', zh: '“绝佳的展陈气韵！它就该摆在我画廊的丝绒展柜里！”' },
+  'buyer.victoria.line_maxed': { en: '"My final gallery bid is on the felt. Do not push luck too far."', es: '"Mi última oferta está sobre el tapete. No tientes a la suerte."', zh: '“画廊预算已经顶到天花板了，见好就收吧。”' },
+  'buyer.victoria.line_walked': { en: '"Unacceptable terms. My gallery acquires with dignity."', es: '"Condiciones inaceptables. Mi galería compra con criterio."', zh: '“恕难从命，画廊收货讲究体面与分寸。”' },
+
+  'buyer.arthur.line_cold': { en: '"Non-working relics are paperweight scrap. Show me precision work."', es: '"Sin funcionar es chatarra. Muéstrame precisión técnica."', zh: '“不带精密微调的老家伙就是废铁，得看真功夫。”' },
+  'buyer.arthur.line_curious': { en: '"Clean dial and crisp tolerances. Does the inner mechanism hold up?"', es: '"Esfera limpia y buenos ajustes. ¿Responde el mecanismo?"', zh: '“盘面挺干净，内部机芯和原厂标牌经得起查验吗？”' },
+  'buyer.arthur.line_eager': { en: '"Marvelous engineering! I will wire funds the moment you say yes."', es: '"¡Ingeniería brillante! Transfiero fondos en cuanto aceptes."', zh: '“绝妙的工业美学！你点头我就立刻转款！”' },
+  'buyer.arthur.line_maxed': { en: '"Every cog is priced in. Take this check while it stands."', es: '"Cada engranaje está pagado. Toma este cheque ahora."', zh: '“每一颗齿轮的溢价我都算足了，别犹豫了。”' },
+  'buyer.arthur.line_walked': { en: '"Overvalued spec. I will source another unit."', es: '"Sobrevalorado. Buscaré otra unidad."', zh: '“溢价太离谱，我去别的港口看货。”' },
+
+  'buyer.helena.line_cold': { en: '"Only A or S grade certified originals earn my private fund."', es: '"Solo originales certificados A o S entran en mi fondo."', zh: '“我只看重 A/S 级精修且印证无误的真品。”' },
+  'buyer.helena.line_curious': { en: '"Commendable provenance discipline. Let us review your craft."', es: '"Buena disciplina documental. Revisemos tu trabajo."', zh: '“考据相当严谨，继续亮出你的修复依据吧。”' },
+  'buyer.helena.line_eager': { en: '"Museum-caliber conservation! Our foundation will pay top tier."', es: '"¡Conservación de museo! Nuestra fundación pagará lo máximo."', zh: '“博物馆级的抢救性修复！基金会将给你最高规格报价！”' },
+  'buyer.helena.line_maxed': { en: '"This is the foundation ceiling—not a cent beyond appraisal."', es: '"Es el techo de la fundación, ni un centavo más."', zh: '“这是基金会授权的最高上限，绝不再退让半分。”' },
+  'buyer.helena.line_walked': { en: '"Negotiation terminated. Integrity requires restraint."', es: '"Negociación terminada. La integridad exige límite."', zh: '“谈判结束，专业操守不允许无底线妥协。”' },
+
+  'buyer.raven.line_cold': { en: '"Clean records bore me. Got anything with a shadow or secret inside?"', es: '"Los papeles limpios aburren. ¿Hay algún secreto o sombra?"', zh: '“太循规蹈矩可没意思，有暗格或灰色来历才叫狠货。”' },
+  'buyer.raven.line_curious': { en: '"Now you have my attention. Slip the juicy details across the baize."', es: '"Tienes mi atención. Pasa los detalles discretos por el tapete."', zh: '“有点意思了……把夹层和来历悄悄递过来。”' },
+  'buyer.raven.line_eager': { en: '"My private client loves pieces nobody else dares catalog. Deal?"', es: '"Mi cliente adora piezas sin registro público. ¿Trato?"', zh: '“我的神秘买家最爱这种见不得光的稀罕货，开个价？”' },
+  'buyer.raven.line_maxed': { en: '"Cash envelope is thick enough. Take it before the lights come on."', es: '"El sobre ya pesa bastante. Tómalo antes de que amanezca."', zh: '“信封里的现金够厚了，见好就拿走吧。”' },
+  'buyer.raven.line_walked': { en: '"Too noisy for my taste. Fade out."', es: '"Demasiado ruido para mí. Me esfumo."', zh: '“风声太紧、要价太高，咱们后会有期。”' },
 
   // Gallery, Showcase, Contracts & Shop Modals
   'modal.gallery_title': { en: 'PRIVATE SHOP GALLERY ({n}/{max})', es: 'GALERÍA PRIVADA ({n}/{max})', zh: '后墙私家典藏馆 ({n}/{max})' },
@@ -203,12 +237,18 @@ export const I18N_STRINGS = {
 
 let currentLang = 'en';
 
-export function detectInitialLang() {
+export function detectInitialLang(sdkLocale = null) {
   try {
     const saved = localStorage.getItem('storage-hunter.v2.lang');
     if (saved && I18N_LANGS.includes(saved)) return saved;
   } catch (_) {}
-  const nav = (typeof navigator !== 'undefined' && navigator.language ? navigator.language : 'en').toLowerCase();
+  const rawLocale =
+    typeof sdkLocale === 'string' && sdkLocale.trim()
+      ? sdkLocale
+      : typeof navigator !== 'undefined' && navigator.language
+        ? navigator.language
+        : 'en';
+  const nav = rawLocale.toLowerCase();
   if (nav.startsWith('zh')) return 'zh';
   if (nav.startsWith('es')) return 'es';
   return 'en';

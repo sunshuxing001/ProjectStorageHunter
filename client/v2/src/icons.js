@@ -32,7 +32,9 @@ const ICON_PATHS = {
   flame: '<path d="M12.5 2c1 3.6-2 5.4-2 8.2 0 1.4.9 2.3 2 2.3 1.3 0 2.2-1.2 2.2-3 2.5 2 3.8 4.4 3.8 7A6.5 6.5 0 116 14.2c0-2.5 1.4-4.7 3.2-6.7-.2 1.8.8 2.9 1.8 2.9-.2-2.6.8-5.7 1.5-8.4z"/>',
   pedestal: '<path d="M7 4h10l1 3H6l1-3zm1 4h8v10H8V8zm-3 11h14v3H5v-3z"/>',
   compass: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2.2 5.2-5.2 2.2 2.2-5.2 5.2-2.2z"/>',
-  chest: '<path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v3H4V7zm0 4h7v2h2v-2h7v8a1 1 0 01-1 1H5a1 1 0 01-1-1v-8z"/>'
+  chest: '<path d="M4 7a3 3 0 013-3h10a3 3 0 013 3v3H4V7zm0 4h7v2h2v-2h7v8a1 1 0 01-1 1H5a1 1 0 01-1-1v-8z"/>',
+  star: '<path d="M12 2l2.6 6.1L21 9l-4.8 4.4L17.4 20 12 16.6 6.6 20l1.2-6.6L3 9l6.4-.9L12 2z"/>',
+  quote: '<path d="M5 7h5v6H7v3h2v2H5V7zm9 0h5v6h-3v3h2v2h-4V7z"/>'
 };
 
 export function iconSvg(name, cls = '') {
