@@ -1532,11 +1532,24 @@ export function renderAct2UI() {
     }
   }
 
-  // Stamp buttons & Go Counter
+  // Stamp buttons, contextual hint & Go Counter
+  const stampHint = document.getElementById('act2-stamp-hint');
   const btnGenuine = document.getElementById('btn-stamp-genuine');
   const btnReplica = document.getElementById('btn-stamp-replica');
   const btnCounter = document.getElementById('btn-act2-counter');
 
+  if (stampHint) {
+    if (!ep.workshop.inspected) {
+      stampHint.className = 'stamp-hint full-span';
+      stampHint.textContent = t('act2.stamp_hint_pending');
+    } else if (ep.outcome === 'counterfeit') {
+      stampHint.className = 'stamp-hint full-span counterfeit';
+      stampHint.textContent = t('act2.stamp_hint_counterfeit');
+    } else {
+      stampHint.className = 'stamp-hint full-span genuine';
+      stampHint.textContent = t('act2.stamp_hint_genuine');
+    }
+  }
   if (btnGenuine) {
     btnGenuine.innerHTML = `${iconSvg('stamp_real')} ${t('act2.stamp_real')}`;
     btnGenuine.classList.toggle('selected', ep.workshop.playerStamp === 'genuine');

@@ -31,7 +31,7 @@ const BUYER_PROFILES = {
     id: 'marcus',
     favors: ['electronics', 'mechanical'],
     favChips: ['clean', 'cache'],
-    detectChance: 0.30,
+    detectChance: 0.50,
     basePatience: 3,
     anchorMult: 0.86,
     capMult: 1.15
@@ -40,7 +40,7 @@ const BUYER_PROFILES = {
     id: 'victoria',
     favors: ['canvas_wood', 'ceramic_jade'],
     favChips: ['clean', 'affix'],
-    detectChance: 0.80,
+    detectChance: 0.85,
     basePatience: 3,
     anchorMult: 1.04,
     capMult: 1.42
@@ -49,7 +49,7 @@ const BUYER_PROFILES = {
     id: 'arthur',
     favors: ['electronics', 'mechanical'],
     favChips: ['surgery', 'provenance'],
-    detectChance: 0.38,
+    detectChance: 0.62,
     basePatience: 4,
     anchorMult: 1.02,
     capMult: 1.38
@@ -58,7 +58,7 @@ const BUYER_PROFILES = {
     id: 'helena',
     favors: ['ceramic_jade', 'canvas_wood', 'mechanical', 'electronics'],
     favChips: ['provenance', 'affix', 'surgery'],
-    detectChance: 0.85,
+    detectChance: 0.95,
     basePatience: 2,
     anchorMult: 1.10,
     capMult: 1.56
@@ -67,7 +67,7 @@ const BUYER_PROFILES = {
     id: 'raven',
     favors: ['electronics', 'mechanical', 'ceramic_jade', 'canvas_wood'],
     favChips: ['cache', 'affix', 'synergy'],
-    detectChance: 0.22,
+    detectChance: 0.35,
     basePatience: 3,
     anchorMult: 0.98,
     capMult: 1.50
@@ -78,7 +78,8 @@ function computeBaseAnchorValue(ep) {
   const relic = CATALOG_V2.relics[ep.relicKey];
   const prestigeFactor = getPrestigeValuationFactor();
   if (ep.workshop.playerStamp === 'replica') {
-    return Math.round(relic.fakeVal * 1.45 * prestigeFactor);
+    const honestBase = Math.max(relic.fakeVal * 1.85, (ep.startBid || relic.startBid || 200) * 0.58);
+    return Math.max(45, Math.round((honestBase * prestigeFactor) / 5) * 5);
   }
   const affix = CATALOG_V2.provenanceAffixes?.[ep.provenanceId];
   const affixMult = !affix
@@ -320,9 +321,10 @@ export function finalizeCounterSale() {
     const prof = BUYER_PROFILES[buyer.id];
     const caught = Math.random() < prof.detectChance;
     if (caught) {
-      const fine = Math.max(30, Math.round((ep.startBid * 0.20) / 5) * 5);
-      saleAmount = Math.max(10, Math.round(relic.fakeVal * 0.5) - fine);
-      xpGain = -15;
+      const penaltyBase = Math.max(ep.startBid || 0, ep.winningCost || 0);
+      const fine = Math.max(80, Math.round((penaltyBase * 0.45) / 5) * 5);
+      saleAmount = -fine;
+      xpGain = -45;
       fraudMsg = t('act3.fraud_caught', {
         name: t(`buyer.${buyer.id}.name`),
         fine: `$${fine.toLocaleString()}`
@@ -335,8 +337,10 @@ export function finalizeCounterSale() {
       showNotice(fraudMsg, 'success');
     }
   } else if (ep.outcome === 'counterfeit' && ep.workshop.playerStamp === 'replica') {
-    xpGain += 25;
+    xpGain += 65;
+    fraudMsg = t('act3.honest_replica_win');
     audioEngine.playCoin();
+    showNotice(fraudMsg, 'success');
   } else {
     if (ep.workshop.grade === 'S' || ep.varianceMult >= 2.0) {
       audioEngine.playFanfare();
@@ -355,6 +359,8 @@ export function finalizeCounterSale() {
   if (!allWalked && buyer) {
     if ((ep.outcome === 'counterfeit' && ep.workshop.playerStamp === 'genuine') || buyer.id === 'raven') {
       gameState.ext.syndicatePts += 15;
+    } else if (ep.outcome === 'counterfeit' && ep.workshop.playerStamp === 'replica') {
+      gameState.ext.orthodoxPts += 20;
     } else {
       gameState.ext.orthodoxPts += 10;
     }
@@ -382,7 +388,10 @@ export function finalizeCounterSale() {
   c.commissionEarned = commissionBonus;
   c.fraudMsg = fraudMsg;
 
-  spawnMoneyFloat(saleAmount + royalties + commissionBonus, document.getElementById('hud-cash-pill'));
+  const totalCashDelta = saleAmount + royalties + commissionBonus;
+  if (totalCashDelta !== 0) {
+    spawnMoneyFloat(totalCashDelta, document.getElementById('hud-cash-pill'));
+  }
   act3Hooks.onHudUpdate();
   renderAct3UI();
   saveStateNow();
@@ -538,7 +547,7 @@ export function renderAct3UI() {
       <div class="recap-rows">
         <div class="recap-row"><span>${t('act3.recap_cost')}</span><strong class="neg">-$${ep.winningCost.toLocaleString()}</strong></div>
         <div class="recap-row"><span>${t('act3.recap_scrap')}</span><strong class="pos">+$${(ep.scrapEarned + ep.bountyEarned).toLocaleString()}</strong></div>
-        <div class="recap-row"><span>${t('act3.recap_sale')}</span><strong class="pos">${c.disposition === 'gallery' ? t('hud.gallery') : `+$${c.saleAmount.toLocaleString()}`}</strong></div>
+        <div class="recap-row"><span>${t('act3.recap_sale')}</span><strong class="${c.disposition === 'gallery' || c.saleAmount >= 0 ? 'pos' : 'neg'}">${c.disposition === 'gallery' ? t('hud.gallery') : c.saleAmount >= 0 ? `+$${c.saleAmount.toLocaleString()}` : `-$${Math.abs(c.saleAmount).toLocaleString()}`}</strong></div>
         <div class="recap-row"><span>${t('act3.recap_royalty')}</span><strong class="pos">+$${c.royaltyEarned.toLocaleString()} (${nextRoyalty > 0 ? `$${nextRoyalty}/lot` : '$0'})</strong></div>
         ${commEarned > 0 ? `<div class="recap-row"><span>${t('act3.recap_commission')}</span><strong class="pos">+$${commEarned.toLocaleString()}</strong></div>` : ''}
         <div class="recap-row total"><span>${t('act3.recap_net')}</span><strong class="${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' : '-'}$${Math.abs(net).toLocaleString()}</strong></div>

@@ -66,8 +66,13 @@ export const I18N_STRINGS = {
   'act1.bluff_trap_title': { en: 'BLUFF TRAP SPRING!', es: '¡TRAMPA DE FAROL!', zh: '漂亮！成功反杀设局坑惨对手！' },
   'act1.bluff_trap_body': { en: '{name} overpaid for a suspect unit! Smart-fold bounty +${bonus}.', es: '{name} pagó de más por un lote dudoso. Prima +${bonus}.', zh: '{name} 高价接盘了问题仓！你凭老道眼力赚取止损赏金 +${bonus}。' },
   'act1.rival_won_body': { en: '{name} outbid the room. Pull up the next shutter.', es: '{name} ganó el lote. Pasemos al siguiente.', zh: '{name} 截胡拿下了这间仓，准备开下一扇卷帘门吧。' },
-  'act1.tarp_title': { en: 'UNIT WON · PULL BACK THE TARP', es: 'LOTE GANADO · RETIRA LA LONA', zh: '竞拍胜利 · 掀开防尘帆布揭晓战利品' },
-  'act1.tarp_btn': { en: 'Pull Tarp & Haul Finds', es: 'Retirar Lona y Recoger', zh: '掀开帆布并收入工坊' },
+  'act1.tarp_title': { en: 'UNIT WON · CLEAR ALL 3 CONTAINERS', es: 'LOTE GANADO · ABRE LOS 3 CONTENEDORES', zh: '竞拍胜利 · 整仓 3 件货品归你所有' },
+  'act1.tarp_won_sub': { en: 'Open left crate, center tarp & right case to cash out side finds and haul the main relic.', es: 'Abre caja, lona y maletín para liquidar extras y llevar la pieza principal.', zh: '掀开帆布与两侧箱柜：副件杂物当场变现，核心主藏品送往工坊精修。' },
+  'act1.tarp_btn': { en: 'Open All & Haul Finds', es: 'Abrir Todo y Recoger', zh: '开启整仓并收入工坊' },
+  'act1.haul_crate': { en: 'Left Crate · Cashed', es: 'Caja · Cobrado', zh: '左木箱 · 当场变现' },
+  'act1.haul_main': { en: 'Main Relic · Workshop', es: 'Pieza · Al Taller', zh: '主藏品 · 送往工坊' },
+  'act1.haul_case': { en: 'Right Case · Cashed', es: 'Maletín · Cobrado', zh: '右皮箱 · 当场变现' },
+  'act1.haul_bonus': { en: 'Double Haul · Cashed', es: 'Doble Botín · Cobrado', zh: '连环附赠 · 当场变现' },
   'act1.tarp_empty_title': { en: 'Mostly Salvage & Loose Scrap', es: 'Solo Chatarra y Desechos', zh: '惨遭空仓 · 仅余废旧杂物' },
   'act1.tarp_empty_body': { en: 'No main relic inside. Liquidated scrap for +${scrap}.', es: 'Sin reliquia principal. Chatarra liquidada por +${scrap}.', zh: '帆布下没有主件珍宝，仅清运废品回收变现 +${scrap}。' },
   'act1.tarp_found_scrap': { en: 'Side Scrap +${scrap} collected!', es: '¡Chatarra extra +${scrap}!', zh: '顺带清运杂物变现 +${scrap}！' },
@@ -119,6 +124,21 @@ export const I18N_STRINGS = {
   'act2.cache_found_banner': { en: 'HIDDEN COMPARTMENT FOUND: {title} (+${amt})', es: 'COMPARTIMENTO OCULTO: {title} (+${amt})', zh: '发现暗格惊喜：{title} (+${amt})' },
   'act2.stamp_real': { en: 'Stamp Genuine', es: 'Sellar Auténtico', zh: '盖真品章' },
   'act2.stamp_fake': { en: 'Stamp Replica', es: 'Sellar Réplica', zh: '盖仿品章' },
+  'act2.stamp_hint_pending': {
+    en: 'Inspect with Loupe/UV first: honest Replica earns rebate & +65 XP; faking Genuine risks heavy fines!',
+    es: 'Usa Lupa/UV antes de sellar: Réplica honesta da prima y +65 XP; fingir Auténtico arriesga multas.',
+    zh: '先用放大镜/UV验伪再盖章：如实盖仿品章稳拿回血补贴+65声望；假货硬盖真品章穿帮将重罚！'
+  },
+  'act2.stamp_hint_genuine': {
+    en: 'Verified authentic! Stamp Genuine for full value or Gallery royalties.',
+    es: '¡Auténtico verificado! Sella Auténtico para valor total o Galería.',
+    zh: '已验明为真品！盖【真品章】可高价议价或收入展馆每场吃分红。'
+  },
+  'act2.stamp_hint_counterfeit': {
+    en: 'Forgery spotted! Stamp Replica for safe rebate +65 XP, or bluff Genuine for big cash—if caught, heavy cash fine!',
+    es: '¡Falsificación! Sella Réplica para prima segura +65 XP, o arriesga Auténtico: si te pillan, multa grave.',
+    zh: '已验出仿品破绽！盖【仿品章】稳拿回血价+65声望；硬盖【真品章】可赌高价，但被识破将倒扣巨额罚金！'
+  },
   'act2.go_counter': { en: 'Take to Front Counter', es: 'Ir al Mostrador', zh: '端上当铺交易柜台' },
 
   // Act 3: Counter & Gallery
@@ -146,8 +166,9 @@ export const I18N_STRINGS = {
   'act3.btn_sell': { en: 'Accept & Sell (${amt})', es: 'Vender (${amt})', zh: '成交收款 (${amt})' },
   'act3.btn_keep': { en: 'Enshrine in Gallery (+${royalty}/lot)', es: 'Exponer (+${royalty}/lote)', zh: '收入后墙展柜 (+${royalty}/场)' },
   'act3.btn_curator_ad': { en: 'Ad: VIP Curator Call (+25%)', es: 'Anuncio: Curador VIP (+25%)', zh: '看广告请总馆长加价 (+25%)' },
-  'act3.fraud_caught': { en: 'FRAUD DETECTED! {name} spotted the forgery and fined you -{fine}!', es: '¡FRAUDE! {name} detectó la copia y aplicó multa de -{fine}.', zh: '当场穿帮！{name} 识破了高仿破绽并索赔罚金 -{fine}！' },
+  'act3.fraud_caught': { en: 'FRAUD DETECTED! {name} spotted the forgery and fined you -{fine} (-45 XP)!', es: '¡FRAUDE! {name} detectó la copia y aplicó multa de -{fine} (-45 XP).', zh: '当场穿帮！{name} 识破假章，货品拒收并倒扣罚金 -{fine}、声望 -45！' },
   'act3.fraud_bluff_win': { en: 'Bluff succeeded! {name} bought it as genuine!', es: '¡Farol exitoso! ¡{name} pagó el precio completo!', zh: '瞒天过海成功！{name} 没看出破绽照单全收！' },
+  'act3.honest_replica_win': { en: 'Honest Replica certified! Guild rebate included & +65 Bonus XP earned.', es: '¡Réplica honesta certificada! Prima de gremio incluida y +65 XP extra.', zh: '诚信鉴伪获赞！已按道具回收回血结算，并额外奖励 +65 声望！' },
   'act3.pushback': { en: 'Too steep! {name} narrowed their eyes.', es: '¡Muy caro! {name} frunce el ceño.', zh: '叫价太狠！{name} 皱起了眉头。' },
   'act3.walkout': { en: '{name} walked out! Try another buyer or keep in gallery.', es: '{name} se fue. Prueba otro comprador o expón la pieza.', zh: '{name} 甩袖走人了！请换位买家再谈或留馆展出。' },
   'act3.recap_title': { en: 'EPISODE LEDGER', es: 'BALANCE DEL LOTE', zh: '本单盈亏结算' },

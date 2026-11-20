@@ -29,8 +29,8 @@ python3 client/tests/test_crazygames.py
 ### 交付物路径清单（当前实测规格）
 | 用途 | 路径 | 实测规格（低于平台上限） |
 | :--- | :--- | :--- |
-| **Step 1 后台直传游戏文件** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `14,775,754 bytes` / `14.09 MiB`，远低于 18 MiB 上限） |
-| **备用完整压缩包** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `10,671,219 bytes` / `10.18 MiB`） |
+| **Step 1 后台直传游戏文件** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `14,783,524 bytes` / `14.10 MiB`，远低于 18 MiB 上限） |
+| **备用完整压缩包** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `10,673,183 bytes` / `10.18 MiB`） |
 | **横版主封面 (16:9)** | `client/submission/cover_landscape_1920x1080.png` | `1920×1080` PNG（左上角预留平台角标安全暗区） |
 | **列表缩略图 (16:9)** | `client/submission/cover_800x450.png` | `800×450` PNG |
 | **竖版封面 (2:3)** | `client/submission/cover_portrait_800x1200.png` | `800×1200` PNG |

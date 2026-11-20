@@ -598,25 +598,37 @@ export function pullTarpOpen() {
   const scrapMult = ep.mutatorId === 'fast_gavel' ? 1.8 : 1.0;
   const baseScrap = ep.outcome === 'empty_junk' ? Math.round(relic.salvage.val * 0.85) : relic.salvage.val;
   const scrapGain = Math.max(25, Math.round((baseScrap * scrapMult) / 5) * 5);
+
+  let instantTotal = 0;
   if (ep.scrapEarned === 0) {
     ep.scrapEarned = scrapGain;
     gameState.cash += scrapGain;
-    audioEngine.playCoin();
-    spawnMoneyFloat(scrapGain, document.getElementById('act1-stage-overlay'));
+    instantTotal += scrapGain;
   }
 
+  // Always open & cash out the right-side case so all 3 locker containers visibly pay out
   if (
-    ep.mutatorId === 'double_haul' &&
     ep.outcome !== 'empty_junk' &&
-    ep.doubleHaulBonus === 0 &&
+    !ep.sideCaseVal &&
     Array.isArray(relic.secondaryItems) &&
     relic.secondaryItems.length > 0
   ) {
-    const sec = relic.secondaryItems[0];
-    ep.doubleHaulBonus = sec.val;
-    ep.doubleHaulTitle = sec.name;
-    ep.bountyEarned += sec.val;
-    gameState.cash += sec.val;
+    const isDouble = ep.mutatorId === 'double_haul';
+    const sec = relic.secondaryItems[isDouble && relic.secondaryItems.length > 1 ? 1 : 0];
+    const mult = isDouble ? 1.65 : 1.0;
+    const caseVal = Math.max(20, Math.round((sec.val * mult) / 5) * 5);
+    ep.sideCaseVal = caseVal;
+    ep.sideCaseTitle = sec.name;
+    ep.doubleHaulBonus = isDouble ? caseVal : 0;
+    ep.doubleHaulTitle = isDouble ? sec.name : null;
+    ep.bountyEarned = (ep.bountyEarned || 0) + caseVal;
+    gameState.cash += caseVal;
+    instantTotal += caseVal;
+  }
+
+  if (instantTotal > 0) {
+    audioEngine.playCoin();
+    spawnMoneyFloat(instantTotal, document.getElementById('act1-stage-overlay'));
   }
 
   act1Runtime.stageOverlay = 'tarp_revealed';
@@ -893,7 +905,7 @@ export function renderAct1UI() {
       overlay.innerHTML = `
         <div class="tarp-card">
           <div class="tarp-badge">${iconSvg('gavel')} ${t('act1.tarp_title')}</div>
-          <p class="tarp-desc">${pickText(relic.salvage.name)} (+$${relic.salvage.val.toLocaleString()})</p>
+          <p class="tarp-desc">${t('act1.tarp_won_sub')}</p>
           <button type="button" id="btn-pull-tarp" class="btn-primary-brass">${iconSvg('arrow_right')} ${t('act1.tarp_btn')}</button>
         </div>
       `;
@@ -911,16 +923,32 @@ export function renderAct1UI() {
       } else {
         const varLabel = t(`act1.variance.${ep.varianceId}`);
         const rotCls = isRelicSidewaysFlatlay(ep.relicKey) ? 'relic-upright-rot' : '';
+        const fallbackSec = relic.secondaryItems?.[0];
+        const caseTitle = ep.sideCaseTitle || fallbackSec?.name || relic.salvage.name;
+        const caseVal = ep.sideCaseVal || fallbackSec?.val || 0;
+        const caseTag = ep.doubleHaulBonus > 0 ? t('act1.haul_bonus') : t('act1.haul_case');
         overlay.innerHTML = `
-          <div class="tarp-card reveal-pop">
-            <img class="tarp-relic-preview ${rotCls}" src="${getRelicImageUrl(ep.relicKey)}" alt="${pickText(relic.titles)}" />
+          <div class="tarp-card tarp-haul-card reveal-pop">
             <div class="tarp-badge">${iconSvg('check')} ${varLabel}</div>
-            <div class="tarp-relic-title">${pickText(relic.titles)}</div>
-            <p class="tarp-desc">${t('act1.tarp_found_scrap', { scrap: ep.scrapEarned.toLocaleString() })}${
-              ep.doubleHaulBonus > 0
-                ? `<br/>${t('act1.double_haul_note', { item: pickText(ep.doubleHaulTitle), amt: ep.doubleHaulBonus.toLocaleString() })}`
-                : ''
-            }</p>
+            <div class="tarp-haul-grid">
+              <div class="haul-slot side">
+                <span class="haul-tag">${t('act1.haul_crate')}</span>
+                <img class="haul-thumb" src="${getAssetUrlByKey('prop_crate')}" alt="" />
+                <div class="haul-name">${pickText(relic.salvage.name)}</div>
+                <div class="haul-val">+$${ep.scrapEarned.toLocaleString()}</div>
+              </div>
+              <div class="haul-slot main">
+                <span class="haul-tag main">${t('act1.haul_main')}</span>
+                <img class="haul-thumb main ${rotCls}" src="${getRelicImageUrl(ep.relicKey)}" alt="${pickText(relic.titles)}" />
+                <div class="haul-name main">${pickText(relic.titles)}</div>
+              </div>
+              <div class="haul-slot side">
+                <span class="haul-tag">${caseTag}</span>
+                <img class="haul-thumb" src="${getAssetUrlByKey('prop_case')}" alt="" />
+                <div class="haul-name">${pickText(caseTitle)}</div>
+                <div class="haul-val">+$${caseVal.toLocaleString()}</div>
+              </div>
+            </div>
             <button type="button" id="btn-proceed-act1" class="btn-primary-emerald">${iconSvg('arrow_right')} ${t('act1.to_workshop')}</button>
           </div>
         `;
