@@ -83,6 +83,7 @@
           <div class="bay-badges">
             <span id="act1-lot-badge" class="lot-badge">UNIT #104</span>
             <span id="act1-mutator-pill" class="mutator-pill" hidden></span>
+            <span id="act1-heat-pill" class="heat-pill" hidden></span>
           </div>
           <div class="auctioneer-strip">
             <img id="act1-auctioneer-img" class="auctioneer-thumb" alt="Auctioneer" />
@@ -107,19 +108,19 @@
       </div>
 
       <div class="act1-rivals-grid">
-        <div id="rival-card-joe" class="rival-card">
-          <img class="rival-avatar" alt="Scrapper Joe" />
+        <div id="rival-seat-0" class="rival-card">
+          <img class="rival-avatar" alt="Rival 1" />
           <div class="rival-info">
             <div class="rival-head-row">
               <div class="rival-name">Scrapper Joe</div>
               <span class="rival-status-tag" hidden></span>
             </div>
-            <div class="rival-role">Bulk Weight Floor</div>
+            <div class="rival-role">Scrap Value Hawk</div>
             <div class="rival-speech"></div>
           </div>
         </div>
-        <div id="rival-card-elena" class="rival-card">
-          <img class="rival-avatar" alt="Curator Elena" />
+        <div id="rival-seat-1" class="rival-card">
+          <img class="rival-avatar" alt="Rival 2" />
           <div class="rival-info">
             <div class="rival-head-row">
               <div class="rival-name">Curator Elena</div>
@@ -129,14 +130,14 @@
             <div class="rival-speech"></div>
           </div>
         </div>
-        <div id="rival-card-tex" class="rival-card">
-          <img class="rival-avatar" alt="Wildcard Tex" />
+        <div id="rival-seat-2" class="rival-card">
+          <img class="rival-avatar" alt="Rival 3" />
           <div class="rival-info">
             <div class="rival-head-row">
               <div class="rival-name">Wildcard Tex</div>
               <span class="rival-status-tag" hidden></span>
             </div>
-            <div class="rival-role">Bluff &amp; Pressure</div>
+            <div class="rival-role">High-Roller Pressure</div>
             <div class="rival-speech"></div>
           </div>
         </div>
@@ -301,8 +302,10 @@
         </div>
         <button type="button" class="btn-secondary-slate" data-close-modal>Close</button>
       </div>
-      <div id="gallery-showcase-box" class="showcase-box"></div>
-      <div id="gallery-wings-list" class="gallery-wings"></div>
+      <div class="modal-body">
+        <div id="gallery-showcase-box" class="showcase-box"></div>
+        <div id="gallery-wings-list" class="gallery-wings"></div>
+      </div>
     </div>
   </div>
 
@@ -319,9 +322,11 @@
         </div>
         <button type="button" class="btn-secondary-slate" data-close-modal>Close</button>
       </div>
-      <div id="contracts-list" class="contracts-list"></div>
-      <div id="contracts-alignment-box" class="alignment-box"></div>
-      <div id="contracts-prestige-box" class="prestige-box"></div>
+      <div class="modal-body">
+        <div id="contracts-list" class="contracts-list"></div>
+        <div id="contracts-alignment-box" class="alignment-box"></div>
+        <div id="contracts-prestige-box" class="prestige-box"></div>
+      </div>
     </div>
   </div>
 
@@ -331,7 +336,9 @@
         <h3 id="shop-modal-title">UPGRADES</h3>
         <button type="button" class="btn-secondary-slate" data-close-modal>Close</button>
       </div>
-      <div id="shop-upgrades-list" class="upgrades-list"></div>
+      <div class="modal-body">
+        <div id="shop-upgrades-list" class="upgrades-list"></div>
+      </div>
     </div>
   </div>
 

@@ -1187,7 +1187,7 @@ export function completeWorkshopToCounter() {
   const ep = gameState.episode;
   if (!ep) return;
   if (!ep.workshop.playerStamp) {
-    showNotice(pickText({ en: 'Stamp Genuine or Replica first!', es: '¡Sella primero!', zh: '请先盖下【认证真品】或【现代仿品】印章！' }), 'warn');
+    showNotice(pickText({ en: 'Stamp Genuine or Replica first!', es: '¡Sella primero!', zh: '请先盖真品章或仿品章再拿去柜台' }), 'warn');
     return;
   }
   audioEngine.stopScrub();

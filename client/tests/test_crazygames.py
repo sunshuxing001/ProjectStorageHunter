@@ -208,31 +208,176 @@ def main():
             assert 'FAKE' not in clue_txt.upper() and 'EMPTY' not in clue_txt.upper(), f"Spoiler found in Act 1 clues: {clue_txt}"
             page.screenshot(path=str(SHOT_DIR / 'act1-1280x720.png'))
 
-            # Test counterfeit Elena tell + Tex bluff-trap pass
-            page.evaluate("""() => {
+            # Test 6-NPC dynamic 3-seat rotation & portrait rendering
+            roster_data = page.evaluate("""() => {
               const s = window.__SH_V2__;
               s.gameState.totalEpisodes = 1;
               s.gameState.tutorialDone = true;
-              s.gameState.episode.outcome = 'counterfeit';
-              s.gameState.episode.winningCost = 0;
-              s.switchActScreen('act1');
+              const seen = new Set();
+              const validSet = new Set(['joe', 'elena', 'tex', 'baron', 'viper', 'milo']);
+              let allValid = true;
+              for (let i = 0; i < 14; i++) {
+                s.startNewAuctionInChapter(0);
+                const seats = s.getAct1Runtime().seatIds;
+                if (seats.length !== 3 || new Set(seats).size !== 3 || !seats.every(id => validSet.has(id))) {
+                  allValid = false;
+                }
+                seats.forEach(id => seen.add(id));
+              }
+              return { seenCount: seen.size, seen: Array.from(seen), allValid };
             }""")
-            page.wait_for_timeout(200)
-            # Trigger player bid so roundCount >= 1 and let rivals react or jump
+            assert roster_data['allValid'], f"Invalid 3-seat roster generated: {roster_data}"
+            assert roster_data['seenCount'] >= 5, f"Expected >=5 distinct rivals across 14 rolls, got {roster_data}"
+            page.wait_for_timeout(150)
+            avatars_ok = page.evaluate("""() => [0, 1, 2].every(i => {
+              const img = document.querySelector(`#rival-seat-${i} .rival-avatar`);
+              return img && img.complete && img.naturalWidth > 0;
+            })""")
+            assert avatars_ok, "Dynamic rival seat portrait failed to load!"
+
+            # Test Milo FOMO jump-bid reaction
+            milo_res = page.evaluate("""() => {
+              const s = window.__SH_V2__;
+              s.gameState.cash = 8000;
+              s.gameState.totalEpisodes = 1;
+              s.gameState.tutorialDone = true;
+              let found = false;
+              for (let i = 0; i < 20; i++) {
+                s.startNewAuctionInChapter(0);
+                if (s.getAct1Runtime().seatIds.includes('milo')) {
+                  found = true;
+                  break;
+                }
+              }
+              if (!found) return { found: false };
+              const m = s.getAct1Runtime().rivals.milo;
+              const beforeCap = m.cap;
+              s.gameState.episode.outcome = 'authentic';
+              m.folded = false;
+              m.hype = 0;
+              s.playerBid(2);
+              return { found: true, beforeCap, afterCap: m.cap, hype: m.hype, mood: m.mood };
+            }""")
+            assert milo_res['found'], "Hype Milo never appeared across 20 rolls"
+            assert milo_res['hype'] >= 1 and milo_res['afterCap'] > milo_res['beforeCap'] and milo_res['mood'] == 'hype', (
+                f"Milo jump-bid hype failed: {milo_res}"
+            )
+
+            # Test counterfeit Bluff-Trap pass reward AND truthful zero-bounty pass on genuine lots
+            fake_passed = False
+            for _ in range(4):
+                page.evaluate("""() => {
+                  const s = window.__SH_V2__;
+                  s.gameState.cash = Math.max(s.gameState.cash, 4000);
+                  s.gameState.totalEpisodes = 1;
+                  s.gameState.tutorialDone = true;
+                  s.rollNewEpisode(0, null, 'counterfeit');
+                  s.switchActScreen('act1');
+                  s.playerBid(1);
+                }""")
+                page.wait_for_timeout(1600)
+                state_snap = page.evaluate("""() => ({
+                  leader: window.__SH_V2__.getAct1Runtime().leader,
+                  canPass: !document.getElementById('btn-act1-pass').disabled,
+                  cash: window.__SH_V2__.gameState.cash
+                })""")
+                if state_snap['leader'] not in ('none', 'player') and state_snap['canPass']:
+                    page.click('#btn-act1-pass')
+                    page.wait_for_timeout(150)
+                    cash_after = page.evaluate("() => window.__SH_V2__.gameState.cash")
+                    assert cash_after > state_snap['cash'], "Smart fold on counterfeit should award Bluff-Trap bonus!"
+                    assert page.locator('.lost-appraisal-box .lost-kind-tag.fake').is_visible(), "Expected fake appraisal tag after pass!"
+                    total_txt = page.locator('.lost-app-total').inner_text()
+                    assert '$' in total_txt, f"Expected dollar estimate on pass reveal, got {total_txt!r}"
+                    assert page.locator('#btn-act1-next-lot').is_visible()
+                    fake_passed = True
+                    break
+            assert fake_passed, "No rival counter-bid on counterfeit across 4 attempts"
+
+            real_passed = False
+            for _ in range(4):
+                page.evaluate("""() => {
+                  const s = window.__SH_V2__;
+                  s.gameState.cash = Math.max(s.gameState.cash, 4000);
+                  s.gameState.totalEpisodes = 1;
+                  s.gameState.tutorialDone = true;
+                  s.rollNewEpisode(0, null, 'authentic');
+                  s.switchActScreen('act1');
+                  if (s.getAct1Runtime().rivals.tex) {
+                    s.getAct1Runtime().rivals.tex.aggressive = true;
+                  }
+                  s.playerBid(1);
+                }""")
+                page.wait_for_timeout(1600)
+                state_snap = page.evaluate("""() => ({
+                  leader: window.__SH_V2__.getAct1Runtime().leader,
+                  canPass: !document.getElementById('btn-act1-pass').disabled,
+                  cash: window.__SH_V2__.gameState.cash
+                })""")
+                if state_snap['leader'] not in ('none', 'player') and state_snap['canPass']:
+                    page.click('#btn-act1-pass')
+                    page.wait_for_timeout(150)
+                    cash_after = page.evaluate("() => window.__SH_V2__.gameState.cash")
+                    assert cash_after == state_snap['cash'], (
+                        f"Genuine pass must NOT award fake Bluff-Trap bounty! before={state_snap['cash']}, after={cash_after}"
+                    )
+                    assert page.locator('.lost-appraisal-box .lost-kind-tag.real').is_visible(), "Expected real appraisal tag on genuine pass!"
+                    real_passed = True
+                    break
+            assert real_passed, "No rival counter-bid on authentic lot across 4 attempts"
+
+            # Verify Dynamic Win-Rate Heat System: newbie shield, hot table scaling & invisible cold cushion
+            heat_res = page.evaluate("""() => {
+              const s = window.__SH_V2__;
+              s.gameState.totalEpisodes = 2;
+              s.gameState.ext.recentOutcomes = [1, 1, 1];
+              const shield = s.getPlayerHeatProfile(s.gameState.ext, s.gameState.totalEpisodes);
+
+              s.gameState.totalEpisodes = 8;
+              s.gameState.ext.recentOutcomes = [1, 1, 1, 1, 1, 1, 1, 1];
+              const hot = s.getPlayerHeatProfile(s.gameState.ext, s.gameState.totalEpisodes);
+              s.startNewAuctionInChapter(0);
+              const hotPillVisible = !document.getElementById('act1-heat-pill').hidden;
+
+              s.gameState.ext.recentOutcomes = [0, 0, 0, 0, 0, 0, 0, 0];
+              const cold = s.getPlayerHeatProfile(s.gameState.ext, s.gameState.totalEpisodes);
+              s.startNewAuctionInChapter(0);
+              const coldPillHidden = document.getElementById('act1-heat-pill').hidden;
+              return { shield, hot, hotPillVisible, cold, coldPillHidden };
+            }""")
+            assert heat_res['shield']['tier'] == 'neutral' and heat_res['shield']['capFactor'] == 1.0, heat_res
+            assert heat_res['hot']['tier'] == 'hot' and 1.0 < heat_res['hot']['capFactor'] <= 1.08 and heat_res['hot']['sleeperBoost'] > 0, heat_res
+            assert heat_res['hotPillVisible'] is True, f"Expected HOT TABLE pill visible on hot streak: {heat_res}"
+            assert heat_res['cold']['tier'] == 'cold' and 0.92 <= heat_res['cold']['capFactor'] < 1.0 and heat_res['cold']['sleeperBoost'] == 0, heat_res
+            assert heat_res['coldPillHidden'] is True, f"Cold cushion badge should stay hidden: {heat_res}"
+
+            # Verify 12-slot anti-repeat relic rolling, cross-yard discovery & budget scaling + chapter unlock indicator
+            rolled = page.evaluate("""() => {
+              const s = window.__SH_V2__;
+              s.gameState.totalEpisodes = 1;
+              s.gameState.tutorialDone = true;
+              const out = [];
+              for (let i = 0; i < 10; i++) {
+                const ep = s.rollNewEpisode(0);
+                out.push({
+                  key: ep.relicKey,
+                  ch: s.CATALOG_V2.relics[ep.relicKey].chapterIndex,
+                  bid: ep.startBid
+                });
+              }
+              return out;
+            }""")
+            assert len({x['key'] for x in rolled}) == 10, f"10 consecutive rolls repeated items: {rolled}"
+            assert len({x['ch'] for x in rolled}) >= 2, f"Expected cross-yard discovery items alongside Ch.0: {rolled}"
+            assert all(x['bid'] <= 1200 for x in rolled), f"Guest relic startBid exceeded Ch.0 budget: {rolled}"
+
             page.evaluate("""() => {
               const s = window.__SH_V2__;
-              // Simulate rival bid leading on counterfeit so Elena folds and player can pass for Bluff Trap
-              s.playerBid(1);
+              s.gameState.reputationLv = 3;
+              s.switchActScreen('act1');
             }""")
-            # Wait up to 4.5s for a rival to outbid on counterfeit (or check Elena folded)
-            page.wait_for_timeout(3600)
-            cash_before_pass = page.evaluate("() => window.__SH_V2__.gameState.cash")
-            can_pass = not page.locator('#btn-act1-pass').is_disabled()
-            if can_pass:
-                page.click('#btn-act1-pass')
-                page.wait_for_timeout(150)
-                cash_after_pass = page.evaluate("() => window.__SH_V2__.gameState.cash")
-                assert cash_after_pass > cash_before_pass, "Smart fold on counterfeit should award Bluff-Trap bonus!"
+            assert page.locator('#btn-chapter-next.has-next-unlock').is_visible(), "Expected has-next-unlock highlight when higher chapters unlock!"
+            assert page.locator('#act1-ch-unlocks.has-new').is_visible(), "Expected has-new chapter badge!"
 
             # Start clean Episode 1 auction and win it cleanly
             page.evaluate("""() => {
@@ -527,6 +672,29 @@ def main():
                 bid_box = page.locator('#btn-act1-bid1').bounding_box()
                 assert bid_box and bid_box['y'] + bid_box['height'] <= vp_h, f"Act 1 bid button below fold at {vp_w}x{vp_h}: {bid_box}"
 
+            # Verify fixed Close headers across all headered modals & scroll isolation on compact 907x510
+            modal_struct_ok = page.evaluate("""() => ['#modal-gallery', '#modal-contracts', '#modal-shop'].every(sel => {
+              const closeBtn = document.querySelector(`${sel} .modal-head [data-close-modal]`);
+              const inBody = document.querySelector(`${sel} .modal-body [data-close-modal]`);
+              return !!closeBtn && !inBody;
+            })""")
+            assert modal_struct_ok, "Every modal Close button must live in fixed .modal-head outside .modal-body!"
+            page.set_viewport_size({'width': 907, 'height': 510})
+            page.click('#btn-hud-contracts')
+            page.wait_for_timeout(80)
+            c_before = page.locator('#modal-contracts [data-close-modal]').bounding_box()
+            c_scroll = page.evaluate("""() => {
+              const body = document.querySelector('#modal-contracts .modal-body');
+              body.scrollTop = 200;
+              return body.scrollTop;
+            }""")
+            c_after = page.locator('#modal-contracts [data-close-modal]').bounding_box()
+            assert c_scroll > 0, f"Expected #modal-contracts .modal-body to scroll at 907x510, got {c_scroll}"
+            assert c_before and c_after and abs(c_after['y'] - c_before['y']) <= 1.0, (
+                f"Contracts Close button moved during scroll: before={c_before}, after={c_after}"
+            )
+            page.click('#modal-contracts [data-close-modal]')
+
             # Verify zero right-edge element clipping across Act 2 & Act 3 viewports (EN / ES)
             for vp_w, vp_h in [(907, 510), (800, 450), (844, 390), (1280, 720), (390, 844), (360, 540)]:
                 page.set_viewport_size({'width': vp_w, 'height': vp_h})
@@ -695,8 +863,10 @@ def main():
               s.gameState.gallery.folk_guitar = { grade: 'A', certified: true, value: 950, varianceTag: 'standard' };
               s.saveStateNow();
             }""")
+            page.click('#hud-menu-details summary')
             page.click('#btn-hud-gallery')
             page.wait_for_timeout(120)
+            assert not page.evaluate("() => !!document.getElementById('hud-menu-details')?.hasAttribute('open')"), "HUD menu remained open behind gallery modal!"
             page.click('[data-toggle-feature="mechanic"]')
             page.click('[data-toggle-feature="pinball_glass"]')
             syn = page.evaluate("() => window.__SH_V2__.getShowcaseSynergy()")
@@ -711,6 +881,17 @@ def main():
             assert prom_state['active'] is True and prom_state['loadedCount'] == 8 and prom_state['visitorCount'] == 4, f"Unexpected promenade state: {prom_state}"
             assert prom_state['totalWalkDistance'] > 0, f"Gallery visitors did not walk: {prom_state}"
             page.screenshot(path=str(SHOT_DIR / 'gallery-1280x720.png'))
+            close_before = page.locator('#modal-gallery [data-close-modal]').bounding_box()
+            scroll_info = page.evaluate("""() => {
+              const body = document.querySelector('#modal-gallery .modal-body');
+              body.scrollTop = 400;
+              return { scrollTop: body.scrollTop, scrollHeight: body.scrollHeight, clientHeight: body.clientHeight };
+            }""")
+            assert scroll_info['scrollTop'] > 0, f"Expected #modal-gallery .modal-body to scroll: {scroll_info}"
+            close_after = page.locator('#modal-gallery [data-close-modal]').bounding_box()
+            assert close_before and close_after and abs(close_after['y'] - close_before['y']) <= 1.0, (
+                f"Gallery Close button scrolled out of place! before={close_before}, after={close_after}"
+            )
             page.click('#modal-gallery [data-close-modal]')
             assert page.evaluate("() => window.__SH_V2__.getGalleryPromenadeDebugState().active") is False, "Promenade RAF did not stop on modal close!"
 
@@ -786,7 +967,7 @@ def main():
             }""")
             assert exp_cnt == 61, f"Expansion pack hook failed, expected 61 relics, got {exp_cnt}"
 
-            # 6E. Verify 99/99 AI art integration (all 60 relics at 640px, 6 caches & 6 decals at 320px, zero fallback PNG/WebPs)
+            # 6E. Verify 102/102 AI art integration (all 60 relics at 640px, 6 caches, 6 decals & 6 rivals, zero fallback PNG/WebPs)
             art_check = page.evaluate("""() => {
               const s = window.__SH_V2__;
               const ov = s.V2_ART_OVERRIDES || {};
@@ -807,16 +988,21 @@ def main():
                 const im = s.getLoadedImage(s.getAssetUrlByKey('decal_' + d));
                 return !isInlinedOrV2(ov['decal_' + d]) || !im || im.naturalWidth !== 320;
               });
-              return { totalOverrides: Object.keys(ov).length, unreplaced, unloadedRelics, badCaches, badDecals };
+              const badRivals = ['joe', 'elena', 'tex', 'baron', 'viper', 'milo'].filter(r => {
+                const im = s.getLoadedImage(s.getAssetUrlByKey('rival_' + r));
+                return !im || im.naturalWidth <= 0;
+              });
+              return { totalOverrides: Object.keys(ov).length, unreplaced, unloadedRelics, badCaches, badDecals, badRivals };
             }""")
-            assert art_check['totalOverrides'] == 99, art_check
+            assert art_check['totalOverrides'] == 102, art_check
             assert not art_check['unreplaced'], art_check
             assert not art_check['unloadedRelics'], art_check
             assert not art_check['badCaches'], art_check
             assert not art_check['badDecals'], art_check
+            assert not art_check['badRivals'], art_check
 
             assert len(errors) == 0, f"Runtime console/page errors detected: {errors}"
-            print("[Check 6 PASS] 60 relics, 99/99 AI assets & decals, Provenance Affixes, Hidden Caches, Commissions, Showcase Synergy, Mutators & 3h+ Hooks OK!")
+            print("[Check 6 PASS] 60 relics, 102/102 AI assets, 6 rival portraits & decals, Affixes, Caches, Commissions, Synergy, Mutators & 3h+ Hooks OK!")
             browser.close()
     finally:
         server.shutdown()

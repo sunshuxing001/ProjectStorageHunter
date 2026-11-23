@@ -13,7 +13,7 @@ import { iconSvg } from './icons.js';
 import { detectInitialLang, getLang, setLang, t, pickText } from './i18n.js';
 import { crazyBridge, RELEASE_MODE } from './sdk.js';
 import { audioEngine } from './audio.js';
-import { registerExpansionPack, getRegisteredExpansions } from './extensions.js';
+import { registerExpansionPack, getRegisteredExpansions, recordEpisodePerformance, getPlayerHeatProfile } from './extensions.js';
 import { getGalleryPromenadeDebugState } from './gallery_visitors.js';
 import {
   gameState,
@@ -47,6 +47,7 @@ import {
 } from './modals.js';
 import {
   configureAct1Hooks,
+  getAct1Runtime,
   initAct1Stage,
   renderAct1UI,
   playerBid,
@@ -222,8 +223,19 @@ function bindGlobalEvents() {
     if (!e.currentTarget.open && resetConfirmArmed) disarmResetConfirm();
     syncGameplayState();
   });
+  document.addEventListener('click', (e) => {
+    const detailsEl = document.getElementById('hud-menu-details');
+    if (detailsEl && detailsEl.hasAttribute('open') && !detailsEl.contains(e.target)) {
+      detailsEl.removeAttribute('open');
+      syncGameplayState();
+    }
+  });
   document.querySelectorAll('[data-set-lang]').forEach((btn) => {
-    btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang')));
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.getAttribute('data-set-lang'));
+      document.getElementById('hud-menu-details')?.removeAttribute('open');
+      syncGameplayState();
+    });
   });
   document.getElementById('btn-menu-bgm')?.addEventListener('click', () => {
     audioEngine.toggleBgm();
@@ -409,7 +421,9 @@ window.__SH_V2__ = {
   audioEngine,
   applyLanguage,
   switchActScreen,
+  rollNewEpisode,
   startNewAuctionInChapter,
+  getAct1Runtime,
   playerBid,
   playerBuyout,
   playerPass,
@@ -439,6 +453,8 @@ window.__SH_V2__ = {
   getGalleryPromenadeDebugState,
   registerExpansionPack,
   getRegisteredExpansions,
+  recordEpisodePerformance,
+  getPlayerHeatProfile,
   saveStateNow,
   resetAllProgress
 };

@@ -4,7 +4,8 @@ import {
   createDefaultExtensionState,
   normalizeExtensionState,
   getPrestigeValuationMultiplier,
-  getPrestigeCharterCost
+  getPrestigeCharterCost,
+  getPlayerHeatProfile
 } from './extensions.js';
 
 export const STATE_RANK_XP = [
@@ -21,6 +22,12 @@ export const STATE_VARIANCE_TABLE = [
 
 const GRADE_ORDER = { D: 0, C: 1, B: 2, A: 3, S: 4 };
 
+export const ALL_RIVAL_IDS = ['joe', 'elena', 'tex', 'baron', 'viper', 'milo'];
+
+function createEmptyRivalGrudges() {
+  return { joe: 0, elena: 0, tex: 0, baron: 0, viper: 0, milo: 0 };
+}
+
 export const gameState = {
   cash: 1200,
   reputationXp: 0,
@@ -35,7 +42,7 @@ export const gameState = {
   gallery: {},
   curatedShowcase: [],
   commissions: [],
-  rivalGrudges: { joe: 0, elena: 0, tex: 0 },
+  rivalGrudges: createEmptyRivalGrudges(),
   ext: createDefaultExtensionState(),
   episode: null,
   act: 'act1',
@@ -337,7 +344,7 @@ export function evaluateCommissions({ kind, ep = null, relic = null }) {
 }
 
 export function decrementRivalGrudges() {
-  for (const id of ['joe', 'elena', 'tex']) {
+  for (const id of ALL_RIVAL_IDS) {
     if ((gameState.rivalGrudges[id] || 0) > 0) {
       gameState.rivalGrudges[id] = Math.max(0, gameState.rivalGrudges[id] - 1);
     }
@@ -377,11 +384,53 @@ export function rollNewEpisode(chapterIdx = gameState.currentChapter, forcedReli
   const pool = dist.relicKeys;
 
   const isFirstTutorial = gameState.totalEpisodes === 0 && !gameState.tutorialDone && !forcedRelicKey;
-  const relicKey = forcedRelicKey && CATALOG_V2.relics[forcedRelicKey]
-    ? forcedRelicKey
-    : isFirstTutorial
-      ? 'mechanic'
-      : pool[Math.floor(Math.random() * pool.length)];
+  let relicKey;
+  if (forcedRelicKey && CATALOG_V2.relics[forcedRelicKey]) {
+    relicKey = forcedRelicKey;
+  } else if (isFirstTutorial) {
+    relicKey = 'mechanic';
+  } else {
+    const recentList = Array.isArray(gameState.ext?.recentRelics) ? [...gameState.ext.recentRelics] : [];
+    if (gameState.episode?.relicKey && recentList[recentList.length - 1] !== gameState.episode.relicKey) {
+      recentList.push(gameState.episode.relicKey);
+    }
+    const recentSet = new Set(recentList.slice(-12));
+    const chapterSet = new Set(pool);
+    const freshChapter = pool.filter((k) => !recentSet.has(k));
+    const allKeys = Object.keys(CATALOG_V2.relics);
+    const freshCross = allKeys.filter((k) => !chapterSet.has(k) && !recentSet.has(k));
+
+    let candidates;
+    if (freshChapter.length > 0 && (freshCross.length === 0 || Math.random() < 0.45)) {
+      candidates = freshChapter;
+    } else if (freshCross.length > 0) {
+      candidates = freshCross;
+    } else {
+      candidates = allKeys.filter((k) => k !== gameState.episode?.relicKey);
+      if (candidates.length === 0) candidates = pool;
+    }
+
+    const weights = candidates.map((k) => {
+      const meta = CATALOG_V2.relics[k];
+      let w = gameState.gallery?.[k] ? 1.0 : 2.6;
+      if (meta && isChapterUnlocked(meta.chapterIndex)) w *= 1.4;
+      return w;
+    });
+    const totalWeight = weights.reduce((acc, w) => acc + w, 0);
+    let pickRoll = Math.random() * totalWeight;
+    relicKey = candidates[0];
+    for (let i = 0; i < candidates.length; i++) {
+      pickRoll -= weights[i];
+      if (pickRoll <= 0) {
+        relicKey = candidates[i];
+        break;
+      }
+    }
+  }
+  if (gameState.ext) {
+    const prevRecent = Array.isArray(gameState.ext.recentRelics) ? gameState.ext.recentRelics : [];
+    gameState.ext.recentRelics = [...prevRecent.filter((k) => k !== relicKey), relicKey].slice(-12);
+  }
 
   let outcome = forcedOutcome;
   if (!outcome) {
@@ -402,9 +451,12 @@ export function rollNewEpisode(chapterIdx = gameState.currentChapter, forcedReli
     if (mutatorId === 'estate_sealed') {
       variance = Math.random() < 0.6 ? STATE_VARIANCE_TABLE[1] : STATE_VARIANCE_TABLE[2];
     } else {
+      const heatProf = getPlayerHeatProfile(gameState.ext, gameState.totalEpisodes);
+      const stdCut = Math.max(0.50, 0.60 - heatProf.sleeperBoost);
+      const sleepCut = Math.max(0.79, 0.85 - heatProf.sleeperBoost * 0.65);
       const vr = Math.random();
-      if (vr < 0.60) variance = STATE_VARIANCE_TABLE[0];
-      else if (vr < 0.85) variance = STATE_VARIANCE_TABLE[1];
+      if (vr < stdCut) variance = STATE_VARIANCE_TABLE[0];
+      else if (vr < sleepCut) variance = STATE_VARIANCE_TABLE[1];
       else variance = STATE_VARIANCE_TABLE[2];
     }
   }
@@ -420,6 +472,15 @@ export function rollNewEpisode(chapterIdx = gameState.currentChapter, forcedReli
       : null;
 
   const relic = CATALOG_V2.relics[relicKey];
+  const chapterAvgBid = getAverageStartBidForChapter(chIdx);
+  const maxStartForYard = Math.max(chapterAvgBid * 1.45, 360);
+  const valuationScale =
+    forcedRelicKey || isFirstTutorial
+      ? 1.0
+      : relic.chapterIndex > chIdx && relic.startBid > maxStartForYard
+        ? Math.max(0.0005, Math.min(1, chapterAvgBid / relic.startBid))
+        : 1.0;
+  const scaledStartBid = Math.max(40, Math.round((relic.startBid * valuationScale) / 5) * 5);
   const unitNumber = 101 + (gameState.totalEpisodes * 7 + Math.floor(Math.random() * 89)) % 890;
 
   ensureCommissionsPopulated();
@@ -435,7 +496,8 @@ export function rollNewEpisode(chapterIdx = gameState.currentChapter, forcedReli
     mutatorId,
     provenanceId,
     hiddenCacheId,
-    startBid: relic.startBid,
+    startBid: scaledStartBid,
+    valuationScale,
     winningCost: 0,
     scrapEarned: 0,
     bountyEarned: 0,
@@ -530,13 +592,13 @@ export function loadSavedState() {
     gameState.commissions = Array.isArray(data.commissions) ? data.commissions : [];
     ensureCommissionsPopulated();
     if (data.rivalGrudges && typeof data.rivalGrudges === 'object') {
-      gameState.rivalGrudges = {
-        joe: Math.max(0, Number(data.rivalGrudges.joe) || 0),
-        elena: Math.max(0, Number(data.rivalGrudges.elena) || 0),
-        tex: Math.max(0, Number(data.rivalGrudges.tex) || 0)
-      };
+      const nextGrudges = createEmptyRivalGrudges();
+      for (const id of ALL_RIVAL_IDS) {
+        nextGrudges[id] = Math.max(0, Number(data.rivalGrudges[id]) || 0);
+      }
+      gameState.rivalGrudges = nextGrudges;
     } else {
-      gameState.rivalGrudges = { joe: 0, elena: 0, tex: 0 };
+      gameState.rivalGrudges = createEmptyRivalGrudges();
     }
     gameState.ext = normalizeExtensionState(data.ext);
 
@@ -557,6 +619,7 @@ export function loadSavedState() {
       if (!ep.mutatorId) ep.mutatorId = 'standard';
       if (!ep.provenanceId) ep.provenanceId = 'standard_issue';
       if (ep.hiddenCacheId === undefined) ep.hiddenCacheId = null;
+      if (!Number.isFinite(ep.valuationScale) || ep.valuationScale <= 0) ep.valuationScale = 1.0;
       if (!ep.workshop) ep.workshop = {};
       if (ep.workshop.cacheFound === undefined) ep.workshop.cacheFound = false;
       if (ep.workshop.cacheBonus === undefined) ep.workshop.cacheBonus = 0;
@@ -589,7 +652,7 @@ export function resetAllProgress() {
   gameState.gallery = {};
   gameState.curatedShowcase = [];
   gameState.commissions = [];
-  gameState.rivalGrudges = { joe: 0, elena: 0, tex: 0 };
+  gameState.rivalGrudges = createEmptyRivalGrudges();
   gameState.ext = createDefaultExtensionState();
   gameState.episode = null;
   gameState.act = 'act1';

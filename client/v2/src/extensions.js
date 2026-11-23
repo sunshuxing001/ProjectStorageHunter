@@ -14,6 +14,9 @@ export function createDefaultExtensionState() {
     ticketBoxCash: 0,
     lastActiveTs: Date.now(),
     dailyBountyDate: '',
+    recentRelics: [],
+    recentOutcomes: [],
+    highestSeenChapter: 0,
     advancedTools: []
   };
 }
@@ -28,9 +31,61 @@ export function normalizeExtensionState(rawExt) {
     ticketBoxCash: Number.isFinite(rawExt.ticketBoxCash) ? Math.max(0, Math.round(rawExt.ticketBoxCash)) : 0,
     lastActiveTs: Number.isFinite(rawExt.lastActiveTs) && rawExt.lastActiveTs > 0 ? Math.round(rawExt.lastActiveTs) : Date.now(),
     dailyBountyDate: typeof rawExt.dailyBountyDate === 'string' ? rawExt.dailyBountyDate.slice(0, 16) : '',
+    recentRelics: Array.isArray(rawExt.recentRelics) ? rawExt.recentRelics.filter((k) => typeof k === 'string').slice(-12) : [],
+    recentOutcomes: Array.isArray(rawExt.recentOutcomes) ? rawExt.recentOutcomes.map((v) => (v ? 1 : 0)).slice(-10) : [],
+    highestSeenChapter: Number.isFinite(rawExt.highestSeenChapter) ? Math.max(0, Math.round(rawExt.highestSeenChapter)) : 0,
     advancedTools: Array.isArray(rawExt.advancedTools)
       ? rawExt.advancedTools.filter((t) => typeof t === 'string')
       : []
+  };
+}
+
+export function recordEpisodePerformance(ext, won) {
+  if (!ext || typeof ext !== 'object') return;
+  const prev = Array.isArray(ext.recentOutcomes) ? ext.recentOutcomes.map((v) => (v ? 1 : 0)) : [];
+  prev.push(won ? 1 : 0);
+  ext.recentOutcomes = prev.slice(-10);
+}
+
+export function getPlayerHeatProfile(ext, totalEpisodes = 0) {
+  const samples = Array.isArray(ext?.recentOutcomes) ? ext.recentOutcomes : [];
+  const count = samples.length;
+  const wins = samples.reduce((acc, v) => acc + (v ? 1 : 0), 0);
+  const winRate = count > 0 ? wins / count : 0.5;
+  let winStreak = 0;
+  for (let i = count - 1; i >= 0 && samples[i]; i--) winStreak += 1;
+  let lossStreak = 0;
+  for (let i = count - 1; i >= 0 && !samples[i]; i--) lossStreak += 1;
+
+  if (totalEpisodes < 4 || count < 4) {
+    return {
+      heat: 0,
+      tier: 'neutral',
+      winRate,
+      count,
+      winStreak,
+      lossStreak,
+      capFactor: 1.0,
+      sleeperBoost: 0,
+      intimidationShift: 0,
+      mixedPlayShift: 0
+    };
+  }
+
+  const rawHeat = (winRate - 0.55) / 0.30 + (winStreak >= 3 ? 0.15 : 0) - (lossStreak >= 2 ? 0.20 : 0);
+  const heat = Math.max(-1, Math.min(1, Number(rawHeat.toFixed(2))));
+  const tier = heat >= 0.45 ? 'hot' : heat <= -0.45 ? 'cold' : 'neutral';
+  return {
+    heat,
+    tier,
+    winRate,
+    count,
+    winStreak,
+    lossStreak,
+    capFactor: Number((1 + heat * 0.08).toFixed(3)),
+    sleeperBoost: heat > 0.2 ? Number((heat * 0.08).toFixed(3)) : 0,
+    intimidationShift: Number((-heat * 0.14).toFixed(3)),
+    mixedPlayShift: Number((heat * 0.08).toFixed(3))
   };
 }
 

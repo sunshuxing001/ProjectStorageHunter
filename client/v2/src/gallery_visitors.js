@@ -58,32 +58,36 @@ function getVisitorBounds(assetKey, frameIdx) {
     if (!img || !img.naturalWidth || !img.naturalHeight) {
       return { foot: 0.82, height: 0.62 };
     }
-    const cvs = document.createElement('canvas');
-    cvs.width = img.naturalWidth;
-    cvs.height = img.naturalHeight;
-    const ctx = cvs.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0);
-    const pixels = ctx.getImageData(0, 0, cvs.width, cvs.height).data;
-    const cw = Math.floor(cvs.width / VISITOR_ATLAS_COLS);
-    const ch = Math.floor(cvs.height / VISITOR_ATLAS_ROWS);
-    const list = [];
-    for (let n = 0; n < VISITOR_ATLAS_COUNT; n++) {
-      const left = (n % VISITOR_ATLAS_COLS) * cw;
-      const top = Math.floor(n / VISITOR_ATLAS_COLS) * ch;
-      let first = ch;
-      let last = -1;
-      for (let y = 0; y < ch; y++) {
-        const rowOff = (top + y) * cvs.width;
-        for (let x = 0; x < cw; x++) {
-          if (pixels[(rowOff + left + x) * 4 + 3] > 32) {
-            if (y < first) first = y;
-            last = y;
+    try {
+      const cvs = document.createElement('canvas');
+      cvs.width = img.naturalWidth;
+      cvs.height = img.naturalHeight;
+      const ctx = cvs.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0);
+      const pixels = ctx.getImageData(0, 0, cvs.width, cvs.height).data;
+      const cw = Math.floor(cvs.width / VISITOR_ATLAS_COLS);
+      const ch = Math.floor(cvs.height / VISITOR_ATLAS_ROWS);
+      const list = [];
+      for (let n = 0; n < VISITOR_ATLAS_COUNT; n++) {
+        const left = (n % VISITOR_ATLAS_COLS) * cw;
+        const top = Math.floor(n / VISITOR_ATLAS_COLS) * ch;
+        let first = ch;
+        let last = -1;
+        for (let y = 0; y < ch; y++) {
+          const rowOff = (top + y) * cvs.width;
+          for (let x = 0; x < cw; x++) {
+            if (pixels[(rowOff + left + x) * 4 + 3] > 32) {
+              if (y < first) first = y;
+              last = y;
+            }
           }
         }
+        list.push(last < 0 ? { foot: 0.82, height: 0.62 } : { foot: (last + 1) / ch, height: (last + 1 - first) / ch });
       }
-      list.push(last < 0 ? { foot: 0.82, height: 0.62 } : { foot: (last + 1) / ch, height: (last + 1 - first) / ch });
+      visitorBoundsCache.set(assetKey, list);
+    } catch (_) {
+      return { foot: 0.82, height: 0.62 };
     }
-    visitorBoundsCache.set(assetKey, list);
   }
   const cached = visitorBoundsCache.get(assetKey);
   return cached[frameIdx % cached.length] || { foot: 0.82, height: 0.62 };
@@ -285,134 +289,135 @@ function stepAndDrawPromenade(now) {
     return;
   }
 
-  const w = Math.max(120, canvas.clientWidth || promenadeRuntime.width || 600);
-  const h = Math.max(80, canvas.clientHeight || promenadeRuntime.height || 118);
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-  }
-  const ctx = promenadeRuntime.ctx;
-  if (!ctx) return;
-  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  try {
+    const w = Math.max(120, canvas.clientWidth || promenadeRuntime.width || 600);
+    const h = Math.max(80, canvas.clientHeight || promenadeRuntime.height || 118);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+    }
+    const ctx = promenadeRuntime.ctx;
+    if (!ctx) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  syncPromenadeVisitors(w);
-  promenadeRuntime.width = w;
-  promenadeRuntime.height = h;
+    syncPromenadeVisitors(w);
+    promenadeRuntime.width = w;
+    promenadeRuntime.height = h;
 
-  const paused =
-    document.hidden ||
-    document.body.classList.contains('ad-locked') ||
-    !!document.getElementById('hud-menu-details')?.hasAttribute('open');
-  const dt = !paused && promenadeRuntime.lastTs ? Math.min(0.06, (now - promenadeRuntime.lastTs) / 1000) : 0;
-  promenadeRuntime.lastTs = now;
+    const paused = document.hidden || document.body.classList.contains('ad-locked');
+    const dt = !paused && promenadeRuntime.lastTs ? Math.min(0.06, (now - promenadeRuntime.lastTs) / 1000) : 0;
+    promenadeRuntime.lastTs = now;
 
-  drawPromenadeFloor(ctx, w, h);
+    drawPromenadeFloor(ctx, w, h);
 
-  const cellH = h * 1.12;
-  const marginX = Math.max(38, cellH * 0.34);
-  const centers = computePedestalCenters(w, marginX);
-  const boosted = !!(gameState.curatedShowcase && gameState.curatedShowcase.length > 0);
-  const hasAnyRelic = getGalleryCount() > 0;
+    const cellH = h * 1.12;
+    const marginX = Math.max(38, cellH * 0.34);
+    const centers = computePedestalCenters(w, marginX);
+    const boosted = !!(gameState.curatedShowcase && gameState.curatedShowcase.length > 0);
+    const hasAnyRelic = getGalleryCount() > 0;
 
-  for (const v of promenadeRuntime.visitors) {
-    v.x = Math.max(marginX, Math.min(w - marginX, v.x));
-    v.target = Math.max(marginX, Math.min(w - marginX, v.target));
-    if (v.route && (v.route.target !== v.target || Math.abs(v.route.lastX - v.x) > 0.05)) {
-      v.route = null;
+    for (const v of promenadeRuntime.visitors) {
+      v.x = Math.max(marginX, Math.min(w - marginX, v.x));
+      v.target = Math.max(marginX, Math.min(w - marginX, v.target));
+      if (v.route && (v.route.target !== v.target || Math.abs(v.route.lastX - v.x) > 0.05)) {
+        v.route = null;
+      }
+
+      let moved = 0;
+      if (v.wait > 0) {
+        v.wait = Math.max(0, v.wait - dt);
+        v.settle = Math.max(0, (v.settle || 0) - dt);
+        v.route = null;
+        v.speed = 0;
+      } else if (Math.abs(v.target - v.x) < 0.5 && !v.route) {
+        v.x = v.target;
+        v.wait = 2.4 + v.index * 0.35;
+        v.route = null;
+        v.speed = 0;
+        const at = centers.reduce((best, cx, j) => (Math.abs(cx - v.x) < Math.abs(centers[best] - v.x) ? j : best), 0);
+        v.anchor = at;
+        v.photo = !!(hasAnyRelic && (gameState.curatedShowcase?.[at] || Math.random() < 0.65));
+        const nextAt = (at + 1 + Math.floor(Math.random() * 2)) % centers.length;
+        const spread = VISITOR_SPREAD_OFFSETS[v.index % VISITOR_SPREAD_OFFSETS.length];
+        v.target = Math.max(marginX, Math.min(w - marginX, centers[nextAt] + spread));
+      } else {
+        v.photo = false;
+        v.facing = Math.sign(v.target - v.x) || 1;
+        if (!v.route) v.route = createVisitorRoute(v, cellH, boosted);
+        if (v.route) {
+          v.route.elapsed += dt;
+          const travel = sampleVisitorRoute(v.route, v.route.elapsed);
+          const nextX = v.route.origin + v.route.direction * travel.distance;
+          moved = Math.abs(nextX - v.x);
+          v.x = nextX;
+          v.walkDistance += moved;
+          v.speed = travel.speed;
+          v.gaitPhase = (v.route.startPhase + (travel.distance / Math.max(1, v.route.distance)) * v.route.frames) % 8;
+          v.route.lastX = v.x;
+          if (travel.done) {
+            v.gaitPhase = Math.round(v.gaitPhase);
+            v.settle = 0.12;
+            v.route = null;
+          }
+        }
+      }
+      v._moved = moved > 0;
     }
 
-    let moved = 0;
-    if (v.wait > 0) {
-      v.wait = Math.max(0, v.wait - dt);
-      v.settle = Math.max(0, (v.settle || 0) - dt);
-      v.route = null;
-      v.speed = 0;
-    } else if (Math.abs(v.target - v.x) < 0.5 && !v.route) {
-      v.x = v.target;
-      v.wait = 2.4 + v.index * 0.35;
-      v.route = null;
-      v.speed = 0;
-      const at = centers.reduce((best, cx, j) => (Math.abs(cx - v.x) < Math.abs(centers[best] - v.x) ? j : best), 0);
-      v.anchor = at;
-      v.photo = !!(hasAnyRelic && (gameState.curatedShowcase?.[at] || Math.random() < 0.65));
-      const nextAt = (at + 1 + Math.floor(Math.random() * 2)) % centers.length;
-      const spread = VISITOR_SPREAD_OFFSETS[v.index % VISITOR_SPREAD_OFFSETS.length];
-      v.target = Math.max(marginX, Math.min(w - marginX, centers[nextAt] + spread));
-    } else {
-      v.photo = false;
-      v.facing = Math.sign(v.target - v.x) || 1;
-      if (!v.route) v.route = createVisitorRoute(v, cellH, boosted);
-      if (v.route) {
-        v.route.elapsed += dt;
-        const travel = sampleVisitorRoute(v.route, v.route.elapsed);
-        const nextX = v.route.origin + v.route.direction * travel.distance;
-        moved = Math.abs(nextX - v.x);
-        v.x = nextX;
-        v.walkDistance += moved;
-        v.speed = travel.speed;
-        v.gaitPhase = (v.route.startPhase + (travel.distance / Math.max(1, v.route.distance)) * v.route.frames) % 8;
-        v.route.lastX = v.x;
-        if (travel.done) {
-          v.gaitPhase = Math.round(v.gaitPhase);
-          v.settle = 0.12;
-          v.route = null;
+    // Paint back-to-front by vertical lane depth
+    const sorted = [...promenadeRuntime.visitors].sort((a, b) => a.laneOffset - b.laneOffset);
+    for (const v of sorted) {
+      const walking = !!v._moved;
+      const settling = v.settle > 0;
+      const photo = !!(v.photo && v.wait > 0 && !settling);
+      const assetKey = walking || settling ? v.profile.walkId : v.profile.id;
+      const frame = walking || settling
+        ? Math.floor(v.gaitPhase) % 8
+        : photo
+          ? v.wait > 1.8 ? 6 : 7
+          : v.wait > 1.2 ? 4 : 5;
+
+      const footY = Math.round(h * 0.86 + v.laneOffset);
+      const scale = assetKey === v.profile.id ? getVisitorIdleScale(v.profile) : 1;
+      const drawH = cellH * scale;
+      const drawW = drawH * (128 / 192);
+      const bounds = getVisitorBounds(assetKey, frame);
+      const drawY = footY - drawH * bounds.foot;
+
+      // Grounded contact shadow directly beneath visitor's shoes
+      ctx.save();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(v.x, footY, drawW * 0.2, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      const img = getLoadedImage(getAssetUrlByKey(assetKey));
+      if (img && img.naturalWidth > 0) {
+        const sw = img.naturalWidth / VISITOR_ATLAS_COLS;
+        const sh = img.naturalHeight / VISITOR_ATLAS_ROWS;
+        const sx = (frame % VISITOR_ATLAS_COLS) * sw;
+        const sy = Math.floor(frame / VISITOR_ATLAS_COLS) * sh;
+        ctx.save();
+        ctx.translate(v.x, drawY);
+        ctx.scale(v.facing, 1);
+        ctx.drawImage(img, sx, sy, sw, sh, -drawW * 0.5, 0, drawW, drawH);
+        ctx.restore();
+      }
+
+      if (photo && v.wait < 1.82 && v.wait > 1.56) {
+        const flashAlpha = Math.sin(((v.wait - 1.56) / 0.26) * Math.PI);
+        if (flashAlpha > 0.05) {
+          drawPromenadeFlash(ctx, v.x + v.facing * drawH * 0.14, footY - drawH * 0.56, flashAlpha);
         }
       }
     }
-    v._moved = moved > 0;
-  }
-
-  // Paint back-to-front by vertical lane depth
-  const sorted = [...promenadeRuntime.visitors].sort((a, b) => a.laneOffset - b.laneOffset);
-  for (const v of sorted) {
-    const walking = !!v._moved;
-    const settling = v.settle > 0;
-    const photo = !!(v.photo && v.wait > 0 && !settling);
-    const assetKey = walking || settling ? v.profile.walkId : v.profile.id;
-    const frame = walking || settling
-      ? Math.floor(v.gaitPhase) % 8
-      : photo
-        ? v.wait > 1.8 ? 6 : 7
-        : v.wait > 1.2 ? 4 : 5;
-
-    const footY = Math.round(h * 0.86 + v.laneOffset);
-    const scale = assetKey === v.profile.id ? getVisitorIdleScale(v.profile) : 1;
-    const drawH = cellH * scale;
-    const drawW = drawH * (128 / 192);
-    const bounds = getVisitorBounds(assetKey, frame);
-    const drawY = footY - drawH * bounds.foot;
-
-    // Grounded contact shadow directly beneath visitor's shoes
-    ctx.save();
-    ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
-    ctx.beginPath();
-    ctx.ellipse(v.x, footY, drawW * 0.2, 4, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    const img = getLoadedImage(getAssetUrlByKey(assetKey));
-    if (img && img.naturalWidth > 0) {
-      const sw = img.naturalWidth / VISITOR_ATLAS_COLS;
-      const sh = img.naturalHeight / VISITOR_ATLAS_ROWS;
-      const sx = (frame % VISITOR_ATLAS_COLS) * sw;
-      const sy = Math.floor(frame / VISITOR_ATLAS_COLS) * sh;
-      ctx.save();
-      ctx.translate(v.x, drawY);
-      ctx.scale(v.facing, 1);
-      ctx.drawImage(img, sx, sy, sw, sh, -drawW * 0.5, 0, drawW, drawH);
-      ctx.restore();
-    }
-
-    if (photo && v.wait < 1.82 && v.wait > 1.56) {
-      const flashAlpha = Math.sin(((v.wait - 1.56) / 0.26) * Math.PI);
-      if (flashAlpha > 0.05) {
-        drawPromenadeFlash(ctx, v.x + v.facing * drawH * 0.14, footY - drawH * 0.56, flashAlpha);
-      }
+  } finally {
+    if (canvas.isConnected && modal?.classList.contains('active')) {
+      promenadeRuntime.rafId = requestAnimationFrame(stepAndDrawPromenade);
     }
   }
-
-  promenadeRuntime.rafId = requestAnimationFrame(stepAndDrawPromenade);
 }
 
 export function mountGalleryPromenade(canvasEl) {

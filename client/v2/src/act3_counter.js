@@ -4,6 +4,7 @@ import { iconSvg } from './icons.js';
 import { t, pickText } from './i18n.js';
 import { audioEngine } from './audio.js';
 import { crazyBridge } from './sdk.js';
+import { recordEpisodePerformance } from './extensions.js';
 import {
   gameState,
   STATE_TOOL_UPGRADE_COSTS,
@@ -99,9 +100,10 @@ const BUYER_PROFILES = {
 
 function computeBaseAnchorValue(ep) {
   const relic = CATALOG_V2.relics[ep.relicKey];
+  const vScale = ep.valuationScale || 1.0;
   const prestigeFactor = getPrestigeValuationFactor();
   if (ep.workshop.playerStamp === 'replica') {
-    const honestBase = Math.max(relic.fakeVal * 1.85, (ep.startBid || relic.startBid || 200) * 0.58);
+    const honestBase = Math.max(relic.fakeVal * vScale * 1.85, (ep.startBid || relic.startBid * vScale || 200) * 0.58);
     return Math.max(45, Math.round((honestBase * prestigeFactor) / 5) * 5);
   }
   const affix = CATALOG_V2.provenanceAffixes?.[ep.provenanceId];
@@ -117,7 +119,7 @@ function computeBaseAnchorValue(ep) {
   return Math.max(
     40,
     Math.round(
-      (relic.baseAppraised * ep.varianceMult * gradeMult * scratchPenalty * prestigeMult * affixMult * showcaseBuff * prestigeFactor) / 5
+      (relic.baseAppraised * vScale * ep.varianceMult * gradeMult * scratchPenalty * prestigeMult * affixMult * showcaseBuff * prestigeFactor) / 5
     ) * 5
   );
 }
@@ -383,7 +385,8 @@ export function finalizeCounterSale() {
   const buyer = c.buyers[c.selectedBuyer];
   if ((!buyer || buyer.walked) && !allWalked) return;
 
-  let saleAmount = allWalked ? Math.max(15, Math.round(relic.fakeVal * 0.75)) : buyer.offer;
+  const vScale = ep.valuationScale || 1.0;
+  let saleAmount = allWalked ? Math.max(15, Math.round(relic.fakeVal * vScale * 0.75)) : buyer.offer;
   let fraudMsg = '';
   let fraudCaughtFine = 0;
   let xpGain = allWalked ? 10 : ep.workshop.grade === 'S' ? 85 : ep.workshop.grade === 'A' ? 60 : 35;
@@ -448,6 +451,13 @@ export function finalizeCounterSale() {
 
   addReputationXp(xpGain);
   gameState.totalEpisodes += 1;
+  const netProfit =
+    saleAmount +
+    (ep.scrapEarned || 0) +
+    (ep.sideCaseVal || 0) +
+    (ep.workshop.cacheBonus || 0) -
+    (ep.winningCost || 0);
+  recordEpisodePerformance(gameState.ext, !fraudCaughtFine && netProfit >= 0);
   if (!gameState.tutorialDone) gameState.tutorialDone = true;
   decrementRivalGrudges();
 
@@ -538,6 +548,7 @@ export function finalizeCounterEnshrine() {
 
   addReputationXp(95 + affixXp);
   gameState.totalEpisodes += 1;
+  recordEpisodePerformance(gameState.ext, true);
   if (!gameState.tutorialDone) gameState.tutorialDone = true;
   decrementRivalGrudges();
   if (isFirstUnlock) crazyBridge.happytime();
@@ -823,7 +834,7 @@ export function renderAct3UI() {
   }
   if (btnSell) {
     const allWalked = Object.values(c.buyers).every((b) => b.walked);
-    const fallbackScrap = Math.max(15, Math.round(relic.fakeVal * 0.75));
+    const fallbackScrap = Math.max(15, Math.round(relic.fakeVal * (ep.valuationScale || 1.0) * 0.75));
     const sellAmt = allWalked ? fallbackScrap : buyer.offer;
     btnSell.innerHTML = `${iconSvg('coin')} ${t('act3.btn_sell', { amt: sellAmt.toLocaleString() })}`;
     btnSell.disabled = buyer.walked && !allWalked;

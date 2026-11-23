@@ -97,10 +97,14 @@ export function isAnyModalOpen() {
   );
 }
 
+function closeHudMenuDropdown() {
+  document.getElementById('hud-menu-details')?.removeAttribute('open');
+}
+
 export function closeAllModals() {
   stopGalleryPromenade();
   document.querySelectorAll('.modal-backdrop.active').forEach((el) => el.classList.remove('active'));
-  document.getElementById('hud-menu-details')?.removeAttribute('open');
+  closeHudMenuDropdown();
   modalsHooks.onSyncGameplay();
 }
 
@@ -302,6 +306,7 @@ export function claimTicketVault(useAd = false) {
 
 export function openGalleryModal() {
   clearTransientFeedback();
+  closeHudMenuDropdown();
   document.getElementById('modal-gallery')?.classList.add('active');
   renderGalleryModal();
   modalsHooks.onSyncGameplay();
@@ -443,6 +448,7 @@ export function renderContractsModal() {
 
 export function openContractsModal() {
   clearTransientFeedback();
+  closeHudMenuDropdown();
   renderContractsModal();
   document.getElementById('modal-contracts')?.classList.add('active');
   modalsHooks.onSyncGameplay();
@@ -533,6 +539,7 @@ export function renderShopModal() {
 
 export function openShopModal() {
   clearTransientFeedback();
+  closeHudMenuDropdown();
   renderShopModal();
   document.getElementById('modal-shop')?.classList.add('active');
   modalsHooks.onSyncGameplay();
@@ -549,6 +556,7 @@ export function checkAndShowBailout() {
   }
   const modal = document.getElementById('modal-bailout');
   if (!modal) return false;
+  closeHudMenuDropdown();
   document.getElementById('bailout-title').textContent = t('bailout.title');
   document.getElementById('bailout-body').textContent = t('bailout.body');
   document.getElementById('btn-claim-bailout').textContent = t('bailout.btn');
