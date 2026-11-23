@@ -1504,6 +1504,7 @@ button:disabled {
   color: var(--parchment);
   text-align: left;
   cursor: pointer;
+  overflow: hidden;
 }
 .buyer-card.selected {
   background: var(--bg-leather);
@@ -1520,7 +1521,7 @@ button:disabled {
   flex-shrink: 0;
 }
 .buyer-meta { min-width: 0; flex: 1; }
-.buyer-name-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.buyer-name-row { display: flex; align-items: center; justify-content: space-between; gap: 4px 6px; flex-wrap: wrap; }
 .buyer-name { font-size: 13px; font-weight: 800; }
 .buyer-match-pill {
   display: inline-flex;
@@ -2579,6 +2580,14 @@ button.showcase-pedestal:hover {
   .gallery-promenade {
     height: 92px;
   }
+}
+
+@media (max-width: 480px) {
+  .buyer-card { padding: 6px; gap: 6px; }
+  .buyer-portrait { width: 38px; height: 42px; }
+  .buyer-name { font-size: 12px; line-height: 1.2; }
+  .buyer-match-pill { font-size: 9px; padding: 1px 5px; }
+  .buyer-tag { font-size: 10px; line-height: 1.22; }
 }
 
 @media (max-width: 420px) {

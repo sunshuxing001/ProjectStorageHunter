@@ -30,16 +30,16 @@ python3 client/tests/test_crazygames.py
 ### 交付物路径清单（当前实测规格）
 | 用途 | 路径 | 实测规格（低于平台上限） |
 | :--- | :--- | :--- |
-| **Step 1 后台直传游戏文件（Basic 提审）** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `11,264,316 bytes` / `10.74 MiB`，远低于 18 MiB 上限） |
-| **渐进式多文件 Web 包（弱网极速首屏）** | `client/crazygames_build/web/`（含 `storage_hunter_crazygames_v2.0.0-basic-web.zip`） | 首屏 `index.html` 仅 `898,854 bytes`（`878 KiB`），按需加载 `144` 项资源总计 `8.27 MiB`（ZIP `7,912,860 bytes` / `7.55 MiB`） |
-| **商业全广告版本（Full Launch）** | `client/crazygames_build/index_full_ads.html` | `--full` 模式单文件（`11,264,315 bytes`，开启全套激励视频与局间插屏冷却体系；另附 `web_full_ads/`） |
-| **备用完整压缩包（Basic）** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `7,963,741 bytes` / `7.59 MiB`） |
+| **Step 1 后台直传游戏文件（Basic 提审）** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `11,264,643 bytes` / `10.74 MiB`，远低于 18 MiB 上限） |
+| **渐进式多文件 Web 包（弱网极速首屏）** | `client/crazygames_build/web/`（含 `storage_hunter_crazygames_v2.0.0-basic-web.zip`） | 首屏 `index.html` 仅 `899,181 bytes`（`878 KiB`），按需加载 `144` 项资源总计 `8.27 MiB`（ZIP `7,912,917 bytes` / `7.55 MiB`） |
+| **商业全广告版本（Full Launch）** | `client/crazygames_build/index_full_ads.html` | `--full` 模式单文件（`11,264,642 bytes`，开启全套激励视频与局间插屏冷却体系；另附 `web_full_ads/`） |
+| **备用完整压缩包（Basic）** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `7,963,808 bytes` / `7.59 MiB`） |
 | **横版主封面 (16:9)** | `client/submission/cover_landscape_1920x1080.png` | `1920×1080` PNG（左上角预留平台角标安全暗区） |
 | **列表缩略图 (16:9)** | `client/submission/cover_800x450.png` | `800×450` PNG |
 | **竖版封面 (2:3)** | `client/submission/cover_portrait_800x1200.png` | `800×1200` PNG |
 | **方形封面 (1:1)** | `client/submission/cover_square_800x800.png` | `800×800` PNG |
-| **横版实机视频** | `client/submission/preview_landscape_1920x1080.mp4` | `1920×1080` MP4，`17.162s`（≤ 20 秒），`4,445,645 bytes` |
-| **竖版实机视频** | `client/submission/preview_portrait_1080x1620.mp4` | `1080×1620` MP4，`17.196s`（≤ 20 秒），`9,096,537 bytes` |
+| **横版实机视频** | `client/submission/preview_landscape_1920x1080.mp4` | `1920×1080` MP4，`17.159s`（≤ 20 秒），`9,530,607 bytes` |
+| **竖版实机视频** | `client/submission/preview_portrait_1080x1620.mp4` | `1080×1620` MP4，`17.153s`（≤ 20 秒），`10,508,722 bytes` |
 
 > ⚠️ **注意**：CrazyGames HTML5 上传框不支持直接拖入 `.zip`，请直接拖入 `client/crazygames_build/index.html`。
 
@@ -82,11 +82,11 @@ Sweep your flashlight into abandoned lockers, outbid rival hunters, restore 60 r
 
 ### 3. Description \*（纯文本）
 ```text
-Hunt down 60 vintage, maritime, fine-art, and high-tech relics across 10 storage yards and vaults. Shine your flashlight into dark units to spot physical clues, adapt to auction twists like Blackout Vaults and Blitz Gavels, and read three rival bidders—Scrapper Joe, Curator Elena, and Wildcard Tex. Spot a bad unit in time and pass to trap a rival into overpaying for a smart-fold bounty.
+Hunt down 60 vintage, maritime, fine-art, and high-tech relics across 10 storage yards and vaults. Shine your flashlight into dark units to spot physical clues, adapt to auction twists like Blackout Vaults and Blitz Gavels, and read six rotating rival bidders—Scrapper Joe, Curator Elena, Wildcard Tex, Baron Vance, Sniper Vex, and Hype Milo. Spot a bad unit in time and pass to trap a rival into overpaying for a smart-fold bounty.
 
 Win the unit, clear all three containers to cash out side finds, and haul the main piece to your workshop bench. Scrub off mud, rust, and old varnish without scratching the finish, buff it to a shine, and finish four material-specific repairs: oiling seized mechanisms, gold Kintsugi seam work, solvent varnish cleaning, and circuit soldering with a live power test. Some pieces even hide secret compartments inside.
 
-Inspect cleaned hallmarks under a 2.5x Loupe or UV lamp, stamp Genuine or Replica yourself, and bring the item to your shop counter. Play earned Bargaining Chips to push five distinct buyers higher, sell for cash to upgrade your tools and storefront, or display genuine pieces in your 60-slot Private Gallery for steady ticket income and showcase bonuses.
+Inspect cleaned hallmarks under a 2.5x Loupe or UV lamp, stamp Genuine or Replica yourself, and bring the item to your shop counter. Play earned Bargaining Chips to push five distinct buyers higher, sell for cash to upgrade your tools and storefront, or display genuine pieces in your 60-slot Private Gallery where visiting patrons stroll in for steady ticket income and showcase bonuses.
 ```
 
 ### 4. Controls \*（纯文本）

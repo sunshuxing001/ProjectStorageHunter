@@ -59,7 +59,7 @@ def capture_gameplay_frames(browser, base_url: str, portrait: bool) -> list[tupl
     if portrait:
         vp_w, vp_h, dpr = 360, 540, 3
     else:
-        vp_w, vp_h, dpr = 1920, 1080, 1
+        vp_w, vp_h, dpr = 1280, 720, 1.5
 
     context = browser.new_context(
         viewport={'width': vp_w, 'height': vp_h},
@@ -96,6 +96,7 @@ def capture_gameplay_frames(browser, base_url: str, portrait: bool) -> list[tupl
             provenanceId: 'estate_crest',
             hiddenCacheId: null,
             startBid: 14000,
+            valuationScale: 1.0,
             winningCost: 0,
             scrapEarned: 0,
             bountyEarned: 0,
@@ -107,7 +108,8 @@ def capture_gameplay_frames(browser, base_url: str, portrait: bool) -> list[tupl
             workshop: {
                 grimeCleared: 0, patinaCleared: 0, polishPct: 0, scratches: 0,
                 surgeryDone: false, surgerySteps: [], cacheFound: false, cacheBonus: 0,
-                inspected: false, playerStamp: null, grade: 'D', autoFinished: false
+                inspected: false, playerStamp: null, grade: 'D', autoFinished: false,
+                polishAutoFinished: false
             },
             counter: null
         };
