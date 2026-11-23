@@ -194,7 +194,11 @@ export function resolveAssetUrl(relPath) {
     const base = overridePath.split('/').pop();
     if (window.__SH_INLINE_ASSETS__[base]) return window.__SH_INLINE_ASSETS__[base];
   }
-  return '../' + overridePath;
+  const basePrefix =
+    typeof window !== 'undefined' && typeof window.__SH_ASSET_BASE__ === 'string'
+      ? window.__SH_ASSET_BASE__
+      : '../';
+  return basePrefix + overridePath;
 }
 
 export function getAssetUrlByKey(key) {
@@ -267,22 +271,32 @@ export async function preloadBootAssets(onProgress) {
     addUrl(getCacheImageUrl(cacheId), false);
   }
 
-  const ordered = [...priorityUrls, ...secondaryUrls];
-  const total = Math.max(1, ordered.length);
+  const priorityTotal = Math.max(1, priorityUrls.length);
   let done = 0;
   const BATCH_SIZE = 24;
 
-  for (let i = 0; i < ordered.length; i += BATCH_SIZE) {
-    const batch = ordered.slice(i, i + BATCH_SIZE);
+  for (let i = 0; i < priorityUrls.length; i += BATCH_SIZE) {
+    const batch = priorityUrls.slice(i, i + BATCH_SIZE);
     await Promise.all(
       batch.map(async (u) => {
         await loadImage(u);
         done += 1;
-        if (onProgress) onProgress(done / total);
+        if (onProgress) onProgress(done / priorityTotal);
       })
     );
-    if (i + BATCH_SIZE < ordered.length && typeof requestAnimationFrame === 'function' && !document.hidden) {
+    if (i + BATCH_SIZE < priorityUrls.length && typeof requestAnimationFrame === 'function' && !document.hidden) {
       await new Promise((r) => requestAnimationFrame(r));
     }
+  }
+
+  if (secondaryUrls.length > 0) {
+    void (async () => {
+      const BG_BATCH = 12;
+      for (let i = 0; i < secondaryUrls.length; i += BG_BATCH) {
+        const batch = secondaryUrls.slice(i, i + BG_BATCH);
+        await Promise.all(batch.map((u) => loadImage(u)));
+        await new Promise((r) => setTimeout(r, 0));
+      }
+    })();
   }
 }

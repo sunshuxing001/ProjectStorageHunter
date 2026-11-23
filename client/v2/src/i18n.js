@@ -18,7 +18,8 @@ export const I18N_STRINGS = {
   'menu.off': { en: 'OFF', es: 'NO', zh: '关' },
   'menu.tutorial': { en: 'Replay Guide', es: 'Repetir Guía', zh: '重看引导' },
   'menu.reset': { en: 'Reset Career', es: 'Reiniciar Carrera', zh: '重置存档' },
-  'menu.reset_confirm': { en: 'Reset all cash, gallery & upgrades?', es: '¿Reiniciar dinero, galería y mejoras?', zh: '确定清空所有现金、展馆藏品和升级进度吗？' },
+  'menu.reset_confirm': { en: 'Click Again to Reset', es: 'Pulsa Otra Vez', zh: '再点一次确认重置' },
+  'menu.reset_hint': { en: 'Clears cash, gallery & upgrades. Click Reset again within 5s.', es: 'Borra dinero, galería y mejoras. Pulsa otra vez en 5s.', zh: '将清空现金、展馆与升级，5 秒内再点一次确认。' },
   'common.per_lot': { en: '/lot', es: '/lote', zh: '/场' },
 
   // Chapters & Ranks
@@ -36,6 +37,9 @@ export const I18N_STRINGS = {
   'rank.12': { en: 'Eternal Mythmaker', es: 'Forjador de Mitos', zh: '不朽传奇宗师' },
 
   // Act 1: Auction & Mutators & Vendetta
+  'act1.chapter_switcher': { en: '{unlocked}/{total} Yards', es: '{unlocked}/{total} Salas', zh: '已解锁 {unlocked}/{total}' },
+  'act1.chapter_prev': { en: 'Previous yard', es: 'Sala anterior', zh: '上一章' },
+  'act1.chapter_next': { en: 'Next yard', es: 'Siguiente sala', zh: '下一章' },
   'act1.chapter_lock': { en: 'Need Lv.{rank} or {gal} Gallery', es: 'Req. Nv.{rank} o {gal} en Galería', zh: '需声望 Lv.{rank} 或展馆 {gal} 件' },
   'act1.lot_badge': { en: 'UNIT #{num}', es: 'LOTE #{num}', zh: '盲仓 #{num}' },
   'act1.vendetta_badge': { en: 'Grudge x{n}', es: 'Rivalidad x{n}', zh: '宿敌寻仇 x{n}' },
@@ -157,6 +161,7 @@ export const I18N_STRINGS = {
   'act3.mood_maxed': { en: 'Hooked!', es: '¡Convencido!', zh: '志在必得！' },
   'act3.mood_walked': { en: 'Walked Out', es: 'Se Marchó', zh: '拂袖离店' },
   'act3.current_offer': { en: 'Buyer Offer', es: 'Oferta Actual', zh: '当前买家出价' },
+  'act3.margin_paid': { en: 'Cost ${cost} · Est. Net {sign}${net}', es: 'Coste ${cost} · Neto {sign}${net}', zh: '拍价 ${cost} · 预计盈亏 {sign}${net}' },
   'act3.patience': { en: 'Patience', es: 'Paciencia', zh: '剩余耐心' },
   'act3.chips_title': { en: 'Play Bargaining Chips', es: 'Jugar Fichas de Valor', zh: '打出修复卖点筹码（提升出价与热情）' },
   'act3.chips_limit_title': { en: 'Play Bargaining Chips ({used}/{max} Slots)', es: 'Jugar Fichas ({used}/{max} Ranuras)', zh: '打出修复卖点筹码（槽位 {used}/{max}）' },

@@ -30,9 +30,10 @@ python3 client/tests/test_crazygames.py
 ### 交付物路径清单（当前实测规格）
 | 用途 | 路径 | 实测规格（低于平台上限） |
 | :--- | :--- | :--- |
-| **Step 1 后台直传游戏文件（Basic 提审）** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `14,805,308 bytes` / `14.12 MiB`，远低于 18 MiB 上限） |
-| **商业全广告版本（Full Launch）** | `client/crazygames_build/index_full_ads.html` | `--full` 模式单文件（开启全套激励视频与局间插屏冷却体系） |
-| **备用完整压缩包（Basic）** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `10,690,122 bytes` / `10.19 MiB`） |
+| **Step 1 后台直传游戏文件（Basic 提审）** | `client/crazygames_build/index.html` | 单文件 HTML5（当前 `10,941,300 bytes` / `10.43 MiB`，远低于 18 MiB 上限） |
+| **渐进式多文件 Web 包（弱网极速首屏）** | `client/crazygames_build/web/`（含 `storage_hunter_crazygames_v2.0.0-basic-web.zip`） | 首屏 `index.html` 仅 `834,646 bytes`（`815 KiB`），按需加载 `134` 项资源总计 `8.02 MiB`（ZIP `7,700,919 bytes` / `7.34 MiB`） |
+| **商业全广告版本（Full Launch）** | `client/crazygames_build/index_full_ads.html` | `--full` 模式单文件（`10,941,299 bytes`，开启全套激励视频与局间插屏冷却体系；另附 `web_full_ads/`） |
+| **备用完整压缩包（Basic）** | `client/storage_hunter_crazygames_v1.1.0-basic.zip` | 含根目录 `index.html`（ZIP `7,752,194 bytes` / `7.39 MiB`） |
 | **横版主封面 (16:9)** | `client/submission/cover_landscape_1920x1080.png` | `1920×1080` PNG（左上角预留平台角标安全暗区） |
 | **列表缩略图 (16:9)** | `client/submission/cover_800x450.png` | `800×450` PNG |
 | **竖版封面 (2:3)** | `client/submission/cover_portrait_800x1200.png` | `800×1200` PNG |

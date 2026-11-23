@@ -64,7 +64,19 @@
   <main id="game-shell" class="game-shell">
     <!-- ACT 1: Blind Locker Auction -->
     <section id="screen-act1" class="act-screen active">
-      <div id="act1-chapter-strip" class="chapter-strip" role="tablist" aria-label="Chapters"></div>
+      <div class="district-bar-wrap">
+        <div class="district-bar-current">
+          <button type="button" id="btn-chapter-prev" class="ch-nav-btn" aria-label="Previous yard">&lsaquo;</button>
+          <button type="button" id="btn-chapter-drawer" class="ch-current-pill" aria-expanded="false">
+            <span id="act1-ch-badge" class="ch-badge-num">1/10</span>
+            <span id="act1-ch-name" class="ch-badge-name">Golden Vintage Vault</span>
+            <span id="act1-ch-unlocks" class="ch-badge-meta"></span>
+            <span class="ch-caret" aria-hidden="true"></span>
+          </button>
+          <button type="button" id="btn-chapter-next" class="ch-nav-btn" aria-label="Next yard">&rsaquo;</button>
+        </div>
+        <div id="act1-chapter-strip" class="chapter-strip" role="tablist" aria-label="Chapters" hidden></div>
+      </div>
 
       <div class="act1-stage-wrap">
         <div class="act1-bay-header">
@@ -228,6 +240,7 @@
                 <span id="act3-grade-badge" class="grade-badge g-a">A</span>
               </div>
               <div id="act3-stamp-tag" class="stamp-pill genuine"></div>
+              <div id="act3-margin-pill" class="act3-margin-pill" hidden></div>
             </div>
           </div>
           <div id="act3-buyers-list" class="buyers-grid"></div>

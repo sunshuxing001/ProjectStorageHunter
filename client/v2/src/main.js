@@ -88,6 +88,21 @@ import {
 } from './act3_counter.js';
 
 let lastRenderedRankLv = 1;
+let resetConfirmArmed = false;
+let resetConfirmTimer = null;
+
+function disarmResetConfirm() {
+  resetConfirmArmed = false;
+  if (resetConfirmTimer) {
+    clearTimeout(resetConfirmTimer);
+    resetConfirmTimer = null;
+  }
+  const btn = document.getElementById('btn-menu-reset');
+  if (btn) {
+    btn.textContent = t('menu.reset');
+    btn.classList.remove('armed');
+  }
+}
 
 function syncGameplayState() {
   const locked = isAnyModalOpen() || crazyBridge.adPending;
@@ -141,7 +156,11 @@ function updateHud() {
   document.getElementById('btn-menu-bgm').textContent =
     `${t('menu.bgm')}: ${audioEngine.bgmEnabled ? t('menu.on') : t('menu.off')}`;
   document.getElementById('btn-menu-tutorial').textContent = t('menu.tutorial');
-  document.getElementById('btn-menu-reset').textContent = t('menu.reset');
+  const resetBtn = document.getElementById('btn-menu-reset');
+  if (resetBtn) {
+    resetBtn.textContent = resetConfirmArmed ? t('menu.reset_confirm') : t('menu.reset');
+    resetBtn.classList.toggle('armed', resetConfirmArmed);
+  }
 
   document.querySelectorAll('[data-set-lang]').forEach((btn) => {
     btn.classList.toggle('active', btn.getAttribute('data-set-lang') === getLang());
@@ -198,7 +217,10 @@ function bindGlobalEvents() {
   });
 
   // Menu items
-  document.getElementById('hud-menu-details')?.addEventListener('toggle', syncGameplayState);
+  document.getElementById('hud-menu-details')?.addEventListener('toggle', (e) => {
+    if (!e.currentTarget.open && resetConfirmArmed) disarmResetConfirm();
+    syncGameplayState();
+  });
   document.querySelectorAll('[data-set-lang]').forEach((btn) => {
     btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang')));
   });
@@ -213,7 +235,19 @@ function bindGlobalEvents() {
     scheduleSave();
   });
   document.getElementById('btn-menu-reset')?.addEventListener('click', () => {
-    if (typeof window.confirm === 'function' && !window.confirm(t('menu.reset_confirm'))) return;
+    if (!resetConfirmArmed) {
+      resetConfirmArmed = true;
+      const btn = document.getElementById('btn-menu-reset');
+      if (btn) {
+        btn.textContent = t('menu.reset_confirm');
+        btn.classList.add('armed');
+      }
+      showNotice(t('menu.reset_hint'), 'warn');
+      if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
+      resetConfirmTimer = setTimeout(disarmResetConfirm, 5000);
+      return;
+    }
+    disarmResetConfirm();
     resetAllProgress();
     closeAllModals();
     startNewAuctionInChapter(0);

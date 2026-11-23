@@ -31,6 +31,23 @@ export function configureAct3Hooks(hooks) {
   act3Hooks = { ...act3Hooks, ...hooks };
 }
 
+function triggerAct3Reaction(kind) {
+  const stage = document.getElementById('act3-buyer-stage');
+  if (stage) {
+    stage.classList.remove('react-happy', 'react-tense');
+    void stage.offsetWidth;
+    stage.classList.add(kind === 'happy' ? 'react-happy' : 'react-tense');
+  }
+  if (kind === 'happy') {
+    const offerEl = document.getElementById('act3-offer-val');
+    if (offerEl) {
+      offerEl.classList.remove('offer-bump');
+      void offerEl.offsetWidth;
+      offerEl.classList.add('offer-bump');
+    }
+  }
+}
+
 const BUYER_PROFILES = {
   marcus: {
     id: 'marcus',
@@ -252,6 +269,7 @@ export function playBargainingChip(chipId) {
   audioEngine.playChipSlide(isFav ? 1.08 : 1.0);
   spawnMoneyFloat(addOffer, document.getElementById('act3-offer-val'));
   renderAct3UI();
+  triggerAct3Reaction('happy');
   scheduleSave();
 }
 
@@ -265,10 +283,12 @@ export function submitCounterAsk(isBold = false) {
   const mult = isBold ? 1.26 : 1.12;
   const askPrice = Math.round((buyer.offer * mult) / 5) * 5;
   const patienceHit = isBold ? 2 : 1;
+  let reaction = 'tense';
 
   if (askPrice <= buyer.cap) {
     buyer.offer = askPrice;
     buyer.mood = askPrice >= buyer.cap * 0.92 ? 'maxed' : 'eager';
+    reaction = 'happy';
     audioEngine.playChipSlide(isBold ? 1.14 : 1.04);
     spawnMoneyFloat(askPrice - Math.round(askPrice / mult), document.getElementById('act3-offer-val'));
   } else {
@@ -284,6 +304,7 @@ export function submitCounterAsk(isBold = false) {
     }
   }
   renderAct3UI();
+  triggerAct3Reaction(reaction);
   scheduleSave();
 }
 
@@ -303,6 +324,7 @@ export function requestCuratorAdBoost() {
       audioEngine.playCoin();
       spawnMoneyFloat(boost, document.getElementById('act3-offer-val'));
       renderAct3UI();
+      triggerAct3Reaction('happy');
       scheduleSave();
     }
   });
@@ -585,6 +607,27 @@ export function renderAct3UI() {
     const isGen = ep.workshop.playerStamp === 'genuine';
     stampTag.className = `stamp-pill ${isGen ? 'genuine' : 'replica'}`;
     stampTag.textContent = isGen ? t('act2.stamp_real') : t('act2.stamp_fake');
+  }
+
+  const relicCard = document.querySelector('.act3-relic-card');
+  if (relicCard) {
+    relicCard.classList.toggle('grade-glow', ['S', 'A'].includes(ep.workshop.grade));
+  }
+  const marginPill = document.getElementById('act3-margin-pill');
+  if (marginPill) {
+    if (!c.settled && buyer && !buyer.walked && ep.winningCost > 0) {
+      const estNet = buyer.offer - ep.winningCost;
+      marginPill.hidden = false;
+      marginPill.textContent = t('act3.margin_paid', {
+        cost: ep.winningCost.toLocaleString(),
+        sign: estNet >= 0 ? '+' : '-',
+        net: Math.abs(estNet).toLocaleString()
+      });
+      marginPill.classList.toggle('pos', estNet >= 0);
+      marginPill.classList.toggle('neg', estNet < 0);
+    } else {
+      marginPill.hidden = true;
+    }
   }
 
   // Buyer selector cards — ZERO percentage range spoilers!

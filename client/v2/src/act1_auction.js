@@ -1,5 +1,5 @@
 import { CATALOG_V2 } from './catalog_data.js';
-import { getAssetUrlByKey, getRelicImageUrl, isRelicSidewaysFlatlay, getLoadedImage } from './assets.js';
+import { getAssetUrlByKey, getRelicImageUrl, isRelicSidewaysFlatlay, getLoadedImage, loadImage } from './assets.js';
 import { iconSvg } from './icons.js';
 import { t, pickText, getLang } from './i18n.js';
 import { audioEngine } from './audio.js';
@@ -71,6 +71,67 @@ function renderChapterStrip() {
   const strip = document.getElementById('act1-chapter-strip');
   if (!strip) return;
   const ep = gameState.episode;
+  const total = CATALOG_V2.districts.length;
+  const activeIdx = Math.max(0, Math.min(total - 1, ep?.chapterIndex || 0));
+  const curDist = CATALOG_V2.districts[activeIdx];
+  const unlockedCnt = CATALOG_V2.districts.filter((_, idx) => isChapterUnlocked(idx)).length;
+
+  const badgeEl = document.getElementById('act1-ch-badge');
+  const nameEl = document.getElementById('act1-ch-name');
+  const metaEl = document.getElementById('act1-ch-unlocks');
+  const drawerBtn = document.getElementById('btn-chapter-drawer');
+  const prevBtn = document.getElementById('btn-chapter-prev');
+  const nextBtn = document.getElementById('btn-chapter-next');
+
+  if (badgeEl) badgeEl.textContent = `${activeIdx + 1}/${total}`;
+  if (nameEl && curDist) nameEl.textContent = pickText(curDist.wingMeta);
+  if (metaEl) metaEl.textContent = t('act1.chapter_switcher', { unlocked: unlockedCnt, total });
+  if (drawerBtn && curDist) drawerBtn.style.setProperty('--ch-accent', curDist.accent);
+  if (prevBtn) prevBtn.setAttribute('aria-label', t('act1.chapter_prev'));
+  if (nextBtn) nextBtn.setAttribute('aria-label', t('act1.chapter_next'));
+
+  const closeDrawer = () => {
+    strip.hidden = true;
+    drawerBtn?.setAttribute('aria-expanded', 'false');
+  };
+
+  const trySwitchChapter = (idx) => {
+    if (!isChapterUnlocked(idx)) {
+      const d = CATALOG_V2.districts[idx];
+      showNotice(
+        t('act1.chapter_lock', { rank: d.unlockRule.rank, gal: d.unlockRule.gallery }),
+        'warn'
+      );
+      return;
+    }
+    if (act1Runtime.stageOverlay !== 'none' && act1Runtime.stageOverlay !== 'lost') return;
+    closeDrawer();
+    startNewAuctionInChapter(idx);
+  };
+
+  if (drawerBtn && drawerBtn.dataset.bound !== '1') {
+    drawerBtn.dataset.bound = '1';
+    drawerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = strip.hidden;
+      strip.hidden = !willOpen;
+      drawerBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+    prevBtn?.addEventListener('click', () => {
+      const cur = gameState.episode?.chapterIndex || 0;
+      trySwitchChapter((cur - 1 + total) % total);
+    });
+    nextBtn?.addEventListener('click', () => {
+      const cur = gameState.episode?.chapterIndex || 0;
+      trySwitchChapter((cur + 1) % total);
+    });
+    document.addEventListener('click', (e) => {
+      if (!strip.hidden && !strip.contains(e.target) && !drawerBtn.contains(e.target)) {
+        closeDrawer();
+      }
+    });
+  }
+
   strip.innerHTML = CATALOG_V2.districts
     .map((d, idx) => {
       const unlocked = isChapterUnlocked(idx);
@@ -95,17 +156,7 @@ function renderChapterStrip() {
 
   strip.querySelectorAll('[data-chapter-idx]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const idx = Number(btn.getAttribute('data-chapter-idx'));
-      if (!isChapterUnlocked(idx)) {
-        const d = CATALOG_V2.districts[idx];
-        showNotice(
-          t('act1.chapter_lock', { rank: d.unlockRule.rank, gal: d.unlockRule.gallery }),
-          'warn'
-        );
-        return;
-      }
-      if (act1Runtime.stageOverlay !== 'none' && act1Runtime.stageOverlay !== 'lost') return;
-      startNewAuctionInChapter(idx);
+      trySwitchChapter(Number(btn.getAttribute('data-chapter-idx')));
     });
   });
 }
@@ -187,6 +238,7 @@ export function startNewAuctionInChapter(chapterIdx = gameState.currentChapter) 
 export function initAct1Stage() {
   if (!gameState.episode) rollNewEpisode(gameState.currentChapter);
   const ep = gameState.episode;
+  if (ep.relicKey) loadImage(getRelicImageUrl(ep.relicKey));
   act1Runtime.canvas = document.getElementById('act1-canvas');
   act1Runtime.ctx = act1Runtime.canvas ? act1Runtime.canvas.getContext('2d') : null;
   if (act1Runtime.canvas) {
@@ -381,6 +433,14 @@ function syncRivalFolds(nextBid) {
   renderRivalCards();
 }
 
+function triggerBidValuePulse() {
+  const el = document.getElementById('act1-bid-val');
+  if (!el) return;
+  el.classList.remove('bid-flash');
+  void el.offsetWidth;
+  el.classList.add('bid-flash');
+}
+
 function triggerRivalBid(isOpening) {
   if (!act1Runtime.inProgress || act1Runtime.closing) return;
   const nextMin = isOpening ? act1Runtime.currentBid : act1Runtime.currentBid + act1Runtime.stepAmt;
@@ -421,6 +481,7 @@ function triggerRivalBid(isOpening) {
   audioEngine.playBidTick(false);
   syncRivalFolds(act1Runtime.currentBid + act1Runtime.stepAmt);
   renderAct1UI();
+  triggerBidValuePulse();
 }
 
 export function playerBid(steps = 1) {
@@ -450,6 +511,7 @@ export function playerBid(steps = 1) {
 
   syncRivalFolds(act1Runtime.currentBid + act1Runtime.stepAmt);
   renderAct1UI();
+  triggerBidValuePulse();
 }
 
 export function getBuyoutPrice() {
@@ -1075,6 +1137,20 @@ function drawAct1Canvas(now) {
   beamGlow.addColorStop(1, 'rgba(255, 210, 120, 0)');
   ctx.fillStyle = beamGlow;
   ctx.fillRect(0, 0, ACT1_W, ACT1_H);
+
+  // Floating warehouse dust motes caught softly inside the flashlight cone
+  for (let m = 0; m < 18; m++) {
+    const mx = ((m * 173 + now * (0.012 + (m % 3) * 0.004)) % (ACT1_W - 40)) + 20;
+    const my = ((m * 97 + Math.sin(now * 0.001 + m) * 14 + ACT1_H) % (ACT1_H - 30)) + 15;
+    const dm = Math.hypot(mx - act1Runtime.beamX, my - act1Runtime.beamY);
+    if (dm < beamOuter * 0.92) {
+      const a = (1 - dm / (beamOuter * 0.92)) * 0.36;
+      ctx.fillStyle = `rgba(255, 232, 175, ${a.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(mx, my, m % 2 === 0 ? 1.5 : 1.0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
   ctx.restore();
 
   // 4. Inspection hotspot markers & optical reveal progress (pure raster sprites)
@@ -1108,12 +1184,19 @@ function drawAct1Canvas(now) {
         ctx.globalAlpha = 0.94;
         ctx.drawImage(pinImg, hx - pinSz * 0.5, hy - pinSz * 0.5, pinSz, pinSz);
       }
-      if (act1Runtime.dwellTimes[i] > 0 && revealImg) {
+      if (act1Runtime.dwellTimes[i] > 0) {
         const pct = Math.min(1, act1Runtime.dwellTimes[i] / 0.9);
-        const rSz = 26 + pct * 34;
-        ctx.globalCompositeOperation = 'screen';
-        ctx.globalAlpha = 0.45 + pct * 0.55;
-        ctx.drawImage(revealImg, 256, 0, 256, 256, hx - rSz * 0.5, hy - rSz * 0.5, rSz, rSz);
+        ctx.beginPath();
+        ctx.arc(hx, hy, 24, -Math.PI / 2, -Math.PI / 2 + pct * Math.PI * 2);
+        ctx.strokeStyle = 'rgba(247, 217, 139, 0.95)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+        if (revealImg) {
+          const rSz = 26 + pct * 34;
+          ctx.globalCompositeOperation = 'screen';
+          ctx.globalAlpha = 0.45 + pct * 0.55;
+          ctx.drawImage(revealImg, 256, 0, 256, 256, hx - rSz * 0.5, hy - rSz * 0.5, rSz, rSz);
+        }
       }
     }
     ctx.restore();

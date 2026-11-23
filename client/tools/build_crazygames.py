@@ -8,6 +8,7 @@ import base64
 import io
 import json
 import re
+import shutil
 import sys
 from hashlib import sha256
 from pathlib import Path
@@ -169,16 +170,41 @@ def validate_v2_catalog(catalog: dict) -> dict:
     return {'districts': len(districts), 'relics': len(relics)}
 
 
-def _encode_asset(asset_path: Path) -> str:
+_OPT_ASSET_CACHE: dict[Path, tuple[bytes, str]] = {}
+
+
+def _optimize_asset_bytes(asset_path: Path) -> tuple[bytes, str]:
+    cached = _OPT_ASSET_CACHE.get(asset_path)
+    if cached is not None:
+        return cached
     if not asset_path.exists():
         raise FileNotFoundError(f"Missing referenced asset: {asset_path}")
     raw = asset_path.read_bytes()
     ext = asset_path.suffix.lower()
+    name = asset_path.name
     if ext == '.m4a':
-        return 'data:audio/mp4;base64,' + base64.b64encode(raw).decode('ascii')
-    if ext == '.webp':
-        return 'data:image/webp;base64,' + base64.b64encode(raw).decode('ascii')
-    if ext == '.png':
+        res = (raw, 'audio/mp4')
+    elif ext == '.webp':
+        with Image.open(io.BytesIO(raw)) as im:
+            resized = False
+            if name.startswith(('buyer_', 'rival_', 'char_', 'art_v3_character_')) and (im.width > 256 or im.height > 256):
+                if im.mode in ('P', 'LA'):
+                    im = im.convert('RGBA')
+                im.thumbnail((256, 256), Image.Resampling.LANCZOS)
+                resized = True
+            elif name.startswith('tex_') and (im.width > 512 or im.height > 512):
+                if im.mode in ('P', 'LA'):
+                    im = im.convert('RGBA')
+                im.thumbnail((512, 512), Image.Resampling.LANCZOS)
+                resized = True
+            q = 72 if (name.startswith('relic_') and name.endswith('_clean.webp')) else (70 if name.startswith('tex_') else 76)
+            buf = io.BytesIO()
+            im.save(buf, format='WEBP', quality=q, method=4)
+            cand = buf.getvalue()
+            if resized or len(cand) < len(raw):
+                raw = cand
+        res = (raw, 'image/webp')
+    elif ext == '.png':
         with Image.open(io.BytesIO(raw)) as im:
             if im.width > 1024 or im.height > 1024:
                 im = im.convert('RGBA')
@@ -186,17 +212,29 @@ def _encode_asset(asset_path: Path) -> str:
                 buf = io.BytesIO()
                 im.save(buf, format='PNG', optimize=True)
                 raw = buf.getvalue()
-        return 'data:image/png;base64,' + base64.b64encode(raw).decode('ascii')
-    if ext in ('.jpg', '.jpeg'):
+        res = (raw, 'image/png')
+    elif ext in ('.jpg', '.jpeg'):
         with Image.open(io.BytesIO(raw)) as im:
+            im = im.convert('RGB')
+            resized = False
             if im.width > 1280 or im.height > 720:
-                im = im.convert('RGB')
                 im.thumbnail((1280, 720), Image.Resampling.LANCZOS)
-                buf = io.BytesIO()
-                im.save(buf, format='JPEG', quality=86, optimize=True)
-                raw = buf.getvalue()
-        return 'data:image/jpeg;base64,' + base64.b64encode(raw).decode('ascii')
-    raise ValueError(f"Unsupported asset extension: {asset_path}")
+                resized = True
+            buf = io.BytesIO()
+            im.save(buf, format='JPEG', quality=74, optimize=True, progressive=True)
+            cand = buf.getvalue()
+            if resized or len(cand) < len(raw):
+                raw = cand
+        res = (raw, 'image/jpeg')
+    else:
+        raise ValueError(f"Unsupported asset extension: {asset_path}")
+    _OPT_ASSET_CACHE[asset_path] = res
+    return res
+
+
+def _encode_asset(asset_path: Path) -> str:
+    data_bytes, mime = _optimize_asset_bytes(asset_path)
+    return f'data:{mime};base64,' + base64.b64encode(data_bytes).decode('ascii')
 
 
 def bundle_v2_js() -> str:
@@ -266,6 +304,45 @@ def inline_assets_into_bundle(js_text: str, catalog: dict | None = None) -> tupl
     return preamble, js_text
 
 
+def prepare_web_bundle(js_text: str, catalog: dict | None = None, full_mode: bool = False) -> tuple[str, dict[str, bytes]]:
+    pattern = re.compile(r'assets/(?:resources|v2)/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png|m4a)')
+    paths = list(dict.fromkeys(pattern.findall(js_text)))
+    superseded_map = _build_superseded_map(catalog)
+    web_assets: dict[str, bytes] = {}
+    rel_to_eff: dict[str, str] = {}
+
+    for rel in paths:
+        eff_rel = superseded_map.get(rel, rel)
+        if not (ROOT / eff_rel).exists():
+            eff_rel = rel
+        if eff_rel not in web_assets:
+            web_assets[eff_rel] = _optimize_asset_bytes(ROOT / eff_rel)[0]
+        rel_to_eff[rel] = eff_rel
+
+    js_web = pattern.sub(lambda match: rel_to_eff[match.group(0)], js_text)
+    if full_mode:
+        js_web, _ = re.subn(r"const RELEASE_MODE\s*=\s*'basic'", "const RELEASE_MODE = 'full'", js_web, count=1)
+    return js_web, web_assets
+
+
+def _assemble_html(html_tpl: str, css_text: str, script_blocks: list[str]) -> str:
+    html_out = html_tpl.replace(
+        '<link rel="stylesheet" href="styles/main.css" />',
+        f'<style>\n{css_text}\n</style>',
+        1,
+    )
+    tags = '\n'.join(
+        f'<script>\n{blk.replace("</script", "<\\/script")}\n</script>'
+        for blk in script_blocks
+    )
+    html_out = html_out.replace(
+        '<script type="module" src="src/main.js"></script>',
+        tags,
+        1,
+    )
+    return html_out
+
+
 def main():
     full_mode = '--full' in sys.argv
     catalog = json.loads((V2_DIR / 'data' / 'catalog_v2.json').read_text(encoding='utf-8'))
@@ -273,9 +350,9 @@ def main():
 
     html_tpl = (V2_DIR / 'index.html').read_text(encoding='utf-8')
     css_text = (V2_DIR / 'styles' / 'main.css').read_text(encoding='utf-8')
-    js_bundle = bundle_v2_js()
+    raw_js_bundle = bundle_v2_js()
 
-    preamble, js_bundle = inline_assets_into_bundle(js_bundle, catalog)
+    preamble, js_bundle = inline_assets_into_bundle(raw_js_bundle, catalog)
 
     # Validate rules before HTML assembly
     assert 'https://sdk.crazygames.com/crazygames-sdk-v3.js' in html_tpl
@@ -328,6 +405,32 @@ def main():
         assert zf.testzip() is None
         assert zf.read('index.html') == html_bytes
 
+    # Multi-file progressive web folder + ZIP (eliminates slow single-file boot on throttled networks)
+    js_web, web_assets = prepare_web_bundle(raw_js_bundle, catalog, full_mode)
+    web_html = _assemble_html(html_tpl, css_text, ["window.__SH_ASSET_BASE__ = '';", js_web])
+    web_html_bytes = web_html.encode('utf-8')
+    web_scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', web_html)
+    assert web_scripts == ['https://sdk.crazygames.com/crazygames-sdk-v3.js'], web_scripts
+
+    web_dir = build_dir / ('web_full_ads' if full_mode else 'web')
+    if web_dir.exists():
+        shutil.rmtree(web_dir)
+    web_dir.mkdir(parents=True)
+    (web_dir / 'index.html').write_bytes(web_html_bytes)
+    for eff_rel, data_bytes in web_assets.items():
+        dst = web_dir / eff_rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(data_bytes)
+
+    web_zip_path = ROOT / ('storage_hunter_crazygames_v2.0.0-full-ads-web.zip' if full_mode else 'storage_hunter_crazygames_v2.0.0-basic-web.zip')
+    with ZipFile(web_zip_path, 'w', ZIP_DEFLATED, compresslevel=9) as zf:
+        zf.writestr('index.html', web_html_bytes)
+        for eff_rel in sorted(web_assets.keys()):
+            zf.writestr(eff_rel, web_assets[eff_rel])
+    with ZipFile(web_zip_path) as zf:
+        assert zf.testzip() is None
+
+    web_total_bytes = len(web_html_bytes) + sum(len(b) for b in web_assets.values())
     manifest = {
         'version': '2.0.0-full' if full_mode else VERSION,
         'engine': 'HTML5 / Canvas 2D',
@@ -337,6 +440,12 @@ def main():
         'relics': catalog_stats['relics'],
         'archiveBytes': zip_path.stat().st_size,
         'uncompressedBytes': len(html_bytes),
+        'webFolder': f'crazygames_build/{web_dir.name}',
+        'webFolderEntryBytes': len(web_html_bytes),
+        'webFolderTotalBytes': web_total_bytes,
+        'webAssetCount': len(web_assets),
+        'webArchive': web_zip_path.name,
+        'webArchiveBytes': web_zip_path.stat().st_size,
         'fileCount': 1,
         'entrySha256': sha256(html_bytes).hexdigest(),
     }

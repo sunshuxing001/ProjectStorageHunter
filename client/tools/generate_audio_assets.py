@@ -287,6 +287,24 @@ def apply_room_reverb(
     pre_len = max(1, int(pre_delay_ms * SR / 1000.0))
     pre_buf = [0.0] * pre_len
 
+    # 8 stereo Haas early-reflection taps (wood/plaster studio walls)
+    er_specs = (
+        (5.3, 0.24, -0.55),
+        (8.7, 0.21, 0.50),
+        (13.1, 0.18, -0.35),
+        (17.9, 0.16, 0.38),
+        (23.4, 0.13, -0.25),
+        (29.8, 0.11, 0.28),
+        (35.6, 0.09, -0.18),
+        (41.2, 0.07, 0.16),
+    )
+    er_taps = []
+    for ms, g, pan in er_specs:
+        d_s = max(1, int(ms * SR / 1000.0))
+        th = (pan + 1.0) * 0.25 * math.pi
+        er_taps.append((d_s, g * math.cos(th), g * math.sin(th)))
+    mono_hist = [0.0] * n
+
     # Prime comb delay lengths (L/R slightly offset for natural stereo decorrelation)
     c1_len, c2_len, c3_len, c4_len = 1307, 1511, 1723, 1949
     d1_len, d2_len, d3_len, d4_len = 1361, 1559, 1783, 2003
@@ -319,11 +337,24 @@ def apply_room_reverb(
 
     out_l = [0.0] * n
     out_r = [0.0] * n
+    er_lp_l = 0.0
+    er_lp_r = 0.0
 
     for i in range(n):
         xl = left[i]
         xr = right[i]
         mono_in = (xl + xr) * 0.5
+        mono_hist[i] = mono_in
+
+        er_l = 0.0
+        er_r = 0.0
+        for d_s, gl, gr in er_taps:
+            if i >= d_s:
+                s_er = mono_hist[i - d_s]
+                er_l += s_er * gl
+                er_r += s_er * gr
+        er_lp_l = er_lp_l * 0.45 + er_l * 0.55
+        er_lp_r = er_lp_r * 0.45 + er_r * 0.55
 
         delayed_in = pre_buf[ipre]
         pre_buf[ipre] = mono_in
@@ -401,10 +432,31 @@ def apply_room_reverb(
         iar2 = (iar2 + 1) % ap_r2_len
         wet_r = rb2 - rv2 * ap_g
 
-        out_l[i] = xl + wet_l * wet
-        out_r[i] = xr + wet_r * wet
+        out_l[i] = xl + (er_lp_l * 0.42 + wet_l * 0.86) * wet
+        out_r[i] = xr + (er_lp_r * 0.42 + wet_r * 0.86) * wet
 
     return out_l, out_r
+
+
+def add_studio_room_bed(
+    left: list[float], right: list[float], rng: random.Random, level: float = 0.0028
+) -> None:
+    """Blend an ultra-quiet (~-50 dBFS) warm stereo studio air floor across a loop."""
+    n = min(len(left), len(right))
+    if n < 64:
+        return
+    ov = min(n // 8, int(0.4 * SR))
+    p_l = make_pink_noise(n + ov, rng)
+    b_r = make_brown_noise(n + ov, rng)
+    p_r = make_pink_noise(n + ov, rng)
+    bed_l = [p_l[i] * 0.65 + b_r[i] * 0.35 for i in range(n + ov)]
+    bed_r = [p_r[i] * 0.65 + b_r[i] * 0.35 for i in range(n + ov)]
+    bed_l = apply_biquad(apply_biquad(bed_l, "highpass", 120.0, 0.7), "lowpass", 3000.0, 0.7)
+    bed_r = apply_biquad(apply_biquad(bed_r, "highpass", 120.0, 0.7), "lowpass", 3000.0, 0.7)
+    bed_l, bed_r = crossfade_loop_overlap(bed_l, bed_r, n)
+    for i in range(n):
+        left[i] += bed_l[i] * level
+        right[i] += bed_r[i] * level
 
 
 def fold_loop_tail(
@@ -633,8 +685,11 @@ def synth_rhodes_note(
     gate_s: float,
     vel: float = 0.75,
     mode: str = "lush",
+    rng: random.Random | None = None,
 ) -> list[float]:
-    """Warm Fender Rhodes electric piano: tine fundamental, bell attack, key thump."""
+    """Warm Fender Rhodes electric piano: tine fundamental, felt hammer knock, tube warmth."""
+    if rng is not None:
+        freq *= 2.0 ** (rng.uniform(-2.0, 2.0) / 1200.0)
     n = max(64, int(dur_s * SR))
     gate_n = int(gate_s * SR)
     out = [0.0] * n
@@ -676,6 +731,13 @@ def synth_rhodes_note(
     e_thump = 1.0
     atk_n = max(1, int(0.005 * SR))
 
+    knock_n = min(n, int(0.014 * SR)) if rng is not None else 0
+    knock = (
+        apply_biquad(make_pink_noise(knock_n, rng), "lowpass", 320.0 + 430.0 * clamp(vel, 0.2, 1.0), 0.8)
+        if knock_n > 0
+        else []
+    )
+
     for i in range(n):
         e_body *= d_body if i < gate_n else d_rel
         e_h2 *= d_h2
@@ -683,7 +745,6 @@ def synth_rhodes_note(
         e_thump *= d_thump
 
         atk = (i / atk_n) if i < atk_n else 1.0
-        # Subtle initial tine pitch bloom settling in first 20ms
         bend = 1.0 + 0.003 * exp(-i / (0.015 * SR))
         s = (
             sin(i * w1 * bend) * e_body
@@ -692,12 +753,14 @@ def synth_rhodes_note(
             + sin(i * w_tine) * (tine_amt * e_tine)
             + sin(i * w_thump) * (0.09 * vel * e_thump)
         )
-        out[i] = soft_sat(s * vel, 0.85) * atk
+        if i < knock_n:
+            s += knock[i] * exp(-(i / SR) / 0.0038) * 0.42
+        # Subtle asymmetric even-order tube warmth before saturation
+        s_tube = s + 0.055 * (s * s) * vel
+        out[i] = soft_sat(s_tube * vel, 0.88) * atk
 
     if mode != "lush":
-        # Dynamic lowpass bite for muted clav feel
         out = apply_swept_bandpass(out, 2100.0, 620.0, q=0.85, curve=0.7)
-        # Re-blend fundamental warmth so bandpass doesn't thin out low end
         out = apply_biquad(out, "peaking", freq * 1.0, 1.0, 5.5)
     else:
         out = apply_biquad(out, "lowpass", 3400.0, 0.7)
@@ -709,8 +772,11 @@ def synth_rhodes_note(
     return out
 
 
-def synth_marimba_note(freq: float, dur_s: float = 0.55, vel: float = 0.7) -> list[float]:
-    """Warm wooden marimba/kalimba mallet tone (tuned 1:3.98 bar partials)."""
+def synth_marimba_note(
+    freq: float, dur_s: float = 0.55, vel: float = 0.7, rng: random.Random | None = None
+) -> list[float]:
+    """Warm wooden marimba/kalimba mallet tone (tuned 1:3.98 bar partials + mallet thud)."""
+    r_local = rng or random.Random(int(freq * 10))
     n = max(64, int(dur_s * SR))
     out = [0.0] * n
     sin = math.sin
@@ -723,16 +789,24 @@ def synth_marimba_note(freq: float, dur_s: float = 0.55, vel: float = 0.7) -> li
     d3 = exp(-1.0 / (0.012 * SR))
     e1 = e2 = e3 = 1.0
     atk_n = max(1, int(0.0035 * SR))
+
+    mn = min(n, int(0.010 * SR))
+    mallet_n = apply_biquad(make_pink_noise(mn, r_local), "bandpass", clamp(freq * 2.4, 380.0, 4200.0), 1.35)
+
     for i in range(n):
         e1 *= d1
         e2 *= d2
         e3 *= d3
         atk = (i / atk_n) if i < atk_n else 1.0
-        out[i] = (
+        sig = (
             sin(i * w1) * e1
             + sin(i * w2) * (0.22 * e2)
             + sin(i * w3) * (0.06 * e3)
-        ) * vel * atk
+        )
+        if i < mn:
+            sig += mallet_n[i] * exp(-(i / SR) / 0.0022) * 0.55
+        out[i] = sig * vel * atk
+    out = apply_biquad(out, "peaking", clamp(freq, 140.0, 1800.0), 1.1, 2.2)
     out = apply_biquad(out, "lowpass", 3600.0, 0.7)
     tail = min(n // 4, int(0.03 * SR))
     for i in range(tail):
@@ -742,9 +816,14 @@ def synth_marimba_note(freq: float, dur_s: float = 0.55, vel: float = 0.7) -> li
 
 
 def synth_vibraphone_note(
-    freq: float, dur_s: float = 1.15, vel: float = 0.72, trem_hz: float = 5.0
+    freq: float,
+    dur_s: float = 1.15,
+    vel: float = 0.72,
+    trem_hz: float = 5.0,
+    rng: random.Random | None = None,
 ) -> list[float]:
-    """Warm aluminum vibraphone bar with 4.0x overtone, soft mallet thump, and motor tremolo."""
+    """Warm aluminum vibraphone bar with 4.0x overtone, yarn mallet thump, and motor tremolo."""
+    r_local = rng or random.Random(int(freq * 13))
     n = max(64, int(dur_s * SR))
     out = [0.0] * n
     sin = math.sin
@@ -753,20 +832,23 @@ def synth_vibraphone_note(
     w2 = TWO_PI * (freq * 4.0) / SR
     w3 = TWO_PI * (freq * 9.95) / SR
     w_trem = TWO_PI * trem_hz / SR
+    trem_ph = rng.uniform(0.0, TWO_PI) if rng is not None else 0.0
     d1 = exp(-1.0 / (0.68 * SR))
     d2 = exp(-1.0 / (0.14 * SR))
     d3 = exp(-1.0 / (0.025 * SR))
-    d_thump = exp(-1.0 / (0.008 * SR))
-    e1 = e2 = e3 = e_thump = 1.0
+    e1 = e2 = e3 = 1.0
     atk_n = max(1, int(0.004 * SR))
+
+    wn = min(n, int(0.012 * SR))
+    wool = apply_biquad(make_pink_noise(wn, r_local), "bandpass", 950.0, 1.2)
+
     for i in range(n):
         e1 *= d1
         e2 *= d2
         e3 *= d3
-        e_thump *= d_thump
         atk = (i / atk_n) if i < atk_n else 1.0
-        trem = 0.82 + 0.18 * sin(i * w_trem)
-        mallet = sin(i * TWO_PI * 1500.0 / SR) * 0.08 * e_thump
+        trem = 0.82 + 0.18 * sin(i * w_trem + trem_ph)
+        mallet = wool[i] * exp(-(i / SR) / 0.0032) * 0.42 if i < wn else 0.0
         out[i] = (
             (sin(i * w1) * e1 + sin(i * w2) * (0.24 * e2) + sin(i * w3) * (0.06 * e3)) * trem
             + mallet
@@ -813,9 +895,14 @@ def synth_jazz_ride(rng: random.Random, accent: float = 0.75, bell: bool = False
 
 
 def synth_warm_pad_chord(
-    freqs: list[float], dur_s: float, fc_low: float = 420.0, fc_high: float = 1280.0
+    freqs: list[float],
+    dur_s: float,
+    fc_low: float = 420.0,
+    fc_high: float = 1280.0,
+    rng: random.Random | None = None,
 ) -> tuple[list[float], list[float]]:
-    """Silky warm brass/pad swell with gentle stereo detuned harmonics."""
+    """Silky warm chamber pad swell with delayed vibrato and breathy air formants."""
+    r_local = rng or random.Random(int(sum(freqs)))
     n = max(64, int(dur_s * SR))
     l_buf = [0.0] * n
     r_buf = [0.0] * n
@@ -824,6 +911,7 @@ def synth_warm_pad_chord(
     pi = math.pi
     inv_n = 1.0 / max(1, n - 1)
     voice_scale = 0.55 / max(1, len(freqs))
+    w_vib = TWO_PI * 4.8 / SR
 
     for idx, f in enumerate(freqs):
         w_l = TWO_PI * (f * 0.9985) / SR
@@ -831,22 +919,39 @@ def synth_warm_pad_chord(
         ph_off = idx * 0.7
         for i in range(n):
             u = i * inv_n
-            # Smooth swell-in and swell-out
             env = (0.5 * (1.0 - cos(TWO_PI * u))) ** 0.85
+            vib_d = 0.28 * max(0.0, (u - 0.22) / 0.78) * sin(i * w_vib + idx * 0.9)
+            ph_l = i * w_l + ph_off + vib_d
+            ph_r = i * w_r + ph_off + 0.4 + vib_d
             sl = (
-                sin(i * w_l + ph_off)
-                + 0.42 * sin(2.0 * i * w_l + ph_off)
-                + 0.18 * sin(3.0 * i * w_l + ph_off)
-                + 0.07 * sin(4.0 * i * w_l + ph_off)
+                sin(ph_l)
+                + 0.42 * sin(2.0 * ph_l)
+                + 0.18 * sin(3.0 * ph_l)
+                + 0.07 * sin(4.0 * ph_l)
             )
             sr_v = (
-                sin(i * w_r + ph_off + 0.4)
-                + 0.42 * sin(2.0 * i * w_r + ph_off + 0.4)
-                + 0.18 * sin(3.0 * i * w_r + ph_off + 0.4)
-                + 0.07 * sin(4.0 * i * w_r + ph_off + 0.4)
+                sin(ph_r)
+                + 0.42 * sin(2.0 * ph_r)
+                + 0.18 * sin(3.0 * ph_r)
+                + 0.07 * sin(4.0 * ph_r)
             )
             l_buf[i] += sl * env * voice_scale
             r_buf[i] += sr_v * env * voice_scale
+
+    air = make_pink_noise(n, r_local)
+    air_f = [
+        a + b
+        for a, b in zip(
+            apply_biquad(air, "bandpass", 480.0, 1.5),
+            apply_biquad(air, "bandpass", 1150.0, 1.6),
+        )
+    ]
+    for i in range(n):
+        u = i * inv_n
+        env = (0.5 * (1.0 - cos(TWO_PI * u))) ** 0.85
+        breath = air_f[i] * env * 0.042
+        l_buf[i] += breath
+        r_buf[i] += breath
 
     # Smooth filter opening envelope via dual-band blend
     l_lo = apply_biquad(l_buf, "lowpass", fc_low, 0.75)
@@ -865,13 +970,13 @@ def synth_warm_pad_chord(
 # ---------------------------------------------------------------------------
 
 
-def synth_soft_kick(tight: bool = False) -> list[float]:
+def synth_soft_kick(tight: bool = False, pitch_mult: float = 1.0) -> list[float]:
     dur = 0.19 if tight else 0.24
     n = int(dur * SR)
     out = [0.0] * n
     phase = 0.0
-    f0 = 122.0 if tight else 108.0
-    f1 = 48.0 if tight else 44.0
+    f0 = (122.0 if tight else 108.0) * pitch_mult
+    f1 = (48.0 if tight else 44.0) * pitch_mult
     tau_f = 0.038 if tight else 0.052
     tau_a = 0.085 if tight else 0.125
     exp = math.exp
@@ -1167,7 +1272,7 @@ def build_bgm_workshop_chill() -> tuple[list[float], list[float]]:
     ]
 
     all_bars = bars_a + bars_b + bars_c
-    kick_sample = synth_soft_kick(tight=False)
+    kick_samples = [synth_soft_kick(tight=False, pitch_mult=m) for m in (0.985, 1.0, 1.015)]
 
     for bar_idx, (bass_events, chord_events, mel_events) in enumerate(all_bars):
         bar_t = bar_idx * 4.0 * beat_s
@@ -1176,21 +1281,24 @@ def build_bgm_workshop_chill() -> tuple[list[float], list[float]]:
         # Upright Karplus-Strong bassline
         for b, midi, dur, gate, vel in bass_events:
             is_off = abs((b % 1.0) - 0.5) < 0.05
-            t = bar_t + b * beat_s + (swing_s if is_off else 0.0)
+            t = max(0.0, bar_t + b * beat_s + (swing_s if is_off else 0.0) + rng.uniform(-0.003, 0.003))
+            v_hum = vel * rng.uniform(0.95, 1.05)
             note = synth_karplus_string(
                 midi_to_hz(midi), dur, gate, brightness=0.64, damp_rho=0.9965,
                 mute_rho=0.960, pluck_hardness=0.44, body_type="staccato_bass", rng=rng
             )
-            mix_mono_to_stereo(bass_l, bass_r, note, int(t * SR), gain=0.31 * vel, pan=-0.05)
+            mix_mono_to_stereo(bass_l, bass_r, note, int(t * SR), gain=0.31 * v_hum, pan=-0.05)
 
         # Lush Rhodes chord voicings
         chord_gain = 0.19 if section == 1 else 0.22
         for b, midis, dur, gate, vel in chord_events:
-            t_base = bar_t + b * beat_s
+            t_base = bar_t + b * beat_s + rng.uniform(-0.002, 0.003)
             for idx, midi in enumerate(midis):
-                t = t_base + idx * 0.022 + rng.uniform(-0.002, 0.002)
+                t = max(0.0, t_base + idx * 0.022 + rng.uniform(-0.002, 0.002))
                 voice = synth_rhodes_note(
-                    midi_to_hz(midi), dur, gate, vel=vel * (0.94 if idx > 2 else 1.0), mode="lush"
+                    midi_to_hz(midi), dur, gate,
+                    vel=vel * (0.94 if idx > 2 else 1.0) * rng.uniform(0.95, 1.05),
+                    mode="lush", rng=rng
                 )
                 pan = -0.24 + (idx / max(1, len(midis) - 1)) * 0.48
                 mix_mono_to_stereo(keys_l, keys_r, voice, int(t * SR), gain=chord_gain, pan=pan)
@@ -1198,9 +1306,10 @@ def build_bgm_workshop_chill() -> tuple[list[float], list[float]]:
         # Section-differentiated melody voices (A: Marimba+Nylon, B: Nylon guitar lead, C: Vibraphone)
         for idx, (b, midi, vel) in enumerate(mel_events):
             is_off = abs((b % 1.0) - 0.5) < 0.05
-            t = bar_t + b * beat_s + (swing_s if is_off else 0.0)
+            t = max(0.0, bar_t + b * beat_s + (swing_s if is_off else 0.0) + rng.uniform(-0.004, 0.004))
+            v_hum = vel * rng.uniform(0.94, 1.06)
             if section == 0:
-                mar = synth_marimba_note(midi_to_hz(midi), dur_s=0.68, vel=vel)
+                mar = synth_marimba_note(midi_to_hz(midi), dur_s=0.68, vel=v_hum, rng=rng)
                 mix_mono_to_stereo(mel_l, mel_r, mar, int(t * SR), gain=0.26, pan=0.22 if idx % 2 == 0 else -0.18)
                 if idx == 0:
                     nyl = synth_karplus_string(
@@ -1213,25 +1322,31 @@ def build_bgm_workshop_chill() -> tuple[list[float], list[float]]:
                     midi_to_hz(midi - 12), 0.92, 0.76, brightness=0.79,
                     damp_rho=0.9960, mute_rho=0.965, pluck_hardness=0.50, body_type="nylon", rng=rng
                 )
-                mix_mono_to_stereo(mel_l, mel_r, nyl, int(t * SR), gain=0.31 * vel, pan=-0.16 if idx % 2 == 0 else 0.18)
+                mix_mono_to_stereo(mel_l, mel_r, nyl, int(t * SR), gain=0.31 * v_hum, pan=-0.16 if idx % 2 == 0 else 0.18)
             else:
-                vibe = synth_vibraphone_note(midi_to_hz(midi), dur_s=1.05, vel=vel, trem_hz=5.0)
+                vibe = synth_vibraphone_note(midi_to_hz(midi), dur_s=1.05, vel=v_hum, trem_hz=5.0, rng=rng)
                 mix_mono_to_stereo(mel_l, mel_r, vibe, int(t * SR), gain=0.25, pan=0.24 if idx % 2 == 0 else -0.22)
 
         # Lo-fi brushed drum pocket (Section B thins out kick for intimate breathing room)
         kicks = ((0.0, 0.24), (2.5, 0.17)) if section == 1 else ((0.0, 0.28), (1.75, 0.17), (2.5, 0.21))
-        for kb, kv in kicks:
-            t = bar_t + kb * beat_s
-            mix_mono_to_stereo(perc_l, perc_r, kick_sample, int(t * SR), gain=kv, pan=0.0)
+        for k_idx, (kb, kv) in enumerate(kicks):
+            t = max(0.0, bar_t + kb * beat_s + rng.uniform(-0.002, 0.002))
+            mix_mono_to_stereo(
+                perc_l, perc_r, kick_samples[(bar_idx + k_idx) % 3],
+                int(t * SR), gain=kv * rng.uniform(0.94, 1.06), pan=0.0
+            )
         for sb in (1.0, 3.0):
-            t = bar_t + sb * beat_s + rng.uniform(-0.003, 0.003)
+            t = bar_t + sb * beat_s + rng.uniform(-0.004, 0.004)
             sn = synth_brushed_snare(rng, crisp=(section == 2))
-            mix_mono_to_stereo(perc_l, perc_r, sn, int(t * SR), gain=0.20 if section == 1 else 0.22, pan=-0.12)
+            mix_mono_to_stereo(
+                perc_l, perc_r, sn, int(t * SR),
+                gain=(0.20 if section == 1 else 0.22) * rng.uniform(0.94, 1.06), pan=-0.12
+            )
         for step in range(8):
             b = step * 0.5
             is_off = step % 2 == 1
-            t = bar_t + b * beat_s + (swing_s if is_off else 0.0)
-            acc = 0.45 if is_off else 0.78
+            t = max(0.0, bar_t + b * beat_s + (swing_s if is_off else 0.0) + rng.uniform(-0.002, 0.002))
+            acc = (0.45 if is_off else 0.78) * rng.uniform(0.93, 1.07)
             if bar_idx % 2 == 1 and step == 7:
                 acc = 0.90
             sh = synth_shaker(rng, accent=acc)
@@ -1239,11 +1354,11 @@ def build_bgm_workshop_chill() -> tuple[list[float], list[float]]:
 
     # Warm lush stereo pads swelling in Section C (Bars 16-17 and Bars 20-21)
     pad1_l, pad1_r = synth_warm_pad_chord(
-        [midi_to_hz(m) for m in (53, 58, 62, 69)], dur_s=4.0, fc_low=380.0, fc_high=1320.0
+        [midi_to_hz(m) for m in (53, 58, 62, 69)], dur_s=4.0, fc_low=380.0, fc_high=1320.0, rng=rng
     )
     mix_stereo(pad_l, pad_r, pad1_l, pad1_r, int(16.0 * 4.0 * beat_s * SR), gain=0.24)
     pad2_l, pad2_r = synth_warm_pad_chord(
-        [midi_to_hz(m) for m in (53, 57, 60, 67)], dur_s=4.0, fc_low=400.0, fc_high=1420.0
+        [midi_to_hz(m) for m in (53, 57, 60, 67)], dur_s=4.0, fc_low=400.0, fc_high=1420.0, rng=rng
     )
     mix_stereo(pad_l, pad_r, pad2_l, pad2_r, int(20.0 * 4.0 * beat_s * SR), gain=0.26)
 
@@ -1265,6 +1380,7 @@ def build_bgm_workshop_chill() -> tuple[list[float], list[float]]:
     mix_r = [bass_r[i] + keys_r[i] + mel_r[i] + pad_r[i] + perc_r[i] for i in range(total_frames)]
 
     mix_l, mix_r = fold_loop_tail(mix_l, mix_r, loop_frames)
+    add_studio_room_bed(mix_l, mix_r, rng, level=0.0026)
     warm_n = min(loop_frames, int(0.15 * SR))
     mix_l = apply_biquad(mix_l[-warm_n:] + mix_l, "lowpass", 7800.0, 0.65)[warm_n:]
     mix_r = apply_biquad(mix_r[-warm_n:] + mix_r, "lowpass", 7800.0, 0.65)[warm_n:]
@@ -1330,9 +1446,9 @@ def build_bgm_auction_tension() -> tuple[list[float], list[float]]:
     ]
 
     bar_specs = bars_a + bars_b + bars_c
-    kick_sample = synth_soft_kick(tight=True)
-    wb_lo = synth_woodblock(780.0, vel=0.68)
-    wb_hi = synth_woodblock(1080.0, vel=0.74)
+    kick_samples = [synth_soft_kick(tight=True, pitch_mult=m) for m in (0.985, 1.0, 1.015)]
+    wb_lo_rr = [synth_woodblock(780.0 * m, vel=0.68) for m in (0.98, 1.0, 1.02)]
+    wb_hi_rr = [synth_woodblock(1080.0 * m, vel=0.74) for m in (0.98, 1.0, 1.02)]
 
     for bar_idx, (bass_hits, chord_midis, mel_hits) in enumerate(bar_specs):
         bar_t = bar_idx * 4.0 * beat_s
@@ -1340,8 +1456,8 @@ def build_bgm_auction_tension() -> tuple[list[float], list[float]]:
 
         for b, midi in bass_hits:
             is_off = abs((b % 1.0) - 0.5) < 0.05
-            t = bar_t + b * beat_s + (swing_s if is_off else 0.0)
-            vel = 0.88 if b in (0.0, 2.0) else 0.72
+            t = max(0.0, bar_t + b * beat_s + (swing_s if is_off else 0.0) + rng.uniform(-0.002, 0.002))
+            vel = (0.88 if b in (0.0, 2.0) else 0.72) * rng.uniform(0.95, 1.05)
             note = synth_karplus_string(
                 midi_to_hz(midi), 0.34, 0.21, brightness=0.70, damp_rho=0.995,
                 mute_rho=0.945, pluck_hardness=0.62, body_type="staccato_bass", rng=rng
@@ -1354,41 +1470,43 @@ def build_bgm_auction_tension() -> tuple[list[float], list[float]]:
             (2.5, 0.26, 0.13, 0.65, -0.20),
             (3.0, 0.30, 0.15, 0.74, 0.22),
         ):
-            t_base = bar_t + b * beat_s + (swing_s if b in (1.5, 2.5) else 0.0)
+            t_base = max(0.0, bar_t + b * beat_s + (swing_s if b in (1.5, 2.5) else 0.0) + rng.uniform(-0.002, 0.002))
             for idx, midi in enumerate(chord_midis):
-                voice = synth_rhodes_note(midi_to_hz(midi), dur, gate, vel=vel, mode="clav")
+                voice = synth_rhodes_note(
+                    midi_to_hz(midi), dur, gate, vel=vel * rng.uniform(0.94, 1.06), mode="clav", rng=rng
+                )
                 mix_mono_to_stereo(keys_l, keys_r, voice, int((t_base + idx * 0.008) * SR), gain=0.22, pan=pan)
 
         for idx, (b, midi) in enumerate(mel_hits):
             is_off = abs((b % 1.0) - 0.5) < 0.05
-            t = bar_t + b * beat_s + (swing_s if is_off else 0.0)
+            t = max(0.0, bar_t + b * beat_s + (swing_s if is_off else 0.0) + rng.uniform(-0.003, 0.003))
             if section == 1:
                 nyl = synth_karplus_string(
                     midi_to_hz(midi), 0.45, 0.34, brightness=0.80, damp_rho=0.995,
                     mute_rho=0.955, pluck_hardness=0.58, body_type="nylon", rng=rng
                 )
-                mix_mono_to_stereo(mel_l, mel_r, nyl, int(t * SR), gain=0.22, pan=-0.26 if idx % 2 == 0 else 0.28)
+                mix_mono_to_stereo(mel_l, mel_r, nyl, int(t * SR), gain=0.22 * rng.uniform(0.95, 1.05), pan=-0.26 if idx % 2 == 0 else 0.28)
             elif section == 2:
-                mar = synth_marimba_note(midi_to_hz(midi), dur_s=0.38, vel=0.72)
+                mar = synth_marimba_note(midi_to_hz(midi), dur_s=0.38, vel=0.72 * rng.uniform(0.94, 1.06), rng=rng)
                 mix_mono_to_stereo(mel_l, mel_r, mar, int(t * SR), gain=0.21, pan=0.25 if idx % 2 == 0 else -0.25)
 
         for step in range(8):
             b = step * 0.5
             is_off = step % 2 == 1
-            t = bar_t + b * beat_s + (swing_s if is_off else 0.0)
+            t = max(0.0, bar_t + b * beat_s + (swing_s if is_off else 0.0) + rng.uniform(-0.002, 0.002))
             if step % 2 == 0:
-                wb = wb_hi if (step in (0, 4)) else wb_lo
-                mix_mono_to_stereo(perc_l, perc_r, wb, int(t * SR), gain=0.21, pan=0.18 if step % 4 == 0 else -0.18)
-            sh = synth_shaker(rng, accent=0.86 if is_off else 0.58)
+                wb = wb_hi_rr[(bar_idx + step) % 3] if (step in (0, 4)) else wb_lo_rr[(bar_idx + step) % 3]
+                mix_mono_to_stereo(perc_l, perc_r, wb, int(t * SR), gain=0.21 * rng.uniform(0.94, 1.06), pan=0.18 if step % 4 == 0 else -0.18)
+            sh = synth_shaker(rng, accent=(0.86 if is_off else 0.58) * rng.uniform(0.94, 1.06))
             mix_mono_to_stereo(perc_l, perc_r, sh, int(t * SR), gain=0.14, pan=0.28)
 
-        for kb, kv in ((0.0, 0.30), (2.0, 0.28), (2.5, 0.18)):
-            t = bar_t + kb * beat_s + (swing_s if kb == 2.5 else 0.0)
-            mix_mono_to_stereo(perc_l, perc_r, kick_sample, int(t * SR), gain=kv, pan=0.0)
+        for k_idx, (kb, kv) in enumerate(((0.0, 0.30), (2.0, 0.28), (2.5, 0.18))):
+            t = max(0.0, bar_t + kb * beat_s + (swing_s if kb == 2.5 else 0.0) + rng.uniform(-0.002, 0.002))
+            mix_mono_to_stereo(perc_l, perc_r, kick_samples[(bar_idx + k_idx) % 3], int(t * SR), gain=kv * rng.uniform(0.95, 1.05), pan=0.0)
         for sb in (1.0, 3.0):
-            t = bar_t + sb * beat_s
+            t = bar_t + sb * beat_s + rng.uniform(-0.003, 0.003)
             sn = synth_brushed_snare(rng, crisp=True)
-            mix_mono_to_stereo(perc_l, perc_r, sn, int(t * SR), gain=0.24, pan=-0.10)
+            mix_mono_to_stereo(perc_l, perc_r, sn, int(t * SR), gain=0.24 * rng.uniform(0.94, 1.06), pan=-0.10)
 
     # Atmospheric minor pad swells across all 3 chapters of the loop
     pad_slots = (
@@ -1401,7 +1519,7 @@ def build_bgm_auction_tension() -> tuple[list[float], list[float]]:
     )
     for start_bar, chord_m, fl, fh, gain_v in pad_slots:
         sw_l, sw_r = synth_warm_pad_chord(
-            [midi_to_hz(m) for m in chord_m], dur_s=3.2, fc_low=fl, fc_high=fh
+            [midi_to_hz(m) for m in chord_m], dur_s=3.2, fc_low=fl, fc_high=fh, rng=rng
         )
         mix_stereo(pad_l, pad_r, sw_l, sw_r, int(start_bar * 4.0 * beat_s * SR), gain=gain_v)
 
@@ -1414,6 +1532,7 @@ def build_bgm_auction_tension() -> tuple[list[float], list[float]]:
     mix_r = [bass_r[i] + keys_r[i] + mel_r[i] + pad_r[i] + perc_r[i] for i in range(total_frames)]
 
     mix_l, mix_r = fold_loop_tail(mix_l, mix_r, loop_frames)
+    add_studio_room_bed(mix_l, mix_r, rng, level=0.0024)
     warm_n = min(loop_frames, int(0.15 * SR))
     mix_l = apply_biquad(mix_l[-warm_n:] + mix_l, "lowpass", 8400.0, 0.65)[warm_n:]
     mix_r = apply_biquad(mix_r[-warm_n:] + mix_r, "lowpass", 8400.0, 0.65)[warm_n:]
@@ -1460,18 +1579,25 @@ def _synth_single_gavel_hit(rng: random.Random, pitch_scale: float = 1.0, energy
 
 
 def build_sfx_gavel_strike() -> tuple[list[float], list[float]]:
-    """3. sfx_gavel_strike.m4a (~0.75s): Hardwood gavel double-tap on oak block."""
+    """3. sfx_gavel_strike.m4a (~0.75s): Pre-swing air whoosh + hardwood gavel double-tap on oak block."""
     rng = random.Random(3001)
     dur_s = 0.75
     n = int(round(dur_s * SR))
     l_buf = [0.0] * n
     r_buf = [0.0] * n
 
-    tap1 = _synth_single_gavel_hit(rng, pitch_scale=1.0, energy=1.0)
+    # Subtle 25ms wooden swing air whoosh before impact
+    whoosh_n = int(0.025 * SR)
+    whoosh = apply_swept_bandpass(make_pink_noise(whoosh_n, rng), 240.0, 580.0, q=1.1, curve=0.9)
+    for i in range(whoosh_n):
+        whoosh[i] *= math.sin(math.pi * (i / max(1, whoosh_n))) * 0.45
+    mix_mono_to_stereo(l_buf, r_buf, whoosh, int(0.002 * SR), gain=0.42, pan=-0.10)
+
+    tap1 = _synth_single_gavel_hit(rng, pitch_scale=0.98, energy=1.04)
     tap2 = _synth_single_gavel_hit(rng, pitch_scale=1.055, energy=0.78)
 
-    mix_mono_to_stereo(l_buf, r_buf, tap1, int(0.012 * SR), gain=0.95, pan=-0.05)
-    mix_mono_to_stereo(l_buf, r_buf, tap2, int(0.145 * SR), gain=0.88, pan=0.06)
+    mix_mono_to_stereo(l_buf, r_buf, tap1, int(0.016 * SR), gain=0.95, pan=-0.05)
+    mix_mono_to_stereo(l_buf, r_buf, tap2, int(0.148 * SR), gain=0.88, pan=0.06)
 
     # Warm auction-hall oak room reflections + tail
     l_buf, r_buf = apply_room_reverb(l_buf, r_buf, wet=0.30, rt_fb=0.76, damp=0.42, pre_delay_ms=9.0)
@@ -1615,23 +1741,24 @@ def build_sfx_shutter_roll() -> tuple[list[float], list[float]]:
 
 
 def build_sfx_coin_cash() -> tuple[list[float], list[float]]:
-    """6. sfx_coin_cash.m4a (~0.80s): Register spring + warm brass bell + cascading gold coins."""
+    """6. sfx_coin_cash.m4a (~0.80s): Register spring latch + brass bell + gold coins + felt settle."""
     rng = random.Random(6001)
     dur_s = 0.80
     n = int(round(dur_s * SR))
     l_buf = [0.0] * n
     r_buf = [0.0] * n
-    sin = math.sin
     exp = math.exp
 
-    # 1. Mechanical antique drawer latch & spring release (0.005s - 0.14s)
+    # 1. Mechanical antique drawer latch & two-tap spring rattle (0.006s - 0.14s)
     mech = synth_modal_bank(
         [(165.0, 0.40, 0.055), (410.0, 0.28, 0.030), (1120.0, 0.22, 0.018)], dur_s=0.14, atk_ms=1.0
     )
     slide_noise = apply_swept_bandpass(make_pink_noise(int(0.11 * SR), rng), 420.0, 1180.0, q=1.4)
     for i in range(len(slide_noise)):
         mech[i] += slide_noise[i] * exp(-(i / SR) / 0.04) * 0.65
-    mix_mono_to_stereo(l_buf, r_buf, mech, int(0.008 * SR), gain=0.65, pan=-0.16)
+    mix_mono_to_stereo(l_buf, r_buf, mech, int(0.006 * SR), gain=0.65, pan=-0.16)
+    rattle = synth_modal_bank([(680.0, 0.26, 0.025), (1440.0, 0.22, 0.015)], dur_s=0.06, atk_ms=0.7)
+    mix_mono_to_stereo(l_buf, r_buf, rattle, int(0.032 * SR), gain=0.42, pan=0.10)
 
     # 2. Warm high antique brass register bell chime at t=0.045s (G6 + shimmer pair)
     bell_f = 1567.98  # G6
@@ -1670,6 +1797,13 @@ def build_sfx_coin_cash() -> tuple[list[float], list[float]]:
             atk_ms=0.7,
         )
         mix_mono_to_stereo(l_buf, r_buf, coin, int(t_hit * SR), gain=0.46 * amp, pan=pan)
+
+    # 4. Soft felt tray settle tail at 0.58s - 0.70s
+    felt_n = int(0.12 * SR)
+    felt = apply_biquad(make_pink_noise(felt_n, rng), "lowpass", 920.0, 0.8)
+    for i in range(felt_n):
+        felt[i] *= math.sin(math.pi * (i / max(1, felt_n))) * 0.35
+    mix_mono_to_stereo(l_buf, r_buf, felt, int(0.58 * SR), gain=0.35, pan=0.0)
 
     l_buf, r_buf = apply_room_reverb(l_buf, r_buf, wet=0.28, rt_fb=0.76, damp=0.40, pre_delay_ms=11.0)
     l_buf = apply_biquad(l_buf, "lowpass", 7800.0, 0.7)
@@ -1903,8 +2037,8 @@ def build_bgm_counter_salon() -> tuple[list[float], list[float]]:
 
         # Walking upright acoustic bass (4 quarter-notes per bar)
         for q_idx, (b, midi) in enumerate(walk):
-            t = bar_t + b * beat_s + rng.uniform(-0.003, 0.003)
-            vel = 0.86 if q_idx in (0, 2) else 0.74
+            t = max(0.0, bar_t + b * beat_s + rng.uniform(-0.004, 0.004))
+            vel = (0.86 if q_idx in (0, 2) else 0.74) * rng.uniform(0.94, 1.06)
             note = synth_karplus_string(
                 midi_to_hz(midi), 0.72, 0.56, brightness=0.58, damp_rho=0.9968,
                 mute_rho=0.955, pluck_hardness=0.40, body_type="bass", rng=rng
@@ -1917,18 +2051,22 @@ def build_bgm_counter_salon() -> tuple[list[float], list[float]]:
             (1.66, 0.85, 0.65, 0.44),
             (3.0, 0.90, 0.70, 0.48),
         ):
-            t_base = bar_t + comp_b * beat_s
+            t_base = max(0.0, bar_t + comp_b * beat_s + rng.uniform(-0.003, 0.004))
             for idx, midi in enumerate(chord_midis):
-                t = t_base + idx * 0.018
-                voice = synth_rhodes_note(midi_to_hz(midi), comp_dur, comp_gate, vel=comp_vel, mode="lush")
+                t = t_base + idx * 0.018 + rng.uniform(-0.002, 0.002)
+                voice = synth_rhodes_note(
+                    midi_to_hz(midi), comp_dur, comp_gate,
+                    vel=comp_vel * rng.uniform(0.94, 1.06), mode="lush", rng=rng
+                )
                 pan = -0.22 + (idx / max(1, len(chord_midis) - 1)) * 0.44
                 mix_mono_to_stereo(keys_l, keys_r, voice, int(t * SR), gain=0.20, pan=pan)
 
         # Vibraphone salon theme + gentle octave-down nylon echo on beat 0
         for idx, (b, midi) in enumerate(mel_notes):
             is_swung = abs((b % 1.0) - 0.5) < 0.08
-            t = bar_t + b * beat_s + (swing_s if is_swung else 0.0)
-            vibe = synth_vibraphone_note(midi_to_hz(midi), dur_s=1.18, vel=0.72 if bar_idx >= 8 else 0.64, trem_hz=5.0)
+            t = max(0.0, bar_t + b * beat_s + (swing_s if is_swung else 0.0) + rng.uniform(-0.005, 0.005))
+            vibe_vel = (0.72 if bar_idx >= 8 else 0.64) * rng.uniform(0.94, 1.06)
+            vibe = synth_vibraphone_note(midi_to_hz(midi), dur_s=1.18, vel=vibe_vel, trem_hz=5.0, rng=rng)
             mix_mono_to_stereo(mel_l, mel_r, vibe, int(t * SR), gain=0.28, pan=0.24 if idx % 2 == 0 else -0.20)
             if idx == 0 and bar_idx % 2 == 0:
                 nyl = synth_karplus_string(
@@ -1937,26 +2075,26 @@ def build_bgm_counter_salon() -> tuple[list[float], list[float]]:
                 )
                 mix_mono_to_stereo(mel_l, mel_r, nyl, int((t + 0.01) * SR), gain=0.14, pan=-0.26)
 
-        # Swing jazz trio kit: ride pattern + brushed snare backbeat + light feather kick
+        # Swing jazz trio kit: fresh round-robin ride hits + brushed snare backbeat + light feather kick
         for rb, r_kind in ((0.0, "down"), (1.0, "hit"), (1.66, "skip"), (2.0, "hit"), (3.0, "hit"), (3.66, "skip")):
-            t = bar_t + rb * beat_s
+            t = max(0.0, bar_t + rb * beat_s + rng.uniform(-0.003, 0.003))
             if r_kind == "down" and bar_idx in (0, 8):
                 mix_mono_to_stereo(perc_l, perc_r, ride_bell, int(t * SR), gain=0.24, pan=0.28)
             elif r_kind == "skip":
-                mix_mono_to_stereo(perc_l, perc_r, ride_soft, int(t * SR), gain=0.18, pan=0.30)
+                mix_mono_to_stereo(perc_l, perc_r, synth_jazz_ride(rng, accent=0.48, bell=False), int(t * SR), gain=0.18, pan=0.30)
             else:
-                mix_mono_to_stereo(perc_l, perc_r, ride_hit, int(t * SR), gain=0.22, pan=0.28)
+                mix_mono_to_stereo(perc_l, perc_r, synth_jazz_ride(rng, accent=0.72, bell=False), int(t * SR), gain=0.22, pan=0.28)
 
         for kb, kv in ((0.0, 0.23), (2.66, 0.14)):
-            mix_mono_to_stereo(perc_l, perc_r, kick_sample, int((bar_t + kb * beat_s) * SR), gain=kv, pan=0.0)
+            mix_mono_to_stereo(perc_l, perc_r, kick_sample, int(max(0.0, bar_t + kb * beat_s + rng.uniform(-0.002, 0.002)) * SR), gain=kv * rng.uniform(0.95, 1.05), pan=0.0)
         for sb in (1.0, 3.0):
             sn = synth_brushed_snare(rng, crisp=False)
-            mix_mono_to_stereo(perc_l, perc_r, sn, int((bar_t + sb * beat_s) * SR), gain=0.20, pan=-0.16)
+            mix_mono_to_stereo(perc_l, perc_r, sn, int((bar_t + sb * beat_s + rng.uniform(-0.004, 0.004)) * SR), gain=0.20 * rng.uniform(0.94, 1.06), pan=-0.16)
 
     # Silky stereo pad swells on Bars 3-4 and 11-12
     for start_bar, chord_m in ((3, [55, 58, 62, 65]), (11, [55, 60, 62, 67])):
         sw_l, sw_r = synth_warm_pad_chord(
-            [midi_to_hz(m) for m in chord_m], dur_s=4.4, fc_low=360.0, fc_high=1280.0
+            [midi_to_hz(m) for m in chord_m], dur_s=4.4, fc_low=360.0, fc_high=1280.0, rng=rng
         )
         mix_stereo(pad_l, pad_r, sw_l, sw_r, int(start_bar * 4.0 * beat_s * SR), gain=0.24)
 
@@ -1978,6 +2116,7 @@ def build_bgm_counter_salon() -> tuple[list[float], list[float]]:
     mix_r = [bass_r[i] + keys_r[i] + mel_r[i] + pad_r[i] + perc_r[i] for i in range(total_frames)]
 
     mix_l, mix_r = fold_loop_tail(mix_l, mix_r, loop_frames)
+    add_studio_room_bed(mix_l, mix_r, rng, level=0.0026)
     warm_n = min(loop_frames, int(0.15 * SR))
     mix_l = apply_biquad(mix_l[-warm_n:] + mix_l, "lowpass", 8200.0, 0.65)[warm_n:]
     mix_r = apply_biquad(mix_r[-warm_n:] + mix_r, "lowpass", 8200.0, 0.65)[warm_n:]
@@ -2027,14 +2166,21 @@ def build_sfx_stamp_wax() -> tuple[list[float], list[float]]:
 
 
 def build_sfx_loupe_chime() -> tuple[list[float], list[float]]:
-    """12. sfx_loupe_chime.m4a (0.95s): Optical brass click + crystal hallmark shimmer."""
+    """12. sfx_loupe_chime.m4a (0.95s): Crisp brass hinge mechanical click + optical crystal shimmer."""
+    rng = random.Random(12001)
     dur_s = 0.95
     n = int(round(dur_s * SR))
     l_buf = [0.0] * n
     r_buf = [0.0] * n
 
+    hinge_n = int(0.008 * SR)
+    hinge = apply_biquad(make_pink_noise(hinge_n, rng), "bandpass", 2400.0, 1.4)
+    for i in range(hinge_n):
+        hinge[i] *= math.exp(-(i / SR) / 0.0025) * 1.4
+    mix_mono_to_stereo(l_buf, r_buf, hinge, int(0.004 * SR), gain=0.72, pan=-0.15)
+
     click = synth_modal_bank([(1850.0, 0.42, 0.018), (3420.0, 0.28, 0.012)], 0.08, atk_ms=0.6)
-    mix_mono_to_stereo(l_buf, r_buf, click, int(0.01 * SR), gain=0.62, pan=-0.10)
+    mix_mono_to_stereo(l_buf, r_buf, click, int(0.014 * SR), gain=0.62, pan=-0.10)
 
     ring1 = synth_modal_bank([(1046.5, 0.45, 0.34), (2093.0, 0.22, 0.18)], 0.80, atk_ms=3.0)
     mix_mono_to_stereo(l_buf, r_buf, ring1, int(0.025 * SR), gain=0.65, pan=-0.20)
@@ -2095,23 +2241,33 @@ def build_sfx_chip_slide() -> tuple[list[float], list[float]]:
 
 
 def build_sfx_fanfare_mythic() -> tuple[list[float], list[float]]:
-    """15. sfx_fanfare_mythic.m4a (1.65s): Warm guild triumph swell + ascending vibraphone chord."""
+    """15. sfx_fanfare_mythic.m4a (1.65s): Rising brushed cymbal wash + warm guild triumph swell + vibraphone."""
+    rng = random.Random(15001)
     dur_s = 1.65
     n = int(round(dur_s * SR))
     l_buf = [0.0] * n
     r_buf = [0.0] * n
 
+    # Soft rising brushed-cymbal wash crest peaking around t = 0.38s
+    wash_n = int(0.85 * SR)
+    wash = apply_swept_bandpass(make_pink_noise(wash_n, rng), 1800.0, 5200.0, q=1.15, curve=1.25)
+    for i in range(wash_n):
+        u = i / max(1, wash_n - 1)
+        env = math.sin(math.pi * (u ** 0.78)) ** 1.1
+        wash[i] *= env * 1.4
+    mix_mono_to_stereo(l_buf, r_buf, wash, int(0.02 * SR), gain=0.22, pan=0.04)
+
     sw_l, sw_r = synth_warm_pad_chord(
-        [midi_to_hz(m) for m in (60, 67, 72, 76, 79)], dur_s=1.45, fc_low=520.0, fc_high=2400.0
+        [midi_to_hz(m) for m in (60, 67, 72, 76, 79)], dur_s=1.45, fc_low=520.0, fc_high=2400.0, rng=rng
     )
     mix_stereo(l_buf, r_buf, sw_l, sw_r, int(0.02 * SR), gain=0.42)
 
     for idx, midi in enumerate((60, 67, 71, 76)):
-        rh = synth_rhodes_note(midi_to_hz(midi), 1.35, 1.05, vel=0.76, mode="lush")
+        rh = synth_rhodes_note(midi_to_hz(midi), 1.35, 1.05, vel=0.76, mode="lush", rng=rng)
         mix_mono_to_stereo(l_buf, r_buf, rh, int((0.02 + idx * 0.022) * SR), gain=0.30, pan=-0.22 + idx * 0.14)
 
     for idx, midi in enumerate((72, 76, 79, 83, 86, 91)):
-        vibe = synth_vibraphone_note(midi_to_hz(midi), dur_s=1.10, vel=0.80, trem_hz=5.5)
+        vibe = synth_vibraphone_note(midi_to_hz(midi), dur_s=1.10, vel=0.80, trem_hz=5.5, rng=rng)
         pan = -0.30 + (idx / 5.0) * 0.60
         mix_mono_to_stereo(l_buf, r_buf, vibe, int((0.04 + idx * 0.065) * SR), gain=0.38, pan=pan)
 
@@ -2196,21 +2352,21 @@ def main() -> None:
         leftover.unlink()
 
     specs = [
-        ("bgm_workshop_chill.m4a", build_bgm_workshop_chill, 64000, 48.0, True),
-        ("bgm_auction_tension.m4a", build_bgm_auction_tension, 64000, 38.4, True),
-        ("bgm_counter_salon.m4a", build_bgm_counter_salon, 64000, 38.4, True),
-        ("sfx_gavel_strike.m4a", build_sfx_gavel_strike, 64000, 0.75, False),
-        ("sfx_crate_crack.m4a", build_sfx_crate_crack, 64000, 0.65, False),
-        ("sfx_shutter_roll.m4a", build_sfx_shutter_roll, 64000, 0.95, False),
-        ("sfx_coin_cash.m4a", build_sfx_coin_cash, 64000, 0.80, False),
-        ("sfx_scrub_sponge.m4a", build_sfx_scrub_sponge, 64000, 2.00, True),
-        ("sfx_scrub_brush.m4a", build_sfx_scrub_brush, 64000, 2.00, True),
-        ("sfx_scrub_polish.m4a", build_sfx_scrub_polish, 64000, 2.00, True),
-        ("sfx_stamp_wax.m4a", build_sfx_stamp_wax, 64000, 0.85, False),
-        ("sfx_loupe_chime.m4a", build_sfx_loupe_chime, 64000, 0.95, False),
-        ("sfx_surgery_complete.m4a", build_sfx_surgery_complete, 64000, 1.20, False),
-        ("sfx_chip_slide.m4a", build_sfx_chip_slide, 64000, 0.48, False),
-        ("sfx_fanfare_mythic.m4a", build_sfx_fanfare_mythic, 64000, 1.65, False),
+        ("bgm_workshop_chill.m4a", build_bgm_workshop_chill, 88000, 48.0, True),
+        ("bgm_auction_tension.m4a", build_bgm_auction_tension, 88000, 38.4, True),
+        ("bgm_counter_salon.m4a", build_bgm_counter_salon, 88000, 38.4, True),
+        ("sfx_gavel_strike.m4a", build_sfx_gavel_strike, 80000, 0.75, False),
+        ("sfx_crate_crack.m4a", build_sfx_crate_crack, 80000, 0.65, False),
+        ("sfx_shutter_roll.m4a", build_sfx_shutter_roll, 80000, 0.95, False),
+        ("sfx_coin_cash.m4a", build_sfx_coin_cash, 80000, 0.80, False),
+        ("sfx_scrub_sponge.m4a", build_sfx_scrub_sponge, 80000, 2.00, True),
+        ("sfx_scrub_brush.m4a", build_sfx_scrub_brush, 80000, 2.00, True),
+        ("sfx_scrub_polish.m4a", build_sfx_scrub_polish, 80000, 2.00, True),
+        ("sfx_stamp_wax.m4a", build_sfx_stamp_wax, 80000, 0.85, False),
+        ("sfx_loupe_chime.m4a", build_sfx_loupe_chime, 80000, 0.95, False),
+        ("sfx_surgery_complete.m4a", build_sfx_surgery_complete, 80000, 1.20, False),
+        ("sfx_chip_slide.m4a", build_sfx_chip_slide, 80000, 0.48, False),
+        ("sfx_fanfare_mythic.m4a", build_sfx_fanfare_mythic, 80000, 1.65, False),
     ]
 
     total_bytes = 0
