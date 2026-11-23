@@ -49,6 +49,7 @@ MODULE_ORDER = [
     'audio.js',
     'extensions.js',
     'state.js',
+    'gallery_visitors.js',
     'modals.js',
     'act1_auction.js',
     'act2_workshop.js',

@@ -456,7 +456,8 @@ export function rollNewEpisode(chapterIdx = gameState.currentChapter, forcedReli
       inspected: false,
       playerStamp: null, // 'genuine' | 'replica' | null
       grade: 'D',
-      autoFinished: false
+      autoFinished: false,
+      polishAutoFinished: false
     },
     counter: null
   };
@@ -559,6 +560,9 @@ export function loadSavedState() {
       if (!ep.workshop) ep.workshop = {};
       if (ep.workshop.cacheFound === undefined) ep.workshop.cacheFound = false;
       if (ep.workshop.cacheBonus === undefined) ep.workshop.cacheBonus = 0;
+      if (ep.workshop.polishAutoFinished === undefined) {
+        ep.workshop.polishAutoFinished = (ep.workshop.polishPct || 0) >= 95;
+      }
       gameState.episode = ep;
       gameState.act = ['act1', 'act2', 'act3'].includes(data.act) ? data.act : 'act1';
     } else {

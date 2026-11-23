@@ -280,6 +280,8 @@ def main():
             page.click('[data-ws-tool="polish"]')
             for pts in strokes:
                 drag_on_canvas(page, '#act2-canvas-fx', pts)
+            m_polish = page.evaluate("() => window.__SH_V2__.gameState.episode.workshop")
+            assert m_polish['polishPct'] >= 80, f"Buff Wheel did not increase polish enough: {m_polish}"
 
             # Electronics surgery (mechanic): solder 2 joints + Power On button
             page.click('[data-ws-tool="surgery"]')
@@ -375,7 +377,10 @@ def main():
             }""")
             page.click('#btn-act3-keep')
             assert page.evaluate("() => Object.keys(window.__SH_V2__.gameState.gallery).length") == 1
-            page.click('#btn-hud-gallery')
+            assert 'mechanic' in page.evaluate("() => window.__SH_V2__.gameState.curatedShowcase"), "Expected mechanic to auto-feature onto Showcase Pedestal"
+            assert page.locator('#btn-act3-view-gallery').is_visible(), "Expected View in Gallery button in recap"
+            page.click('#btn-act3-view-gallery')
+            page.wait_for_selector('#modal-gallery.active', timeout=3000)
             page.wait_for_timeout(150)
             page.screenshot(path=str(SHOT_DIR / 'gallery-1280x720.png'))
             page.click('#modal-gallery [data-close-modal]')
@@ -522,6 +527,30 @@ def main():
                 bid_box = page.locator('#btn-act1-bid1').bounding_box()
                 assert bid_box and bid_box['y'] + bid_box['height'] <= vp_h, f"Act 1 bid button below fold at {vp_w}x{vp_h}: {bid_box}"
 
+            # Verify zero right-edge element clipping across Act 2 & Act 3 viewports (EN / ES)
+            for vp_w, vp_h in [(907, 510), (800, 450), (844, 390), (1280, 720), (390, 844), (360, 540)]:
+                page.set_viewport_size({'width': vp_w, 'height': vp_h})
+                for act_name in ('act2', 'act3'):
+                    for lang in ('en', 'es'):
+                        page.evaluate(f"() => {{ window.__SH_V2__.applyLanguage('{lang}'); window.__SH_V2__.switchActScreen('{act_name}'); }}")
+                        page.wait_for_timeout(60)
+                        clipped = page.evaluate("""() => {
+                          const bad = [];
+                          const vw = window.innerWidth;
+                          for (const el of document.querySelectorAll('button, .ws-stamp-box, .ws-surgery-box, .ws-toolbox, .deal-desk')) {
+                            if (el.offsetParent === null) continue;
+                            const r = el.getBoundingClientRect();
+                            if (r.width <= 0 || r.height <= 0) continue;
+                            if (r.right > vw + 1 || r.left < -1) {
+                              bad.push({ id: el.id || el.className, left: r.left, right: r.right, vw });
+                            }
+                          }
+                          return bad;
+                        }""")
+                        assert not clipped, f"Element clipping in {act_name} at {vp_w}x{vp_h} ({lang}): {clipped}"
+                        if act_name == 'act2' and vp_w == 907 and vp_h == 510 and lang == 'en':
+                            page.screenshot(path=str(SHOT_DIR / 'act2-907x510.png'))
+
             # Capture compact 360x540 Act 2 screenshot & verify zero-scroll single-screen layout
             page.set_viewport_size({'width': 360, 'height': 540})
             page.evaluate("""() => {
@@ -628,7 +657,21 @@ def main():
             assert 'affix' in chip_ids and 'cache' in chip_ids, f"Expected affix & cache chips, got {chip_ids}"
             assert page.locator('[data-buyer-id="raven"]').count() == 1, "Shadow Broker Raven failed to unlock!"
 
-            # 6B. VIP Commission fulfillment + Guild Seals + Curated Showcase Synergy
+            # 6B. Hidden Counterfeit gallery guard + VIP Commission + Guild Seals + Curated Showcase Synergy
+            page.evaluate("""() => {
+              const s = window.__SH_V2__;
+              s.gameState.episode.outcome = 'counterfeit';
+              s.gameState.episode.workshop.playerStamp = 'genuine';
+              s.gameState.episode.counter = null;
+              s.switchActScreen('act3');
+            }""")
+            assert not page.locator('#btn-act3-keep').is_disabled(), "#btn-act3-keep must stay enabled before click (zero spoiler)"
+            gal_before_fake = page.evaluate("() => Object.keys(window.__SH_V2__.gameState.gallery).length")
+            page.click('#btn-act3-keep')
+            assert page.evaluate("() => Object.keys(window.__SH_V2__.gameState.gallery).length") == gal_before_fake
+            assert page.evaluate("() => window.__SH_V2__.gameState.episode.counter.galleryRejected") is True
+            assert page.locator('#toast-notice.show').is_visible()
+
             page.evaluate("""() => {
               const s = window.__SH_V2__;
               s.gameState.commissions[0] = {
@@ -644,11 +687,12 @@ def main():
             seals_after = page.evaluate("() => window.__SH_V2__.gameState.guildSeals")
             assert seals_after >= seals_before + 2, f"Commission did not award Guild Seals: {seals_before} -> {seals_after}"
 
-            # Put 2 Chapter-0 genuine relics into Gallery and Feature both for Synergy
+            # Put Chapter-0 genuine relics into Gallery, Feature 2, then click Empty Pedestal to place 3rd
             page.evaluate("""() => {
               const s = window.__SH_V2__;
               s.gameState.gallery.mechanic = { grade: 'S', certified: true, value: 900, varianceTag: 'standard' };
               s.gameState.gallery.pinball_glass = { grade: 'A', certified: true, value: 1100, varianceTag: 'standard' };
+              s.gameState.gallery.folk_guitar = { grade: 'A', certified: true, value: 950, varianceTag: 'standard' };
               s.saveStateNow();
             }""")
             page.click('#btn-hud-gallery')
@@ -657,8 +701,18 @@ def main():
             page.click('[data-toggle-feature="pinball_glass"]')
             syn = page.evaluate("() => window.__SH_V2__.getShowcaseSynergy()")
             assert syn['bonusPct'] >= 12, f"Curated Showcase Synergy failed: {syn}"
+            assert page.locator('[data-empty-pedestal="2"].can-place').is_visible()
+            page.click('[data-empty-pedestal="2"]')
+            assert 'folk_guitar' in page.evaluate("() => window.__SH_V2__.gameState.curatedShowcase")
+            assert page.locator('[data-feature-key="folk_guitar"]').is_visible(), "3rd pedestal did not render folk_guitar!"
+            assert page.locator('#gallery-visitors-canvas').is_visible(), "Gallery visitor promenade canvas not visible!"
+            page.wait_for_timeout(550)
+            prom_state = page.evaluate("() => window.__SH_V2__.getGalleryPromenadeDebugState()")
+            assert prom_state['active'] is True and prom_state['loadedCount'] == 8 and prom_state['visitorCount'] == 4, f"Unexpected promenade state: {prom_state}"
+            assert prom_state['totalWalkDistance'] > 0, f"Gallery visitors did not walk: {prom_state}"
             page.screenshot(path=str(SHOT_DIR / 'gallery-1280x720.png'))
             page.click('#modal-gallery [data-close-modal]')
+            assert page.evaluate("() => window.__SH_V2__.getGalleryPromenadeDebugState().active") is False, "Promenade RAF did not stop on modal close!"
 
             # 6C. Auction Mutator (blackout rebate & double_haul)
             page.evaluate("""() => {

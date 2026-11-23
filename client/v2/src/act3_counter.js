@@ -16,11 +16,12 @@ import {
   evaluateCommissions,
   decrementRivalGrudges,
   getShowcaseSynergy,
+  pruneCuratedShowcase,
   getPrestigeValuationFactor,
   saveStateNow,
   scheduleSave
 } from './state.js';
-import { showNotice, spawnMoneyFloat, isAnyModalOpen } from './modals.js';
+import { showNotice, spawnMoneyFloat, isAnyModalOpen, openGalleryModal } from './modals.js';
 
 let act3Hooks = {
   onHudUpdate: () => {},
@@ -475,15 +476,17 @@ export function finalizeCounterSale() {
 export function finalizeCounterEnshrine() {
   const ep = gameState.episode;
   if (!ep || !ep.counter || ep.counter.settled) return;
-  if (ep.outcome === 'counterfeit' || ep.workshop.playerStamp === 'replica') {
-    showNotice(
-      pickText({
-        en: 'Only verified genuine relics can enter the Private Gallery.',
-        es: 'Solo reliquias auténticas pueden entrar en la Galería.',
-        zh: '只有真品才能摆入私家典藏馆，仿品请直接售出！'
-      }),
-      'warn'
-    );
+  if (ep.workshop.playerStamp === 'replica') {
+    audioEngine.playScratchWarn();
+    showNotice(t('act3.keep_rejected_replica'), 'warn');
+    return;
+  }
+  if (ep.outcome === 'counterfeit') {
+    ep.counter.galleryRejected = true;
+    audioEngine.playScratchWarn();
+    showNotice(t('act3.keep_rejected_fake'), 'warn');
+    renderAct3UI();
+    scheduleSave();
     return;
   }
 
@@ -494,13 +497,23 @@ export function finalizeCounterEnshrine() {
 
   const storeVal = Math.max(c.baseAnchor, c.buyers[c.selectedBuyer]?.offer || c.baseAnchor);
   const existing = gameState.gallery[ep.relicKey];
-  if (!existing || storeVal > existing.value) {
+  const gradeOrder = { D: 0, C: 1, B: 2, A: 3, S: 4 };
+  const newRank = gradeOrder[ep.workshop.grade] ?? 0;
+  const oldRank = gradeOrder[existing?.grade] ?? -1;
+  if (!existing || storeVal > existing.value || newRank > oldRank) {
     gameState.gallery[ep.relicKey] = {
-      grade: ep.workshop.grade,
+      grade: newRank >= oldRank ? ep.workshop.grade : existing.grade,
       certified: true,
-      value: storeVal,
+      value: Math.max(existing?.value || 0, storeVal),
       varianceTag: ep.varianceId
     };
+  }
+
+  pruneCuratedShowcase();
+  let autoFeatured = false;
+  if (!gameState.curatedShowcase.includes(ep.relicKey) && gameState.curatedShowcase.length < 3) {
+    gameState.curatedShowcase.push(ep.relicKey);
+    autoFeatured = true;
   }
 
   if (prevRoyalties > 0) {
@@ -515,6 +528,12 @@ export function finalizeCounterEnshrine() {
   const commissionBonus = doneContracts.reduce((acc, item) => acc + item.cash, 0);
   for (const ct of doneContracts) {
     showNotice(t('modal.contract_complete', { title: pickText(ct.title), cash: ct.cash.toLocaleString(), seals: ct.seals }), 'success');
+  }
+  if (doneContracts.length === 0) {
+    showNotice(
+      t(autoFeatured ? 'act3.keep_success_featured' : isFirstUnlock ? 'act3.keep_success_gallery' : 'act3.keep_updated_gallery'),
+      'success'
+    );
   }
 
   addReputationXp(95 + affixXp);
@@ -688,9 +707,15 @@ export function renderAct3UI() {
         <div class="recap-row total"><span>${t('act3.recap_net')}</span><strong class="${net >= 0 ? 'pos' : 'neg'}">${net >= 0 ? '+' : '-'}$${Math.abs(net).toLocaleString()}</strong></div>
       </div>
       ${buildRecapGoalHtml()}
-      <button type="button" id="btn-act3-next-ep" class="btn-primary-emerald">${iconSvg('arrow_right')} ${t('act3.recap_next')}</button>
+      ${c.disposition === 'gallery'
+        ? `<div class="recap-actions">
+             <button type="button" id="btn-act3-view-gallery" class="btn-secondary-slate">${iconSvg('vault')} ${t('act3.recap_open_gallery')}</button>
+             <button type="button" id="btn-act3-next-ep" class="btn-primary-emerald">${iconSvg('arrow_right')} ${t('act3.recap_next')}</button>
+           </div>`
+        : `<button type="button" id="btn-act3-next-ep" class="btn-primary-emerald">${iconSvg('arrow_right')} ${t('act3.recap_next')}</button>`}
     `;
     document.getElementById('btn-act3-waive-fine')?.addEventListener('click', requestFraudWaiverAd);
+    document.getElementById('btn-act3-view-gallery')?.addEventListener('click', openGalleryModal);
     document.getElementById('btn-act3-next-ep')?.addEventListener('click', proceedAfterCounterRecap);
     return;
   }
@@ -806,9 +831,17 @@ export function renderAct3UI() {
   if (btnKeep) {
     const estVal = Math.max(c.baseAnchor, buyer.offer);
     const estRoyalty = Math.max(25, Math.round((estVal * (0.04 + (gameState.shopTier - 1) * 0.015)) / 5) * 5);
-    const canKeep = ep.outcome !== 'counterfeit' && ep.workshop.playerStamp === 'genuine';
-    btnKeep.disabled = !canKeep;
-    btnKeep.innerHTML = `${iconSvg('vault')} ${t('act3.btn_keep', { royalty: estRoyalty.toLocaleString() })}`;
+    btnKeep.disabled = false;
+    if (ep.workshop.playerStamp === 'replica') {
+      btnKeep.classList.add('is-blocked');
+      btnKeep.innerHTML = `${iconSvg('vault')} ${t('act3.btn_keep_replica_blocked')}`;
+    } else if (c.galleryRejected) {
+      btnKeep.classList.add('is-blocked');
+      btnKeep.innerHTML = `${iconSvg('warn')} ${t('act3.btn_keep_fake_blocked')}`;
+    } else {
+      btnKeep.classList.remove('is-blocked');
+      btnKeep.innerHTML = `${iconSvg('vault')} ${t('act3.btn_keep', { royalty: estRoyalty.toLocaleString() })}`;
+    }
   }
 }
 

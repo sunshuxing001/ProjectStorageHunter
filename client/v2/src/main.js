@@ -14,6 +14,7 @@ import { detectInitialLang, getLang, setLang, t, pickText } from './i18n.js';
 import { crazyBridge, RELEASE_MODE } from './sdk.js';
 import { audioEngine } from './audio.js';
 import { registerExpansionPack, getRegisteredExpansions } from './extensions.js';
+import { getGalleryPromenadeDebugState } from './gallery_visitors.js';
 import {
   gameState,
   STATE_RANK_XP,
@@ -435,6 +436,7 @@ window.__SH_V2__ = {
   openContractsModal,
   closeAllModals,
   getShowcaseSynergy,
+  getGalleryPromenadeDebugState,
   registerExpansionPack,
   getRegisteredExpansions,
   saveStateNow,

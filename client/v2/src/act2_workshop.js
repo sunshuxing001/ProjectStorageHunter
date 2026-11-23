@@ -38,6 +38,11 @@ const act2Runtime = {
   maskCtx: null,
   specCanvas: null,
   specCtx: null,
+  matteOff: null,
+  matteOffCtx: null,
+  lusterOff: null,
+  lusterOffCtx: null,
+  glintPoints: [],
   alphaPixels: null,
   relicImg: null,
   relicRect: [60, 60, 600, 600],
@@ -67,6 +72,7 @@ const act2Runtime = {
   pointerX: -1,
   pointerY: -1,
   lastScratchTs: 0,
+  lastPolishWarnTs: 0,
   inspectHoldMs: 0,
   shineSweep: 0,
   fxRaf: null,
@@ -150,6 +156,8 @@ export async function initAct2Stage() {
   act2Runtime.pointerX = -1;
   act2Runtime.pointerY = -1;
   act2Runtime.inspectHoldMs = 0;
+  act2Runtime.lastPolishWarnTs = 0;
+  act2Runtime.glintPoints = [];
   act2Runtime.shineSweep = 0;
   act2Runtime.stampAnim = 0;
   act2Runtime.particles = [];
@@ -241,7 +249,13 @@ function redrawCleanLayer() {
   if (unpowered) {
     ctx.filter += ' brightness(0.75) saturate(0.85)';
   } else if (relic.materialFamily === 'electronics' && ep.workshop.surgeryDone) {
-    ctx.filter += ' brightness(1.06) saturate(1.12)';
+    if (ep.workshop.polishPct >= 85) {
+      ctx.filter += ' brightness(1.02) contrast(1.05) saturate(1.10)';
+    } else {
+      ctx.filter += ' brightness(1.06) saturate(1.12)';
+    }
+  } else if (ep.workshop.polishPct >= 85) {
+    ctx.filter += ' contrast(1.06) saturate(1.08)';
   }
   ctx.drawImage(img, rx, ry, rw, rh);
   ctx.restore();
@@ -353,12 +367,26 @@ function generateProceduralPatinaAndGrime(ep) {
     act2Runtime.grimeOff.width = ACT2_SIZE;
     act2Runtime.grimeOff.height = ACT2_SIZE;
     act2Runtime.grimeOffCtx = act2Runtime.grimeOff.getContext('2d', { willReadFrequently: true });
+
+    act2Runtime.matteOff = document.createElement('canvas');
+    act2Runtime.matteOff.width = ACT2_SIZE;
+    act2Runtime.matteOff.height = ACT2_SIZE;
+    act2Runtime.matteOffCtx = act2Runtime.matteOff.getContext('2d');
+
+    act2Runtime.lusterOff = document.createElement('canvas');
+    act2Runtime.lusterOff.width = ACT2_SIZE;
+    act2Runtime.lusterOff.height = ACT2_SIZE;
+    act2Runtime.lusterOffCtx = act2Runtime.lusterOff.getContext('2d');
   }
 
   const pCtx = act2Runtime.patinaOffCtx;
   const gCtx = act2Runtime.grimeOffCtx;
+  const mCtx = act2Runtime.matteOffCtx;
+  const lCtx = act2Runtime.lusterOffCtx;
   pCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
   gCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+  mCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+  lCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
 
   // 1. Real Raster Patina / Varnish / Oxide Crust (3 multi-rotated passes for seamless organic depth)
   const patImg = getLoadedImage(getAssetUrlByKey(family === 'canvas_wood' ? 'tex_varnish' : 'tex_patina'));
@@ -450,6 +478,25 @@ function generateProceduralPatinaAndGrime(ep) {
   gCtx.drawImage(act2Runtime.maskCanvas, 0, 0);
   gCtx.restore();
 
+  const savedPolish = ep.workshop.polishPct || 0;
+  // Subtle dark unpolished tarnish veil so rubbing with the Buff Wheel reveals vivid original color
+  const matteGrad = mCtx.createRadialGradient(360, 350, 40, 360, 350, 330);
+  matteGrad.addColorStop(0, 'rgba(38, 32, 26, 0.28)');
+  matteGrad.addColorStop(1, 'rgba(22, 18, 14, 0.38)');
+  mCtx.fillStyle = matteGrad;
+  mCtx.fillRect(ACT2_PAD, ACT2_PAD, ACT2_BOX, ACT2_BOX);
+  paintTiledRasterLayer(mCtx, patImg, 'grayscale(1) brightness(0.62) contrast(0.85)', [
+    { dx: (rng() - 0.5) * 120, dy: (rng() - 0.5) * 120, rot: rBase + 0.4, tileSz: 320, alpha: 0.14 }
+  ]);
+  applyMaskToCanvas(mCtx);
+
+  act2Runtime.glintPoints = [
+    [0.30, 0.34],
+    [0.68, 0.36],
+    [0.40, 0.64],
+    [0.64, 0.62]
+  ].map(([nx, ny]) => findSafeInteriorPoint(nx, ny, 14));
+
   // Measure baseline max weights from full un-erased layers first
   const pData = pCtx.getImageData(0, 0, ACT2_SIZE, ACT2_SIZE).data;
   const gData = gCtx.getImageData(0, 0, ACT2_SIZE, ACT2_SIZE).data;
@@ -460,7 +507,22 @@ function generateProceduralPatinaAndGrime(ep) {
   act2Runtime.grimeCur.fill(0);
   act2Runtime.patinaMax.fill(0);
   act2Runtime.patinaCur.fill(0);
-  act2Runtime.polishGrid.fill(ep.workshop.polishPct >= 85 ? 1 : 0);
+  if (ep.workshop.polishAutoFinished || savedPolish >= 85) {
+    act2Runtime.polishGrid.fill(1);
+    mCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+    fillFullLuster(1);
+  } else if (savedPolish > 0) {
+    const ratio = savedPolish / 100;
+    act2Runtime.polishGrid.fill(ratio);
+    mCtx.save();
+    mCtx.globalCompositeOperation = 'destination-out';
+    mCtx.fillStyle = `rgba(0,0,0,${(ratio * 0.85).toFixed(2)})`;
+    mCtx.fillRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+    mCtx.restore();
+    fillFullLuster(ratio * 0.85);
+  } else {
+    act2Runtime.polishGrid.fill(0);
+  }
 
   for (let gy = 0; gy < ACT2_GRID; gy++) {
     const y0 = Math.floor(ACT2_PAD + gy * ACT2_CELL_PX);
@@ -519,11 +581,42 @@ function generateProceduralPatinaAndGrime(ep) {
   recomputeWorkshopMetrics();
 }
 
+function applyMaskToCanvas(ctx) {
+  if (!ctx || !act2Runtime.maskCanvas) return;
+  ctx.save();
+  ctx.globalCompositeOperation = 'destination-in';
+  ctx.drawImage(act2Runtime.maskCanvas, 0, 0);
+  ctx.restore();
+}
+
+function paintLusterDab(x, y, r, strength = 0.72) {
+  const lCtx = act2Runtime.lusterOffCtx;
+  if (!lCtx) return;
+  const g = lCtx.createRadialGradient(x, y, r * 0.18, x, y, r);
+  g.addColorStop(0, `rgba(255,255,255,${strength})`);
+  g.addColorStop(0.65, `rgba(255,255,255,${(strength * 0.58).toFixed(2)})`);
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  lCtx.fillStyle = g;
+  lCtx.beginPath();
+  lCtx.arc(x, y, r, 0, Math.PI * 2);
+  lCtx.fill();
+}
+
+function fillFullLuster(alpha = 1) {
+  const lCtx = act2Runtime.lusterOffCtx;
+  if (!lCtx) return;
+  lCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+  lCtx.fillStyle = `rgba(255,255,255,${alpha})`;
+  lCtx.fillRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+  applyMaskToCanvas(lCtx);
+}
+
 function syncVisibleDirtCanvases() {
   const vcP = act2Runtime.ctxs.patina;
   const vcG = act2Runtime.ctxs.grime;
   if (vcP) {
     vcP.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+    if (act2Runtime.matteOff) vcP.drawImage(act2Runtime.matteOff, 0, 0);
     vcP.drawImage(act2Runtime.patinaOff, 0, 0);
   }
   if (vcG) {
@@ -606,6 +699,9 @@ function recomputeWorkshopMetrics() {
   if (avgClean >= 95 && !ep.workshop.autoFinished) {
     trigger95AutoFinishCascade();
   }
+  if (avgClean >= 95 && ep.workshop.polishPct >= 92 && !ep.workshop.polishAutoFinished) {
+    triggerPolishAutoFinish();
+  }
 
   computeWorkshopGrade();
 }
@@ -624,6 +720,36 @@ function trigger95AutoFinishCascade() {
   act2Runtime.shineSweep = 1.0;
   audioEngine.playAutoFinishSweep();
   showNotice(t('act2.auto_finish'), 'success');
+}
+
+function triggerPolishAutoFinish() {
+  const ep = gameState.episode;
+  if (!ep) return;
+  ep.workshop.polishAutoFinished = true;
+  ep.workshop.polishPct = 100;
+  act2Runtime.polishGrid.fill(1);
+  if (act2Runtime.matteOffCtx) act2Runtime.matteOffCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+  fillFullLuster(1);
+  redrawCleanLayer();
+  syncVisibleDirtCanvases();
+  act2Runtime.shineSweep = 1.0;
+  for (let i = 0; i < 10; i++) {
+    if (act2Runtime.particles.length >= 44) act2Runtime.particles.shift();
+    act2Runtime.particles.push({
+      kind: 'sparkle',
+      frame: 1 + (i % 4),
+      rot: (Math.random() - 0.5) * 0.9,
+      x: 360 + (Math.random() - 0.5) * 360,
+      y: 360 + (Math.random() - 0.5) * 320,
+      vx: (Math.random() - 0.5) * 36,
+      vy: -14 - Math.random() * 24,
+      size: 28 + Math.random() * 20,
+      life: 0.65,
+      maxLife: 0.65
+    });
+  }
+  audioEngine.playAutoFinishSweep();
+  showNotice(t('act2.polish_finish'), 'success');
 }
 
 function computeWorkshopGrade() {
@@ -797,15 +923,35 @@ export function scrubSurfaceAt(x, y, tool = act2Runtime.activeTool, speedPxPerSe
     const gx1 = Math.min(ACT2_GRID - 1, Math.floor((x + r - ACT2_PAD) / ACT2_CELL_PX));
     const gy0 = Math.max(0, Math.floor((y - r - ACT2_PAD) / ACT2_CELL_PX));
     const gy1 = Math.min(ACT2_GRID - 1, Math.floor((y + r - ACT2_PAD) / ACT2_CELL_PX));
+    let cleanCells = 0;
+    let blockedCells = 0;
     for (let gy = gy0; gy <= gy1; gy++) {
       for (let gx = gx0; gx <= gx1; gx++) {
         const idx = gy * ACT2_GRID + gx;
         if (act2Runtime.objCellWeight[idx] <= 0) continue;
+        const gRatio = act2Runtime.grimeMax[idx] > 0 ? act2Runtime.grimeCur[idx] / act2Runtime.grimeMax[idx] : 0;
         const pRatio = act2Runtime.patinaMax[idx] > 0 ? act2Runtime.patinaCur[idx] / act2Runtime.patinaMax[idx] : 0;
-        if (pRatio < 0.35) {
-          act2Runtime.polishGrid[idx] = Math.min(1, act2Runtime.polishGrid[idx] + 0.38 * tierScale);
+        if (gRatio < 0.45 && pRatio < 0.35) {
+          act2Runtime.polishGrid[idx] = Math.min(1, act2Runtime.polishGrid[idx] + 0.42 * tierScale);
+          cleanCells += 1;
+        } else {
+          blockedCells += 1;
         }
       }
+    }
+    if (cleanCells > 0) {
+      if (act2Runtime.matteOffCtx) eraseCircleOnLayer(act2Runtime.matteOffCtx, x, y, r, 0.88);
+      paintLusterDab(x, y, r, 0.72);
+    } else if (blockedCells > 0) {
+      audioEngine.stopScrub();
+      const now = performance.now();
+      if (now - (act2Runtime.lastPolishWarnTs || 0) > 2400) {
+        act2Runtime.lastPolishWarnTs = now;
+        audioEngine.playTone(300, 0.08, 'triangle', 0.08);
+        showNotice(t('act2.polish_dirty_warn'), 'warn');
+      }
+      renderWorkshopMeters();
+      return;
     }
   }
 
@@ -818,7 +964,7 @@ export function scrubSurfaceAt(x, y, tool = act2Runtime.activeTool, speedPxPerSe
 
 function spawnScrubParticles(x, y, tool) {
   const pool = act2Runtime.particles;
-  const count = tool === 'polish' ? 2 : 3;
+  const count = tool === 'polish' ? 4 : 3;
   for (let i = 0; i < count; i++) {
     if (pool.length >= 44) pool.shift();
     const ox = (Math.random() - 0.5) * 28;
@@ -856,11 +1002,11 @@ function spawnScrubParticles(x, y, tool) {
         rot: (Math.random() - 0.5) * 0.9,
         x: x + ox,
         y: y + oy,
-        vx: (Math.random() - 0.5) * 24,
-        vy: (Math.random() - 0.5) * 24,
-        size: 20 + Math.random() * 16,
-        life: 0.48,
-        maxLife: 0.48
+        vx: (Math.random() - 0.5) * 64,
+        vy: (Math.random() - 0.5) * 64,
+        size: 26 + Math.random() * 20,
+        life: 0.56,
+        maxLife: 0.56
       });
     }
   }
@@ -1003,10 +1149,14 @@ export function requestWorkshopScratchRepairAd() {
     onFinished: () => {
       ep.workshop.scratches = 0;
       ep.workshop.adScratchFixed = true;
+      ep.workshop.polishAutoFinished = true;
       act2Runtime.scratchesList = [];
       act2Runtime.polishGrid.fill(1);
+      if (act2Runtime.matteOffCtx) act2Runtime.matteOffCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
+      fillFullLuster(1);
       act2Runtime.shineSweep = 1.0;
       redrawCleanLayer();
+      syncVisibleDirtCanvases();
       recomputeWorkshopMetrics();
       audioEngine.playAutoFinishSweep();
       showNotice(t('act2.repair_ad_done'), 'success');
@@ -1267,28 +1417,94 @@ function drawAct2FxLayer(now) {
     }
   }
 
-  // 3. 2.5D dynamic specular sheen when polished & cursor hovering
-  if (avgClean >= 75 && ep.workshop.polishPct >= 20 && act2Runtime.pointerX >= 0 && act2Runtime.specCtx && act2Runtime.maskCanvas) {
+  // 3. Localized showroom mirror-sheen reflection, ambient twinkles & active buffing halo
+  if (ep.workshop.polishPct >= 4 && act2Runtime.specCtx && act2Runtime.lusterOff && act2Runtime.maskCanvas) {
     const sCtx = act2Runtime.specCtx;
     sCtx.clearRect(0, 0, ACT2_SIZE, ACT2_SIZE);
-    const hx = 360 + (act2Runtime.pointerX - 360) * 0.45;
-    const hy = 360 + (act2Runtime.pointerY - 360) * 0.45;
-    const spGrad = sCtx.createRadialGradient(hx, hy, 12, hx, hy, 170);
-    spGrad.addColorStop(0, 'rgba(255, 244, 210, 0.85)');
-    spGrad.addColorStop(0.55, 'rgba(255, 232, 175, 0.28)');
-    spGrad.addColorStop(1, 'rgba(255, 232, 175, 0)');
-    sCtx.fillStyle = spGrad;
+
+    const drift = 360 + Math.sin(now * 0.0014) * 230;
+    const band = sCtx.createLinearGradient(drift - 44, 80, drift + 44, 640);
+    band.addColorStop(0, 'rgba(255, 255, 245, 0)');
+    band.addColorStop(0.38, 'rgba(255, 248, 224, 0.16)');
+    band.addColorStop(0.5, 'rgba(255, 255, 248, 0.56)');
+    band.addColorStop(0.62, 'rgba(255, 248, 224, 0.16)');
+    band.addColorStop(1, 'rgba(255, 255, 245, 0)');
+    sCtx.fillStyle = band;
     sCtx.fillRect(ACT2_PAD, ACT2_PAD, ACT2_BOX, ACT2_BOX);
+
+    const subDrift = drift + 48;
+    const band2 = sCtx.createLinearGradient(subDrift - 14, 80, subDrift + 14, 640);
+    band2.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    band2.addColorStop(0.5, 'rgba(255, 255, 255, 0.38)');
+    band2.addColorStop(1, 'rgba(255, 255, 255, 0)');
+    sCtx.fillStyle = band2;
+    sCtx.fillRect(ACT2_PAD, ACT2_PAD, ACT2_BOX, ACT2_BOX);
+
+    if (act2Runtime.pointerX >= 0) {
+      const hx = 360 + (act2Runtime.pointerX - 360) * 0.55;
+      const hy = 360 + (act2Runtime.pointerY - 360) * 0.55;
+      const spGrad = sCtx.createRadialGradient(hx, hy, 6, hx, hy, 85);
+      spGrad.addColorStop(0, 'rgba(255, 250, 232, 0.42)');
+      spGrad.addColorStop(0.45, 'rgba(255, 236, 178, 0.12)');
+      spGrad.addColorStop(1, 'rgba(255, 236, 178, 0)');
+      sCtx.fillStyle = spGrad;
+      sCtx.fillRect(ACT2_PAD, ACT2_PAD, ACT2_BOX, ACT2_BOX);
+    }
+
     sCtx.save();
     sCtx.globalCompositeOperation = 'destination-in';
+    sCtx.drawImage(act2Runtime.lusterOff, 0, 0);
     sCtx.drawImage(act2Runtime.maskCanvas, 0, 0);
     sCtx.restore();
 
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    ctx.globalAlpha = 0.22 * (ep.workshop.polishPct / 100);
+    ctx.globalAlpha = 0.14 + 0.18 * (ep.workshop.polishPct / 100);
     ctx.drawImage(act2Runtime.specCanvas, 0, 0);
     ctx.restore();
+  }
+
+  if (
+    act2Runtime.isDown &&
+    act2Runtime.activeTool === 'polish' &&
+    act2Runtime.pointerX >= 0 &&
+    isPointOnRelic(act2Runtime.pointerX, act2Runtime.pointerY)
+  ) {
+    ctx.save();
+    ctx.translate(act2Runtime.pointerX, act2Runtime.pointerY);
+    ctx.globalCompositeOperation = 'screen';
+    const bloom = ctx.createRadialGradient(0, 0, 3, 0, 0, 26);
+    bloom.addColorStop(0, 'rgba(255, 248, 210, 0.24)');
+    bloom.addColorStop(1, 'rgba(255, 224, 130, 0)');
+    ctx.fillStyle = bloom;
+    ctx.beginPath();
+    ctx.arc(0, 0, 26, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.rotate(now * 0.014);
+    ctx.strokeStyle = 'rgba(253, 230, 138, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([10, 7]);
+    ctx.beginPath();
+    ctx.arc(0, 0, 30, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  if (ep.workshop.polishPct >= 45 && revealImg && act2Runtime.glintPoints.length > 0) {
+    for (let i = 0; i < act2Runtime.glintPoints.length; i++) {
+      const pt = act2Runtime.glintPoints[i];
+      const gx = Math.max(0, Math.min(ACT2_GRID - 1, Math.floor((pt.x - ACT2_PAD) / ACT2_CELL_PX)));
+      const gy = Math.max(0, Math.min(ACT2_GRID - 1, Math.floor((pt.y - ACT2_PAD) / ACT2_CELL_PX)));
+      if ((act2Runtime.polishGrid[gy * ACT2_GRID + gx] || 0) < 0.55) continue;
+      const pulse = Math.pow(Math.max(0, Math.sin(now * 0.0032 + i * 1.75)), 4);
+      if (pulse <= 0.08) continue;
+      const sz = 24 + pulse * 26;
+      ctx.save();
+      ctx.globalCompositeOperation = 'screen';
+      ctx.globalAlpha = 0.2 + pulse * 0.78;
+      ctx.drawImage(revealImg, 512, 0, 256, 256, pt.x - sz * 0.5, pt.y - sz * 0.5, sz, sz);
+      ctx.restore();
+    }
   }
 
   // 4. Golden sweep shimmer on 95% auto-finish or surgery completion
@@ -1304,11 +1520,10 @@ function drawAct2FxLayer(now) {
     ctx.restore();
   }
 
-  // 5. Real painted raster scrub particles (soap foam, rust flakes, optical gleams)
+  // 5. Real painted raster scrub particles (soap foam, rust flakes, optical starbursts)
   if (act2Runtime.particles.length > 0) {
     const foamImg = getLoadedImage(getAssetUrlByKey('fx_foam'));
     const flakeImg = getLoadedImage(getAssetUrlByKey('fx_rust_flakes'));
-    const polishImg = getLoadedImage(getAssetUrlByKey('fx_polish'));
     const foamCells = [[0, 0], [256, 0], [512, 0], [768, 0], [0, 256]];
     const flakeCells = [[256, 0], [512, 0], [768, 0], [0, 256], [256, 256]];
     for (const pt of act2Runtime.particles) {
@@ -1326,12 +1541,8 @@ function drawAct2FxLayer(now) {
         ctx.drawImage(flakeImg, fx, fy, 256, 256, -sz * 0.5, -sz * 0.5, sz, sz);
       } else {
         ctx.globalCompositeOperation = 'screen';
-        if (polishImg) {
-          const [fx, fy] = foamCells[(pt.frame || 1) % foamCells.length];
-          ctx.drawImage(polishImg, fx, fy, 256, 256, -sz * 0.65, -sz * 0.65, sz * 1.3, sz * 1.3);
-        }
         if (revealImg) {
-          ctx.drawImage(revealImg, 512, 0, 256, 256, -sz * 0.45, -sz * 0.45, sz * 0.9, sz * 0.9);
+          ctx.drawImage(revealImg, 512, 0, 256, 256, -sz * 0.525, -sz * 0.525, sz * 1.05, sz * 1.05);
         }
       }
       ctx.restore();

@@ -5,6 +5,7 @@ import { t, pickText } from './i18n.js';
 import { audioEngine } from './audio.js';
 import { crazyBridge } from './sdk.js';
 import { getAlignmentSummary } from './extensions.js';
+import { mountGalleryPromenade, stopGalleryPromenade } from './gallery_visitors.js';
 import {
   gameState,
   STATE_TOOL_UPGRADE_COSTS,
@@ -97,6 +98,7 @@ export function isAnyModalOpen() {
 }
 
 export function closeAllModals() {
+  stopGalleryPromenade();
   document.querySelectorAll('.modal-backdrop.active').forEach((el) => el.classList.remove('active'));
   document.getElementById('hud-menu-details')?.removeAttribute('open');
   modalsHooks.onSyncGameplay();
@@ -124,12 +126,21 @@ export function renderGalleryModal() {
       showcaseBox.style.backgroundSize = 'cover';
       showcaseBox.style.backgroundPosition = 'center';
     }
+    const unfeaturedOwned = Object.keys(gameState.gallery)
+      .filter((k) => !gameState.curatedShowcase.includes(k))
+      .sort((a, b) => (gameState.gallery[b]?.value || 0) - (gameState.gallery[a]?.value || 0));
     const slots = [0, 1, 2]
       .map((idx) => {
         const rk = gameState.curatedShowcase[idx];
         const relic = rk ? CATALOG_V2.relics[rk] : null;
         if (!relic) {
-          return `<div class="showcase-pedestal empty">${iconSvg('pedestal')}<span>${t('modal.showcase_empty')}</span></div>`;
+          return `
+            <button type="button" class="showcase-pedestal empty ${unfeaturedOwned.length ? 'can-place' : ''}" data-empty-pedestal="${idx}">
+              ${iconSvg('pedestal')}
+              <span>${t('modal.showcase_empty')}</span>
+              <small class="showcase-ped-hint">${unfeaturedOwned.length ? t('modal.showcase_empty_click') : t('modal.showcase_empty_hint')}</small>
+            </button>
+          `;
         }
         const rotCls = isRelicSidewaysFlatlay(rk) ? 'relic-upright-rot' : '';
         return `
@@ -165,6 +176,9 @@ export function renderGalleryModal() {
         ${synLine}
       </div>
       <div class="showcase-grid">${slots}</div>
+      <div class="gallery-promenade" aria-hidden="true">
+        <canvas id="gallery-visitors-canvas" class="gallery-visitors-canvas"></canvas>
+      </div>
     `;
     document.getElementById('btn-claim-tickets')?.addEventListener('click', () => claimTicketVault(false));
     document.getElementById('btn-claim-tickets-ad')?.addEventListener('click', () => claimTicketVault(true));
@@ -172,9 +186,30 @@ export function renderGalleryModal() {
       btn.addEventListener('click', () => {
         toggleShowcaseRelic(btn.getAttribute('data-feature-key'));
         saveStateNow();
+        modalsHooks.onHudUpdate();
         renderGalleryModal();
       });
     });
+    showcaseBox.querySelectorAll('[data-empty-pedestal]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (unfeaturedOwned.length > 0) {
+          const rk = unfeaturedOwned[0];
+          toggleShowcaseRelic(rk);
+          audioEngine.playTone(740, 0.08, 'sine', 0.12);
+          saveStateNow();
+          modalsHooks.onHudUpdate();
+          renderGalleryModal();
+          const title = CATALOG_V2.relics[rk] ? pickText(CATALOG_V2.relics[rk].titles) : rk;
+          showNotice(t('modal.showcase_placed_toast', { title }), 'success');
+        } else {
+          showNotice(t('modal.showcase_need_relic_toast'), 'info');
+        }
+      });
+    });
+    const promCanvas = document.getElementById('gallery-visitors-canvas');
+    if (promCanvas && modal.classList.contains('active')) {
+      mountGalleryPromenade(promCanvas);
+    }
   }
 
   const featuredSet = new Set(gameState.curatedShowcase);
@@ -232,6 +267,7 @@ export function renderGalleryModal() {
       toggleShowcaseRelic(btn.getAttribute('data-toggle-feature'));
       audioEngine.playTone(740, 0.08, 'sine', 0.12);
       saveStateNow();
+      modalsHooks.onHudUpdate();
       renderGalleryModal();
     });
   });
@@ -266,8 +302,8 @@ export function claimTicketVault(useAd = false) {
 
 export function openGalleryModal() {
   clearTransientFeedback();
-  renderGalleryModal();
   document.getElementById('modal-gallery')?.classList.add('active');
+  renderGalleryModal();
   modalsHooks.onSyncGameplay();
 }
 

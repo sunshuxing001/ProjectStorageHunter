@@ -35,7 +35,15 @@ export const ASSET_FILES = {
   stamp_seal_replica: 'assets/v2/stamp_seal_replica.webp',
   ui_loupe_bezel: 'assets/v2/ui_loupe_bezel.webp',
   ui_loupe_uv_bezel: 'assets/v2/ui_loupe_uv_bezel.webp',
-  ui_target_pin: 'assets/v2/ui_target_pin.webp'
+  ui_target_pin: 'assets/v2/ui_target_pin.webp',
+  visitor_ochre: 'assets/resources/items/generated/art_v3_visitor_ochre.webp',
+  visitor_ochre_walk: 'assets/resources/items/generated/art_v3_visitor_ochre_walk.webp',
+  visitor_teal: 'assets/resources/items/generated/art_v3_visitor_teal.webp',
+  visitor_teal_walk: 'assets/resources/items/generated/art_v3_visitor_teal_walk.webp',
+  visitor_plum: 'assets/resources/items/generated/art_v3_visitor_plum.webp',
+  visitor_plum_walk: 'assets/resources/items/generated/art_v3_visitor_plum_walk.webp',
+  visitor_sand: 'assets/resources/items/generated/art_v3_visitor_sand.webp',
+  visitor_sand_walk: 'assets/resources/items/generated/art_v3_visitor_sand_walk.webp'
 };
 
 export const AUDIO_FILES = {
@@ -253,8 +261,8 @@ export async function preloadBootAssets(onProgress) {
     (isPriority ? priorityUrls : secondaryUrls).push(u);
   };
 
-  for (const rel of Object.values(ASSET_FILES)) {
-    addUrl(resolveAssetUrl(rel), true);
+  for (const [k, rel] of Object.entries(ASSET_FILES)) {
+    addUrl(resolveAssetUrl(rel), !k.startsWith('visitor_'));
   }
   const ch0Keys = new Set(CATALOG_V2.districts?.[0]?.relicKeys || []);
   for (const k of Object.keys(V2_ART_OVERRIDES)) {
