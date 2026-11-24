@@ -17,7 +17,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 V2_DIR = ROOT / 'v2'
-VERSION = '2.0.0-basic'
+VERSION = '3.0.0-basic'
 ZIP_VERSION = '1.1.0-basic'
 
 VALID_CATEGORIES = {
@@ -42,7 +42,6 @@ EMOJI_RE = re.compile(r'[\U0001F000-\U0001FAFF\u2600-\u27BF\u2300-\u23FF\uFE0F\u
 
 MODULE_ORDER = [
     'catalog_data.js',
-    'icons.js',
     'i18n.js',
     'assets.js',
     'sdk.js',
@@ -50,10 +49,14 @@ MODULE_ORDER = [
     'extensions.js',
     'state.js',
     'gallery_visitors.js',
-    'modals.js',
-    'act1_auction.js',
-    'act2_workshop.js',
-    'act3_counter.js',
+    'engine_3d.js',
+    'ui_renderer.js',
+    'logic_act1.js',
+    'scene_act1.js',
+    'logic_act2.js',
+    'scene_act2.js',
+    'logic_act3.js',
+    'scene_act3.js',
     'main.js',
 ]
 
@@ -326,12 +329,20 @@ def prepare_web_bundle(js_text: str, catalog: dict | None = None, full_mode: boo
     return js_web, web_assets
 
 
-def _assemble_html(html_tpl: str, css_text: str, script_blocks: list[str]) -> str:
-    html_out = html_tpl.replace(
-        '<link rel="stylesheet" href="styles/main.css" />',
-        f'<style>\n{css_text}\n</style>',
-        1,
-    )
+def _assemble_html(html_tpl: str, css_text: str, three_js: str, script_blocks: list[str]) -> str:
+    html_out = html_tpl
+    if '<link rel="stylesheet" href="styles/main.css" />' in html_out:
+        html_out = html_out.replace(
+            '<link rel="stylesheet" href="styles/main.css" />',
+            f'<style>\n{css_text}\n</style>',
+            1,
+        )
+    if three_js and '<script src="vendor/three.min.js"></script>' in html_out:
+        html_out = html_out.replace(
+            '<script src="vendor/three.min.js"></script>',
+            f'<script>\n{three_js.replace("</script", "<\\/script")}\n</script>',
+            1,
+        )
     tags = '\n'.join(
         f'<script>\n{blk.replace("</script", "<\\/script")}\n</script>'
         for blk in script_blocks
@@ -350,7 +361,11 @@ def main():
     catalog_stats = validate_v2_catalog(catalog)
 
     html_tpl = (V2_DIR / 'index.html').read_text(encoding='utf-8')
-    css_text = (V2_DIR / 'styles' / 'main.css').read_text(encoding='utf-8')
+    css_path = V2_DIR / 'styles' / 'main.css'
+    css_text = css_path.read_text(encoding='utf-8') if css_path.exists() else ''
+    three_js_path = V2_DIR / 'vendor' / 'three.min.js'
+    assert three_js_path.exists(), f'Missing Three.js vendor bundle: {three_js_path}'
+    three_js_text = three_js_path.read_text(encoding='utf-8')
     raw_js_bundle = bundle_v2_js()
 
     preamble, js_bundle = inline_assets_into_bundle(raw_js_bundle, catalog)
@@ -370,20 +385,7 @@ def main():
     for lang, _, value in re.findall(r'\b(en|es)\s*:\s*(["\'`])((?:\\.|(?!\2).)*?)\2', js_bundle, re.S):
         assert not CJK_RE.search(value), f'CJK in {lang} text: {value[:80]}'
 
-    # Escape </script if ever present in JSON literals
-    safe_preamble = preamble.replace('</script', '<\\/script')
-    safe_bundle = js_bundle.replace('</script', '<\\/script')
-
-    html_out = html_tpl.replace(
-        '<link rel="stylesheet" href="styles/main.css" />',
-        f'<style>\n{css_text}\n</style>',
-        1,
-    )
-    html_out = html_out.replace(
-        '<script type="module" src="src/main.js"></script>',
-        f'<script>\n{safe_preamble}\n</script>\n<script>\n{safe_bundle}\n</script>',
-        1,
-    )
+    html_out = _assemble_html(html_tpl, css_text, three_js_text, [preamble, js_bundle])
 
     scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', html_out)
     assert scripts == ['https://sdk.crazygames.com/crazygames-sdk-v3.js'], scripts
@@ -408,10 +410,11 @@ def main():
 
     # Multi-file progressive web folder + ZIP (eliminates slow single-file boot on throttled networks)
     js_web, web_assets = prepare_web_bundle(raw_js_bundle, catalog, full_mode)
-    web_html = _assemble_html(html_tpl, css_text, ["window.__SH_ASSET_BASE__ = '';", js_web])
+    web_html = _assemble_html(html_tpl, css_text, '', ["window.__SH_ASSET_BASE__ = '';", js_web])
     web_html_bytes = web_html.encode('utf-8')
+    web_assets['vendor/three.min.js'] = three_js_text.encode('utf-8')
     web_scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', web_html)
-    assert web_scripts == ['https://sdk.crazygames.com/crazygames-sdk-v3.js'], web_scripts
+    assert web_scripts == ['https://sdk.crazygames.com/crazygames-sdk-v3.js', 'vendor/three.min.js'], web_scripts
 
     web_dir = build_dir / ('web_full_ads' if full_mode else 'web')
     if web_dir.exists():
@@ -433,8 +436,8 @@ def main():
 
     web_total_bytes = len(web_html_bytes) + sum(len(b) for b in web_assets.values())
     manifest = {
-        'version': '2.0.0-full' if full_mode else VERSION,
-        'engine': 'HTML5 / Canvas 2D',
+        'version': '3.0.0-full' if full_mode else VERSION,
+        'engine': 'HTML5 / Three.js WebGL 3D',
         'launchMode': 'Full Launch (IAA rewarded + midgame ads enabled)' if full_mode else 'Basic Launch (ads disabled)',
         'archive': zip_path.name,
         'districts': catalog_stats['districts'],

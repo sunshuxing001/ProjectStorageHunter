@@ -199,7 +199,16 @@ export class TactileAudioEngine {
 
   playBidTick(isPlayer = true) {
     this.init();
-    this.playTone(isPlayer ? 760 : 510, 0.08, 'triangle', 0.15, isPlayer ? 920 : 470);
+    if (!this._playBuffer('sfx_chip', isPlayer ? 0.52 : 0.4, isPlayer ? 1.24 : 0.88)) {
+      this.playTone(isPlayer ? 760 : 510, 0.08, 'triangle', 0.15, isPlayer ? 920 : 470);
+    }
+  }
+
+  playProgressDing(step = 1) {
+    this.init();
+    if (!this._playBuffer('sfx_loupe', 0.38, Math.min(1.45, 0.88 + step * 0.13))) {
+      this.playTone(660 + step * 110, 0.12, 'sine', 0.12);
+    }
   }
 
   playGavel() {
@@ -310,14 +319,16 @@ export class TactileAudioEngine {
     if (isFinal) {
       const rate = family === 'ceramic_jade' ? 1.08 : family === 'electronics' ? 0.96 : 1.0;
       if (this._playBuffer('sfx_surgery', 0.62, rate)) return;
+    } else if (this._playBuffer('sfx_chip', 0.36, family === 'ceramic_jade' ? 1.18 : 1.04)) {
+      return;
     }
     if (family === 'mechanical') {
       if (isFinal) {
         for (let i = 0; i < 4; i++) {
-          setTimeout(() => this.playTone(1100 + (i % 2) * 260, 0.04, 'square', 0.11), i * 110);
+          setTimeout(() => this.playTone(960 + (i % 2) * 220, 0.05, 'triangle', 0.11), i * 110);
         }
       } else {
-        this.playTone(640, 0.07, 'triangle', 0.16, 420);
+        this.playTone(640, 0.07, 'triangle', 0.14, 420);
       }
     } else if (family === 'ceramic_jade') {
       this.playTone(isFinal ? 1320 : 880, isFinal ? 0.35 : 0.12, 'sine', 0.15);
@@ -326,10 +337,10 @@ export class TactileAudioEngine {
     } else if (family === 'electronics') {
       if (isFinal) {
         [261.63, 329.63, 392.0, 523.25].forEach((f, idx) => {
-          setTimeout(() => this.playTone(f, 0.35, 'triangle', 0.16), idx * 45);
+          setTimeout(() => this.playTone(f, 0.35, 'triangle', 0.15), idx * 45);
         });
       } else {
-        this.playTone(1450, 0.08, 'sawtooth', 0.09, 680);
+        this.playTone(1040, 0.08, 'triangle', 0.1, 680);
       }
     }
   }

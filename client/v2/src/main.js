@@ -9,18 +9,21 @@ import {
   getLoadedImage,
   preloadBootAssets
 } from './assets.js';
-import { iconSvg } from './icons.js';
-import { detectInitialLang, getLang, setLang, t, pickText } from './i18n.js';
+import { detectInitialLang, getLang, setLang, t } from './i18n.js';
 import { crazyBridge, RELEASE_MODE } from './sdk.js';
 import { audioEngine } from './audio.js';
-import { registerExpansionPack, getRegisteredExpansions, recordEpisodePerformance, getPlayerHeatProfile } from './extensions.js';
+import {
+  registerExpansionPack,
+  getRegisteredExpansions,
+  recordEpisodePerformance,
+  getPlayerHeatProfile
+} from './extensions.js';
 import { getGalleryPromenadeDebugState } from './gallery_visitors.js';
 import {
   gameState,
-  STATE_RANK_XP,
-  getNextRankXpTarget,
+  getUnlockStage,
   getGalleryCount,
-  getTotalRelicCount,
+  getCheapestUnlockedStartBid,
   getShowcaseSynergy,
   loadSavedState,
   rollNewEpisode,
@@ -28,41 +31,28 @@ import {
   scheduleSave,
   resetAllProgress
 } from './state.js';
+import { Engine3D } from './engine_3d.js';
+import { UIRenderer } from './ui_renderer.js';
 import {
-  configureModalHooks,
-  clearTransientFeedback,
-  showNotice,
-  isAnyModalOpen,
-  closeAllModals,
-  openGalleryModal,
-  openShopModal,
-  openContractsModal,
-  claimBailout,
-  claimBailoutAd,
-  claimTicketVault,
-  syncCoachDock,
-  renderGalleryModal,
-  renderShopModal,
-  renderContractsModal
-} from './modals.js';
-import {
+  act1Runtime,
   configureAct1Hooks,
   getAct1Runtime,
-  initAct1Stage,
-  renderAct1UI,
+  startNewAuctionInChapter,
   playerBid,
   playerBuyout,
   playerPass,
   triggerXrayScan,
+  pullTarpOpen,
   requestEmptyLockerRefundAd,
-  startNewAuctionInChapter,
+  proceedFromAct1,
   handleAct1Keydown
-} from './act1_auction.js';
+} from './logic_act1.js';
+import { SceneAct1 } from './scene_act1.js';
 import {
+  act2State,
   configureAct2Hooks,
-  initAct2Stage,
-  renderAct2UI,
   scrubSurfaceAt,
+  handleAct2ActionAt,
   selectWorkshopTool,
   requestWorkshopScratchRepairAd,
   stampRelicDecision,
@@ -70,13 +60,11 @@ import {
   toggleFieldGuide,
   triggerSurgeryFinalAction,
   getWorkshopSurgeryTargets,
-  isPointOnRelic,
-  handleAct2Keydown
-} from './act2_workshop.js';
+  isPointOnRelic
+} from './logic_act2.js';
+import { SceneAct2 } from './scene_act2.js';
 import {
   configureAct3Hooks,
-  initAct3Stage,
-  renderAct3UI,
   selectCounterBuyer,
   playBargainingChip,
   submitCounterAsk,
@@ -87,27 +75,39 @@ import {
   finalizeCounterEnshrine,
   proceedAfterCounterRecap,
   handleAct3Keydown
-} from './act3_counter.js';
+} from './logic_act3.js';
+import { SceneAct3 } from './scene_act3.js';
+
+let engine = null;
+let ui = null;
+let sceneAct1 = null;
+let sceneAct2 = null;
+let sceneAct3 = null;
+let activeScene = null;
+let sceneSwitchToken = 0;
 
 let lastRenderedRankLv = 1;
-let resetConfirmArmed = false;
-let resetConfirmTimer = null;
+let adLocked = false;
+let ptrNormX = 0.5;
+let ptrNormY = 0.5;
+let scenePointerActive = false;
+let rafId = null;
+let lastFrameTs = 0;
 
-function disarmResetConfirm() {
-  resetConfirmArmed = false;
-  if (resetConfirmTimer) {
-    clearTimeout(resetConfirmTimer);
-    resetConfirmTimer = null;
-  }
-  const btn = document.getElementById('btn-menu-reset');
-  if (btn) {
-    btn.textContent = t('menu.reset');
-    btn.classList.remove('armed');
+function checkRankUp() {
+  const lv = gameState.reputationLv || 1;
+  if (lv > lastRenderedRankLv) {
+    lastRenderedRankLv = lv;
+    if (ui) ui.showNotice(t('hud.rank_up', { lv, title: t(`rank.${lv}`) }), 'success');
+    audioEngine.playFanfare();
+    crazyBridge.happytime();
+  } else {
+    lastRenderedRankLv = lv;
   }
 }
 
 function syncGameplayState() {
-  const locked = isAnyModalOpen() || crazyBridge.adPending;
+  const locked = (ui ? ui.isAnyModalOpen() : false) || crazyBridge.adPending || adLocked;
   if (locked) {
     crazyBridge.gameplayStop();
   } else {
@@ -115,207 +115,239 @@ function syncGameplayState() {
   }
 }
 
-function updateHud() {
-  document.getElementById('hud-brand-title').textContent = t('app.title');
-  document.getElementById('hud-brand-sub').textContent = t('app.subtitle');
-  const loadStatus = document.getElementById('loading-status-txt');
-  if (loadStatus) loadStatus.textContent = t('app.loading');
-  document.getElementById('hud-cash-val').textContent = `$${gameState.cash.toLocaleString()}`;
-  const rankPill = document.getElementById('hud-rank-pill');
-  const lv = gameState.reputationLv || 1;
-  const curFloor = STATE_RANK_XP[lv - 1] || 0;
-  const nextXp = getNextRankXpTarget();
-  const xpPct = nextXp ? Math.max(4, Math.min(100, Math.round(((gameState.reputationXp - curFloor) / Math.max(1, nextXp - curFloor)) * 100))) : 100;
-  rankPill.style.setProperty('--rank-pct', `${xpPct}%`);
-  rankPill.title = nextXp ? `${gameState.reputationXp}/${nextXp} XP` : `${gameState.reputationXp} XP (MAX)`;
-  rankPill.innerHTML =
-    `<span class="rank-lv">${t('hud.rank', { lv })}</span><span class="rank-sep"> · </span><span class="rank-name">${t(`rank.${lv}`)}</span>`;
-
-  if (lv > lastRenderedRankLv) {
-    lastRenderedRankLv = lv;
-    showNotice(t('hud.rank_up', { lv, title: t(`rank.${lv}`) }), 'success');
-    audioEngine.playFanfare();
-    crazyBridge.happytime();
-  } else {
-    lastRenderedRankLv = lv;
+function checkAndShowBailout() {
+  if (!ui) return false;
+  if (gameState.act !== 'act1') return false;
+  if (act1Runtime.stageOverlay !== 'none') return false;
+  if (gameState.episode && gameState.episode.winningCost > 0) return false;
+  if (gameState.cash >= getCheapestUnlockedStartBid()) return false;
+  if (getGalleryCount() > 0) {
+    if (ui.activeModal !== 'gallery') ui.openModal('gallery');
+    return true;
   }
-
-  document.getElementById('btn-hud-contracts').innerHTML =
-    `${iconSvg('scroll')} <span>${t('hud.contracts')}</span><em class="hud-count-badge">${gameState.commissions.length}</em>`;
-  document.getElementById('btn-hud-shop').innerHTML = `${iconSvg('shop')} <span>${t('hud.shop')}</span>`;
-  const galBtn = document.getElementById('btn-hud-gallery');
-  galBtn.innerHTML = `${iconSvg('vault')} <span>${t('hud.gallery')}</span><em class="hud-count-badge">${getGalleryCount()}/${getTotalRelicCount()}</em>`;
-  galBtn.classList.toggle('has-vault', (gameState.ext?.ticketBoxCash || 0) >= 50);
-
-  const muteBtn = document.getElementById('btn-hud-mute');
-  if (muteBtn) {
-    muteBtn.innerHTML = iconSvg(audioEngine.userMuted ? 'sound_off' : 'sound_on');
-    muteBtn.setAttribute('aria-pressed', String(audioEngine.userMuted));
-  }
-
-  document.getElementById('hud-menu-summary').textContent = t('hud.menu');
-  document.getElementById('menu-lang-label').textContent = t('menu.lang');
-  document.getElementById('btn-menu-bgm').textContent =
-    `${t('menu.bgm')}: ${audioEngine.bgmEnabled ? t('menu.on') : t('menu.off')}`;
-  document.getElementById('btn-menu-tutorial').textContent = t('menu.tutorial');
-  const resetBtn = document.getElementById('btn-menu-reset');
-  if (resetBtn) {
-    resetBtn.textContent = resetConfirmArmed ? t('menu.reset_confirm') : t('menu.reset');
-    resetBtn.classList.toggle('armed', resetConfirmArmed);
-  }
-
-  document.querySelectorAll('[data-set-lang]').forEach((btn) => {
-    btn.classList.toggle('active', btn.getAttribute('data-set-lang') === getLang());
-  });
-  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.textContent = t('modal.close');
-  });
-
-  syncCoachDock();
+  if (ui.activeModal !== 'bailout') ui.openModal('bailout');
+  return true;
 }
 
-function switchActScreen(actName) {
-  gameState.act = actName;
-  clearTransientFeedback();
-  document.querySelectorAll('.act-screen').forEach((sec) => {
-    sec.classList.toggle('active', sec.id === `screen-${actName}`);
-  });
-  audioEngine.stopScrub();
-  updateHud();
-  syncGameplayState();
-
-  if (actName === 'act1') {
-    initAct1Stage();
-  } else if (actName === 'act2') {
-    initAct2Stage();
-  } else if (actName === 'act3') {
-    initAct3Stage();
+function claimBailout() {
+  gameState.cash += 450;
+  audioEngine.playCoin();
+  if (ui) {
+    ui.spawnMoneyFloat(450, ui.getHitRect('hud_cash'));
+    ui.closeModal();
   }
   scheduleSave();
+  checkRankUp();
+}
+
+function claimBailoutAd() {
+  if (crazyBridge.adsDisabled) return;
+  crazyBridge.requestRewardedAd({
+    onFinished: () => {
+      gameState.cash += 1600;
+      audioEngine.playCoin();
+      if (ui) {
+        ui.spawnMoneyFloat(1600, ui.getHitRect('hud_cash'));
+        ui.closeModal();
+      }
+      scheduleSave();
+      checkRankUp();
+    }
+  });
+}
+
+function claimTicketVault(useAd = false) {
+  const raw = gameState.ext?.ticketBoxCash || 0;
+  if (raw <= 0) return;
+  const applyClaim = (mult) => {
+    const gain = Math.round(raw * mult);
+    gameState.ext.ticketBoxCash = 0;
+    gameState.cash += gain;
+    audioEngine.playCoin();
+    if (ui) {
+      ui.spawnMoneyFloat(gain, ui.getHitRect('hud_cash'));
+      ui.spawnCashBurst(gain);
+    }
+    saveStateNow();
+    checkRankUp();
+  };
+  if (useAd && !crazyBridge.adsDisabled) {
+    crazyBridge.requestRewardedAd({ onFinished: () => applyClaim(2) });
+  } else {
+    applyClaim(1);
+  }
 }
 
 function applyLanguage(lang) {
   setLang(lang);
-  document.documentElement.lang = lang;
-  clearTransientFeedback();
-  updateHud();
-  if (gameState.act === 'act1') renderAct1UI();
-  else if (gameState.act === 'act2') renderAct2UI();
-  else if (gameState.act === 'act3') renderAct3UI();
-  if (document.getElementById('modal-gallery')?.classList.contains('active')) renderGalleryModal();
-  if (document.getElementById('modal-shop')?.classList.contains('active')) renderShopModal();
-  if (document.getElementById('modal-contracts')?.classList.contains('active')) renderContractsModal();
+  document.documentElement.lang = getLang();
+  if (ui) ui.clearTransient();
 }
 
-function bindGlobalEvents() {
-  // Top HUD
-  document.getElementById('btn-hud-contracts')?.addEventListener('click', openContractsModal);
-  document.getElementById('act1-contract-bar')?.addEventListener('click', openContractsModal);
-  document.getElementById('btn-hud-shop')?.addEventListener('click', openShopModal);
-  document.getElementById('btn-hud-gallery')?.addEventListener('click', openGalleryModal);
-  document.getElementById('btn-hud-mute')?.addEventListener('click', () => {
-    audioEngine.toggleUserMute();
-    updateHud();
-  });
+function switchActScreen(actName) {
+  const nextAct = ['act1', 'act2', 'act3'].includes(actName) ? actName : 'act1';
+  gameState.act = nextAct;
+  if (ui) ui.clearTransient();
+  audioEngine.stopScrub();
+  scenePointerActive = false;
 
-  // Menu items
-  document.getElementById('hud-menu-details')?.addEventListener('toggle', (e) => {
-    if (!e.currentTarget.open && resetConfirmArmed) disarmResetConfirm();
-    syncGameplayState();
-  });
-  document.addEventListener('click', (e) => {
-    const detailsEl = document.getElementById('hud-menu-details');
-    if (detailsEl && detailsEl.hasAttribute('open') && !detailsEl.contains(e.target)) {
-      detailsEl.removeAttribute('open');
-      syncGameplayState();
+  if (activeScene && typeof activeScene.leave === 'function') {
+    activeScene.leave();
+  }
+  activeScene = nextAct === 'act1' ? sceneAct1 : nextAct === 'act2' ? sceneAct2 : sceneAct3;
+
+  checkRankUp();
+  syncGameplayState();
+
+  const token = ++sceneSwitchToken;
+  const enterRes = activeScene && typeof activeScene.enter === 'function' ? activeScene.enter() : null;
+  if (enterRes && typeof enterRes.then === 'function') {
+    enterRes.then(() => {
+      if (token !== sceneSwitchToken) return;
+      checkRankUp();
+      if (nextAct === 'act1') checkAndShowBailout();
+    });
+  } else if (nextAct === 'act1') {
+    checkAndShowBailout();
+  }
+  scheduleSave();
+  return enterRes;
+}
+
+function handleAct2Keydown(e) {
+  if (gameState.act !== 'act2' || (ui && ui.isAnyModalOpen())) return false;
+  if (e.ctrlKey || e.metaKey || e.altKey || e.repeat) return false;
+  const toolMap = {
+    Digit1: 'sponge',
+    Digit2: 'deep',
+    Digit3: 'polish',
+    Digit4: 'surgery',
+    Digit5: 'loupe',
+    Digit6: 'uv'
+  };
+  if (toolMap[e.code]) {
+    e.preventDefault();
+    selectWorkshopTool(toolMap[e.code]);
+    return true;
+  }
+  if (e.code === 'KeyF') {
+    e.preventDefault();
+    toggleFieldGuide();
+    return true;
+  }
+  if (e.code === 'KeyG') {
+    e.preventDefault();
+    stampRelicDecision('genuine');
+    return true;
+  }
+  if (e.code === 'KeyR') {
+    e.preventDefault();
+    stampRelicDecision('replica');
+    return true;
+  }
+  if (e.code === 'Space' || e.code === 'Enter') {
+    const ep = gameState.episode;
+    if (!ep) return false;
+    const allPtsDone = act2State.surgeryDoneFlags.length > 0 && act2State.surgeryDoneFlags.every(Boolean);
+    if (!ep.workshop.surgeryDone && allPtsDone) {
+      e.preventDefault();
+      triggerSurgeryFinalAction();
+      return true;
+    }
+    if (ep.workshop.playerStamp) {
+      e.preventDefault();
+      completeWorkshopToCounter();
+      return true;
+    }
+  }
+  return false;
+}
+
+function bindGlobalEvents(uiCanvas) {
+  const toLocal = (e) => {
+    const rect = uiCanvas.getBoundingClientRect();
+    const w = Math.max(1, rect.width);
+    const h = Math.max(1, rect.height);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    ptrNormX = Math.max(0, Math.min(1, x / w));
+    ptrNormY = Math.max(0, Math.min(1, y / h));
+    return { x, y };
+  };
+
+  uiCanvas.addEventListener('pointerdown', (e) => {
+    audioEngine.init();
+    if (adLocked) return;
+    const { x, y } = toLocal(e);
+    const res = ui.handlePointerDown(x, y);
+    if (res.consumed || ui.isAnyModalOpen()) {
+      scenePointerActive = false;
+      return;
+    }
+    scenePointerActive = true;
+    try {
+      uiCanvas.setPointerCapture(e.pointerId);
+    } catch (_) {}
+    if (activeScene && typeof activeScene.handlePointerDown === 'function') {
+      activeScene.handlePointerDown(e.clientX, e.clientY);
     }
   });
-  document.querySelectorAll('[data-set-lang]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      applyLanguage(btn.getAttribute('data-set-lang'));
-      document.getElementById('hud-menu-details')?.removeAttribute('open');
-      syncGameplayState();
-    });
-  });
-  document.getElementById('btn-menu-bgm')?.addEventListener('click', () => {
-    audioEngine.toggleBgm();
-    updateHud();
-  });
-  document.getElementById('btn-menu-tutorial')?.addEventListener('click', () => {
-    gameState.tutorialDone = false;
-    closeAllModals();
-    updateHud();
-    scheduleSave();
-  });
-  document.getElementById('btn-menu-reset')?.addEventListener('click', () => {
-    if (!resetConfirmArmed) {
-      resetConfirmArmed = true;
-      const btn = document.getElementById('btn-menu-reset');
-      if (btn) {
-        btn.textContent = t('menu.reset_confirm');
-        btn.classList.add('armed');
+
+  uiCanvas.addEventListener('pointermove', (e) => {
+    const { x, y } = toLocal(e);
+    if (adLocked) return;
+    const consumed = ui.handlePointerMove(x, y);
+    if (ui.isAnyModalOpen()) return;
+    if (scenePointerActive || !consumed) {
+      if (activeScene && typeof activeScene.handlePointerMove === 'function') {
+        activeScene.handlePointerMove(e.clientX, e.clientY);
       }
-      showNotice(t('menu.reset_hint'), 'warn');
-      if (resetConfirmTimer) clearTimeout(resetConfirmTimer);
-      resetConfirmTimer = setTimeout(disarmResetConfirm, 5000);
+    }
+  });
+
+  const endPointer = (e) => {
+    const { x, y } = toLocal(e);
+    ui.handlePointerUp(x, y);
+    if (scenePointerActive) {
+      scenePointerActive = false;
+      if (activeScene && typeof activeScene.handlePointerUp === 'function') {
+        activeScene.handlePointerUp(e.clientX, e.clientY);
+      }
+    }
+  };
+  uiCanvas.addEventListener('pointerup', endPointer);
+  uiCanvas.addEventListener('pointercancel', endPointer);
+
+  uiCanvas.addEventListener(
+    'wheel',
+    (e) => {
+      const { x, y } = toLocal(e);
+      if (ui.handleWheel(x, y, e.deltaY)) {
+        e.preventDefault();
+      }
+    },
+    { passive: false }
+  );
+
+  uiCanvas.addEventListener('contextmenu', (e) => e.preventDefault());
+
+  window.addEventListener('resize', () => {
+    const w = window.innerWidth || 1280;
+    const h = window.innerHeight || 720;
+    if (engine) engine.resize(w, h);
+    if (ui) ui.resize(w, h);
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (adLocked) return;
+    if (e.code === 'Escape' && ui && ui.isAnyModalOpen()) {
+      if (ui.activeModal !== 'bailout') {
+        e.preventDefault();
+        ui.closeModal();
+      }
       return;
     }
-    disarmResetConfirm();
-    resetAllProgress();
-    closeAllModals();
-    startNewAuctionInChapter(0);
-    switchActScreen('act1');
-  });
-
-  // Modals & Coach
-  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.addEventListener('click', closeAllModals);
-  });
-  document.querySelectorAll('.modal-backdrop').forEach((bg) => {
-    bg.addEventListener('click', (e) => {
-      if (e.target === bg && bg.id !== 'modal-bailout') closeAllModals();
-    });
-  });
-  document.getElementById('btn-claim-bailout')?.addEventListener('click', claimBailout);
-  document.getElementById('btn-claim-bailout-ad')?.addEventListener('click', claimBailoutAd);
-  document.getElementById('btn-coach-skip')?.addEventListener('click', () => {
-    gameState.tutorialDone = true;
-    syncCoachDock();
-    scheduleSave();
-  });
-
-  // Act 1 buttons
-  document.getElementById('btn-act1-bid1')?.addEventListener('click', () => playerBid(1));
-  document.getElementById('btn-act1-bid2')?.addEventListener('click', () => playerBid(2));
-  document.getElementById('btn-act1-buyout')?.addEventListener('click', playerBuyout);
-  document.getElementById('btn-act1-pass')?.addEventListener('click', playerPass);
-  document.getElementById('btn-act1-scan')?.addEventListener('click', triggerXrayScan);
-
-  // Act 2 buttons
-  document.getElementById('btn-act2-guide-toggle')?.addEventListener('click', toggleFieldGuide);
-  document.getElementById('btn-act2-repair-ad')?.addEventListener('click', requestWorkshopScratchRepairAd);
-  document.getElementById('btn-stamp-genuine')?.addEventListener('click', () => stampRelicDecision('genuine'));
-  document.getElementById('btn-stamp-replica')?.addEventListener('click', () => stampRelicDecision('replica'));
-  document.getElementById('btn-act2-counter')?.addEventListener('click', completeWorkshopToCounter);
-
-  // Act 3 buttons
-  document.getElementById('btn-act3-steady')?.addEventListener('click', () => submitCounterAsk(false));
-  document.getElementById('btn-act3-bold')?.addEventListener('click', () => submitCounterAsk(true));
-  document.getElementById('btn-act3-ad')?.addEventListener('click', requestCuratorAdBoost);
-  document.getElementById('btn-act3-rescue')?.addEventListener('click', requestBuyerRescueAd);
-  document.getElementById('btn-act3-sell')?.addEventListener('click', finalizeCounterSale);
-  document.getElementById('btn-act3-keep')?.addEventListener('click', finalizeCounterEnshrine);
-
-  // Keyboard shortcuts & contextmenu guard
-  document.addEventListener('contextmenu', (e) => {
-    const tag = e.target?.tagName;
-    if (tag !== 'INPUT' && tag !== 'TEXTAREA' && !e.target?.isContentEditable) e.preventDefault();
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.code === 'Escape' && isAnyModalOpen()) {
-      closeAllModals();
-      return;
-    }
+    if (ui && ui.isAnyModalOpen()) return;
     handleAct1Keydown(e) || handleAct2Keydown(e) || handleAct3Keydown(e);
   });
 
@@ -325,85 +357,149 @@ function bindGlobalEvents() {
   });
   window.addEventListener('blur', () => {
     audioEngine.stopScrub();
+    if (scenePointerActive) {
+      scenePointerActive = false;
+      activeScene?.handlePointerUp?.();
+    }
   });
   window.addEventListener('pagehide', saveStateNow);
   window.addEventListener('focus', syncGameplayState);
+}
+
+function startMainLoop() {
+  if (rafId) cancelAnimationFrame(rafId);
+  lastFrameTs = performance.now();
+
+  const frame = (now) => {
+    const dt = Math.min(0.05, Math.max(0, (now - lastFrameTs) / 1000));
+    lastFrameTs = now;
+    const paused = document.hidden || adLocked || (ui ? ui.isAnyModalOpen() : false);
+
+    checkRankUp();
+
+    if (activeScene && typeof activeScene.update === 'function') {
+      activeScene.update(dt, now, paused);
+    }
+    if (engine) {
+      engine.updateCamera(dt, ptrNormX, ptrNormY);
+      engine.render();
+    }
+    if (ui) {
+      ui.beginFrame(dt);
+      ui.renderGlobalChrome(
+        dt,
+        activeScene && typeof activeScene.renderUI === 'function'
+          ? (u, ctx, w, h, d) => activeScene.renderUI(u, ctx, w, h, d)
+          : null
+      );
+    }
+    rafId = requestAnimationFrame(frame);
+  };
+  rafId = requestAnimationFrame(frame);
 }
 
 async function bootstrap() {
   setLang(detectInitialLang());
   document.documentElement.lang = getLang();
 
-  const emblemUrl = getAssetUrlByKey('emblem');
-  const loadEmblem = document.getElementById('loading-emblem');
-  if (loadEmblem) loadEmblem.src = emblemUrl;
-  const appFav = document.getElementById('app-favicon');
-  if (appFav && emblemUrl) appFav.href = emblemUrl;
-  document.getElementById('loading-status-txt').textContent = t('app.loading');
+  const glCanvas = document.getElementById('gl-canvas');
+  const uiCanvas = document.getElementById('ui-canvas');
+  engine = new Engine3D(glCanvas);
+  ui = new UIRenderer(uiCanvas);
+  ui.setLoadingProgress(0.15, false);
 
-  configureModalHooks({
-    onHudUpdate: updateHud,
-    onSyncGameplay: syncGameplayState
+  sceneAct1 = new SceneAct1(engine);
+  sceneAct2 = new SceneAct2(engine);
+  sceneAct3 = new SceneAct3(engine);
+
+  ui.configureHooks({
+    onModalChange: syncGameplayState,
+    onLanguageChange: applyLanguage,
+    onReplayGuide: () => {
+      gameState.tutorialDone = false;
+      scheduleSave();
+    },
+    onResetCareer: () => {
+      resetAllProgress();
+      rollNewEpisode(0);
+      switchActScreen('act2');
+    },
+    onRefreshHud: checkRankUp,
+    onClaimBailout: (useAd) => (useAd ? claimBailoutAd() : claimBailout()),
+    onClaimTickets: (useAd) => claimTicketVault(!!useAd)
   });
+
   configureAct1Hooks({
-    onHudUpdate: updateHud,
+    onHudUpdate: checkRankUp,
     onEnterWorkshop: () => switchActScreen('act2'),
-    onSyncGameplay: syncGameplayState
+    onNotice: (msg, kind) => ui.showNotice(msg, kind),
+    onMoneyFloat: (delta, rect) => ui.spawnMoneyFloat(delta, rect || ui.getHitRect('hud_cash')),
+    onGavelSlam: () => sceneAct1.triggerGavelSlam(),
+    onCheckBailout: checkAndShowBailout
   });
+
   configureAct2Hooks({
-    onHudUpdate: updateHud,
-    onEnterCounter: () => switchActScreen('act3')
+    onHudUpdate: checkRankUp,
+    onEnterCounter: () => switchActScreen('act3'),
+    onNotice: (msg, kind) => ui.showNotice(msg, kind),
+    onMoneyFloat: (delta, rect) => ui.spawnMoneyFloat(delta, rect || ui.getHitRect('hud_cash')),
+    onParticles: (kind, x720, y720, count) => sceneAct2.spawnWorkshopParticles(kind, x720, y720, count),
+    onShake: (amt) => engine.addShake(amt),
+    onGradeUp: () => {},
+    onStampSlam: () => {}
   });
+
   configureAct3Hooks({
-    onHudUpdate: updateHud,
+    onHudUpdate: checkRankUp,
     onNextEpisode: () => {
       startNewAuctionInChapter(gameState.currentChapter);
       switchActScreen('act1');
-    }
+    },
+    onNotice: (msg, kind) => ui.showNotice(msg, kind),
+    onMoneyFloat: (delta, rect) => ui.spawnMoneyFloat(delta, rect || ui.getHitRect('hud_cash')),
+    onCashBurst: (amount, fromRect) => ui.spawnCashBurst(amount, fromRect),
+    onCashFountain: () => sceneAct3.spawnCashFountain(),
+    onReaction: (kind) => {
+      if (kind === 'tense') engine.addShake(0.28);
+    },
+    onOpenGallery: () => ui.openModal('gallery')
   });
 
   crazyBridge.bindListeners({
     onMuteChange: (muted) => audioEngine.setExternalMuted(muted),
     onGameLock: (locked) => {
-      document.body.classList.toggle('ad-locked', !!locked);
+      adLocked = !!locked;
+      if (adLocked) audioEngine.stopScrub();
       syncGameplayState();
     }
   });
 
-  const bar = document.getElementById('loading-bar-fill');
+  bindGlobalEvents(uiCanvas);
+  startMainLoop();
+
   await Promise.all([
     crazyBridge.init().then(() => {
       if (crazyBridge.sdkLocale) {
         setLang(detectInitialLang(crazyBridge.sdkLocale));
         document.documentElement.lang = getLang();
-        const st = document.getElementById('loading-status-txt');
-        if (st) st.textContent = t('app.loading');
       }
     }),
     preloadBootAssets((ratio) => {
-      if (bar) bar.style.width = `${Math.round(15 + ratio * 80)}%`;
+      ui.setLoadingProgress(0.15 + ratio * 0.8, false);
     })
   ]);
-  if (bar) bar.style.width = '100%';
 
   const restored = loadSavedState();
   if (!restored || !gameState.episode) {
     rollNewEpisode(0);
-    gameState.act = 'act1';
+    gameState.act = getUnlockStage() === 0 ? 'act2' : 'act1';
   }
   lastRenderedRankLv = gameState.reputationLv || 1;
 
-  bindGlobalEvents();
-  switchActScreen(gameState.act);
+  await switchActScreen(gameState.act);
 
   crazyBridge.loadingStop();
-  const overlay = document.getElementById('loading-screen');
-  if (overlay) {
-    overlay.classList.add('done');
-    setTimeout(() => {
-      overlay.hidden = true;
-    }, 260);
-  }
+  ui.setLoadingProgress(1, true);
 }
 
 window.__SH_V2__ = {
@@ -417,8 +513,28 @@ window.__SH_V2__ = {
   isRelicSidewaysFlatlay,
   getLoadedImage,
   gameState,
+  getUnlockStage,
   crazyBridge,
   audioEngine,
+  get engine() {
+    return engine;
+  },
+  get ui() {
+    return ui;
+  },
+  getUiSnapshot: () => (ui ? ui.getRenderedSnapshot() : null),
+  clickUi: (id) => (ui ? ui.clickHitById(id) : false),
+  projectAct1Hotspot: (idx) => {
+    if (!sceneAct1 || !engine) return null;
+    engine.camera.updateMatrixWorld();
+    return sceneAct1.projectHotspotToScreen(idx);
+  },
+  projectAct2Point: (x720, y720) => {
+    if (!sceneAct2 || !engine || !ui) return null;
+    engine.camera.updateMatrixWorld();
+    const wp = sceneAct2.uvToWorld(x720, y720);
+    return sceneAct2._worldProjectToScreen(wp.x, wp.y, wp.z, ui.width, ui.height);
+  },
   applyLanguage,
   switchActScreen,
   rollNewEpisode,
@@ -427,28 +543,38 @@ window.__SH_V2__ = {
   playerBid,
   playerBuyout,
   playerPass,
+  triggerXrayScan,
+  pullTarpOpen,
+  proceedFromAct1,
   requestEmptyLockerRefundAd,
   selectWorkshopTool,
-  scrubSurfaceAt,
+  scrubSurfaceAt: (x, y, arg3 = 160, arg4 = 260) =>
+    typeof arg3 === 'string'
+      ? scrubSurfaceAt(x, y, arg3, arg4)
+      : handleAct2ActionAt(x, y, Number.isFinite(arg3) ? arg3 : 160),
   isPointOnRelic,
   requestWorkshopScratchRepairAd,
   triggerSurgeryFinalAction,
   getWorkshopSurgeryTargets,
+  toggleFieldGuide,
   stampRelicDecision,
   completeWorkshopToCounter,
   selectCounterBuyer,
   playBargainingChip,
   submitCounterAsk,
+  requestCuratorAdBoost,
   requestBuyerRescueAd,
   requestFraudWaiverAd,
   finalizeCounterSale,
   finalizeCounterEnshrine,
   proceedAfterCounterRecap,
+  claimBailout,
+  claimBailoutAd,
   claimTicketVault,
-  openGalleryModal,
-  openShopModal,
-  openContractsModal,
-  closeAllModals,
+  openGalleryModal: () => ui?.openModal('gallery'),
+  openShopModal: () => ui?.openModal('shop'),
+  openContractsModal: () => ui?.openModal('contracts'),
+  closeAllModals: () => ui?.closeModal(),
   getShowcaseSynergy,
   getGalleryPromenadeDebugState,
   registerExpansionPack,

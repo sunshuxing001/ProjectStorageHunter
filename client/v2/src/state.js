@@ -54,6 +54,12 @@ export function getTotalRelicCount() {
   return Object.keys(CATALOG_V2.relics).length;
 }
 
+export function getUnlockStage() {
+  if (gameState.tutorialDone || (gameState.totalEpisodes || 0) >= 2) return 2;
+  if ((gameState.totalEpisodes || 0) === 1) return 1;
+  return 0;
+}
+
 export function getGalleryCount() {
   return Object.keys(gameState.gallery).length;
 }
@@ -388,7 +394,7 @@ export function rollNewEpisode(chapterIdx = gameState.currentChapter, forcedReli
   if (forcedRelicKey && CATALOG_V2.relics[forcedRelicKey]) {
     relicKey = forcedRelicKey;
   } else if (isFirstTutorial) {
-    relicKey = 'mechanic';
+    relicKey = 'gramophone';
   } else {
     const recentList = Array.isArray(gameState.ext?.recentRelics) ? [...gameState.ext.recentRelics] : [];
     if (gameState.episode?.relicKey && recentList[recentList.length - 1] !== gameState.episode.relicKey) {
@@ -446,7 +452,7 @@ export function rollNewEpisode(chapterIdx = gameState.currentChapter, forcedReli
     ? 'standard'
     : pickWeightedFromDict(CATALOG_V2.auctionMutators, chIdx, 'standard');
 
-  let variance = STATE_VARIANCE_TABLE[0];
+  let variance = isFirstTutorial ? STATE_VARIANCE_TABLE[1] : STATE_VARIANCE_TABLE[0];
   if (outcome === 'authentic' && !isFirstTutorial) {
     if (mutatorId === 'estate_sealed') {
       variance = Math.random() < 0.6 ? STATE_VARIANCE_TABLE[1] : STATE_VARIANCE_TABLE[2];
@@ -630,7 +636,7 @@ export function loadSavedState() {
       gameState.act = ['act1', 'act2', 'act3'].includes(data.act) ? data.act : 'act1';
     } else {
       gameState.episode = null;
-      gameState.act = 'act1';
+      gameState.act = !data.tutorialDone && (data.totalEpisodes || 0) === 0 ? 'act2' : 'act1';
     }
     return true;
   } catch (_) {
@@ -655,7 +661,7 @@ export function resetAllProgress() {
   gameState.rivalGrudges = createEmptyRivalGrudges();
   gameState.ext = createDefaultExtensionState();
   gameState.episode = null;
-  gameState.act = 'act1';
+  gameState.act = 'act2';
   ensureCommissionsPopulated();
   saveStateNow();
 }

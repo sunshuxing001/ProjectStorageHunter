@@ -63,6 +63,8 @@ export const I18N_STRINGS = {
   'act1.tag_whale': { en: 'DEEP POCKET', es: 'MAGNATE', zh: '重金硬刚' },
   'act1.tag_skeptic': { en: 'DOUBTFUL', es: 'ESCÉPTICO', zh: '存疑退拍' },
   'act1.tag_fold': { en: 'FOLDED', es: 'PASÓ', zh: '已弃拍' },
+  'act1.sold_stamp': { en: 'SOLD!', es: '¡VENDIDO!', zh: '成交！' },
+  'act1.paddle_out': { en: 'OUT', es: 'FUERA', zh: '弃拍' },
   'act1.flashlight_hint': { en: 'Sweep the flashlight and hold 0.9s on markers to inspect', es: 'Barre con la linterna y mantén 0.9s en los marcadores', zh: '移动手电筒并悬停 0.9 秒探查三个标记点' },
   'act1.clues_found': { en: 'Clues: {n}/3', es: 'Pistas: {n}/3', zh: '已探线索: {n}/3' },
   'act1.scan_cash': { en: 'X-Ray Probe (-${cost})', es: 'Escáner (-${cost})', zh: '结构扫描 (-${cost})' },
@@ -175,6 +177,8 @@ export const I18N_STRINGS = {
     zh: '查出是仿品：盖仿品章稳拿回血补贴 +65 声望；硬盖真品章可赌一把，穿帮会重罚。'
   },
   'act2.go_counter': { en: 'Take to Front Counter', es: 'Ir al Mostrador', zh: '拿去柜台卖' },
+  'act2.starter_tag': { en: 'Attic Heirloom · Free', es: 'Reliquia Inicial', zh: '阁楼旧藏 · 免费起手' },
+  'act2.next_step_scrub': { en: 'Drag to Clean', es: 'Frota para limpiar', zh: '拖动擦拭' },
 
   // Act 3: Counter & Gallery
   'act3.title': { en: 'FRONT SHOP COUNTER', es: 'MOSTRADOR DE TIENDA', zh: '前店柜台' },
@@ -230,6 +234,7 @@ export const I18N_STRINGS = {
   'act3.recap_commission': { en: 'Contract Bonus', es: 'Prima Encargo', zh: '委托悬赏结算' },
   'act3.recap_net': { en: 'Net Profit', es: 'Beneficio Neto', zh: '本单净利' },
   'act3.recap_next': { en: 'Next Auction Unit', es: 'Siguiente Subasta', zh: '返回前场开启下一拍' },
+  'act3.starter_next': { en: 'Open First Storage Locker', es: 'Abrir Primer Trastero', zh: '开启首间盲拍仓库' },
 
   // Buyers
   'buyer.marcus.name': { en: 'Marcus Cole', es: 'Marcus Cole', zh: '马库斯 · 道具商' },
