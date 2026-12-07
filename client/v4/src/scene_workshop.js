@@ -253,6 +253,7 @@ export class SceneWorkshop {
     this.cachePopTimer = 0;
     this._lastDirtyUvToastAt = 0;
     this._uvAutoSweep = null;
+    this._uvReleaseTimer = 0;
     this._uvLastScreen = null;
     this._batchedScrubDirty = null;
 
@@ -316,6 +317,18 @@ export class SceneWorkshop {
     this.fxOverlayLayer = new this.PIXI.Container();
     this.uiLayer = new this.PIXI.Container();
     this.cursorLayer = new this.PIXI.Container();
+
+    for (const nonInteractiveLayer of [
+      this.bgLayer,
+      this.lightLayer,
+      this.trailLayer,
+      this.particleLayer,
+      this.fxOverlayLayer,
+      this.cursorLayer
+    ]) {
+      nonInteractiveLayer.eventMode = 'none';
+      nonInteractiveLayer.interactiveChildren = false;
+    }
 
     this.root.addChild(
       this.bgLayer,
@@ -881,6 +894,8 @@ export class SceneWorkshop {
     this.phase = 'scrubbing';
     this.windSweep = null;
     this.climax = null;
+    this._uvAutoSweep = null;
+    this._uvReleaseTimer = 0;
     this.scratchesList = [];
     this.wetTrails = [];
     if (this.uvBeamGfx) this.uvBeamGfx.visible = false;
@@ -1933,8 +1948,33 @@ export class SceneWorkshop {
       const repVal = computeAppraisedValue(ep.relicKey, ep.grade || 'A', 1.0, 'replica', ep);
       this.stampReplicaBtn.setLabel(t('workshop.stamp_replica_val', { cash: formatMoney(repVal) }));
     }
+    this._uvReleaseTimer = 0.65;
     scheduleSave();
     return true;
+  }
+
+  _getFallbackCleaningTool() {
+    if (!this.layerCleared.grime) return 'sponge';
+    if (!this.layerCleared.rust && this.unlockedTools.brush) return 'brush';
+    if (this.unlockedTools.polish) return 'polish';
+    if (this.unlockedTools.brush) return 'brush';
+    return 'sponge';
+  }
+
+  _releaseUvTool() {
+    this._uvAutoSweep = null;
+    this._uvReleaseTimer = 0;
+    if (this.uvBeamGfx) this.uvBeamGfx.visible = false;
+    if (this.uvHintGfx) this.uvHintGfx.visible = false;
+    if (this.toolCursorContainer) this.toolCursorContainer.visible = false;
+    this.activeTool = this._getFallbackCleaningTool();
+    const tex = this.engine.getTexture(TOOL_IMAGE_KEYS[this.activeTool]);
+    if (this.toolCursorSprite && tex !== this.PIXI.Texture.EMPTY) {
+      this.toolCursorSprite.texture = tex;
+      this._updateToolCursorScale();
+    }
+    this._syncToolButtonsUI();
+    this._syncProgressUI();
   }
 
   stampDecision(choice) {
@@ -1975,18 +2015,43 @@ export class SceneWorkshop {
     if (toolId === 'uv' && userInitiated && (!ep || ep.isStarter)) return false;
 
     const wasUv = this.activeTool === 'uv';
+
+    // Toggle-off or fast-complete when clicking UV button while UV is already active
+    if (toolId === 'uv' && userInitiated && wasUv && ep && !ep.isStarter) {
+      if (!ep.inspected && this._canUvReachInspectSpot()) {
+        if (this._uvAutoSweep) {
+          this.inspectSpotNow();
+        } else {
+          const startPos = this._uvLastScreen || { x: this.relicScreen.cx, y: this.relicScreen.cy };
+          this._uvAutoSweep = {
+            elapsed: 0,
+            dur: 0.42,
+            startX: startPos.x,
+            startY: startPos.y
+          };
+          this._drawUvBeamAt(startPos.x, startPos.y);
+        }
+        return true;
+      }
+      this._releaseUvTool();
+      return true;
+    }
+
     const changed = this.activeTool !== toolId;
     this.activeTool = toolId;
+    this._uvReleaseTimer = 0;
     this.audio?.stopScrub?.();
 
     if (toolId !== 'uv') {
       this._uvAutoSweep = null;
       if (this.uvBeamGfx) this.uvBeamGfx.visible = false;
       if (this.uvHintGfx) this.uvHintGfx.visible = false;
+    } else if (this.toolCursorContainer) {
+      this.toolCursorContainer.visible = false;
     }
 
     const tex = this.engine.getTexture(TOOL_IMAGE_KEYS[toolId]);
-    if (this.toolCursorSprite && tex !== this.PIXI.Texture.EMPTY) {
+    if (toolId !== 'uv' && this.toolCursorSprite && tex !== this.PIXI.Texture.EMPTY) {
       this.toolCursorSprite.texture = tex;
       this._updateToolCursorScale();
     }
@@ -2000,20 +2065,16 @@ export class SceneWorkshop {
         this._drawUvBeamAt(targetPos.sx, targetPos.sy);
         this.audio?.playLoupeReveal?.(1.0);
         this.onShowToast(t('workshop.uv_already'), 'info');
-      } else if (wasUv) {
-        if (!this._canUvReachInspectSpot()) {
-          this.onShowToast(t('workshop.uv_dirty'), 'warn');
-          this.toolButtons.sponge?.bounce?.(1.18, 0.24);
-        } else {
-          const startPos = this._uvLastScreen || { x: this.relicScreen.cx, y: this.relicScreen.cy };
-          this._uvAutoSweep = {
-            elapsed: 0,
-            dur: 0.42,
-            startX: startPos.x,
-            startY: startPos.y
-          };
-          this._drawUvBeamAt(startPos.x, startPos.y);
-        }
+        this._uvReleaseTimer = 0.70;
+      } else if (this.phase === 'ready') {
+        const startPos = { x: this.relicScreen.cx, y: this.relicScreen.cy };
+        this._uvAutoSweep = {
+          elapsed: 0,
+          dur: 0.42,
+          startX: startPos.x,
+          startY: startPos.y
+        };
+        this._drawUvBeamAt(startPos.x, startPos.y);
       } else {
         this._drawUvBeamAt(this.relicScreen.cx, this.relicScreen.cy);
         this.onShowToast(t('workshop.uv_prompt'), 'info');
@@ -2287,6 +2348,8 @@ export class SceneWorkshop {
           this.audio?.playStamp?.();
           if (cl.grade === 'S') this.audio?.playFanfare?.();
           this._spawnParticles('polish', this.gradeStampSprite.x, this.gradeStampSprite.y, 16, 0, 0);
+          const gKey = `workshop.grade_toast_${String(cl.grade || 'A').toLowerCase()}`;
+          this.onShowToast(t(gKey), cl.grade === 'S' || cl.grade === 'A' ? 'success' : 'warn');
         }
         const k = (sp - 0.65) / 0.35;
         scaleMult = 0.90 + 0.10 * easeOutBack(k);
@@ -2651,6 +2714,12 @@ export class SceneWorkshop {
         this.inspectSpotNow();
       }
     }
+    if (this._uvReleaseTimer > 0) {
+      this._uvReleaseTimer = Math.max(0, this._uvReleaseTimer - dt);
+      if (this._uvReleaseTimer <= 0 && this.activeTool === 'uv') {
+        this._releaseUvTool();
+      }
+    }
 
     if (this.uvHintGfx) {
       const uvShowHint = this.activeTool === 'uv' && epUv && !epUv.isStarter
@@ -2742,8 +2811,25 @@ export class SceneWorkshop {
       }
     }
 
+    if (this.phase === 'ready' && this.gradeStampSprite?.visible) {
+      if (Math.hypot(gx - this.gradeStampSprite.x, gy - this.gradeStampSprite.y) <= 46) {
+        const g = String(gameState.episode?.grade || 'A').toLowerCase();
+        this.audio?.playUiClick?.();
+        this.onShowToast(t(`workshop.grade_toast_${g}`), g === 's' || g === 'a' ? 'success' : 'warn');
+        if (this.activeTool === 'uv') this._releaseUvTool();
+        return;
+      }
+    }
+
     if (this.activeTool === 'uv' && (this.phase === 'scrubbing' || this.phase === 'ready')) {
+      const r = this.relicScreen;
+      const insideRelic = gx >= r.x - 28 && gx <= r.x + r.w + 28 && gy >= r.y - 28 && gy <= r.y + r.h + 28;
+      if (!insideRelic) {
+        this._releaseUvTool();
+        return;
+      }
       this.isPointerDown = true;
+      this._uvReleaseTimer = 0;
       this._handleUvBeamAt(gx, gy);
       return;
     }
@@ -2752,7 +2838,7 @@ export class SceneWorkshop {
 
     this.isPointerDown = true;
     this.lastMoveTime = performance.now();
-    if (this.toolCursorContainer) {
+    if (this.toolCursorContainer && this.activeTool !== 'uv') {
       this.toolCursorContainer.visible = true;
       this.toolCursorContainer.position.set(gx, gy);
     }
@@ -2782,12 +2868,22 @@ export class SceneWorkshop {
     this.cursorVelX = dxScreen / dtSec;
     this.cursorVelY = dyScreen / dtSec;
 
-    if (this.toolCursorContainer && (this.phase === 'scrubbing' || (this.phase === 'ready' && this.activeTool === 'uv')) && !this.ftueActive) {
-      this.toolCursorContainer.visible = true;
+    if (this.toolCursorContainer) {
+      if (this.phase === 'scrubbing' && this.activeTool !== 'uv' && !this.ftueActive) {
+        this.toolCursorContainer.visible = true;
+      } else {
+        this.toolCursorContainer.visible = false;
+      }
     }
 
     if (this.activeTool === 'uv' && (this.phase === 'scrubbing' || this.phase === 'ready')) {
-      this._handleUvBeamAt(gx, gy);
+      if (!this._uvAutoSweep) {
+        const r = this.relicScreen;
+        const nearRelic = gx >= r.x - 36 && gx <= r.x + r.w + 36 && gy >= r.y - 36 && gy <= r.y + r.h + 36;
+        if (nearRelic) {
+          this._handleUvBeamAt(gx, gy);
+        }
+      }
       return;
     }
 

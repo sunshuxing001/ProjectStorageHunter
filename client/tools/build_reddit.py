@@ -5,6 +5,7 @@ Usage:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -54,16 +55,23 @@ def main() -> None:
     entry_tag = '<script type="module" src="src/main.js"></script>'
     if entry_tag not in html_tpl:
         raise RuntimeError(f'Missing {entry_tag} in client/v4/index.html')
-    game_html = html_tpl.replace(entry_tag, '<script src="game.js"></script>', 1)
+    pixi_bytes = pixi_js_path.read_bytes()
+    pixi_hash = hashlib.sha256(pixi_bytes).hexdigest()[:10]
+    game_hash = hashlib.sha256(game_js_bytes).hexdigest()[:10]
+    game_html = html_tpl.replace(
+        '<script src="vendor/pixi.min.js"></script>',
+        f'<script src="vendor/pixi.min.js?v={pixi_hash}"></script>',
+        1,
+    ).replace(entry_tag, f'<script src="game.js?v={game_hash}"></script>', 1)
     game_html_bytes = game_html.encode('utf-8')
-    web_assets['vendor/pixi.min.js'] = pixi_js_path.read_bytes()
+    web_assets['vendor/pixi.min.js'] = pixi_bytes
 
     all_script_tags = re.findall(r'<script\b([^>]*)>', game_html, flags=re.IGNORECASE)
     for attrs in all_script_tags:
         if not re.search(r'\bsrc\s*=\s*["\'][^"\']+["\']', attrs, flags=re.IGNORECASE):
             raise RuntimeError(f'Inline <script> tag forbidden by Devvit CSP in game.html: <script{attrs}>')
 
-    scripts = re.findall(r'<script[^>]+src=["\']([^"\']+)', game_html)
+    scripts = [s.split('?', 1)[0] for s in re.findall(r'<script[^>]+src=["\']([^"\']+)', game_html)]
     if scripts != ['vendor/pixi.min.js', 'game.js']:
         raise RuntimeError(f'Unexpected external scripts in Reddit game.html: {scripts}')
     if 'sdk.crazygames.com' in game_html:

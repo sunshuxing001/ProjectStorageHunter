@@ -23,6 +23,10 @@ const STRINGS = {
     'workshop.cache_found': 'Secret Cache! +{cash}',
     'workshop.sell_btn': 'Take to Sell',
     'workshop.grade_label': 'Grade',
+    'workshop.grade_toast_s': 'Craft Grade S: Flawless Restoration (+32% Value)',
+    'workshop.grade_toast_a': 'Craft Grade A: Clean Restoration (+12% Value)',
+    'workshop.grade_toast_b': 'Craft Grade B: Minor Scratches (-8% Value)',
+    'workshop.grade_toast_c': 'Craft Grade C: Heavy Scratches (-28% Value)',
 
     // Auction (buttons <= 3 words, bubbles <= 5 words)
     'auction.bid_btn': 'Bid +{step}',
@@ -189,6 +193,10 @@ const STRINGS = {
     'workshop.cache_found': 'Compartimento! +{cash}',
     'workshop.sell_btn': 'Ir a Vender',
     'workshop.grade_label': 'Nota',
+    'workshop.grade_toast_s': 'Nota S: Restauracion impecable (+32% Valor)',
+    'workshop.grade_toast_a': 'Nota A: Buena restauracion (+12% Valor)',
+    'workshop.grade_toast_b': 'Nota B: Rayones leves (-8% Valor)',
+    'workshop.grade_toast_c': 'Nota C: Rayones graves (-28% Valor)',
 
     'auction.bid_btn': 'Pujar +{step}',
     'auction.pass_btn': 'Pasar Trampa',
@@ -349,6 +357,10 @@ const STRINGS = {
     'workshop.cache_found': '暗格爆奖! +{cash}',
     'workshop.sell_btn': '拿去卖',
     'workshop.grade_label': '品级',
+    'workshop.grade_toast_s': '修复手艺 S级：无瑕精修 (+32% 估价)',
+    'workshop.grade_toast_a': '修复手艺 A级：精良修复 (+12% 估价)',
+    'workshop.grade_toast_b': '修复手艺 B级：轻微划痕 (-8% 估价)',
+    'workshop.grade_toast_c': '修复手艺 C级：严重刮花 (-28% 估价)',
 
     'auction.bid_btn': '举牌 +{step}',
     'auction.pass_btn': '坑对手/撤',
