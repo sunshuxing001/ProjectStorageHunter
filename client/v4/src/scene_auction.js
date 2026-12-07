@@ -1,4 +1,5 @@
 import { THEME } from './stage_engine.js';
+import { loadImage } from './assets_manifest.js';
 import {
   gameState,
   rollNewEpisode,
@@ -136,6 +137,9 @@ export class SceneAuction {
     this.flashConeSprite = null;
     this.flashSpotSprite = null;
     this._ownedTextures = [];
+    this._dirtyRelicKey = null;
+    this._dirtyRelicTex = null;
+    this._dirtyRelicCanvas = null;
     this.beaconNodes = [];
     this.sparkles = [];
 
@@ -758,7 +762,7 @@ export class SceneAuction {
       : 'char_hank_neutral');
 
     if (this.relic?.imageKey) {
-      setTex(this.relicSprite, this.relic.imageKey);
+      this._updateDirtyRelicPreview(this.relic.imageKey);
     }
 
     for (let i = 0; i < this.rivalViews.length; i++) {
@@ -767,6 +771,66 @@ export class SceneAuction {
       const pose = st ? st.pose : 'neutral';
       setTex(rv.bust, rv.profile.sprites[pose] || rv.profile.sprites.neutral);
       setTex(rv.paddleSpr, 'prop_paddle');
+    }
+  }
+
+  async _updateDirtyRelicPreview(imageKey) {
+    if (!this.mounted || !this.relicSprite || !imageKey) return;
+    if (this._dirtyRelicKey === imageKey && this._dirtyRelicTex) {
+      this.relicSprite.texture = this._dirtyRelicTex;
+      return;
+    }
+    const token = this._aliveToken;
+    const [relicImg, grimeImg, rustImg] = await Promise.all([
+      loadImage(imageKey),
+      loadImage('tex_grime_mud'),
+      loadImage('tex_oxidation_patina')
+    ]);
+    if (!this.mounted || token !== this._aliveToken || !relicImg || this.relic?.imageKey !== imageKey) return;
+
+    const S = 320;
+    if (!this._dirtyRelicCanvas) {
+      this._dirtyRelicCanvas = document.createElement('canvas');
+      this._dirtyRelicCanvas.width = S;
+      this._dirtyRelicCanvas.height = S;
+    }
+    const ctx = this._dirtyRelicCanvas.getContext('2d');
+    ctx.clearRect(0, 0, S, S);
+    const pad = 12;
+    const maxDim = S - pad * 2;
+    const scale = Math.min(maxDim / Math.max(1, relicImg.width), maxDim / Math.max(1, relicImg.height));
+    const dw = relicImg.width * scale;
+    const dh = relicImg.height * scale;
+    const dx = (S - dw) * 0.5;
+    const dy = (S - dh) * 0.5;
+
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    ctx.drawImage(relicImg, dx, dy, dw, dh);
+
+    ctx.globalCompositeOperation = 'source-atop';
+    if (rustImg) {
+      ctx.globalAlpha = 0.78;
+      ctx.drawImage(rustImg, 0, 0, S, S);
+    }
+    if (grimeImg) {
+      ctx.globalAlpha = 0.90;
+      ctx.drawImage(grimeImg, 0, 0, S, S);
+    }
+    ctx.globalAlpha = 0.24;
+    ctx.fillStyle = '#261a0f';
+    ctx.fillRect(0, 0, S, S);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+
+    if (!this._dirtyRelicTex) {
+      this._dirtyRelicTex = this.engine.PIXI.Texture.from(this._dirtyRelicCanvas);
+    } else if (this._dirtyRelicTex.source) {
+      this._dirtyRelicTex.source.update();
+    }
+    this._dirtyRelicKey = imageKey;
+    if (this.relicSprite && !this.relicSprite.destroyed) {
+      this.relicSprite.texture = this._dirtyRelicTex;
     }
   }
 
@@ -1333,6 +1397,7 @@ export class SceneAuction {
         this.phaseTime = 0;
         this._resultMode = 'dud';
         this._dudSalvage = salvage;
+        this.relicHaloSprite.visible = false;
         this.relicSprite.tint = 0x5d5248;
         this.resultTitle.text = t('auction.dud_won_title');
         this.resultSub.text = t('auction.dud_won_sub', { cash: formatMoney(salvage) });
@@ -2332,6 +2397,16 @@ export class SceneAuction {
       try { tex.destroy(true); } catch (_) {}
     }
     this._ownedTextures = [];
+    if (this._dirtyRelicTex) {
+      try { this._dirtyRelicTex.destroy(true); } catch (_) {}
+      this._dirtyRelicTex = null;
+    }
+    if (this._dirtyRelicCanvas) {
+      this._dirtyRelicCanvas.width = 0;
+      this._dirtyRelicCanvas.height = 0;
+      this._dirtyRelicCanvas = null;
+    }
+    this._dirtyRelicKey = null;
     this.rivalViews = [];
     this.beaconNodes = [];
 
