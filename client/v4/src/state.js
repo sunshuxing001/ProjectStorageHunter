@@ -40,6 +40,7 @@ function makeStarterEpisode() {
     cacheBonus: 0,
     inspected: false,
     xrayUsed: false,
+    xraySignal: 'intact',
     playerStamp: 'genuine',
     flawSpot: { nx: 0.5, ny: 0.5 },
     purchasePrice: 0,
@@ -514,6 +515,19 @@ function pickWeightedKey(dict, overrideId = null, filterFn = null) {
   return entries[0].id;
 }
 
+export function rollXraySignal(outcome, hiddenCacheId = null, forceXraySignal = null) {
+  if (forceXraySignal && ['dud', 'intact', 'seam'].includes(forceXraySignal)) {
+    return forceXraySignal;
+  }
+  if (outcome === 'empty_junk') return 'dud';
+  if (outcome === 'authentic') {
+    if (hiddenCacheId) return Math.random() < 0.80 ? 'seam' : 'intact';
+    return Math.random() < 0.90 ? 'intact' : 'seam';
+  }
+  // counterfeit: ~35% master forgery blends into 'intact', ~65% reveals internal splice 'seam'
+  return Math.random() < 0.35 ? 'intact' : 'seam';
+}
+
 export function rollNewEpisode({
   forceRelicKey = null,
   districtIdx = null,
@@ -521,7 +535,8 @@ export function rollNewEpisode({
   forceOutcome = null,
   forceMutator = null,
   forceAffix = null,
-  forceCache = null
+  forceCache = null,
+  forceXraySignal = null
 } = {}) {
   const prevKey = gameState.episode?.relicKey || gameState.lastRelicKey || null;
   let chosenKey = forceRelicKey && V4_RELICS[forceRelicKey] ? forceRelicKey : null;
@@ -563,6 +578,7 @@ export function rollNewEpisode({
   const hiddenCacheId = (forceCache && HIDDEN_CACHES[forceCache])
     ? forceCache
     : (outcome !== 'empty_junk' && Math.random() < 0.38 ? cacheKeys[Math.floor(Math.random() * cacheKeys.length)] : null);
+  const xraySignal = rollXraySignal(outcome, hiddenCacheId, forceXraySignal);
 
   gameState.lastRelicKey = chosenKey;
   gameState.act = act;
@@ -579,6 +595,7 @@ export function rollNewEpisode({
     cacheBonus: 0,
     inspected: false,
     xrayUsed: false,
+    xraySignal,
     playerStamp: null,
     flawSpot: {
       nx: 0.36 + ((nextId * 37) % 29) / 100,
@@ -765,6 +782,9 @@ export function loadSavedState() {
         cacheBonus: Math.max(0, Math.round(Number(ep.cacheBonus) || 0)),
         inspected: !!ep.inspected,
         xrayUsed: !!ep.xrayUsed,
+        xraySignal: ['dud', 'intact', 'seam'].includes(ep.xraySignal)
+          ? ep.xraySignal
+          : (safeOutcome === 'empty_junk' ? 'dud' : (HIDDEN_CACHES[ep.hiddenCacheId] ? 'seam' : 'intact')),
         playerStamp: safeStamp,
         flawSpot: {
           nx: Math.max(0.25, Math.min(0.75, Number(ep.flawSpot?.nx) || 0.5)),

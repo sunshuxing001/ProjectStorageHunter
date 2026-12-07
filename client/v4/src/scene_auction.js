@@ -918,6 +918,17 @@ export class SceneAuction {
     this.audio?.playShutter?.();
   }
 
+  _isXrayJammed(ep = gameState.episode) {
+    return Boolean(ep && ep.mutatorId === 'blackout' && (ep.districtIdx || 0) >= 2);
+  }
+
+  _getXraySignal(ep = gameState.episode) {
+    if (!ep) return 'intact';
+    if (ep.outcome === 'empty_junk' || ep.xraySignal === 'dud') return 'dud';
+    if (ep.xraySignal === 'seam' || ep.xraySignal === 'intact') return ep.xraySignal;
+    return ep.hiddenCacheId ? 'seam' : 'intact';
+  }
+
   _syncEstRange() {
     const idx = clamp(this.cluesRevealed, 0, this.estRanges.length - 1);
     const [lo, hi] = this.estRanges[idx];
@@ -926,10 +937,11 @@ export class SceneAuction {
     if (this.estPlaque) {
       const ep = gameState.episode;
       if (ep?.xrayUsed) {
-        if (ep?.outcome === 'empty_junk') {
+        const sig = this._getXraySignal(ep);
+        if (sig === 'dud') {
           this.estPlaque.setLabel(t('auction.signal_dud'));
           this.estPlaque.setAccent('crimson');
-        } else if (ep?.outcome === 'counterfeit') {
+        } else if (sig === 'seam') {
           this.estPlaque.setLabel(t('auction.signal_suspect'));
           this.estPlaque.setAccent('brass');
         } else {
@@ -948,12 +960,16 @@ export class SceneAuction {
     if (!this.xrayBtn) return;
     const ep = gameState.episode;
     const cost = Math.max(30, roundToStep(this.startBid * 0.12, 5));
-    if (ep?.xrayUsed) {
+    const isActivePhase = this.phase === 'peek' || this.phase === 'bidding';
+    if (this._isXrayJammed(ep)) {
+      this.xrayBtn.setLabel(t('auction.xray_jammed'));
+      this.xrayBtn.setVariant('slate');
+      this.xrayBtn.setEnabled(isActivePhase);
+    } else if (ep?.xrayUsed) {
       this.xrayBtn.setLabel(t('auction.xray_done'));
       this.xrayBtn.setVariant('emerald');
       this.xrayBtn.setEnabled(false);
     } else {
-      const isActivePhase = this.phase === 'peek' || this.phase === 'bidding';
       this.xrayBtn.setLabel(t('auction.xray_btn', { cost: formatMoney(cost) }));
       this.xrayBtn.setVariant(gameState.cash >= cost ? 'brass' : 'slate');
       this.xrayBtn.setEnabled(isActivePhase);
@@ -1137,6 +1153,10 @@ export class SceneAuction {
     const ep = gameState.episode;
     if (!ep || ep.xrayUsed) return false;
     if (this.phase !== 'peek' && this.phase !== 'bidding') return false;
+    if (this._isXrayJammed(ep)) {
+      this._notifyToast(t('toast.xray_jammed'), 'warn');
+      return false;
+    }
     const cost = Math.max(30, roundToStep(this.startBid * 0.12, 5));
     if (gameState.cash < cost) {
       this._notifyToast(t('toast.no_cash'), 'warn');
@@ -1146,11 +1166,14 @@ export class SceneAuction {
     ep.xrayUsed = true;
     while (this.cluesRevealed < 3) this.revealNextClue();
     this._syncEstRange();
+    this._syncXrayLabel();
     this._refreshBidUi();
     this.estPlaque?.bounce?.(1.12, 0.24);
     this.audio?.playLoupeReveal?.(1.12);
     this._notifyCashChange(-cost);
-    this._notifyToast(t('toast.xray_scanned'), 'info');
+    const sig = this._getXraySignal(ep);
+    const toastKey = sig === 'dud' ? 'toast.xray_dud' : (sig === 'seam' ? 'toast.xray_seam' : 'toast.xray_intact');
+    this._notifyToast(t(toastKey), sig === 'dud' ? 'warn' : 'info');
     saveStateNow();
     return true;
   }
