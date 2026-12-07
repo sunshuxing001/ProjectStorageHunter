@@ -26,6 +26,12 @@ client/crazygames_build/
 client/storage_hunter_crazygames_*.zip
 client/submission/build-manifest.json
 
+# Reddit Devvit build & local state
+reddit/dist/
+reddit/.devvit/
+.env
+.env.*
+
 # Original delivery archive duplicates the versioned PNG masters and report.
 output/imagegen/storage-hunter-delivery.zip
 

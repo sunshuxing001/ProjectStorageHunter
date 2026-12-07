@@ -7,7 +7,11 @@ import {
 import {
   V4_RELICS,
   V4_DISTRICTS,
-  UPGRADE_DEFS
+  UPGRADE_DEFS,
+  PROVENANCE_AFFIXES,
+  HIDDEN_CACHES,
+  AUCTION_MUTATORS,
+  COMMISSION_TEMPLATES
 } from './catalog_v4.js';
 import {
   detectInitialLang,
@@ -27,7 +31,14 @@ import {
   startStarterEpisode,
   ensureAuctionBailout,
   getCheapestStartBid,
-  canAffordAnyUpgrade
+  canAffordAnyUpgrade,
+  enshrineRelic,
+  claimTicketVault,
+  getGalleryCount,
+  getAlignmentSummary,
+  triggerPrestigeCharter,
+  evaluateCommissions,
+  ensureActiveCommissions
 } from './state.js';
 import { StageEngine } from './stage_engine.js';
 import { ShellUI } from './ui_modals.js';
@@ -194,6 +205,14 @@ async function bootstrap() {
       const cur = scenes[activeSceneName];
       cur?.onUpgradesChanged?.(id, level);
     },
+    onPrestigeCharter: () => {
+      if (activeSceneName === 'auction') {
+        rollNewEpisode({ districtIdx: 0, act: 'auction' });
+        switchScene('auction', { instant: true });
+      } else {
+        shell?.syncCash(true);
+      }
+    },
     onResetCareer: () => resetCareerFlow()
   });
   shell.setLoadingProgress(0.12, false);
@@ -214,6 +233,7 @@ async function bootstrap() {
     switchScene: (name, opts) => switchScene(name, opts),
     openUpgradeModal: () => shell?.openUpgradeModal(),
     openMenuModal: () => shell?.openMenuModal(),
+    openGalleryModal: () => shell?.openGalleryModal(),
     closeModal: () => shell?.closeModal(),
     showToast: (msg, kind, dur) => shell?.showToast(msg, kind, dur),
     spawnCashFloat: (delta) => shell?.spawnCashFloat(delta),
@@ -292,6 +312,10 @@ window.__SH_V4__ = {
   V4_RELICS,
   V4_DISTRICTS,
   UPGRADE_DEFS,
+  PROVENANCE_AFFIXES,
+  HIDDEN_CACHES,
+  AUCTION_MUTATORS,
+  COMMISSION_TEMPLATES,
   gameState,
   get engine() {
     return engine;
@@ -318,7 +342,16 @@ window.__SH_V4__ = {
   applyLanguage,
   openUpgradeModal: () => shell?.openUpgradeModal(),
   openMenuModal: () => shell?.openMenuModal(),
+  openGalleryModal: () => shell?.openGalleryModal(),
   closeModal: () => shell?.closeModal(),
+  enshrineRelic,
+  claimTicketVault,
+  getGalleryCount,
+  rollNewEpisode,
+  getAlignmentSummary,
+  triggerPrestigeCharter,
+  evaluateCommissions,
+  ensureActiveCommissions,
   showToast: (msg, kind, dur) => shell?.showToast(msg, kind, dur),
   spawnCashFloat: (delta) => shell?.spawnCashFloat(delta),
   getAuditReport: () => (engine ? engine.getAuditReport() : null),

@@ -48,6 +48,7 @@ export class V4AudioEngine {
     this.sfxGain = null;
 
     this.buffers = Object.create(null);
+    this._inflightAudio = new Map();
     this.decodedPromise = null;
 
     this.userMuted = false;
@@ -143,19 +144,46 @@ export class V4AudioEngine {
     this._decodeAllClips();
   }
 
+  _decodeClipKey(key) {
+    if (!this.ctx || !key || !V4_AUDIO?.[key]) return Promise.resolve(null);
+    if (this.buffers[key]) return Promise.resolve(this.buffers[key]);
+    if (this._inflightAudio.has(key)) return this._inflightAudio.get(key);
+
+    const p = (async () => {
+      try {
+        const url = resolveAssetUrl(V4_AUDIO[key]);
+        const res = await fetch(url);
+        if (!res.ok) return null;
+        const arr = await res.arrayBuffer();
+        const buf = await this.ctx.decodeAudioData(arr);
+        this.buffers[key] = buf;
+        return buf;
+      } catch (_) {
+        return null;
+      } finally {
+        this._inflightAudio.delete(key);
+      }
+    })();
+    this._inflightAudio.set(key, p);
+    return p;
+  }
+
+  _bgmClipForMood(mood) {
+    return mood === 'counter' || mood === 'salon'
+      ? 'bgm_counter'
+      : (mood === 'auction' ? 'bgm_auction' : 'bgm_workshop');
+  }
+
   _decodeAllClips() {
     if (this.decodedPromise || !this.ctx) return;
-    const entries = Object.entries(V4_AUDIO || {});
+    const activeBgm = this._bgmClipForMood(this.currentMood);
+    const activeBgmAliases = new Set([activeBgm, ...(KEY_ALIASES[activeBgm] || [])]);
+    // Decode SFX + current scene BGM first; defer non-active BGMs until scene switch
+    const initialKeys = Object.keys(V4_AUDIO || {}).filter(
+      (k) => !k.startsWith('bgm_') || activeBgmAliases.has(k)
+    );
     this.decodedPromise = Promise.all(
-      entries.map(async ([key, relPath]) => {
-        try {
-          const url = resolveAssetUrl(relPath);
-          const res = await fetch(url);
-          if (!res.ok) return;
-          const arr = await res.arrayBuffer();
-          this.buffers[key] = await this.ctx.decodeAudioData(arr);
-        } catch (_) {}
-      })
+      initialKeys.map((k) => this._decodeClipKey(k))
     ).then(() => {
       if (this.bgmEnabled && !this.isMuted && !this.bgmSource) {
         this.startBgm(this.currentMood);
@@ -252,11 +280,19 @@ export class V4AudioEngine {
   startBgm(mood = 'workshop') {
     this.currentMood = mood;
     if (!this.ctx || !this.bgmEnabled || this.isMuted) return;
-    const desired = mood === 'counter' || mood === 'salon'
-      ? 'bgm_counter'
-      : (mood === 'auction' ? 'bgm_auction' : 'bgm_workshop');
+    const desired = this._bgmClipForMood(mood);
     const resolved = this._resolveBuffer(desired);
-    if (!resolved) return;
+    if (!resolved) {
+      const candidates = [desired, ...(KEY_ALIASES[desired] || [])].filter((k) => Boolean(V4_AUDIO?.[k]));
+      if (candidates.length > 0) {
+        Promise.all(candidates.map((k) => this._decodeClipKey(k))).then(() => {
+          if (this.currentMood === mood && this.bgmEnabled && !this.isMuted) {
+            this.startBgm(mood);
+          }
+        });
+      }
+      return;
+    }
     if (this.bgmSource && this.playingClipKey === resolved.key) return;
     this.stopBgm();
     try {
@@ -501,6 +537,12 @@ export class V4AudioEngine {
   playStamp() {
     this.init();
     this._playSample('sfx_stamp', { gain: 0.92, rate: 1.0, jitter: 0.03 });
+  }
+
+  playLoupeReveal(pitch = 1.0) {
+    this.init();
+    const rate = Math.max(0.75, Math.min(1.5, Number(pitch) || 1.0));
+    this._playSample('sfx_loupe', { gain: 0.82, rate, jitter: 0.03 });
   }
 
   playCoinTick(pitch = 1.0) {

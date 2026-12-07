@@ -16,7 +16,7 @@
  */
 
 import { V4_IMAGES, getLoadedImage, loadImage } from './assets_manifest.js';
-import { getRelic, getRelicTitle } from './catalog_v4.js';
+import { getRelic, getRelicTitle, PROVENANCE_AFFIXES, HIDDEN_CACHES } from './catalog_v4.js';
 import { t, getLang, formatMoney } from './i18n.js';
 import {
   gameState,
@@ -24,7 +24,10 @@ import {
   computeGrade,
   computeAppraisedValue,
   recordCollection,
-  scheduleSave
+  recordTrickStat,
+  evaluateCommissions,
+  scheduleSave,
+  saveStateNow
 } from './state.js';
 import { audioEngine } from './audio.js';
 import { crazyBridge } from './sdk.js';
@@ -44,16 +47,18 @@ const CLIMAX_TOTAL_DURATION = 2.75;
 
 const LAYER_ORDER = ['grime', 'rust', 'polish'];
 const TOOL_FOR_LAYER = { grime: 'sponge', rust: 'brush', polish: 'polish' };
-const LAYER_FOR_TOOL = { sponge: 'grime', brush: 'rust', polish: 'polish' };
+const LAYER_FOR_TOOL = { sponge: 'grime', brush: 'rust', polish: 'polish', uv: 'grime' };
 const TOOL_IMAGE_KEYS = {
   sponge: 'tool_sponge',
   brush: 'tool_brass_brush',
-  polish: 'tool_buff_wheel'
+  polish: 'tool_buff_wheel',
+  uv: 'tool_uv_loupe'
 };
 const LAYER_COLORS = {
   grime: 0x4fd1c5,
   rust: 0xe69c3a,
-  polish: 0xf4cf76
+  polish: 0xf4cf76,
+  uv: 0xa855f7
 };
 
 function clamp(v, lo, hi) {
@@ -166,6 +171,13 @@ export class SceneWorkshop {
     this.scratchWarnGfx = null;
     this.gradeStampSprite = null;
     this.gradeStampGlow = null;
+    this.uvHintGfx = null;
+    this.uvBtnPulseGfx = null;
+    this.uvBeamGfx = null;
+    this.uvMarkSprite = null;
+    this.cacheSeamSprite = null;
+    this.cacheGlintGfx = null;
+    this.cachePopSprite = null;
 
     // UI widgets
     this.toolButtons = {};
@@ -175,6 +187,8 @@ export class SceneWorkshop {
     this.toolPillText = null;
     this.valuePlaque = null;
     this.sellBtn = null;
+    this.stampGenuineBtn = null;
+    this.stampReplicaBtn = null;
 
     // Offscreen canvases for 3-layer silhouette-clipped scrubbing
     this.maskCvs = null;
@@ -229,11 +243,18 @@ export class SceneWorkshop {
     this.surfacesReady = false;
     this.compositeDirty = false;
     this.activeTool = 'sponge';
-    this.unlockedTools = { sponge: true, brush: false, polish: false };
+    this.unlockedTools = { sponge: true, brush: false, polish: false, uv: false };
     this.layerProgress = { grime: 0, rust: 0, polish: 0 };
     this.layerCleared = { grime: false, rust: false, polish: false };
     this.quarterChimed = { grime: 0, rust: 0, polish: 0 };
     this.phase = 'scrubbing'; // 'scrubbing' | 'wind_sweep' | 'climax' | 'ready'
+    this.inspectCanvasPos = { cx: 360, cy: 360 };
+    this.cacheCanvasPos = { cx: 430, cy: 430 };
+    this.cachePopTimer = 0;
+    this._lastDirtyUvToastAt = 0;
+    this._uvAutoSweep = null;
+    this._uvLastScreen = null;
+    this._batchedScrubDirty = null;
 
     // Wind-sweep auto-finish state
     this.windSweep = null;
@@ -349,6 +370,23 @@ export class SceneWorkshop {
     this.sellBtn?.destroyWidget?.();
     this.sellBtn = null;
 
+    this.stampGenuineBtn?.destroyWidget?.();
+    this.stampGenuineBtn = null;
+
+    this.stampReplicaBtn?.destroyWidget?.();
+    this.stampReplicaBtn = null;
+
+    this.uvHintGfx = null;
+    this.uvBtnPulseGfx = null;
+    this.uvBeamGfx = null;
+    this.uvMarkSprite = null;
+    this._uvAutoSweep = null;
+    this._uvLastScreen = null;
+    this._batchedScrubDirty = null;
+    this.cacheSeamSprite = null;
+    this.cacheGlintGfx = null;
+    this.cachePopSprite = null;
+
     if (this.toolPillText) {
       this.engine.unregisterText('workshop_tool_name');
       this.toolPillText = null;
@@ -378,6 +416,34 @@ export class SceneWorkshop {
       try { this.relicShadowTex.destroy(true); } catch (_) {}
       this.relicShadowTex = null;
     }
+
+    // Release 11 offscreen canvas pixel backing stores (~23 MB) when leaving Workshop
+    const cvsFields = [
+      ['maskCvs', 'maskCtx'],
+      ['cleanCvs', 'cleanCtx'],
+      ['grimeCvs', 'grimeCtx'],
+      ['rustCvs', 'rustCtx'],
+      ['hazeCvs', 'hazeCtx'],
+      ['lusterCvs', 'lusterCtx'],
+      ['compositeCvs', 'compositeCtx'],
+      ['sheenCvs', 'sheenCtx'],
+      ['keyLightCvs', 'keyLightCtx'],
+      ['relicShadowCvs', 'relicShadowCtx'],
+      ['shadowTintCvs', 'shadowTintCtx']
+    ];
+    for (const [cName, ctxName] of cvsFields) {
+      const cvs = this[cName];
+      if (cvs) {
+        try {
+          cvs.width = 0;
+          cvs.height = 0;
+        } catch (_) {}
+      }
+      this[cName] = null;
+      this[ctxName] = null;
+    }
+    this.alphaPixels = null;
+    this._batchedScrubDirty = null;
 
     this.particles = [];
     this.particlePool = [];
@@ -638,11 +704,46 @@ export class SceneWorkshop {
     this.gradeStampSprite.anchor.set(0.5);
     this.gradeStampSprite.visible = false;
     this.fxOverlayLayer.addChild(this.gradeStampSprite);
+
+    this.uvMarkSprite = new this.PIXI.Sprite(this.PIXI.Texture.EMPTY);
+    this.uvMarkSprite.anchor.set(0.5);
+    this.uvMarkSprite.visible = false;
+    this.fxOverlayLayer.addChild(this.uvMarkSprite);
+
+    this.cacheGlintGfx = new this.PIXI.Graphics();
+    this.cacheGlintGfx.circle(0, 0, 22).fill({ color: THEME.brassBright, alpha: 0.24 });
+    this.cacheGlintGfx.circle(0, 0, 20).stroke({ color: THEME.brassBright, width: 2.0, alpha: 0.88 });
+    this.cacheGlintGfx.visible = false;
+    this.fxOverlayLayer.addChild(this.cacheGlintGfx);
+
+    this.cacheSeamSprite = new this.PIXI.Sprite(this.PIXI.Texture.EMPTY);
+    this.cacheSeamSprite.anchor.set(0.5);
+    this.cacheSeamSprite.visible = false;
+    this.fxOverlayLayer.addChild(this.cacheSeamSprite);
+
+    this.cachePopSprite = new this.PIXI.Sprite(this.PIXI.Texture.EMPTY);
+    this.cachePopSprite.anchor.set(0.5);
+    this.cachePopSprite.visible = false;
+    this.fxOverlayLayer.addChild(this.cachePopSprite);
+
+    this.uvHintGfx = new this.PIXI.Graphics();
+    this.uvHintGfx.visible = false;
+    this.fxOverlayLayer.addChild(this.uvHintGfx);
+
+    this.uvBeamGfx = new this.PIXI.Graphics();
+    this.uvBeamGfx.visible = false;
+    this.fxOverlayLayer.addChild(this.uvBeamGfx);
   }
 
   _buildHudWidgets() {
-    // 3 Circular Illustrated Tool Buttons (sponge, brush, polish) — ZERO text underneath icons!
-    for (const toolId of ['sponge', 'brush', 'polish']) {
+    this.uvBtnPulseGfx = new this.PIXI.Graphics();
+    this.uvBtnPulseGfx.circle(0, 0, 39).fill({ color: 0xa855f7, alpha: 0.26 });
+    this.uvBtnPulseGfx.circle(0, 0, 38).stroke({ color: 0xe9d5ff, width: 2.4, alpha: 0.88 });
+    this.uvBtnPulseGfx.visible = false;
+    this.uiLayer.addChild(this.uvBtnPulseGfx);
+
+    // 4 Circular Illustrated Tool Buttons (sponge, brush, polish, uv) — ZERO text underneath icons!
+    for (const toolId of ['sponge', 'brush', 'polish', 'uv']) {
       const iconKey = TOOL_IMAGE_KEYS[toolId];
       const tex = this.engine.getTexture(iconKey);
       const btn = this.engine.createCircleToolButton({
@@ -731,6 +832,39 @@ export class SceneWorkshop {
     });
     this.sellBtn.visible = false;
     this.uiLayer.addChild(this.sellBtn);
+
+    // Genuine / Replica decision stamps (shown on climax Beat 5 for non-starter lots)
+    this.stampGenuineBtn = this.engine.createButton({
+      id: 'btn_workshop_stamp_genuine',
+      label: t('workshop.stamp_genuine'),
+      x: 0,
+      y: 0,
+      w: 176,
+      h: 52,
+      variant: 'emerald',
+      fontSize: 16,
+      isMain: true,
+      audio: this.audio,
+      onClick: () => this.stampDecision('genuine')
+    });
+    this.stampGenuineBtn.visible = false;
+    this.uiLayer.addChild(this.stampGenuineBtn);
+
+    this.stampReplicaBtn = this.engine.createButton({
+      id: 'btn_workshop_stamp_replica',
+      label: t('workshop.stamp_replica'),
+      x: 0,
+      y: 0,
+      w: 176,
+      h: 52,
+      variant: 'brass',
+      fontSize: 16,
+      isMain: true,
+      audio: this.audio,
+      onClick: () => this.stampDecision('replica')
+    });
+    this.stampReplicaBtn.visible = false;
+    this.uiLayer.addChild(this.stampReplicaBtn);
   }
 
   // =========================================================================
@@ -749,6 +883,26 @@ export class SceneWorkshop {
     this.climax = null;
     this.scratchesList = [];
     this.wetTrails = [];
+    if (this.uvBeamGfx) this.uvBeamGfx.visible = false;
+    if (this.uvMarkSprite) this.uvMarkSprite.visible = false;
+    if (this.cacheSeamSprite) this.cacheSeamSprite.visible = false;
+    if (this.cacheGlintGfx) this.cacheGlintGfx.visible = false;
+    if (this.cachePopSprite) this.cachePopSprite.visible = false;
+    this.cachePopTimer = 0;
+    if (this.stampGenuineBtn) this.stampGenuineBtn.visible = false;
+    if (this.stampReplicaBtn) this.stampReplicaBtn.visible = false;
+
+    if (!ep.isStarter) {
+      this.engine.ensureTexture?.('tool_uv_loupe');
+      this.engine.ensureTexture?.('decal_uv_forgery');
+      this.engine.ensureTexture?.('decal_wax_seal');
+      this.engine.ensureTexture?.('decal_serial_plate');
+      this.engine.ensureTexture?.('decal_archive_label');
+      this.engine.ensureTexture?.('decal_secret_seam');
+      if (ep.hiddenCacheId && HIDDEN_CACHES[ep.hiddenCacheId]) {
+        this.engine.ensureTexture?.(HIDDEN_CACHES[ep.hiddenCacheId].imageKey);
+      }
+    }
 
     // Ensure relic image & all 3 dirt textures are loaded
     const [relicImg, grimeImg, rustImg, hazeImg] = await Promise.all([
@@ -811,15 +965,32 @@ export class SceneWorkshop {
 
     // 6. Configure tool unlock progression & active tool
     const isStarterFirstPlay = !!ep.isStarter && !gameState.tutorialDone;
+    const allowUv = !ep.isStarter;
     if (isStarterFirstPlay) {
       this.unlockedTools = {
         sponge: true,
         brush: this.layerCleared.grime,
-        polish: this.layerCleared.grime && this.layerCleared.rust
+        polish: this.layerCleared.grime && this.layerCleared.rust,
+        uv: false
       };
     } else {
-      // After Stage-0 tutorial, all 3 tools are available (allows gentle scratch penalty if misused!)
-      this.unlockedTools = { sponge: true, brush: true, polish: true };
+      // After Stage-0 tutorial, all scrubbers + UV Loupe (for non-starter lots) are available
+      this.unlockedTools = { sponge: true, brush: true, polish: true, uv: allowUv };
+    }
+    if (this.toolButtons.uv) {
+      this.toolButtons.uv.visible = allowUv;
+    }
+
+    this._uvAutoSweep = null;
+    this._uvLastScreen = null;
+    this._batchedScrubDirty = null;
+    if (this.uvHintGfx) this.uvHintGfx.visible = false;
+    if (this.uvBtnPulseGfx) this.uvBtnPulseGfx.visible = false;
+
+    this.inspectCanvasPos = this._computeInspectCanvasPos(ep);
+    this.cacheCanvasPos = this._computeCacheCanvasPos();
+    if (ep.inspected && allowUv) {
+      this._showUvMarkSprite(ep);
     }
 
     if (!this.layerCleared.grime) {
@@ -841,6 +1012,7 @@ export class SceneWorkshop {
     }
 
     this.surfacesReady = true;
+    this._syncCacheSeamVisibility();
     this._refreshCompositeCanvas();
     this._syncToolButtonsUI();
     this._syncProgressUI();
@@ -1103,22 +1275,15 @@ export class SceneWorkshop {
     if (!cCtx) return;
     cCtx.clearRect(0, 0, CANVAS_SIZE, CANVAS_SIZE);
 
-    // 1. Base clean relic (with gentle contrast/saturation lift once polished)
+    // 1. Base clean relic (zero CSS ctx.filter so iOS WebKit stays 100% GPU-accelerated!)
     const pol = this.layerProgress.polish || 0;
-    cCtx.save();
-    if (pol > 0.15) {
-      const sat = (1 + pol * 0.12).toFixed(3);
-      const con = (1 + pol * 0.08).toFixed(3);
-      const bri = (1 + pol * 0.06).toFixed(3);
-      cCtx.filter = `brightness(${bri}) contrast(${con}) saturate(${sat})`;
-    }
     cCtx.drawImage(this.cleanCvs, 0, 0);
-    cCtx.restore();
 
-    // 2. Real specular sheen intensification from buffing
+    // 2. Hardware-accelerated specular sheen intensification from buffing
     if (pol > 0.01) {
       cCtx.save();
       cCtx.globalCompositeOperation = 'screen';
+      cCtx.globalAlpha = clamp(0.85 + pol * 0.25, 0, 1);
       cCtx.drawImage(this.lusterCvs, 0, 0);
       cCtx.restore();
     }
@@ -1263,6 +1428,9 @@ export class SceneWorkshop {
       this._triggerWindSweepAutoFinish(layer);
     }
 
+    if (layer === 'grime') {
+      this._syncCacheSeamVisibility();
+    }
     this._syncProgressUI();
     return ratio;
   }
@@ -1358,8 +1526,9 @@ export class SceneWorkshop {
     }
   }
 
-  _applyScrubDab(cx, cy, speed01 = 0.65, vx = 0, vy = 0, discreteCall = false) {
+  _applyScrubDab(cx, cy, speed01 = 0.65, vx = 0, vy = 0, discreteCall = false, deferGridSync = false) {
     if (!this.surfacesReady || (this.phase !== 'scrubbing')) return false;
+    if (this.activeTool === 'uv') return false;
     if (!this._isPointOnRelicCanvas(cx, cy)) return false;
 
     // Fade out Stage-0 FTUE hand immediately on first real contact
@@ -1399,18 +1568,43 @@ export class SceneWorkshop {
     this._eraseRadialDab(ctx, cx, cy, r, brushAlpha);
 
     // Brass brush can also gently thin stubborn grime overhang beneath it
+    let touchedGrime = false;
     if (tool === 'brush' && !this.layerCleared.grime) {
       this._eraseRadialDab(this.grimeCtx, cx, cy, r * 0.72, brushAlpha * 0.45);
-      this._refreshGridRegion(cx - r, cy - r, cx + r, cy + r, 'grime');
-      this._recomputeLayerProgress('grime');
+      touchedGrime = true;
+      if (!deferGridSync) {
+        this._refreshGridRegion(cx - r, cy - r, cx + r, cy + r, 'grime');
+        this._recomputeLayerProgress('grime');
+      }
     }
 
     if (tool === 'polish') {
       this._paintLusterDab(cx, cy, r, clamp(0.42 * powerMult, 0.3, 0.9));
     }
 
-    this._refreshGridRegion(cx - r, cy - r, cx + r, cy + r, targetLayer);
-    this._recomputeLayerProgress(targetLayer);
+    if (deferGridSync) {
+      if (!this._batchedScrubDirty) {
+        this._batchedScrubDirty = {
+          minX: cx - r,
+          minY: cy - r,
+          maxX: cx + r,
+          maxY: cy + r,
+          targetLayer,
+          touchedGrime
+        };
+      } else {
+        const b = this._batchedScrubDirty;
+        b.minX = Math.min(b.minX, cx - r);
+        b.minY = Math.min(b.minY, cy - r);
+        b.maxX = Math.max(b.maxX, cx + r);
+        b.maxY = Math.max(b.maxY, cy + r);
+        b.targetLayer = targetLayer;
+        b.touchedGrime = b.touchedGrime || touchedGrime;
+      }
+    } else {
+      this._refreshGridRegion(cx - r, cy - r, cx + r, cy + r, targetLayer);
+      this._recomputeLayerProgress(targetLayer);
+    }
     this.compositeDirty = true;
 
     // Material-specific visual feedback: trails & particles
@@ -1472,14 +1666,324 @@ export class SceneWorkshop {
     this.toolButtons.brush?.bounce?.(1.22, 0.28);
   }
 
+  _computeInspectCanvasPos(ep) {
+    const [rx, ry, rw, rh] = this.relicDrawRect;
+    const fx = Number(ep?.flawSpot?.nx ?? 0.5);
+    const fy = Number(ep?.flawSpot?.ny ?? 0.5);
+    const tx = rx + clamp(fx, 0.24, 0.76) * rw;
+    const ty = ry + clamp(fy, 0.24, 0.76) * rh;
+    if (this._isPointOnRelicCanvas(tx, ty)) {
+      return { cx: tx, cy: ty };
+    }
+    const cx0 = rx + rw * 0.5;
+    const cy0 = ry + rh * 0.5;
+    for (let rad = 16; rad <= RELIC_BOX * 0.42; rad += 16) {
+      for (let a = 0; a < Math.PI * 2; a += 0.5) {
+        const px = cx0 + Math.cos(a) * rad;
+        const py = cy0 + Math.sin(a) * rad;
+        if (this._isPointOnRelicCanvas(px, py)) {
+          return { cx: px, cy: py };
+        }
+      }
+    }
+    return { cx: cx0, cy: cy0 };
+  }
+
+  _positionUvMarkSprite() {
+    if (!this.uvMarkSprite || !this.uvMarkSprite.visible) return;
+    const { sx, sy } = this._canvasToScreen(this.inspectCanvasPos.cx, this.inspectCanvasPos.cy);
+    this.uvMarkSprite.position.set(sx, sy);
+    if (this.uvMarkSprite.texture && this.uvMarkSprite.texture.width > 0) {
+      const target = clamp(this.relicScreen.size * 0.16, 44, 72);
+      const s = target / Math.max(this.uvMarkSprite.texture.width, this.uvMarkSprite.texture.height);
+      this.uvMarkSprite.scale.set(s);
+    }
+  }
+
+  _showUvMarkSprite(ep) {
+    if (!this.uvMarkSprite) return;
+    const isFake = ep?.outcome === 'counterfeit';
+    const affixDef = !isFake && ep?.provenanceId ? PROVENANCE_AFFIXES[ep.provenanceId] : null;
+    const decalKey = isFake ? 'decal_uv_forgery' : (affixDef?.decalKey || 'decal_wax_seal');
+    const tex = this.engine.getTexture(decalKey);
+    this.uvMarkSprite.visible = true;
+    this.uvMarkSprite.alpha = 0.94;
+    this.uvMarkSprite.tint = isFake ? 0xe9d5ff : 0xfff3c4;
+    if (tex && tex !== this.PIXI.Texture.EMPTY) {
+      this.uvMarkSprite.texture = tex;
+      this._positionUvMarkSprite();
+    } else {
+      this.engine.ensureTexture(decalKey).then((loaded) => {
+        if (!this.mounted || !this.uvMarkSprite || this.uvMarkSprite.destroyed) return;
+        this.uvMarkSprite.texture = loaded;
+        this._positionUvMarkSprite();
+      });
+    }
+  }
+
+  _computeCacheCanvasPos() {
+    const [rx, ry, rw, rh] = this.relicDrawRect;
+    const candidates = [[0.64, 0.62], [0.36, 0.62], [0.64, 0.38], [0.5, 0.66]];
+    for (const [fx, fy] of candidates) {
+      const tx = rx + fx * rw;
+      const ty = ry + fy * rh;
+      if (this._isPointOnRelicCanvas(tx, ty) && Math.hypot(tx - this.inspectCanvasPos.cx, ty - this.inspectCanvasPos.cy) >= 74) {
+        return { cx: tx, cy: ty };
+      }
+    }
+    return { cx: rx + rw * 0.56, cy: ry + rh * 0.62 };
+  }
+
+  _positionCacheSeamSprite() {
+    if (!this.cacheSeamSprite || !this.cacheSeamSprite.visible) return;
+    const { sx, sy } = this._canvasToScreen(this.cacheCanvasPos.cx, this.cacheCanvasPos.cy);
+    this.cacheSeamSprite.position.set(sx, sy);
+    if (this.cacheSeamSprite.texture && this.cacheSeamSprite.texture.width > 0) {
+      const target = clamp(this.relicScreen.size * 0.22, 56, 88);
+      const s = target / Math.max(this.cacheSeamSprite.texture.width, this.cacheSeamSprite.texture.height);
+      this.cacheSeamSprite.scale.set(s);
+    }
+    if (this.cacheGlintGfx) {
+      this.cacheGlintGfx.visible = true;
+      this.cacheGlintGfx.position.set(sx, sy);
+    }
+  }
+
+  _syncCacheSeamVisibility() {
+    const ep = gameState.episode;
+    const readyToShow = Boolean(
+      this.surfacesReady &&
+      ep &&
+      !ep.isStarter &&
+      ep.hiddenCacheId &&
+      !ep.cacheFound &&
+      (this.layerCleared.grime || this.layerProgress.grime >= 0.72)
+    );
+    if (!this.cacheSeamSprite) return;
+    if (!readyToShow) {
+      this.cacheSeamSprite.visible = false;
+      if (this.cacheGlintGfx) this.cacheGlintGfx.visible = false;
+      return;
+    }
+    this.cacheSeamSprite.visible = true;
+    const tex = this.engine.getTexture('decal_secret_seam');
+    if (tex && tex !== this.PIXI.Texture.EMPTY) {
+      this.cacheSeamSprite.texture = tex;
+      this._positionCacheSeamSprite();
+    } else {
+      this.engine.ensureTexture('decal_secret_seam').then((loaded) => {
+        if (!this.mounted || !this.cacheSeamSprite || this.cacheSeamSprite.destroyed) return;
+        this.cacheSeamSprite.texture = loaded;
+        this._positionCacheSeamSprite();
+      });
+    }
+  }
+
+  openHiddenCacheNow() {
+    const ep = gameState.episode;
+    if (!ep || ep.isStarter || !ep.hiddenCacheId || ep.cacheFound) return false;
+    const cacheDef = HIDDEN_CACHES[ep.hiddenCacheId];
+    if (!cacheDef) return false;
+    const relic = getRelic(ep.relicKey);
+    const bonus = Math.max(40, Math.round((relic.startBid * (cacheDef.bonusRatio || 0.34)) / 5) * 5);
+
+    ep.cacheFound = true;
+    ep.cacheBonus = bonus;
+    gameState.cash = Math.round((gameState.cash || 0) + bonus);
+    recordTrickStat('cachesFound');
+
+    if (this.cacheSeamSprite) this.cacheSeamSprite.visible = false;
+    if (this.cacheGlintGfx) this.cacheGlintGfx.visible = false;
+
+    const { sx, sy } = this._canvasToScreen(this.cacheCanvasPos.cx, this.cacheCanvasPos.cy);
+    if (this.cachePopSprite) {
+      this.cachePopSprite.visible = true;
+      this.cachePopSprite.alpha = 1;
+      this.cachePopSprite.position.set(sx, sy);
+      const tex = this.engine.getTexture(cacheDef.imageKey);
+      if (tex && tex !== this.PIXI.Texture.EMPTY) {
+        this.cachePopSprite.texture = tex;
+        const sc = 76 / Math.max(1, Math.max(tex.width, tex.height));
+        this.cachePopSprite.scale.set(sc);
+      } else {
+        this.engine.ensureTexture(cacheDef.imageKey).then((loaded) => {
+          if (!this.mounted || !this.cachePopSprite || this.cachePopSprite.destroyed) return;
+          this.cachePopSprite.texture = loaded;
+          const sc = 76 / Math.max(1, Math.max(loaded.width, loaded.height));
+          this.cachePopSprite.scale.set(sc);
+        });
+      }
+      this.cachePopTimer = 1.65;
+    }
+
+    this.audio?.playFanfare?.();
+    this._spawnParticles('polish', sx, sy, 16, 0, -40);
+    this.hooks.syncCash?.(true);
+    this.hooks.spawnCashFloat?.(bonus);
+    this.onShowToast(t('workshop.cache_found', { cash: formatMoney(bonus) }), 'success');
+
+    const done = evaluateCommissions({ kind: 'cache_found', ep });
+    for (const ct of done) {
+      this.hooks.syncCash?.(true);
+      this.hooks.spawnCashFloat?.(ct.rewardCash);
+      this.onShowToast(t('toast.contract_done', { cash: formatMoney(ct.rewardCash) }), 'success');
+    }
+    saveStateNow();
+    return true;
+  }
+
+  _drawUvBeamAt(sx, sy) {
+    if (!this.uvBeamGfx) return;
+    this._uvLastScreen = { x: sx, y: sy };
+    const ep = gameState.episode;
+    const { cx, cy } = this._screenToCanvas(sx, sy);
+    const dist = Math.hypot(cx - this.inspectCanvasPos.cx, cy - this.inspectCanvasPos.cy);
+    const prox = clamp(1 - dist / 240, 0, 1);
+    const isHot = prox > 0.55;
+    const strokeCol = isHot
+      ? (ep?.outcome === 'counterfeit' ? 0xf43f5e : 0x34d399)
+      : 0xe9d5ff;
+
+    this.uvBeamGfx.visible = true;
+    this.uvBeamGfx.clear();
+    this.uvBeamGfx.circle(sx, sy, 56).fill({ color: 0xa855f7, alpha: 0.22 + prox * 0.14 });
+    this.uvBeamGfx.circle(sx, sy, 36).fill({ color: 0xc084fc, alpha: 0.20 + prox * 0.15 });
+    this.uvBeamGfx.circle(sx, sy, 56).stroke({ color: strokeCol, width: 3.0, alpha: 0.92 });
+    this.uvBeamGfx.circle(sx, sy, 60).stroke({ color: THEME.brassBright, width: 3.2, alpha: 0.96 });
+    // Precision loupe reticle ticks at N / S / E / W
+    const rOut = 48;
+    const rIn = 38;
+    this.uvBeamGfx.moveTo(sx, sy - rOut).lineTo(sx, sy - rIn)
+      .moveTo(sx, sy + rIn).lineTo(sx, sy + rOut)
+      .moveTo(sx - rOut, sy).lineTo(sx - rIn, sy)
+      .moveTo(sx + rIn, sy).lineTo(sx + rOut, sy)
+      .stroke({ color: 0xfef3c7, width: 1.6, alpha: 0.78 });
+  }
+
+  _canUvReachInspectSpot() {
+    if (this.layerCleared.grime) return true;
+    const gxCell = clamp(Math.floor((this.inspectCanvasPos.cx - RELIC_PAD) / CELL_PX), 0, GRID_N - 1);
+    const gyCell = clamp(Math.floor((this.inspectCanvasPos.cy - RELIC_PAD) / CELL_PX), 0, GRID_N - 1);
+    const idx = gyCell * GRID_N + gxCell;
+    const gMax = this.layerMax.grime[idx];
+    const gRatio = gMax > 0 ? this.layerCur.grime[idx] / gMax : 0;
+    return gRatio <= 0.72;
+  }
+
+  _handleUvBeamAt(gx, gy) {
+    const ep = gameState.episode;
+    if (!ep || ep.isStarter || !this.surfacesReady) return false;
+    this._drawUvBeamAt(gx, gy);
+    if (ep.inspected) return true;
+
+    const { cx, cy } = this._screenToCanvas(gx, gy);
+    const dist = Math.hypot(cx - this.inspectCanvasPos.cx, cy - this.inspectCanvasPos.cy);
+    if (dist > 98) return false;
+
+    if (!this._canUvReachInspectSpot()) {
+      const now = performance.now();
+      if (now - this._lastDirtyUvToastAt > 2200) {
+        this._lastDirtyUvToastAt = now;
+        this.onShowToast(t('workshop.uv_dirty'), 'warn');
+        this.toolButtons.sponge?.bounce?.(1.18, 0.24);
+      }
+      return false;
+    }
+    return this.inspectSpotNow();
+  }
+
+  inspectSpotNow() {
+    const ep = gameState.episode;
+    if (!ep) return false;
+    this._uvAutoSweep = null;
+    ep.inspected = true;
+    ep.appraisedValue = computeAppraisedValue(ep.relicKey, ep.grade || 'A', 1.0, ep.playerStamp || 'genuine', ep);
+    this._showUvMarkSprite(ep);
+    if (this.uvHintGfx) this.uvHintGfx.visible = false;
+    if (this.uvBtnPulseGfx) this.uvBtnPulseGfx.visible = false;
+    const { sx, sy } = this._canvasToScreen(this.inspectCanvasPos.cx, this.inspectCanvasPos.cy);
+    this.audio?.playLoupeReveal?.(1.05);
+    this._spawnParticles('polish', sx, sy, 14, 0, 0);
+
+    const isFake = ep.outcome === 'counterfeit';
+    const aff = !isFake && ep.provenanceId ? PROVENANCE_AFFIXES[ep.provenanceId] : null;
+    const lang = getLang();
+    if (isFake) {
+      this.onShowToast(t('workshop.uv_found_fake'), 'warn');
+      if (this.valuePlaque && this.valuePlaque.visible) {
+        this.valuePlaque.setLabel(t('workshop.forgery_alert'));
+        this.valuePlaque.setValue(formatMoney(ep.appraisedValue), THEME.crimsonBright);
+      }
+    } else if (aff && aff.id !== 'standard_issue') {
+      const lbl = aff.label?.[lang] || aff.label?.en || '';
+      this.onShowToast(t('workshop.uv_affix_found', { label: lbl }), 'success');
+      if (this.valuePlaque && this.valuePlaque.visible) {
+        this.valuePlaque.setValue(formatMoney(ep.appraisedValue), THEME.emeraldBright);
+        this.valuePlaque.bounce?.(1.12, 0.24);
+      }
+    } else {
+      const lbl = aff?.label?.[lang] || '';
+      this.onShowToast(lbl ? t('workshop.uv_affix_found', { label: lbl }) : t('workshop.uv_found_real'), 'success');
+      if (this.valuePlaque && this.valuePlaque.visible) {
+        this.valuePlaque.setValue(formatMoney(ep.appraisedValue), THEME.emeraldBright);
+        this.valuePlaque.bounce?.(1.10, 0.22);
+      }
+    }
+    if (this.stampReplicaBtn && this.stampReplicaBtn.visible) {
+      const repVal = computeAppraisedValue(ep.relicKey, ep.grade || 'A', 1.0, 'replica', ep);
+      this.stampReplicaBtn.setLabel(t('workshop.stamp_replica_val', { cash: formatMoney(repVal) }));
+    }
+    scheduleSave();
+    return true;
+  }
+
+  stampDecision(choice) {
+    if (choice !== 'genuine' && choice !== 'replica') return false;
+    if (this.phase !== 'ready' && this.phase !== 'climax') return false;
+    const ep = gameState.episode;
+    if (!ep) return false;
+
+    ep.playerStamp = choice;
+    ep.appraisedValue = computeAppraisedValue(ep.relicKey, ep.grade || 'A', 1.0, choice, ep);
+    this.audio?.stopScrub?.();
+    this.audio?.playStamp?.();
+    this.engine.addShake(0.42);
+    this.engine.resetCamera(0.25);
+    gameState.act = 'counter';
+    saveStateNow();
+    if (typeof this.hooks?.switchScene === 'function') {
+      this.hooks.switchScene('counter', { direction: 1 });
+    } else if (typeof this.onProceedToCounter === 'function') {
+      this.onProceedToCounter();
+    }
+    return true;
+  }
+
   selectTool(toolId, { autoSwitch = false, userInitiated = false } = {}) {
     if (!TOOL_IMAGE_KEYS[toolId]) return false;
     if (!this.unlockedTools[toolId]) return false;
-    if (this.phase === 'climax' || this.phase === 'ready') return false;
+    if (this.phase === 'climax') {
+      if (toolId === 'uv' && this.climax?.ctaShown) {
+        this.phase = 'ready';
+      } else {
+        return false;
+      }
+    }
+    if (this.phase === 'ready' && toolId !== 'uv') return false;
 
+    const ep = gameState.episode;
+    if (toolId === 'uv' && userInitiated && (!ep || ep.isStarter)) return false;
+
+    const wasUv = this.activeTool === 'uv';
     const changed = this.activeTool !== toolId;
     this.activeTool = toolId;
     this.audio?.stopScrub?.();
+
+    if (toolId !== 'uv') {
+      this._uvAutoSweep = null;
+      if (this.uvBeamGfx) this.uvBeamGfx.visible = false;
+      if (this.uvHintGfx) this.uvHintGfx.visible = false;
+    }
 
     const tex = this.engine.getTexture(TOOL_IMAGE_KEYS[toolId]);
     if (this.toolCursorSprite && tex !== this.PIXI.Texture.EMPTY) {
@@ -1489,6 +1993,32 @@ export class SceneWorkshop {
 
     this._syncToolButtonsUI();
     this._syncProgressUI();
+
+    if (toolId === 'uv' && userInitiated && ep && !ep.isStarter) {
+      const targetPos = this._canvasToScreen(this.inspectCanvasPos.cx, this.inspectCanvasPos.cy);
+      if (ep.inspected) {
+        this._drawUvBeamAt(targetPos.sx, targetPos.sy);
+        this.audio?.playLoupeReveal?.(1.0);
+        this.onShowToast(t('workshop.uv_already'), 'info');
+      } else if (wasUv) {
+        if (!this._canUvReachInspectSpot()) {
+          this.onShowToast(t('workshop.uv_dirty'), 'warn');
+          this.toolButtons.sponge?.bounce?.(1.18, 0.24);
+        } else {
+          const startPos = this._uvLastScreen || { x: this.relicScreen.cx, y: this.relicScreen.cy };
+          this._uvAutoSweep = {
+            elapsed: 0,
+            dur: 0.42,
+            startX: startPos.x,
+            startY: startPos.y
+          };
+          this._drawUvBeamAt(startPos.x, startPos.y);
+        }
+      } else {
+        this._drawUvBeamAt(this.relicScreen.cx, this.relicScreen.cy);
+        this.onShowToast(t('workshop.uv_prompt'), 'info');
+      }
+    }
 
     if (autoSwitch || (userInitiated && changed)) {
       this.toolButtons[toolId]?.bounce?.(1.24, 0.26);
@@ -1503,7 +2033,7 @@ export class SceneWorkshop {
   _startClimaxFinale() {
     const ep = gameState.episode;
     const grade = computeGrade(1.0, ep?.scratches || 0);
-    const appraised = computeAppraisedValue(ep?.relicKey || 'gramophone', grade, 1.0);
+    const appraised = computeAppraisedValue(ep?.relicKey || 'gramophone', grade, 1.0, 'genuine', ep);
     const startValue = ep?.isStarter ? 0 : (ep?.purchasePrice || 0);
 
     if (ep) {
@@ -1523,12 +2053,14 @@ export class SceneWorkshop {
     if (this.toolCursorContainer) this.toolCursorContainer.visible = false;
     this.audio?.stopScrub?.();
 
-    // Hide scrubbing UI widgets so the stage belongs 100% to the shiny relic + seal + CTA
+    // Hide all tool buttons during Climax beats 1-4; UV Loupe reappears cleanly at Beat 5
     for (const key of Object.keys(this.toolButtons)) {
       if (this.toolButtons[key]) this.toolButtons[key].visible = false;
     }
+    if (this.uvBeamGfx) this.uvBeamGfx.visible = false;
     if (this.progressRing) this.progressRing.visible = false;
     if (this.toolPillContainer) this.toolPillContainer.visible = false;
+    this._syncCacheSeamVisibility();
 
     // Prepare illustrated Grade Seal texture
     const stampKey = `stamp_grade_${grade.toLowerCase()}`;
@@ -1547,7 +2079,10 @@ export class SceneWorkshop {
 
     // Prepare Value Rolling Plaque
     if (this.valuePlaque) {
-      const relicTitle = getRelicTitle(ep?.relicKey || 'gramophone', getLang());
+      const isFakeFound = Boolean(ep?.inspected && ep?.outcome === 'counterfeit');
+      const relicTitle = isFakeFound
+        ? t('workshop.forgery_alert')
+        : getRelicTitle(ep?.relicKey || 'gramophone', getLang());
       this.valuePlaque.setLabel(relicTitle);
       this.valuePlaque.setValue(formatMoney(startValue), THEME.goldText);
       this.valuePlaque.visible = false;
@@ -1557,6 +2092,17 @@ export class SceneWorkshop {
       this.sellBtn.setLabel(t('workshop.sell_btn'));
       this.sellBtn.visible = false;
       this.sellBtn.alpha = 0;
+    }
+    if (this.stampGenuineBtn) {
+      this.stampGenuineBtn.setLabel(t('workshop.stamp_genuine'));
+      this.stampGenuineBtn.visible = false;
+      this.stampGenuineBtn.alpha = 0;
+    }
+    if (this.stampReplicaBtn && ep) {
+      const repVal = computeAppraisedValue(ep.relicKey, grade, 1.0, 'replica', ep);
+      this.stampReplicaBtn.setLabel(t('workshop.stamp_replica_val', { cash: formatMoney(repVal) }));
+      this.stampReplicaBtn.visible = false;
+      this.stampReplicaBtn.alpha = 0;
     }
 
     // Beat 1 (t = 0.0s): 0.08s crisp Hit-Stop!
@@ -1589,17 +2135,28 @@ export class SceneWorkshop {
   _enterReadyStateDirectly() {
     const ep = gameState.episode;
     const grade = ep?.grade || computeGrade(1.0, ep?.scratches || 0);
-    const appraised = ep?.appraisedValue || computeAppraisedValue(ep?.relicKey || 'gramophone', grade, 1.0);
+    const appraised = computeAppraisedValue(ep?.relicKey || 'gramophone', grade, 1.0, ep?.playerStamp || 'genuine', ep);
+    if (ep) {
+      ep.grade = grade;
+      ep.appraisedValue = appraised;
+    }
 
     this.phase = 'ready';
     this.ftueActive = false;
     if (this.handGuideContainer) this.handGuideContainer.visible = false;
     if (this.toolCursorContainer) this.toolCursorContainer.visible = false;
     for (const key of Object.keys(this.toolButtons)) {
-      if (this.toolButtons[key]) this.toolButtons[key].visible = false;
+      if (!this.toolButtons[key]) continue;
+      if (key === 'uv' && ep && !ep.isStarter) {
+        this.toolButtons[key].visible = true;
+      } else {
+        this.toolButtons[key].visible = false;
+      }
     }
+    if (this.uvBeamGfx) this.uvBeamGfx.visible = false;
     if (this.progressRing) this.progressRing.visible = false;
     if (this.toolPillContainer) this.toolPillContainer.visible = false;
+    this._syncCacheSeamVisibility();
 
     const stampKey = `stamp_grade_${grade.toLowerCase()}`;
     const stampTex = this.engine.getTexture(stampKey);
@@ -1619,15 +2176,39 @@ export class SceneWorkshop {
     }
 
     if (this.valuePlaque) {
-      this.valuePlaque.setLabel(getRelicTitle(ep?.relicKey || 'gramophone', getLang()));
-      this.valuePlaque.setValue(formatMoney(appraised), THEME.emeraldBright);
+      const isFakeFound = Boolean(ep?.inspected && ep?.outcome === 'counterfeit');
+      this.valuePlaque.setLabel(
+        isFakeFound
+          ? t('workshop.forgery_alert')
+          : getRelicTitle(ep?.relicKey || 'gramophone', getLang())
+      );
+      this.valuePlaque.setValue(formatMoney(appraised), isFakeFound ? THEME.crimsonBright : THEME.emeraldBright);
       this.valuePlaque.visible = true;
       this.valuePlaque.alpha = 1;
     }
-    if (this.sellBtn) {
-      this.sellBtn.setLabel(t('workshop.sell_btn'));
-      this.sellBtn.visible = true;
-      this.sellBtn.alpha = 1;
+    const showSplitStamps = Boolean(ep && !ep.isStarter);
+    if (showSplitStamps) {
+      if (this.sellBtn) this.sellBtn.visible = false;
+      if (this.stampGenuineBtn) {
+        this.stampGenuineBtn.setLabel(t('workshop.stamp_genuine'));
+        this.stampGenuineBtn.visible = true;
+        this.stampGenuineBtn.alpha = 1;
+      }
+      if (this.stampReplicaBtn && ep) {
+        const repVal = computeAppraisedValue(ep.relicKey, grade, 1.0, 'replica', ep);
+        this.stampReplicaBtn.setLabel(t('workshop.stamp_replica_val', { cash: formatMoney(repVal) }));
+        this.stampReplicaBtn.visible = true;
+        this.stampReplicaBtn.alpha = 1;
+      }
+    } else {
+      if (ep && !ep.playerStamp) ep.playerStamp = 'genuine';
+      if (this.sellBtn) {
+        this.sellBtn.setLabel(t('workshop.sell_btn'));
+        this.sellBtn.visible = true;
+        this.sellBtn.alpha = 1;
+      }
+      if (this.stampGenuineBtn) this.stampGenuineBtn.visible = false;
+      if (this.stampReplicaBtn) this.stampReplicaBtn.visible = false;
     }
 
     this.climax = {
@@ -1653,9 +2234,16 @@ export class SceneWorkshop {
     if (!cl) return;
 
     if (this.phase === 'ready') {
-      // Subtle celebratory breathing glow on the Take to Sell CTA button
+      // Subtle celebratory breathing glow on the CTA button(s)
+      const s = 1.0 + Math.sin(now * 3.8) * 0.028;
       if (this.sellBtn && this.sellBtn.visible) {
-        this.sellBtn.setBaseScale(1.0 + Math.sin(now * 3.8) * 0.028);
+        this.sellBtn.setBaseScale(s);
+      }
+      if (this.stampGenuineBtn && this.stampGenuineBtn.visible) {
+        this.stampGenuineBtn.setBaseScale(s);
+      }
+      if (this.stampReplicaBtn && this.stampReplicaBtn.visible) {
+        this.stampReplicaBtn.setBaseScale(s);
       }
       return;
     }
@@ -1731,18 +2319,40 @@ export class SceneWorkshop {
       }
     }
 
-    // Beat 5 (2.42s -> 2.75s): Single glowing Take to Sell CTA button pops in at bottom center!
-    if (tSec >= 2.42 && this.sellBtn) {
-      if (!cl.ctaShown) {
-        cl.ctaShown = true;
-        this.sellBtn.visible = true;
-      }
+    // Beat 5 (2.42s -> 2.75s): Single glowing Take to Sell CTA (starter) OR Real/Replica Stamp CTA pair!
+    if (tSec >= 2.42) {
+      const ep = gameState.episode;
+      const showSplitStamps = Boolean(ep && !ep.isStarter);
       const bp = clamp((tSec - 2.42) / 0.28, 0, 1);
-      this.sellBtn.alpha = bp;
-      this.sellBtn.setBaseScale(0.76 + 0.24 * easeOutBack(bp));
-      if (bp >= 1) {
-        this.sellBtn.setBaseScale(1.0);
-        this.phase = 'ready';
+      const sc = 0.76 + 0.24 * easeOutBack(bp);
+
+      if (showSplitStamps && this.stampGenuineBtn && this.stampReplicaBtn) {
+        if (!cl.ctaShown) {
+          cl.ctaShown = true;
+          this.stampGenuineBtn.visible = true;
+          this.stampReplicaBtn.visible = true;
+          if (this.sellBtn) this.sellBtn.visible = false;
+          if (this.toolButtons.uv) this.toolButtons.uv.visible = true;
+        }
+        this.stampGenuineBtn.alpha = bp;
+        this.stampReplicaBtn.alpha = bp;
+        this.stampGenuineBtn.setBaseScale(bp >= 1 ? 1.0 : sc);
+        this.stampReplicaBtn.setBaseScale(bp >= 1 ? 1.0 : sc);
+        if (bp >= 1) {
+          this.phase = 'ready';
+          this.engine.resetCamera(0.35);
+        }
+      } else if (this.sellBtn) {
+        if (ep && !ep.playerStamp) ep.playerStamp = 'genuine';
+        if (!cl.ctaShown) {
+          cl.ctaShown = true;
+          this.sellBtn.visible = true;
+        }
+        this.sellBtn.alpha = bp;
+        this.sellBtn.setBaseScale(bp >= 1 ? 1.0 : sc);
+        if (bp >= 1) {
+          this.phase = 'ready';
+        }
       }
     }
   }
@@ -2008,6 +2618,75 @@ export class SceneWorkshop {
         p.sp.alpha = 1 - k * k;
       }
     }
+
+    // 12. Hidden Cache pulsing glint & pop-up celebration animation (zero per-frame clear!)
+    if (this.cacheGlintGfx && this.cacheGlintGfx.visible) {
+      const pulse = 0.5 + 0.5 * Math.sin(now * 6.0);
+      this.cacheGlintGfx.scale.set(0.84 + pulse * 0.32);
+      this.cacheGlintGfx.alpha = 0.72 + pulse * 0.28;
+    }
+    if (this.cachePopTimer > 0 && this.cachePopSprite) {
+      this.cachePopTimer = Math.max(0, this.cachePopTimer - dt);
+      this.cachePopSprite.y -= dt * 36;
+      this.cachePopSprite.alpha = this.cachePopTimer < 0.45 ? (this.cachePopTimer / 0.45) : 1;
+      if (this.cachePopTimer <= 0) {
+        this.cachePopSprite.visible = false;
+      }
+    }
+
+    // 13. UV Loupe auto-sweep, live fluorescent clue shimmer, and Ready-phase attention pulse
+    const epUv = gameState.episode;
+    if (this._uvAutoSweep) {
+      this._uvAutoSweep.elapsed += dt;
+      const k = clamp(this._uvAutoSweep.elapsed / this._uvAutoSweep.dur, 0, 1);
+      const ek = easeOutCubic(k);
+      const endPos = this._canvasToScreen(this.inspectCanvasPos.cx, this.inspectCanvasPos.cy);
+      const bx = this._uvAutoSweep.startX + (endPos.sx - this._uvAutoSweep.startX) * ek;
+      const by = this._uvAutoSweep.startY + (endPos.sy - this._uvAutoSweep.startY) * ek;
+      this._drawUvBeamAt(bx, by);
+      if (k >= 1) {
+        this._uvAutoSweep = null;
+        this.inspectSpotNow();
+      }
+    }
+
+    if (this.uvHintGfx) {
+      const uvShowHint = this.activeTool === 'uv' && epUv && !epUv.isStarter
+        && (this.phase === 'scrubbing' || this.phase === 'ready')
+        && (!epUv.inspected || (this.cacheSeamSprite?.visible && !epUv.cacheFound));
+      if (uvShowHint) {
+        this.uvHintGfx.visible = true;
+        this.uvHintGfx.clear();
+        if (!epUv.inspected) {
+          const { sx, sy } = this._canvasToScreen(this.inspectCanvasPos.cx, this.inspectCanvasPos.cy);
+          const ping = (now * 1.4) % 1;
+          const glow = 0.5 + 0.5 * Math.sin(now * 5.2);
+          this.uvHintGfx.circle(sx, sy, 20 + glow * 8).fill({ color: 0xc084fc, alpha: 0.16 + glow * 0.12 });
+          this.uvHintGfx.circle(sx, sy, 16 + ping * 28).stroke({ color: 0xe9d5ff, width: 2.0, alpha: (1 - ping) * 0.72 });
+        }
+        if (this.cacheSeamSprite?.visible && !epUv.cacheFound) {
+          const { sx: csx, sy: csy } = this._canvasToScreen(this.cacheCanvasPos.cx, this.cacheCanvasPos.cy);
+          const cpulse = 0.5 + 0.5 * Math.sin(now * 6.5);
+          this.uvHintGfx.circle(csx, csy, 26 + cpulse * 8).stroke({ color: THEME.brassBright, width: 2.4, alpha: 0.85 });
+        }
+      } else {
+        this.uvHintGfx.visible = false;
+      }
+    }
+
+    if (this.uvBtnPulseGfx) {
+      const uvBtn = this.toolButtons.uv;
+      const shouldPulseBtn = this.phase === 'ready' && epUv && !epUv.isStarter && !epUv.inspected && uvBtn?.visible;
+      if (shouldPulseBtn) {
+        const pulse = 0.5 + 0.5 * Math.sin(now * 5.2);
+        this.uvBtnPulseGfx.visible = true;
+        this.uvBtnPulseGfx.position.set(uvBtn.x, uvBtn.y);
+        this.uvBtnPulseGfx.scale.set(0.90 + pulse * 0.20);
+        this.uvBtnPulseGfx.alpha = 0.68 + pulse * 0.32;
+      } else {
+        this.uvBtnPulseGfx.visible = false;
+      }
+    }
   }
 
   // =========================================================================
@@ -2053,6 +2732,20 @@ export class SceneWorkshop {
       return;
     }
 
+    if ((this.phase === 'scrubbing' || this.phase === 'ready') && this.cacheSeamSprite?.visible) {
+      const { cx: ccx, cy: ccy } = this._screenToCanvas(gx, gy);
+      if (Math.hypot(ccx - this.cacheCanvasPos.cx, ccy - this.cacheCanvasPos.cy) <= 62) {
+        this.openHiddenCacheNow();
+        return;
+      }
+    }
+
+    if (this.activeTool === 'uv' && (this.phase === 'scrubbing' || this.phase === 'ready')) {
+      this.isPointerDown = true;
+      this._handleUvBeamAt(gx, gy);
+      return;
+    }
+
     if (this.phase !== 'scrubbing') return;
 
     this.isPointerDown = true;
@@ -2087,8 +2780,13 @@ export class SceneWorkshop {
     this.cursorVelX = dxScreen / dtSec;
     this.cursorVelY = dyScreen / dtSec;
 
-    if (this.toolCursorContainer && this.phase === 'scrubbing' && !this.ftueActive) {
+    if (this.toolCursorContainer && (this.phase === 'scrubbing' || (this.phase === 'ready' && this.activeTool === 'uv')) && !this.ftueActive) {
       this.toolCursorContainer.visible = true;
+    }
+
+    if (this.activeTool === 'uv' && (this.phase === 'scrubbing' || this.phase === 'ready')) {
+      this._handleUvBeamAt(gx, gy);
+      return;
     }
 
     if (!this.isPointerDown || this.phase !== 'scrubbing') return;
@@ -2109,12 +2807,25 @@ export class SceneWorkshop {
 
     const steps = Math.max(1, Math.min(8, Math.ceil(dist / stepSpacing)));
     let hitAny = false;
+    this._batchedScrubDirty = null;
     for (let i = 1; i <= steps; i++) {
       const k = i / steps;
       const ix = prevX + (cx - prevX) * k;
       const iy = prevY + (cy - prevY) * k;
-      if (this._applyScrubDab(ix, iy, speed01, this.cursorVelX, this.cursorVelY, false)) {
+      if (this._applyScrubDab(ix, iy, speed01, this.cursorVelX, this.cursorVelY, false, true)) {
         hitAny = true;
+      }
+    }
+    if (this._batchedScrubDirty) {
+      const b = this._batchedScrubDirty;
+      this._batchedScrubDirty = null;
+      if (b.touchedGrime && !this.layerCleared.grime) {
+        this._refreshGridRegion(b.minX, b.minY, b.maxX, b.maxY, 'grime');
+        this._recomputeLayerProgress('grime');
+      }
+      if (!this.layerCleared[b.targetLayer]) {
+        this._refreshGridRegion(b.minX, b.minY, b.maxX, b.maxY, b.targetLayer);
+        this._recomputeLayerProgress(b.targetLayer);
       }
     }
 
@@ -2172,10 +2883,13 @@ export class SceneWorkshop {
     let relicSize, relicCx, relicCy;
     let toolR, ringR;
 
+    const hasUv = Boolean(this.toolButtons.uv && this.toolButtons.uv.visible);
+    const showSplitStamps = Boolean(gameState.episode && !gameState.episode.isStarter);
+    const inClimaxOrReady = this.phase === 'climax' || this.phase === 'ready';
+
     if (portrait) {
       // Portrait Mobile (360x640, 390x844):
-      // Relic centered slightly above middle; 3 circular tool buttons in horizontal row at bottom
-      toolR = w <= 370 ? 28 : 31; // diameter 56-62px >= 44px
+      toolR = hasUv ? (w <= 370 ? 24 : 26) : (w <= 370 ? 28 : 31); // diameter >= 48px >= 44px
       ringR = w <= 370 ? 25 : 28;
       const bottomRowY = h - Math.max(safeBottom + toolR + 12, 64);
       const progressRowY = bottomRowY - toolR - ringR - (h >= 760 ? 28 : 24);
@@ -2185,32 +2899,60 @@ export class SceneWorkshop {
       relicCx = Math.round(w * 0.5);
       relicCy = Math.round(toastClearTop + availH * (h >= 760 ? 0.48 : 0.5));
 
-      // Horizontal tool row at bottom (ZERO text underneath tool icons!)
-      const gap = Math.min(98, Math.floor((w - 40) / 3));
-      const toolIds = ['sponge', 'brush', 'polish'];
-      toolIds.forEach((id, idx) => {
-        const btn = this.toolButtons[id];
-        if (!btn) return;
-        btn.setRadius(toolR);
-        btn.position.set(Math.round(w * 0.5 + (idx - 1) * gap), Math.round(bottomRowY));
-      });
+      if (hasUv) {
+        const gap = Math.min(78, Math.floor((w - 58) / 3));
+        ['sponge', 'brush', 'polish', 'uv'].forEach((id, idx) => {
+          const btn = this.toolButtons[id];
+          if (!btn) return;
+          btn.setRadius(toolR);
+          if (id === 'uv' && inClimaxOrReady) {
+            btn.position.set(w - toolR - 18, Math.round(progressRowY));
+          } else {
+            btn.position.set(Math.round(w * 0.5 + (idx - 1.5) * gap), Math.round(bottomRowY));
+          }
+        });
+      } else {
+        const gap = Math.min(98, Math.floor((w - 40) / 3));
+        ['sponge', 'brush', 'polish'].forEach((id, idx) => {
+          const btn = this.toolButtons[id];
+          if (!btn) return;
+          btn.setRadius(toolR);
+          btn.position.set(Math.round(w * 0.5 + (idx - 1) * gap), Math.round(bottomRowY));
+        });
+      }
 
       // Progress ring + 1-line active tool name pill centered beneath relic
       this._layoutProgressAndToolPill(w * 0.5, progressRowY, ringR, Math.min(132, w * 0.36));
 
-      // Climax Value Plaque & Single Glowing Sell CTA
+      // Climax Value Plaque & CTA button(s)
       if (this.valuePlaque) {
-        this.valuePlaque.setSize(Math.min(280, w - 32), 58);
-        this.valuePlaque.position.set(Math.round(w * 0.5), Math.round(progressRowY));
+        if (showSplitStamps && hasUv) {
+          const plaqueW = Math.min(228, w - 96);
+          this.valuePlaque.setSize(plaqueW, 56);
+          this.valuePlaque.position.set(Math.round(plaqueW * 0.5 + 16), Math.round(progressRowY));
+        } else {
+          this.valuePlaque.setSize(Math.min(280, w - 32), 58);
+          this.valuePlaque.position.set(Math.round(w * 0.5), Math.round(progressRowY));
+        }
       }
       if (this.sellBtn) {
         this.sellBtn.setSize(Math.min(248, w - 44), 52);
         this.sellBtn.position.set(Math.round(w * 0.5), Math.round(bottomRowY));
       }
+      if (this.stampGenuineBtn && this.stampReplicaBtn) {
+        const sGap = 10;
+        const sW = Math.min(158, Math.floor((w - 38) / 2));
+        this.stampGenuineBtn.setSize(sW, 50);
+        this.stampReplicaBtn.setSize(sW, 50);
+        const sx0 = (w - (sW * 2 + sGap)) * 0.5;
+        this.stampGenuineBtn.position.set(Math.round(sx0 + sW * 0.5), Math.round(bottomRowY));
+        this.stampReplicaBtn.position.set(Math.round(sx0 + sW + sGap + sW * 0.5), Math.round(bottomRowY));
+      }
     } else {
       // Landscape (1920x1080, 1280x720, 800x450, 844x390):
-      // Relic occupies 60-70% of viewport height; 3 circular tools stacked vertically on right!
-      toolR = h >= 620 ? 33 : (h >= 440 ? 28 : 25); // 66px / 56px / 50px (all >= 44px!)
+      toolR = hasUv
+        ? (h >= 620 ? 29 : (h >= 440 ? 25 : 24))
+        : (h >= 620 ? 33 : (h >= 440 ? 28 : 25)); // diameter >= 48px >= 44px
       ringR = h >= 620 ? 32 : (h >= 440 ? 24 : 22);
 
       const bottomZoneH = h >= 620 ? Math.max(138, Math.round(h * 0.19)) : (h >= 440 ? 70 : 66);
@@ -2222,44 +2964,74 @@ export class SceneWorkshop {
       relicCx = Math.round(w * 0.49);
       relicCy = Math.round(toastClearTop + availH * 0.5);
 
-      // Right-side vertical stack of 3 circular tool medallions
-      const rightX = Math.round(w - Math.max(24, w * 0.035) - toolR);
-      const stackGap = toolR * 2 + (h >= 620 ? 22 : (h >= 440 ? 14 : 10));
-      const stackCenterY = Math.round(clamp(relicCy, safeTop + stackGap + toolR + 8, h - safeBottom - stackGap - toolR - 6));
-      ['sponge', 'brush', 'polish'].forEach((id, idx) => {
-        const btn = this.toolButtons[id];
-        if (!btn) return;
-        btn.setRadius(toolR);
-        btn.position.set(rightX, Math.round(stackCenterY + (idx - 1) * stackGap));
-      });
+      const rightX = Math.round(w - Math.max(30, w * 0.045) - toolR);
+      if (hasUv) {
+        const stackGap = toolR * 2 + (h >= 620 ? 16 : (h >= 440 ? 10 : 8));
+        const halfSpan = stackGap * 1.5 + toolR;
+        const stackCenterY = Math.round(clamp(relicCy, safeTop + halfSpan + 6, h - safeBottom - halfSpan - 4));
+        ['sponge', 'brush', 'polish', 'uv'].forEach((id, idx) => {
+          const btn = this.toolButtons[id];
+          if (!btn) return;
+          btn.setRadius(toolR);
+          btn.position.set(rightX, Math.round(stackCenterY + (idx - 1.5) * stackGap));
+        });
+      } else {
+        const stackGap = toolR * 2 + (h >= 620 ? 22 : (h >= 440 ? 14 : 10));
+        const stackCenterY = Math.round(clamp(relicCy, safeTop + stackGap + toolR + 8, h - safeBottom - stackGap - toolR - 6));
+        ['sponge', 'brush', 'polish'].forEach((id, idx) => {
+          const btn = this.toolButtons[id];
+          if (!btn) return;
+          btn.setRadius(toolR);
+          btn.position.set(rightX, Math.round(stackCenterY + (idx - 1) * stackGap));
+        });
+      }
 
       // Progress ring + sleek active tool pill centered beneath relic
       const bottomY = Math.round(Math.min(h - safeBottom - ringR - 2, relicCy + relicSize * 0.5 + ringR + 12));
       this._layoutProgressAndToolPill(relicCx, bottomY, ringR, 140);
 
-      // Climax Value Plaque & Single Glowing Sell CTA (zero overlap with focal relic!)
+      // Climax Value Plaque & CTA(s)
       const plaqueH = h <= 450 ? 44 : 56;
       const ctaH = h <= 450 ? 44 : 50;
       if (this.valuePlaque && this.sellBtn) {
         if (h <= 450) {
-          // Side-by-side cleanly beneath relic on short landscape mobile (844x390, 800x450)
           const rowY = Math.round(h - Math.min(safeBottom, 20) - ctaH * 0.5);
-          const plaqueW = Math.min(220, Math.floor(w * 0.34));
-          const ctaW = Math.min(200, Math.floor(w * 0.30));
-          this.valuePlaque.setSize(plaqueW, plaqueH);
-          this.sellBtn.setSize(ctaW, ctaH);
-          const totalRow = plaqueW + 18 + ctaW;
-          const startX = Math.round(w * 0.5 - totalRow * 0.5);
-          this.valuePlaque.position.set(startX + plaqueW * 0.5, rowY);
-          this.sellBtn.position.set(startX + plaqueW + 18 + ctaW * 0.5, rowY);
+          if (showSplitStamps && this.stampGenuineBtn && this.stampReplicaBtn) {
+            const plaqueW = Math.min(184, Math.floor(w * 0.25));
+            const sW = Math.min(144, Math.floor(w * 0.20));
+            this.valuePlaque.setSize(plaqueW, plaqueH);
+            this.stampGenuineBtn.setSize(sW, ctaH);
+            this.stampReplicaBtn.setSize(sW, ctaH);
+            const totalRow = plaqueW + 10 + sW + 8 + sW;
+            const startX = Math.round(w * 0.47 - totalRow * 0.5);
+            this.valuePlaque.position.set(startX + plaqueW * 0.5, rowY);
+            this.stampGenuineBtn.position.set(startX + plaqueW + 10 + sW * 0.5, rowY);
+            this.stampReplicaBtn.position.set(startX + plaqueW + 10 + sW + 8 + sW * 0.5, rowY);
+          } else {
+            const plaqueW = Math.min(220, Math.floor(w * 0.34));
+            const ctaW = Math.min(200, Math.floor(w * 0.30));
+            this.valuePlaque.setSize(plaqueW, plaqueH);
+            this.sellBtn.setSize(ctaW, ctaH);
+            const totalRow = plaqueW + 18 + ctaW;
+            const startX = Math.round(w * 0.5 - totalRow * 0.5);
+            this.valuePlaque.position.set(startX + plaqueW * 0.5, rowY);
+            this.sellBtn.position.set(startX + plaqueW + 18 + ctaW * 0.5, rowY);
+          }
         } else {
-          // Centered vertical climax stack on standard/desktop 16:9
           const ctaY = Math.round(h - safeBottom - ctaH * 0.5 - 4);
           const plaqueY = Math.round(ctaY - ctaH * 0.5 - plaqueH * 0.5 - 12);
           this.valuePlaque.setSize(280, plaqueH);
           this.valuePlaque.position.set(relicCx, plaqueY);
           this.sellBtn.setSize(236, ctaH);
           this.sellBtn.position.set(relicCx, ctaY);
+          if (this.stampGenuineBtn && this.stampReplicaBtn) {
+            const sW = 180;
+            const sGap = 14;
+            this.stampGenuineBtn.setSize(sW, ctaH);
+            this.stampReplicaBtn.setSize(sW, ctaH);
+            this.stampGenuineBtn.position.set(Math.round(relicCx - sW * 0.5 - sGap * 0.5), ctaY);
+            this.stampReplicaBtn.position.set(Math.round(relicCx + sW * 0.5 + sGap * 0.5), ctaY);
+          }
         }
       }
     }
@@ -2294,6 +3066,8 @@ export class SceneWorkshop {
     this._layoutFtueHandScale();
     this._updateToolCursorScale();
     this._positionGradeStamp(1.0);
+    this._positionUvMarkSprite();
+    this._positionCacheSeamSprite();
   }
 
   _layoutProgressAndToolPill(centerX, centerY, ringR, pillMaxW) {
@@ -2347,7 +3121,7 @@ export class SceneWorkshop {
   }
 
   _syncToolButtonsUI() {
-    for (const id of ['sponge', 'brush', 'polish']) {
+    for (const id of ['sponge', 'brush', 'polish', 'uv']) {
       const btn = this.toolButtons[id];
       if (!btn) continue;
       btn.setLocked(!this.unlockedTools[id]);
@@ -2399,8 +3173,20 @@ export class SceneWorkshop {
     if (this.sellBtn) {
       this.sellBtn.setLabel(t('workshop.sell_btn'));
     }
+    if (this.stampGenuineBtn) {
+      this.stampGenuineBtn.setLabel(t('workshop.stamp_genuine'));
+    }
+    if (this.stampReplicaBtn && gameState.episode) {
+      const repVal = computeAppraisedValue(gameState.episode.relicKey, gameState.episode.grade || 'A', 1.0, 'replica', gameState.episode);
+      this.stampReplicaBtn.setLabel(t('workshop.stamp_replica_val', { cash: formatMoney(repVal) }));
+    }
     if (this.valuePlaque && gameState.episode) {
-      this.valuePlaque.setLabel(getRelicTitle(gameState.episode.relicKey, getLang()));
+      const isFakeFound = Boolean(gameState.episode.inspected && gameState.episode.outcome === 'counterfeit');
+      this.valuePlaque.setLabel(
+        isFakeFound
+          ? t('workshop.forgery_alert')
+          : getRelicTitle(gameState.episode.relicKey, getLang())
+      );
     }
     this.resize(this.engine.getLayout());
   }
@@ -2443,6 +3229,12 @@ export class SceneWorkshop {
       scratches: gameState.episode?.scratches || 0,
       grade: gameState.episode?.grade || null,
       appraisedValue: gameState.episode?.appraisedValue || 0,
+      outcome: gameState.episode?.outcome || 'authentic',
+      provenanceId: gameState.episode?.provenanceId || 'standard_issue',
+      hiddenCacheId: gameState.episode?.hiddenCacheId || null,
+      cacheFound: !!gameState.episode?.cacheFound,
+      inspected: !!gameState.episode?.inspected,
+      playerStamp: gameState.episode?.playerStamp || null,
       ftueActive: this.ftueActive,
       surfacesReady: this.surfacesReady
     };

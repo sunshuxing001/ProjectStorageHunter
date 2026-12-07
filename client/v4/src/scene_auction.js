@@ -1,6 +1,19 @@
 import { THEME } from './stage_engine.js';
-import { gameState, rollNewEpisode, ensureAuctionBailout, saveStateNow } from './state.js';
-import { getRelic, getRelicTitle, RIVAL_PROFILES } from './catalog_v4.js';
+import {
+  gameState,
+  rollNewEpisode,
+  ensureAuctionBailout,
+  getUnlockedDistrictIndices,
+  setSelectedDistrict,
+  addReputationXp,
+  addAlignmentPoints,
+  recordRivalGrudge,
+  decayRivalGrudges,
+  recordTrickStat,
+  evaluateCommissions,
+  saveStateNow
+} from './state.js';
+import { V4_DISTRICTS, getRelic, getRelicTitle, getDistrictName, RIVAL_PROFILES, AUCTION_MUTATORS } from './catalog_v4.js';
 import { t, getLang, formatMoney } from './i18n.js';
 import { crazyBridge } from './sdk.js';
 
@@ -107,7 +120,14 @@ export class SceneAuction {
     this.bayGlowSprite = null;
     this.crateSprite = null;
     this.caseSprite = null;
+    this.crateShadow = null;
+    this.caseShadow = null;
+    this.relicShadow = null;
     this.relicHaloSprite = null;
+    this.mutatorPill = null;
+    this.mutatorBg = null;
+    this.mutatorTxt = null;
+    this._paddleTextMaxW = 48;
     this.relicSprite = null;
     this.tarpSprite = null;
     this.shutterSprite = null;
@@ -139,7 +159,10 @@ export class SceneAuction {
     this.timerBgGfx = null;
     this.timerText = null;
     this.bidBtn = null;
+    this.passBtn = null;
     this.nextBtn = null;
+    this.districtBtn = null;
+    this.xrayBtn = null;
     this.peekAdBtn = null;
     this.playerPaddle = null;
     this.playerPaddleText = null;
@@ -191,6 +214,11 @@ export class SceneAuction {
     this.soldPopTimer = 0;
     this.playerPaddleTimer = 0;
     this.nextPreRevealAll = false;
+    this.playerBidCount = 0;
+    this._bluffTrapHit = false;
+    this._resultMode = 'none';
+    this._trapBonus = 0;
+    this._dudSalvage = 0;
 
     // Flashlight & 3 clues state
     this.beamNx = 0.22;
@@ -301,11 +329,25 @@ export class SceneAuction {
       [1.0, 'rgba(255, 196, 96, 0.0)']
     ]);
     const flashConeTex = makeSoftConeTexture(PIXI, 256, 256);
-    this._ownedTextures = [bayGlowTex, relicHaloTex, peekShadeTex, flashSpotTex, flashConeTex];
+    const propShadowTex = makeRadialGradientTexture(PIXI, 128, [
+      [0.0, 'rgba(8, 5, 2, 0.56)'],
+      [0.52, 'rgba(8, 5, 2, 0.28)'],
+      [0.84, 'rgba(8, 5, 2, 0.08)'],
+      [1.0, 'rgba(8, 5, 2, 0.0)']
+    ]);
+    this._ownedTextures = [bayGlowTex, relicHaloTex, peekShadeTex, flashSpotTex, flashConeTex, propShadowTex];
 
     this.bayGlowSprite = new PIXI.Sprite(bayGlowTex);
     this.bayGlowSprite.anchor.set(0.5);
     this.bayLayer.addChild(this.bayGlowSprite);
+
+    this.crateShadow = new PIXI.Sprite(propShadowTex);
+    this.crateShadow.anchor.set(0.5);
+    this.caseShadow = new PIXI.Sprite(propShadowTex);
+    this.caseShadow.anchor.set(0.5);
+    this.relicShadow = new PIXI.Sprite(propShadowTex);
+    this.relicShadow.anchor.set(0.5);
+    this.bayLayer.addChild(this.crateShadow, this.caseShadow, this.relicShadow);
 
     this.crateSprite = new PIXI.Sprite(this.engine.getTexture('prop_crate'));
     this.crateSprite.anchor.set(0.5, 1.0);
@@ -520,19 +562,32 @@ export class SceneAuction {
     this.timerContainer.addChild(this.timerGlowGfx, this.timerBgGfx, this.timerText);
     this.uiLayer.addChild(this.timerContainer);
 
-    // Single primary player action button during auction
+    // Primary & Tactical Bluff-Pass buttons during auction
     this.bidBtn = this.engine.createButton({
       id: 'btn_auction_bid',
       label: t('auction.bid_btn', { step: formatMoney(this.bidStep) }),
-      w: 220,
+      w: 196,
       h: 54,
       variant: 'emerald',
-      fontSize: 19,
+      fontSize: 18,
       isMain: true,
       audio: this.audio,
       onClick: () => this.playerBid()
     });
     this.uiLayer.addChild(this.bidBtn);
+
+    this.passBtn = this.engine.createButton({
+      id: 'btn_auction_pass',
+      label: t('auction.pass_btn'),
+      w: 146,
+      h: 54,
+      variant: 'brass',
+      fontSize: 16,
+      isMain: true,
+      audio: this.audio,
+      onClick: () => this.playerPass()
+    });
+    this.uiLayer.addChild(this.passBtn);
 
     // Shown ONLY after rival wins
     this.nextBtn = this.engine.createButton({
@@ -548,6 +603,48 @@ export class SceneAuction {
     });
     this.nextBtn.visible = false;
     this.uiLayer.addChild(this.nextBtn);
+
+    // District Selector pill button (cycles unlocked districts)
+    this.districtBtn = this.engine.createButton({
+      id: 'btn_auction_district',
+      label: t('auction.district_btn', { name: getDistrictName(gameState.episode?.districtIdx || 0, getLang()) }),
+      w: 176,
+      h: 44,
+      variant: 'slate',
+      fontSize: 13,
+      isMain: false,
+      audio: this.audio,
+      onClick: () => this._cycleDistrict()
+    });
+    this.uiLayer.addChild(this.districtBtn);
+
+    // X-Ray Scanner pill button (reveals all clues + outcome signal)
+    this.xrayBtn = this.engine.createButton({
+      id: 'btn_auction_xray',
+      label: t('auction.xray_btn', { cost: formatMoney(30) }),
+      w: 152,
+      h: 44,
+      variant: 'brass',
+      fontSize: 13,
+      isMain: false,
+      audio: this.audio,
+      onClick: () => this.triggerXrayScan()
+    });
+    this.uiLayer.addChild(this.xrayBtn);
+
+    // Compact Mutator Pill inside upper locker bay header
+    this.mutatorPill = new PIXI.Container();
+    this.mutatorPill.visible = false;
+    this.mutatorBg = new PIXI.Graphics();
+    this.mutatorTxt = this.engine.createLabel(
+      'auction_mutator_lbl',
+      '',
+      { fontSize: 12, fontWeight: '800', fill: THEME.goldText },
+      210
+    );
+    this.mutatorTxt.anchor.set(0.5);
+    this.mutatorPill.addChild(this.mutatorBg, this.mutatorTxt);
+    this.uiLayer.addChild(this.mutatorPill);
 
     // Full ads mode ONLY optional rewarded ad button on loss
     if (!crazyBridge.adsDisabled) {
@@ -588,6 +685,7 @@ export class SceneAuction {
     this.engine.app.stage.on('pointerupoutside', this._stageUpBound);
 
     // Start the auction lot
+    this._freeDistrictSwitchesUsed = 0;
     this._setupLot(this.nextPreRevealAll);
     this.nextPreRevealAll = false;
 
@@ -596,6 +694,17 @@ export class SceneAuction {
 
     this.audio?.startBgm?.('auction');
     this.resize(this.engine.getLayout());
+  }
+
+  _scheduleProgressiveTexApply(token) {
+    if (this._texApplyScheduled) return;
+    this._texApplyScheduled = true;
+    Promise.resolve().then(() => {
+      this._texApplyScheduled = false;
+      if (!this.mounted || token !== this._aliveToken) return;
+      this._applyTextures();
+      this.resize(this.engine.getLayout());
+    });
   }
 
   _ensureSceneTextures(token) {
@@ -619,11 +728,13 @@ export class SceneAuction {
     ];
     if (this.relic?.imageKey) keys.push(this.relic.imageKey);
 
-    Promise.all(keys.map((k) => this.engine.ensureTexture(k))).then(() => {
-      if (!this.mounted || token !== this._aliveToken) return;
-      this._applyTextures();
-      this.resize(this.engine.getLayout());
-    });
+    this._applyTextures();
+    for (const k of keys) {
+      this.engine.ensureTexture(k).then(() => {
+        if (!this.mounted || token !== this._aliveToken) return;
+        this._scheduleProgressiveTexApply(token);
+      });
+    }
   }
 
   _applyTextures() {
@@ -660,13 +771,35 @@ export class SceneAuction {
   }
 
   _setupLot(preRevealAll = false) {
-    const ep = gameState.episode;
-    this.relic = getRelic(ep.relicKey);
+    let ep = gameState.episode;
+    let relic = getRelic(ep.relicKey);
+    if (gameState.cash < relic.startBid) {
+      ensureAuctionBailout();
+      if (gameState.cash < relic.startBid) {
+        const unlocked = getUnlockedDistrictIndices();
+        let safeIdx = 0;
+        for (let i = unlocked.length - 1; i >= 0; i--) {
+          const dIdx = unlocked[i];
+          const minInDist = Math.min(...(V4_DISTRICTS[dIdx]?.relicKeys || ['gramophone']).map((k) => getRelic(k).startBid));
+          if (gameState.cash >= minInDist) {
+            safeIdx = dIdx;
+            break;
+          }
+        }
+        const affordableKeys = (V4_DISTRICTS[safeIdx]?.relicKeys || ['gramophone']).filter((k) => getRelic(k).startBid <= gameState.cash);
+        const picked = affordableKeys.length ? affordableKeys[Math.floor(Math.random() * affordableKeys.length)] : 'gramophone';
+        setSelectedDistrict(safeIdx);
+        rollNewEpisode({ forceRelicKey: picked, districtIdx: safeIdx, act: 'auction' });
+        ep = gameState.episode;
+        relic = getRelic(ep.relicKey);
+      }
+    }
+    this.relic = relic;
     this.startBid = this.relic.startBid;
-    this.bidStep = this.relic.baseValue >= 1200 ? 40 : (this.relic.baseValue >= 800 ? 30 : 20);
+    this.bidStep = roundToStep(Math.max(20, this.startBid * 0.1), 10);
     this.currentBid = this.startBid;
     this.leader = null;
-    this.timeLeft = BID_DURATION;
+    this.timeLeft = ep.mutatorId === 'fast_gavel' ? 9.0 : BID_DURATION;
     this.lastHeartbeatSec = 4;
     this.phase = 'shutter';
     this.phaseTime = 0;
@@ -675,6 +808,11 @@ export class SceneAuction {
     this.gavelProgress = 0;
     this.soldPopTimer = 0;
     this.playerPaddleTimer = 0;
+    this.playerBidCount = 0;
+    this._bluffTrapHit = false;
+    this._resultMode = 'none';
+    this._trapBonus = 0;
+    this._dudSalvage = 0;
     this.userDraggingBeam = false;
     this.beamNx = 0.18;
     this.beamNy = 0.62;
@@ -695,10 +833,8 @@ export class SceneAuction {
       [roundToStep(bv * 0.78, 20), roundToStep(bv * 1.18, 20)],
       [roundToStep(bv * 0.88, 10), roundToStep(bv * 1.10, 10)]
     ];
-    this._syncEstRange();
 
-    // 2 Fixed Rivals with simple hidden cap: realValue * (0.7..1.1)
-    // Scale expected auction realValue around ~56% of restored baseValue so winning leaves healthy profit!
+    // 2 Fixed Rivals with simple hidden cap: realValue * (0.7..1.1) * grudgeMult
     const isTutorial = gameState.episodesCompleted <= 1;
     const expectedAuctionVal = Math.round(bv * 0.56);
     const maxSafeTutorialCap = Math.max(
@@ -708,7 +844,10 @@ export class SceneAuction {
 
     this.rivals = RIVAL_PROFILES.map((profile, idx) => {
       const mult = 0.7 + Math.random() * 0.4;
-      let cap = roundToStep(expectedAuctionVal * mult, this.bidStep);
+      const grudgeCount = Number(gameState.rivalGrudges?.[profile.id]) || 0;
+      const grudgeMult = grudgeCount > 0 ? 1.15 : 1.0;
+      const mutMult = ep.mutatorId === 'estate_sealed' ? 1.16 : 1.0;
+      let cap = roundToStep(expectedAuctionVal * mult * grudgeMult * mutMult, this.bidStep);
       cap = Math.max(this.startBid + this.bidStep, cap);
       if (isTutorial) {
         cap = Math.min(cap, maxSafeTutorialCap);
@@ -718,6 +857,8 @@ export class SceneAuction {
       return {
         id: profile.id,
         cap,
+        grudgeCount,
+        grudgeBarked: false,
         folded: false,
         pose: 'neutral',
         nextThink,
@@ -749,7 +890,9 @@ export class SceneAuction {
     if (this.peekAdBtn) this.peekAdBtn.visible = false;
 
     this.bidBtn.visible = true;
-    this._refreshBidUi();
+    if (this.passBtn) this.passBtn.visible = true;
+    if (this.xrayBtn) this.xrayBtn.visible = true;
+    if (this.districtBtn) this.districtBtn.visible = true;
 
     for (const rv of this.rivalViews) {
       rv.bust.alpha = 1;
@@ -757,14 +900,19 @@ export class SceneAuction {
       rv.bubble.visible = false;
     }
 
-    if (preRevealAll) {
+    if (preRevealAll || ep.xrayUsed) {
       for (let i = 0; i < this.clues.length; i++) {
         this.clues[i].revealed = true;
         this.clues[i].revealAnim = 1;
       }
       this.cluesRevealed = 3;
-      this._syncEstRange();
     }
+
+    this._syncEstRange();
+    this._syncDistrictLabel();
+    this._syncXrayLabel();
+    this._syncMutatorPill();
+    this._refreshBidUi();
 
     this._applyTextures();
     this.audio?.playShutter?.();
@@ -776,8 +924,39 @@ export class SceneAuction {
     this.estLow = lo;
     this.estHigh = hi;
     if (this.estPlaque) {
-      this.estPlaque.setLabel(t('auction.est_label'));
+      const ep = gameState.episode;
+      if (ep?.xrayUsed) {
+        if (ep?.outcome === 'empty_junk') {
+          this.estPlaque.setLabel(t('auction.signal_dud'));
+          this.estPlaque.setAccent('crimson');
+        } else if (ep?.outcome === 'counterfeit') {
+          this.estPlaque.setLabel(t('auction.signal_suspect'));
+          this.estPlaque.setAccent('brass');
+        } else {
+          this.estPlaque.setLabel(t('auction.signal_solid'));
+          this.estPlaque.setAccent('emerald');
+        }
+      } else {
+        this.estPlaque.setLabel(t('auction.est_label'));
+        this.estPlaque.setAccent('brass');
+      }
       this.estPlaque.setValue(`${formatMoney(lo)}-${formatMoney(hi)}`, THEME.goldText);
+    }
+  }
+
+  _syncXrayLabel() {
+    if (!this.xrayBtn) return;
+    const ep = gameState.episode;
+    const cost = Math.max(30, roundToStep(this.startBid * 0.12, 5));
+    if (ep?.xrayUsed) {
+      this.xrayBtn.setLabel(t('auction.xray_done'));
+      this.xrayBtn.setVariant('emerald');
+      this.xrayBtn.setEnabled(false);
+    } else {
+      const isActivePhase = this.phase === 'peek' || this.phase === 'bidding';
+      this.xrayBtn.setLabel(t('auction.xray_btn', { cost: formatMoney(cost) }));
+      this.xrayBtn.setVariant(gameState.cash >= cost ? 'brass' : 'slate');
+      this.xrayBtn.setEnabled(isActivePhase);
     }
   }
 
@@ -803,6 +982,14 @@ export class SceneAuction {
       this.bidBtn.setVariant(canAfford ? 'emerald' : 'ghost');
       this.bidBtn.setEnabled(isActivePhase && canAfford);
     }
+
+    if (this.passBtn) {
+      const canPass = (this.phase === 'peek' || this.phase === 'bidding') && this.leader !== 'player';
+      this.passBtn.setLabel(t('auction.pass_btn'));
+      this.passBtn.setVariant(canPass ? 'brass' : 'ghost');
+      this.passBtn.setEnabled(canPass);
+    }
+    this._syncXrayLabel();
   }
 
   _updateBeamFromGlobal(gx, gy) {
@@ -906,6 +1093,7 @@ export class SceneAuction {
 
     this.currentBid = nextBid;
     this.leader = 'player';
+    this.playerBidCount += 1;
     if (this.timeLeft < 4.5) {
       this.timeLeft = 4.5;
       this.lastHeartbeatSec = 4;
@@ -915,7 +1103,7 @@ export class SceneAuction {
     this.playerPaddleTimer = 0.65;
     this.playerPaddle.visible = true;
     this.playerPaddleText.text = formatMoney(this.currentBid);
-    this.engine.fitTextToWidth(this.playerPaddleText, 70, 12);
+    this.engine.fitTextToWidth(this.playerPaddleText, Math.max(42, this._paddleTextMaxW + 4), 9);
     this.bidPlaque?.bounce?.(1.10, 0.24);
     this.audio?.playPaddleRaise?.();
 
@@ -931,11 +1119,47 @@ export class SceneAuction {
     return true;
   }
 
+  playerPass() {
+    if ((this.phase !== 'peek' && this.phase !== 'bidding') || this.leader === 'player') return false;
+    if (this.phase === 'peek') {
+      while (this.cluesRevealed < 3) this.revealNextClue();
+      this._enterBiddingPhase();
+    }
+    if (this.leader === null) {
+      this.leader = this.rivals[0]?.id || 'joe';
+      this.currentBid = this.startBid;
+    }
+    this._triggerGavelFinale();
+    return true;
+  }
+
+  triggerXrayScan() {
+    const ep = gameState.episode;
+    if (!ep || ep.xrayUsed) return false;
+    if (this.phase !== 'peek' && this.phase !== 'bidding') return false;
+    const cost = Math.max(30, roundToStep(this.startBid * 0.12, 5));
+    if (gameState.cash < cost) {
+      this._notifyToast(t('toast.no_cash'), 'warn');
+      return false;
+    }
+    gameState.cash = Math.round(gameState.cash - cost);
+    ep.xrayUsed = true;
+    while (this.cluesRevealed < 3) this.revealNextClue();
+    this._syncEstRange();
+    this._refreshBidUi();
+    this.estPlaque?.bounce?.(1.12, 0.24);
+    this.audio?.playLoupeReveal?.(1.12);
+    this._notifyCashChange(-cost);
+    this._notifyToast(t('toast.xray_scanned'), 'info');
+    saveStateNow();
+    return true;
+  }
+
   _enterBiddingPhase() {
     if (this.phase === 'bidding') return;
     this.phase = 'bidding';
     this.phaseTime = 0;
-    this.timeLeft = BID_DURATION;
+    this.timeLeft = gameState.episode?.mutatorId === 'fast_gavel' ? 9.0 : BID_DURATION;
     this.lastHeartbeatSec = 4;
     this.peekShadowSprite.visible = false;
     this.flashConeSprite.visible = false;
@@ -963,14 +1187,22 @@ export class SceneAuction {
     r.paddlePrice = nextBid;
     r.bubbleTimer = 1.85;
     const bidKeys = ['auction.bubble.bid_1', 'auction.bubble.bid_2', 'auction.bubble.bid_3'];
-    r.bubbleKey = bidKeys[Math.floor(Math.random() * bidKeys.length)];
+    if (r.grudgeCount > 0 && !r.grudgeBarked) {
+      r.grudgeBarked = true;
+      r.bubbleKey = 'auction.bubble.grudge';
+    } else {
+      r.bubbleKey = bidKeys[Math.floor(Math.random() * bidKeys.length)];
+    }
 
     const bidTex = this.engine.getTexture(rv.profile.sprites.bid);
-    if (bidTex && bidTex !== this.engine.PIXI.Texture.EMPTY) rv.bust.texture = bidTex;
+    if (bidTex && bidTex !== this.engine.PIXI.Texture.EMPTY) {
+      rv.bust.texture = bidTex;
+      if (this._base.rivalH) this._fitSpriteToHeight(rv.bust, this._base.rivalH);
+    }
 
     rv.paddleCont.visible = true;
     rv.paddlePrice.text = formatMoney(nextBid);
-    this.engine.fitTextToWidth(rv.paddlePrice, 64, 12);
+    this.engine.fitTextToWidth(rv.paddlePrice, this._paddleTextMaxW || 46, 9);
 
     rv.bubble.setText(t(r.bubbleKey));
     rv.bubble.visible = true;
@@ -999,7 +1231,10 @@ export class SceneAuction {
     r.bubbleKey = foldKeys[Math.floor(Math.random() * foldKeys.length)];
 
     const foldTex = this.engine.getTexture(rv.profile.sprites.fold);
-    if (foldTex && foldTex !== this.engine.PIXI.Texture.EMPTY) rv.bust.texture = foldTex;
+    if (foldTex && foldTex !== this.engine.PIXI.Texture.EMPTY) {
+      rv.bust.texture = foldTex;
+      if (this._base.rivalH) this._fitSpriteToHeight(rv.bust, this._base.rivalH);
+    }
 
     rv.paddleCont.visible = false;
     rv.bust.alpha = 0.58;
@@ -1024,10 +1259,14 @@ export class SceneAuction {
     }
 
     this.bidBtn.visible = false;
+    if (this.passBtn) this.passBtn.visible = false;
+    if (this.xrayBtn) this.xrayBtn.visible = false;
+    if (this.districtBtn) this.districtBtn.visible = false;
     this.gavelSprite.visible = true;
     const hankGavelTex = this.engine.getTexture('char_hank_gavel');
     if (hankGavelTex && hankGavelTex !== this.engine.PIXI.Texture.EMPTY) {
       this.hankSprite.texture = hankGavelTex;
+      if (this._base.hankH) this._fitSpriteToHeight(this.hankSprite, this._base.hankH);
     }
   }
 
@@ -1052,14 +1291,57 @@ export class SceneAuction {
     this._spawnSparkles(this._base.relicX, this._base.relicY, 14, THEME.brassBright);
 
     if (this.leader === 'player') {
-      this.phase = 'won_reveal';
-      this.phaseTime = 0;
       const paid = Math.min(gameState.cash, this.currentBid);
       gameState.cash = Math.max(0, Math.round(gameState.cash - paid));
+      this._notifyCashChange(-paid);
+
+      if (ep.outcome === 'empty_junk') {
+        ep.purchasePrice = paid;
+        ep.auctionWon = false;
+        const fastMult = ep.mutatorId === 'fast_gavel' ? 1.5 : 1.0;
+        const salvage = Math.max(35, roundToStep(this.relic.startBid * 0.30 * fastMult, 5));
+        gameState.cash = Math.round(gameState.cash + salvage);
+        gameState.episodesCompleted = (gameState.episodesCompleted || 0) + 1;
+        decayRivalGrudges();
+        saveStateNow();
+        this._notifyCashChange(salvage);
+
+        this.phase = 'lost_reveal';
+        this.phaseTime = 0;
+        this._resultMode = 'dud';
+        this._dudSalvage = salvage;
+        this.relicSprite.tint = 0x5d5248;
+        this.resultTitle.text = t('auction.dud_won_title');
+        this.resultSub.text = t('auction.dud_won_sub', { cash: formatMoney(salvage) });
+        this._layoutResultPanel();
+        this.resultPanel.visible = true;
+        this.nextBtn.visible = true;
+        if (this.peekAdBtn && !crazyBridge.adsDisabled) {
+          this.peekAdBtn.visible = true;
+        }
+        this.resize(this.engine.getLayout());
+        return;
+      }
+
+      if (ep.mutatorId === 'blackout') {
+        const rebate = Math.max(15, roundToStep(paid * 0.12, 5));
+        gameState.cash = Math.round(gameState.cash + rebate);
+        this._notifyCashChange(rebate);
+        this._notifyToast(t('toast.blackout_rebate', { cash: formatMoney(rebate) }), 'info');
+      } else if (ep.mutatorId === 'double_haul') {
+        const crateBonus = Math.max(40, roundToStep(this.relic.startBid * 0.32, 5));
+        gameState.cash = Math.round(gameState.cash + crateBonus);
+        this._notifyCashChange(crateBonus);
+        this._spawnSparkles(this._base.caseX, this._base.caseY - 28, 12, THEME.emeraldBright);
+        this._notifyToast(t('toast.double_haul', { cash: formatMoney(crateBonus) }), 'success');
+      }
+
+      this.phase = 'won_reveal';
+      this.phaseTime = 0;
+      this._resultMode = 'won';
       ep.purchasePrice = paid;
       ep.auctionWon = true;
       saveStateNow();
-      this._notifyCashChange(-paid);
 
       this.resultTitle.text = t('auction.you_won');
       this.resultSub.text = `${relicName} (${formatMoney(paid)})`;
@@ -1068,10 +1350,58 @@ export class SceneAuction {
     } else {
       this.phase = 'lost_reveal';
       this.phaseTime = 0;
+      const wIdx = this.rivals.findIndex((x) => x.id === this.leader);
       const winnerProfile = RIVAL_PROFILES.find((p) => p.id === this.leader) || RIVAL_PROFILES[0];
       const winnerName = winnerProfile.name[lang] || winnerProfile.name.en;
-      this.resultTitle.text = `${t('auction.rival_won')} (${winnerName})`;
-      this.resultSub.text = `${relicName} - ${formatMoney(this.currentBid)}`;
+
+      if (ep.outcome === 'counterfeit' || ep.outcome === 'empty_junk') {
+        this._bluffTrapHit = true;
+        this._resultMode = 'trap';
+        const fastMult = ep.mutatorId === 'fast_gavel' ? 1.5 : 1.0;
+        const rawBonus = this.playerBidCount > 0 ? this.currentBid * 0.24 : this.startBid * 0.15;
+        const bonus = Math.max(45, roundToStep(rawBonus * fastMult, 5));
+        this._trapBonus = bonus;
+        gameState.cash = Math.round(gameState.cash + bonus);
+        addReputationXp(35);
+        addAlignmentPoints('syndicate', 14);
+        recordRivalGrudge(this.leader, 2);
+        recordTrickStat('trapsSprung');
+        const doneContracts = evaluateCommissions({ kind: 'bluff_trap', ep });
+        for (const ct of doneContracts) {
+          this._notifyCashChange(ct.rewardCash);
+          this._notifyToast(t('toast.contract_done', { cash: formatMoney(ct.rewardCash) }), 'success');
+        }
+        saveStateNow();
+
+        const winR = wIdx >= 0 ? this.rivals[wIdx] : null;
+        const winRv = wIdx >= 0 ? this.rivalViews[wIdx] : null;
+        if (winR && winRv) {
+          winR.pose = 'fold';
+          winR.shakeTimer = 0.8;
+          winR.bubbleTimer = 3.2;
+          winR.bubbleKey = Math.random() < 0.5 ? 'auction.bubble.trapped_1' : 'auction.bubble.trapped_2';
+          const foldTex = this.engine.getTexture(winRv.profile.sprites.fold);
+          if (foldTex && foldTex !== this.engine.PIXI.Texture.EMPTY) {
+            winRv.bust.texture = foldTex;
+            if (this._base.rivalH) this._fitSpriteToHeight(winRv.bust, this._base.rivalH);
+          }
+          winRv.paddleCont.visible = false;
+          winRv.bubble.setText(t(winR.bubbleKey));
+          winRv.bubble.visible = true;
+        }
+
+        this.audio?.playFanfare?.();
+        this._notifyCashChange(bonus);
+        this._notifyToast(t('toast.bluff_trap', { cash: formatMoney(bonus) }), 'success');
+        this.resultTitle.text = t('auction.bluff_trap_title');
+        this.resultSub.text = t('auction.bluff_trap_sub', { name: winnerName, bonus: formatMoney(bonus) });
+      } else {
+        this._resultMode = 'lost';
+        decayRivalGrudges();
+        saveStateNow();
+        this.resultTitle.text = `${t('auction.rival_won')} (${winnerName})`;
+        this.resultSub.text = `${relicName} - ${formatMoney(this.currentBid)}`;
+      }
       this._layoutResultPanel();
       this.resultPanel.visible = true;
 
@@ -1085,6 +1415,7 @@ export class SceneAuction {
 
   _advanceAfterLoss() {
     if (!this.mounted) return;
+    this._freeDistrictSwitchesUsed = 0;
     if (typeof this.hooks.onNeedNextLocker === 'function') {
       this.hooks.onNeedNextLocker();
       return;
@@ -1099,6 +1430,90 @@ export class SceneAuction {
     this.nextPreRevealAll = false;
     this._ensureSceneTextures(this._aliveToken);
     this.resize(this.engine.getLayout());
+  }
+
+  _cycleDistrict() {
+    if (!this.mounted) return;
+    if (this.phase !== 'peek' && this.phase !== 'bidding') return;
+    if (this.playerBidCount > 0 || this.leader === 'player') {
+      this._notifyToast(t('toast.district_locked_bid'), 'warn');
+      return;
+    }
+    const unlocked = getUnlockedDistrictIndices();
+    if (unlocked.length <= 1) {
+      const nextDist = V4_DISTRICTS[1] || V4_DISTRICTS[0];
+      this._notifyToast(
+        t('toast.district_unlock_hint', {
+          name: getDistrictName(1, getLang()),
+          cash: formatMoney(nextDist.unlockCash || 900),
+          eps: nextDist.unlockEpisodes || 2,
+          gal: nextDist.unlockGallery || 2
+        }),
+        'info'
+      );
+      return;
+    }
+    const curIdx = gameState.episode?.districtIdx ?? gameState.selectedDistrictIdx ?? 0;
+    const pos = unlocked.indexOf(curIdx);
+    const nextIdx = unlocked[(pos + 1) % unlocked.length];
+
+    // Prevent infinite free mutator/relic rerolling: first 2 switches per round are free, then $15 scout fee
+    const switchesUsed = this._freeDistrictSwitchesUsed || 0;
+    if (switchesUsed >= 2) {
+      const scoutFee = 15;
+      if (gameState.cash < 200) {
+        this._notifyToast(t('toast.no_cash'), 'warn');
+        return;
+      }
+      gameState.cash = Math.round(gameState.cash - scoutFee);
+      this._notifyCashChange(-scoutFee);
+      this._freeDistrictSwitchesUsed = switchesUsed + 1;
+      setSelectedDistrict(nextIdx);
+      rollNewEpisode({ districtIdx: nextIdx, act: 'auction' });
+      this._setupLot(false);
+      this._ensureSceneTextures(this._aliveToken);
+      this._syncDistrictLabel();
+      this._notifyToast(t('toast.district_travel_fee', { cash: formatMoney(scoutFee), name: getDistrictName(nextIdx, getLang()) }), 'info');
+      this.resize(this.engine.getLayout());
+      return;
+    }
+    this._freeDistrictSwitchesUsed = switchesUsed + 1;
+
+    setSelectedDistrict(nextIdx);
+    rollNewEpisode({ districtIdx: nextIdx, act: 'auction' });
+    this._setupLot(false);
+    this._ensureSceneTextures(this._aliveToken);
+    this._syncDistrictLabel();
+    this._notifyToast(t('toast.district_switched', { name: getDistrictName(nextIdx, getLang()) }), 'info');
+    this.resize(this.engine.getLayout());
+  }
+
+  _syncDistrictLabel() {
+    if (!this.districtBtn) return;
+    const idx = gameState.episode?.districtIdx ?? gameState.selectedDistrictIdx ?? 0;
+    this.districtBtn.setLabel(t('auction.district_btn', { name: getDistrictName(idx, getLang()) }));
+  }
+
+  _syncMutatorPill() {
+    if (!this.mutatorPill || !this.mutatorTxt || !this.mutatorBg) return;
+    const mutId = gameState.episode?.mutatorId || 'standard';
+    if (mutId === 'standard' || !AUCTION_MUTATORS[mutId]) {
+      this.mutatorPill.visible = false;
+      return;
+    }
+    this.mutatorPill.visible = true;
+    const lang = getLang();
+    const lbl = AUCTION_MUTATORS[mutId].label[lang] || AUCTION_MUTATORS[mutId].label.en;
+    this.mutatorTxt.text = lbl;
+    const maxW = Math.min(220, this.layout.w - 48);
+    this.engine.fitTextToWidth(this.mutatorTxt, maxW - 20, 10);
+    const pw = Math.max(108, Math.ceil(this.mutatorTxt.width + 22));
+    const ph = 24;
+    this.mutatorBg.clear();
+    this.mutatorBg.roundRect(-pw * 0.5, -ph * 0.5 + 2, pw, ph, 12).fill({ color: 0x090502, alpha: 0.45 });
+    this.mutatorBg.roundRect(-pw * 0.5, -ph * 0.5, pw, ph, 12)
+      .fill({ color: THEME.walnutDark, alpha: 0.90 })
+      .stroke({ color: THEME.brassBright, width: 1.4, alpha: 0.92 });
   }
 
   _requestPeekAgainAd() {
@@ -1183,7 +1598,8 @@ export class SceneAuction {
     // Smooth radial-gradient flashlight beam & feathered warm hotspot (zero concentric rings!)
     const originX = b.bayX;
     const originY = top + b.bayH * 1.08;
-    const radius = Math.min(b.bayW, b.bayH) * 0.34;
+    const blackMult = gameState.episode?.mutatorId === 'blackout' ? 0.72 : 1.0;
+    const radius = Math.min(b.bayW, b.bayH) * 0.34 * blackMult;
     const dx = fx - originX;
     const dy = fy - originY;
     const len = Math.max(40, Math.hypot(dx, dy));
@@ -1240,6 +1656,8 @@ export class SceneAuction {
   refreshLanguage() {
     if (!this.mounted) return;
     this._syncEstRange();
+    this._syncDistrictLabel();
+    this._syncMutatorPill();
     this._refreshBidUi();
     this.nextBtn?.setLabel?.(t('auction.next_btn'));
     this.peekAdBtn?.setLabel?.(t('auction.peek_btn'));
@@ -1256,12 +1674,18 @@ export class SceneAuction {
     if (this.phase === 'won_reveal' || this.phase === 'lost_reveal') {
       const lang = getLang();
       const relicName = getRelicTitle(this.relic.key, lang);
+      const winnerProfile = RIVAL_PROFILES.find((p) => p.id === this.leader) || RIVAL_PROFILES[0];
+      const winnerName = winnerProfile.name[lang] || winnerProfile.name.en;
       if (this.phase === 'won_reveal') {
         this.resultTitle.text = t('auction.you_won');
         this.resultSub.text = `${relicName} (${formatMoney(this.currentBid)})`;
+      } else if (this._resultMode === 'trap') {
+        this.resultTitle.text = t('auction.bluff_trap_title');
+        this.resultSub.text = t('auction.bluff_trap_sub', { name: winnerName, bonus: formatMoney(this._trapBonus) });
+      } else if (this._resultMode === 'dud') {
+        this.resultTitle.text = t('auction.dud_won_title');
+        this.resultSub.text = t('auction.dud_won_sub', { cash: formatMoney(this._dudSalvage) });
       } else {
-        const winnerProfile = RIVAL_PROFILES.find((p) => p.id === this.leader) || RIVAL_PROFILES[0];
-        const winnerName = winnerProfile.name[lang] || winnerProfile.name.en;
         this.resultTitle.text = `${t('auction.rival_won')} (${winnerName})`;
         this.resultSub.text = `${relicName} - ${formatMoney(this.currentBid)}`;
       }
@@ -1278,17 +1702,25 @@ export class SceneAuction {
     this.engine.fitBackgroundSprite(this.bgSprite, w, h, 1.05);
 
     // 2. Top Auction Ticker (Est. Value + Current Bid + Countdown)
-    // Landscape (w >= 680): fits cleanly in open top-center gap between Cash pill & Mute/Menu!
-    // Portrait / narrow: sits cleanly below Toast band (y = safeTop + 52 -> safe from Toast at safeTop + 8!)
-    const tickerInTopBar = !portrait && w >= 680;
-    const tickerH = landscapeMobile ? 44 : 48;
-    const estW = portrait ? Math.min(154, Math.floor((w - 28) * 0.45)) : (landscapeMobile ? 156 : 178);
-    const bidW = portrait ? Math.min(102, Math.floor((w - 28) * 0.30)) : (landscapeMobile ? 110 : 126);
-    const timerW = 74;
-    const gap = portrait ? 6 : 10;
+    // Landscape (w >= 650): fits cleanly in open top-center gap between Cash pill & Right HUD icons!
+    // Portrait / narrow (< 650): stacks cleanly below HUD bar with District + X-Ray row underneath!
+    const tickerInTopBar = !portrait && w >= 650;
+    const narrowTop = !portrait && w < 760;
+    const tickerH = landscapeMobile || narrowTop ? 44 : 48;
+    const estW = portrait ? Math.min(154, Math.floor((w - 28) * 0.45)) : (narrowTop ? 138 : (landscapeMobile ? 156 : 178));
+    const bidW = portrait ? Math.min(102, Math.floor((w - 28) * 0.30)) : (narrowTop ? 96 : (landscapeMobile ? 110 : 126));
+    const timerW = narrowTop ? 62 : 74;
+    const gap = portrait || narrowTop ? 6 : 10;
     const totalTickerW = estW + bidW + timerW + gap * 2;
-    const tickerStartX = (w - totalTickerW) * 0.5;
-    const tickerY = tickerInTopBar ? 28 : (safeTop + 52 + tickerH * 0.5);
+    let tickerStartX = (w - totalTickerW) * 0.5;
+    if (tickerInTopBar) {
+      const safeHudLeft = 152;
+      const safeHudRight = w - 158;
+      if (safeHudRight - safeHudLeft >= totalTickerW) {
+        tickerStartX = clamp(tickerStartX, safeHudLeft, safeHudRight - totalTickerW);
+      }
+    }
+    const tickerY = tickerInTopBar ? 28 : (safeTop + (portrait ? 52 : 44) + tickerH * 0.5);
 
     this.estPlaque.setSize(estW, tickerH);
     this.estPlaque.position.set(tickerStartX + estW * 0.5, tickerY);
@@ -1298,12 +1730,51 @@ export class SceneAuction {
 
     this.timerContainer.position.set(tickerStartX + estW + gap + bidW + gap + timerW * 0.5, tickerY);
 
+    // 2b. District Selector & X-Ray Scanner Pills (zero overlap on ALL widths including 600x450 & 667x375!)
+    const stackPillsBelowTicker = portrait || !tickerInTopBar;
+    const distW = stackPillsBelowTicker ? Math.min(182, Math.floor((w - 28) * 0.54)) : (landscapeMobile ? 156 : 176);
+    const xrayW = stackPillsBelowTicker ? Math.min(144, Math.floor((w - 28) * 0.43)) : (landscapeMobile ? 144 : 164);
+    const pillH = 44;
+    let stackedPillsBottomY = tickerY + tickerH * 0.5;
+    if (stackPillsBelowTicker) {
+      const pillGap = 8;
+      const totP = distW + xrayW + pillGap;
+      const sxP = (w - totP) * 0.5;
+      const pillY = tickerY + tickerH * 0.5 + (portrait ? 8 : 6) + pillH * 0.5;
+      stackedPillsBottomY = pillY + pillH * 0.5;
+      if (this.districtBtn) {
+        this.districtBtn.setSize(distW, pillH);
+        this.districtBtn.position.set(sxP + distW * 0.5, pillY);
+      }
+      if (this.xrayBtn) {
+        this.xrayBtn.setSize(xrayW, pillH);
+        this.xrayBtn.position.set(sxP + distW + pillGap + xrayW * 0.5, pillY);
+      }
+    } else {
+      if (this.districtBtn) {
+        this.districtBtn.setSize(distW, pillH);
+        this.districtBtn.position.set(layout.safeLeft + distW * 0.5, safeTop + 6 + pillH * 0.5);
+      }
+      if (this.xrayBtn) {
+        this.xrayBtn.setSize(xrayW, pillH);
+        this.xrayBtn.position.set(layout.safeLeft + xrayW * 0.5, safeTop + 6 + pillH + 6 + pillH * 0.5);
+      }
+    }
+
     // 3. Bottom Action Dock (strictly above safeBottom, >= 44px tall)
     const btnH = landscapeMobile ? 46 : 54;
     const btnY = h - safeBottom - btnH * 0.5 - 4;
-    const bidBtnW = portrait ? Math.min(240, w - 36) : Math.min(246, w * 0.32);
+    const dockGap = portrait ? 8 : 12;
+    const bidBtnW = portrait ? Math.min(182, Math.floor((w - 30) * 0.54)) : Math.min(204, Math.floor(w * 0.22));
+    const passBtnW = portrait ? Math.min(144, Math.floor((w - 30) * 0.43)) : Math.min(156, Math.floor(w * 0.16));
+    const totDockW = bidBtnW + dockGap + passBtnW;
+    const dockStartX = (w - totDockW) * 0.5;
     this.bidBtn.setSize(bidBtnW, btnH);
-    this.bidBtn.position.set(w * 0.5, btnY);
+    this.bidBtn.position.set(dockStartX + bidBtnW * 0.5, btnY);
+    if (this.passBtn) {
+      this.passBtn.setSize(passBtnW, btnH);
+      this.passBtn.position.set(dockStartX + bidBtnW + dockGap + passBtnW * 0.5, btnY);
+    }
 
     const hasPeekAd = Boolean(this.peekAdBtn && this.peekAdBtn.visible);
     if (hasPeekAd) {
@@ -1320,10 +1791,10 @@ export class SceneAuction {
       this.nextBtn.position.set(w * 0.5, btnY);
     }
 
-    // 4. Central Locker Bay metrics (kept strictly below Toast band & above bottom buttons!)
+    // 4. Central Locker Bay metrics (kept strictly below Toast/Pills band & above bottom buttons!)
     const bayTop = Math.max(
-      tickerInTopBar ? safeTop + 56 : tickerY + tickerH * 0.5 + 12,
-      safeTop + 54
+      tickerInTopBar ? safeTop + (landscapeMobile ? 18 : 56) : stackedPillsBottomY + (portrait ? 8 : 10),
+      safeTop + (landscapeMobile ? 16 : 54)
     );
     const bayBottom = btnY - btnH * 0.5 - (portrait ? 12 : 16);
     const bayH = Math.max(140, bayBottom - bayTop);
@@ -1349,17 +1820,27 @@ export class SceneAuction {
     this.bayGlowSprite.width = bayW * 1.18;
     this.bayGlowSprite.height = bayH * 0.44;
 
-    // Clutter Crate (left) & Travel Case (right)
+    // Clutter Crate (left) & Travel Case (right) + Soft Ground Contact Shadows
     const propScaleBase = Math.min(bayW / 540, bayH / 340);
     this._fitSpriteToHeight(this.crateSprite, Math.max(66, 152 * propScaleBase));
     this._base.crateX = bayX - bayW * 0.30;
     this._base.crateY = bayTop + bayH * 0.92;
     this.crateSprite.position.set(this._base.crateX, this._base.crateY);
+    if (this.crateShadow) {
+      this.crateShadow.width = Math.max(70, this.crateSprite.width * 1.12);
+      this.crateShadow.height = Math.max(22, this.crateSprite.height * 0.28);
+      this.crateShadow.position.set(this._base.crateX, this._base.crateY - 4);
+    }
 
     this._fitSpriteToHeight(this.caseSprite, Math.max(62, 134 * propScaleBase));
     this._base.caseX = bayX + bayW * 0.30;
     this._base.caseY = bayTop + bayH * 0.93;
     this.caseSprite.position.set(this._base.caseX, this._base.caseY);
+    if (this.caseShadow) {
+      this.caseShadow.width = Math.max(66, this.caseSprite.width * 1.12);
+      this.caseShadow.height = Math.max(20, this.caseSprite.height * 0.28);
+      this.caseShadow.position.set(this._base.caseX, this._base.caseY - 4);
+    }
 
     // Center Relic & Draped Tarp
     const relicSize = Math.max(96, Math.min(bayW * 0.44, bayH * 0.62));
@@ -1368,6 +1849,15 @@ export class SceneAuction {
     this._base.relicSize = relicSize;
     this._fitSpriteToBox(this.relicSprite, relicSize, relicSize);
     this.relicSprite.position.set(this._base.relicX, this._base.relicY);
+    if (this.relicShadow) {
+      this.relicShadow.width = Math.max(92, relicSize * 1.32);
+      this.relicShadow.height = Math.max(26, relicSize * 0.32);
+      this.relicShadow.position.set(this._base.relicX, bayTop + bayH * 0.85);
+    }
+    if (this.mutatorPill) {
+      this._syncMutatorPill();
+      this.mutatorPill.position.set(bayX, bayTop + 16);
+    }
 
     this._base.haloSize = relicSize * 1.55;
     this.relicHaloSprite.width = this._base.haloSize;
@@ -1410,18 +1900,28 @@ export class SceneAuction {
     this._base.rivalRightX = rivalRightX;
     this._base.rivalY = rivalBottomY;
 
+    this._base.rivalH = rivalH;
+    let maxPaddleW = 48;
     for (let i = 0; i < this.rivalViews.length; i++) {
       const rv = this.rivalViews[i];
       this._fitSpriteToHeight(rv.bust, rivalH);
       const rx = i === 0 ? rivalLeftX : rivalRightX;
       rv.holder.position.set(rx, rivalBottomY);
 
-      // Paddle sits beside the rival's inward shoulder
+      // Paddle sits beside the rival's inward shoulder (text fitted strictly inside paddle face width!)
       const paddleH = Math.max(64, rivalH * 0.44);
       this._fitSpriteToHeight(rv.paddleSpr, paddleH);
+      const texRatio = rv.paddleSpr.texture && rv.paddleSpr.texture.height > 0
+        ? (rv.paddleSpr.texture.width / rv.paddleSpr.texture.height)
+        : 0.62;
+      maxPaddleW = Math.max(36, Math.round(paddleH * texRatio * 0.72));
       const inwardDir = i === 0 ? 1 : -1;
-      rv.paddleCont.position.set(inwardDir * rivalH * 0.34, -rivalH * 0.46);
+      rv.paddleCont.position.set(
+        inwardDir * rivalH * (portrait ? 0.24 : 0.34),
+        -rivalH * (portrait ? 0.68 : 0.46)
+      );
       rv.paddlePrice.position.set(0, -paddleH * 0.63);
+      this.engine.fitTextToWidth(rv.paddlePrice, maxPaddleW, 9);
 
       // Speech bubble sits cleanly above rival's head, clamped inside viewport!
       const maxBubbleW = portrait ? Math.min(142, w * 0.42) : 164;
@@ -1440,19 +1940,25 @@ export class SceneAuction {
       : (landscapeMobile ? Math.min(154, h * 0.39) : Math.min(234, h * 0.33));
     this._base.hankH = hankH;
     this._fitSpriteToHeight(this.hankSprite, hankH);
-    const bidRightEdge = w * 0.5 + bidBtnW * 0.5;
+    const dockRightEdge = w * 0.5 + totDockW * 0.5;
     const texApproxLeft = rivalRightX - rivalH * 0.34;
-    const hankIdealX = (bidRightEdge + texApproxLeft) * 0.5;
-    this._base.hankX = portrait ? w * 0.5 : clamp(hankIdealX, bidRightEdge + 68, texApproxLeft - 68);
+    const hankIdealX = (dockRightEdge + texApproxLeft) * 0.5;
+    this._base.hankX = portrait ? w * 0.5 : clamp(hankIdealX, dockRightEdge + 64, texApproxLeft - 64);
     this._base.hankY = portrait ? bayTop + hankH * 0.92 : h + 4;
-    this.hankSprite.visible = !portrait || this.phase === 'gavel';
+    this.hankSprite.visible = w >= 820 || this.phase === 'gavel';
     this.hankSprite.position.set(this._base.hankX, this._base.hankY);
 
-    // Player paddle popup position (above bid button)
-    const pPaddleH = portrait ? 74 : 92;
+    this._paddleTextMaxW = maxPaddleW;
+
+    // Player paddle popup position (centered above buttons on portrait so it never collides with rival paddles)
+    const pPaddleH = portrait ? 70 : 92;
     this._fitSpriteToHeight(this.playerPaddle._spr, pPaddleH);
     this.playerPaddleText.position.set(0, -pPaddleH * 0.63);
-    this.playerPaddle.position.set(w * 0.5 + bidBtnW * 0.32, btnY - btnH * 0.5 - 6);
+    this.engine.fitTextToWidth(this.playerPaddleText, Math.max(42, maxPaddleW + 4), 9);
+    this.playerPaddle.position.set(
+      portrait ? w * 0.5 : (this.bidBtn.x + bidBtnW * 0.25),
+      btnY - btnH * 0.5 - (portrait ? 10 : 6)
+    );
 
     // Gavel & SOLD! stamp & Result card
     this._fitSpriteToHeight(this.gavelSprite, Math.min(138, bayH * 0.44));
@@ -1496,6 +2002,9 @@ export class SceneAuction {
     this.engine.applyParallax(this.caseSprite, 0.55, b.caseX, b.caseY);
     this.engine.applyParallax(this.relicSprite, 0.62, b.relicX, b.relicY);
     this.engine.applyParallax(this.relicHaloSprite, 0.62, b.relicX, b.relicY);
+    if (this.crateShadow) this.engine.applyParallax(this.crateShadow, 0.52, b.crateX, b.crateY - 4);
+    if (this.caseShadow) this.engine.applyParallax(this.caseShadow, 0.52, b.caseX, b.caseY - 4);
+    if (this.relicShadow) this.engine.applyParallax(this.relicShadow, 0.58, b.relicX, b.relicY + (b.relicSize || 160) * 0.42);
 
     if (this.tarpSprite.visible) {
       const pull = easeOutCubic(this.tarpProgress);
@@ -1696,6 +2205,17 @@ export class SceneAuction {
       this.hankSprite.position.set(b.hankX + off.x, b.hankY + off.y + Math.sin(now * 1.9) * 2.5);
     }
 
+    // 5b. Golden cue pulse on Trap Pass when suspect/dud lot has a rival leading
+    if (this.passBtn && this.passBtn.visible) {
+      const epCur = gameState.episode;
+      const trapReady = this.phase === 'bidding' &&
+        this.leader &&
+        this.leader !== 'player' &&
+        (epCur?.xrayUsed || this.cluesRevealed >= 3) &&
+        (epCur?.outcome === 'counterfeit' || epCur?.outcome === 'empty_junk');
+      this.passBtn.setBaseScale(trapReady ? (1 + 0.04 * Math.sin(now * 6.5)) : 1);
+    }
+
     // 6. Update sparkles
     for (let i = this.sparkles.length - 1; i >= 0; i--) {
       const sp = this.sparkles[i];
@@ -1722,6 +2242,10 @@ export class SceneAuction {
     return {
       phase: this.phase,
       relicKey: this.relic?.key || null,
+      outcome: gameState.episode?.outcome || 'authentic',
+      xrayUsed: !!gameState.episode?.xrayUsed,
+      playerBidCount: this.playerBidCount,
+      bluffTrapHit: this._bluffTrapHit,
       currentBid: this.currentBid,
       startBid: this.startBid,
       bidStep: this.bidStep,
@@ -1735,6 +2259,7 @@ export class SceneAuction {
       rivals: this.rivals.map((r) => ({
         id: r.id,
         cap: r.cap,
+        grudgeCount: r.grudgeCount || 0,
         folded: r.folded,
         pose: r.pose
       }))
@@ -1759,7 +2284,10 @@ export class SceneAuction {
     this.estPlaque?.destroyWidget?.();
     this.bidPlaque?.destroyWidget?.();
     this.bidBtn?.destroyWidget?.();
+    this.passBtn?.destroyWidget?.();
     this.nextBtn?.destroyWidget?.();
+    this.districtBtn?.destroyWidget?.();
+    this.xrayBtn?.destroyWidget?.();
     this.peekAdBtn?.destroyWidget?.();
 
     for (const rv of this.rivalViews) {
@@ -1771,6 +2299,7 @@ export class SceneAuction {
     this.engine.unregisterText('auction_res_title');
     this.engine.unregisterText('auction_res_sub');
     this.engine.unregisterText('auction_timer');
+    this.engine.unregisterText('auction_mutator_lbl');
 
     for (const sp of this.sparkles) {
       try { sp.node.destroy(); } catch (_) {}
@@ -1786,7 +2315,16 @@ export class SceneAuction {
     this.estPlaque = null;
     this.bidPlaque = null;
     this.bidBtn = null;
+    this.passBtn = null;
     this.nextBtn = null;
+    this.districtBtn = null;
+    this.xrayBtn = null;
+    this.mutatorPill = null;
+    this.mutatorBg = null;
+    this.mutatorTxt = null;
+    this.crateShadow = null;
+    this.caseShadow = null;
+    this.relicShadow = null;
     this.peekAdBtn = null;
     this.root = null;
   }

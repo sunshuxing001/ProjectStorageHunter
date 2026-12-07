@@ -506,8 +506,7 @@ export class StageEngine {
 
     if (img) {
       const tex = this._makeTextureFromSource(img);
-      this._textureCache.set(key, tex);
-      if (resolvedKey !== key) this._textureCache.set(resolvedKey, tex);
+      this._cacheTextureWithLru(key, resolvedKey, tex);
       return tex;
     }
 
@@ -520,8 +519,7 @@ export class StageEngine {
         this._pendingLoads.delete(loadKey);
         if (loaded) {
           const tex = this._makeTextureFromSource(loaded);
-          this._textureCache.set(key, tex);
-          this._textureCache.set(loadKey, tex);
+          this._cacheTextureWithLru(key, loadKey, tex);
         }
       }).catch(() => {
         this._pendingLoads.delete(loadKey);
@@ -530,6 +528,28 @@ export class StageEngine {
     }
 
     return this.PIXI.Texture.EMPTY;
+  }
+
+  _cacheTextureWithLru(primaryKey, secondaryKey, tex) {
+    this._textureCache.set(primaryKey, tex);
+    if (secondaryKey && secondaryKey !== primaryKey) {
+      this._textureCache.set(secondaryKey, tex);
+    }
+    const canon = primaryKey.startsWith('relic_')
+      ? primaryKey
+      : (secondaryKey && secondaryKey.startsWith('relic_') ? secondaryKey : null);
+    if (!canon || canon === 'relic_gramophone') return;
+    if (!this._relicTexLru) this._relicTexLru = [];
+    const idx = this._relicTexLru.indexOf(canon);
+    if (idx >= 0) this._relicTexLru.splice(idx, 1);
+    this._relicTexLru.push(canon);
+    while (this._relicTexLru.length > 24) {
+      const oldCanon = this._relicTexLru.shift();
+      if (!oldCanon) break;
+      const bare = oldCanon.slice(6);
+      this._textureCache.delete(oldCanon);
+      this._textureCache.delete(bare);
+    }
   }
 
   async ensureTexture(key) {
@@ -542,8 +562,7 @@ export class StageEngine {
       const img = await loadImage(loadKey);
       if (img) {
         const tex = this._makeTextureFromSource(img);
-        this._textureCache.set(key, tex);
-        this._textureCache.set(loadKey, tex);
+        this._cacheTextureWithLru(key, loadKey, tex);
         return tex;
       }
     } catch (_) {}

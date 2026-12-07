@@ -1,0 +1,30 @@
+{
+  "name": "s-to-r-ge-hu-n-te-r",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "python3 ../client/tools/build_reddit.py && node scripts/build-splash.mjs",
+    "build:server": "node scripts/build-server.mjs",
+    "build": "npm run build:client && npm run build:server",
+    "typecheck": "tsc -p src/server/tsconfig.json --noEmit && tsc -p src/client/tsconfig.json --noEmit",
+    "test": "node --test test/server.test.mjs",
+    "login": "npx devvit login",
+    "upload": "npm run build && npx devvit upload",
+    "playtest": "npx devvit playtest",
+    "publish": "npm run build && npx devvit publish"
+  },
+  "dependencies": {
+    "@devvit/web": "0.15.6",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "devvit": "0.15.6",
+    "esbuild": "^0.25.0",
+    "pixi.js": "^8.23.0",
+    "typescript": "^5.8.0"
+  },
+  "license": "BSD-3-Clause"
+}

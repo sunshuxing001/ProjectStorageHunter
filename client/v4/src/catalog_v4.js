@@ -5,37 +5,98 @@ export const V4_DISTRICTS = [
     id: 'suburban',
     idx: 0,
     accent: 0x38bdf8,
-    name: {
-      en: 'Suburban Yard',
-      es: 'Patio Suburbano',
-      zh: '郊区复古仓'
-    },
-    relicKeys: [
-      'gramophone',
-      'mechanic',
-      'arcade',
-      'pinball_glass',
-      'folk_guitar',
-      'buried_proto_cart'
-    ]
+    name: { en: 'Suburban Yard', es: 'Patio Suburbano', zh: '郊区复古仓' },
+    relicKeys: ['gramophone', 'mechanic', 'arcade', 'pinball_glass', 'folk_guitar', 'buried_proto_cart']
   },
   {
     id: 'seaport',
     idx: 1,
     accent: 0x06b6d4,
-    name: {
-      en: 'Seaport Docks',
-      es: 'Muelles del Puerto',
-      zh: '海港海关仓'
-    },
-    relicKeys: [
-      'leica',
-      'diving',
-      'sextant',
-      'ship_chronometer',
-      'whaler_scrimshaw',
-      'sunken_watch_0220'
-    ]
+    unlockEpisodes: 2,
+    unlockCash: 900,
+    unlockGallery: 1,
+    name: { en: 'Seaport Docks', es: 'Muelles Puerto', zh: '海港海关仓' },
+    relicKeys: ['leica', 'diving', 'sextant', 'ship_chronometer', 'whaler_scrimshaw', 'sunken_watch_0220']
+  },
+  {
+    id: 'beverly_vault',
+    idx: 2,
+    accent: 0xf59e0b,
+    unlockEpisodes: 4,
+    unlockCash: 2000,
+    unlockGallery: 3,
+    name: { en: 'Noble Armory', es: 'Armeria Real', zh: '欧陆贵族库' },
+    relicKeys: ['mansion', 'collector', 'sabre', 'royal_chess_clock', 'cipher_rotor', 'trick_padlock_puzzle']
+  },
+  {
+    id: 'legation_1900',
+    idx: 3,
+    accent: 0xf43f5e,
+    unlockEpisodes: 6,
+    unlockCash: 3400,
+    unlockGallery: 5,
+    name: { en: 'Imperial East', es: 'Oriente Imperial', zh: '东方丝路库' },
+    relicKeys: ['ming_vase', 'jade_seal', 'bronze_ding', 'celadon_incense', 'lacquer_screen', 'nine_dragon_cup']
+  },
+  {
+    id: 'louvre_freeport',
+    idx: 4,
+    accent: 0xfbbf24,
+    unlockEpisodes: 9,
+    unlockCash: 5500,
+    unlockGallery: 8,
+    name: { en: 'Fine Art Vault', es: 'Bellas Artes', zh: '欧洲艺术库' },
+    relicKeys: ['rembrandt', 'water_lilies', 'faberge', 'cremona_violin', 'artdeco_tiara', 'lumiere_cinema_cam']
+  },
+  {
+    id: 'explorer_guild',
+    idx: 5,
+    accent: 0x10b981,
+    unlockEpisodes: 12,
+    unlockCash: 8200,
+    unlockGallery: 11,
+    name: { en: 'Explorer Crates', es: 'Expedicion', zh: '秘境探险仓' },
+    relicKeys: ['benin_mask', 'aztec_mask', 'tiki_totem', 'inca_sun_disk', 'persian_astrolabe', 'amber_dino_tail']
+  },
+  {
+    id: 'supreme_archive',
+    idx: 6,
+    accent: 0xc084fc,
+    unlockEpisodes: 15,
+    unlockCash: 12000,
+    unlockGallery: 15,
+    name: { en: 'Royal Archive', es: 'Archivo Real', zh: '王室圣物库' },
+    relicKeys: ['scarab_amulet', 'apollo', 'genesis_vault', 'alchemist_codex', 'lunar_seismometer', 'antikythera_orrery']
+  },
+  {
+    id: 'silicon_archive',
+    idx: 7,
+    accent: 0x22d3ee,
+    unlockEpisodes: 18,
+    unlockCash: 16500,
+    unlockGallery: 20,
+    name: { en: 'Digital Vault', es: 'Boveda Digital', zh: '硅谷科技库' },
+    relicKeys: ['intel_4004', 'apple_1', 'euv_wafer', 'magnetic_core_plane', 'quantum_cryo_stage', 'cyber_glove_proto']
+  },
+  {
+    id: 'oddities_bunker',
+    idx: 8,
+    accent: 0xf97316,
+    unlockEpisodes: 22,
+    unlockCash: 22000,
+    unlockGallery: 25,
+    name: { en: 'Curio Vault', es: 'Boveda Curio', zh: '奇珍机关库' },
+    relicKeys: ['illusionist_chest', 'submini_brass_camera', 'automaton_bird', 'emerald_mariner_compass', 'rosewood_puzzle_sphere', 'jeweled_kaleidoscope']
+  },
+  {
+    id: 'celestial_reliquary',
+    idx: 9,
+    accent: 0xeab308,
+    unlockEpisodes: 26,
+    unlockCash: 30000,
+    unlockGallery: 30,
+    name: { en: 'Celestial Apex', es: 'Apice Estelar', zh: '天穹传奇库' },
+    relicKeys: ['meteorite_star_medallion', 'lunar_dust_canister', 'mirror_codex_leaf', 'peacock_clock_egg', 'mars_stereo_cam', 'platonic_orrery']
   }
 ];
 
@@ -195,6 +256,438 @@ export const V4_RELICS = {
       es: 'Reloj de Oro 1912',
       zh: '1912 沉船金怀表'
     }
+  },
+  mansion: {
+    key: 'mansion',
+    districtIdx: 2,
+    imageKey: 'relic_mansion',
+    startBid: 780,
+    baseValue: 2150,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1888 Skeleton Watch', es: 'Reloj Esqueleto 1888', zh: '1888 镂空怀表' }
+  },
+  collector: {
+    key: 'collector',
+    districtIdx: 2,
+    imageKey: 'relic_collector',
+    startBid: 880,
+    baseValue: 2450,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '12c Knight Great Helm', es: 'Yelmo de Torneo XII', zh: '12世纪骑士巨盔' }
+  },
+  sabre: {
+    key: 'sabre',
+    districtIdx: 2,
+    imageKey: 'relic_sabre',
+    startBid: 980,
+    baseValue: 2720,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1805 Gilt Parade Sabre', es: 'Sable Dorado 1805', zh: '1805 鎏金礼仪佩刀' }
+  },
+  royal_chess_clock: {
+    key: 'royal_chess_clock',
+    districtIdx: 2,
+    imageKey: 'relic_royal_chess_clock',
+    startBid: 840,
+    baseValue: 2320,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1885 Brass Chess Clock', es: 'Reloj Ajedrez 1885', zh: '1885 双面象棋钟' }
+  },
+  cipher_rotor: {
+    key: 'cipher_rotor',
+    districtIdx: 2,
+    imageKey: 'relic_cipher_rotor',
+    startBid: 920,
+    baseValue: 2560,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1941 Telegraph Rotor', es: 'Maquina Rotores 1941', zh: '1941 三转子编码箱' }
+  },
+  trick_padlock_puzzle: {
+    key: 'trick_padlock_puzzle',
+    districtIdx: 2,
+    imageKey: 'relic_trick_padlock_puzzle',
+    startBid: 1040,
+    baseValue: 2900,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1914 Seven-Spring Lock', es: 'Candado Secreto 1914', zh: '1914 七簧机关锁' }
+  },
+  ming_vase: {
+    key: 'ming_vase',
+    districtIdx: 3,
+    imageKey: 'relic_ming_vase',
+    startBid: 1120,
+    baseValue: 3150,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Cobalt Dragon Vase', es: 'Jarron Dragon Cobalto', zh: '青花云龙瓷瓶' }
+  },
+  jade_seal: {
+    key: 'jade_seal',
+    districtIdx: 3,
+    imageKey: 'relic_jade_seal',
+    startBid: 1240,
+    baseValue: 3480,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Carved Nephrite Seal', es: 'Sello de Jade Real', zh: '蟠龙青玉御玺' }
+  },
+  bronze_ding: {
+    key: 'bronze_ding',
+    districtIdx: 3,
+    imageKey: 'relic_bronze_ding',
+    startBid: 1380,
+    baseValue: 3850,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Ancient Ritual Cauldron', es: 'Tripode de Bronce', zh: '饕餮纹青铜鼎' }
+  },
+  celadon_incense: {
+    key: 'celadon_incense',
+    districtIdx: 3,
+    imageKey: 'relic_celadon_incense',
+    startBid: 1180,
+    baseValue: 3320,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Celadon Tripod Censer', es: 'Incensario Celadon', zh: '哥釉三足鼎香炉' }
+  },
+  lacquer_screen: {
+    key: 'lacquer_screen',
+    districtIdx: 3,
+    imageKey: 'relic_lacquer_screen',
+    startBid: 1320,
+    baseValue: 3680,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Cinnabar Lacquer Screen', es: 'Biombo Laca Cinabrio', zh: '剔红嵌螺钿围屏' }
+  },
+  nine_dragon_cup: {
+    key: 'nine_dragon_cup',
+    districtIdx: 3,
+    imageKey: 'relic_nine_dragon_cup',
+    startBid: 1460,
+    baseValue: 4100,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Nine-Dragon Siphon Cup', es: 'Copa Nueve Dragones', zh: '九龙倒流公道杯' }
+  },
+  rembrandt: {
+    key: 'rembrandt',
+    districtIdx: 4,
+    imageKey: 'relic_rembrandt',
+    startBid: 1580,
+    baseValue: 4450,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1655 Golden Helm Oil', es: 'Oleo Yelmo Dorado', zh: '1655 金盔贵族油画' }
+  },
+  water_lilies: {
+    key: 'water_lilies',
+    districtIdx: 4,
+    imageKey: 'relic_water_lilies',
+    startBid: 1720,
+    baseValue: 4850,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1899 Lily Bridge Canvas', es: 'Lienzo Nenufares 1899', zh: '1899 睡莲木桥油画' }
+  },
+  faberge: {
+    key: 'faberge',
+    districtIdx: 4,
+    imageKey: 'relic_faberge',
+    startBid: 1880,
+    baseValue: 5300,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Imperial Enamel Egg', es: 'Huevo Imperial Esmaltado', zh: '皇室鎏金珐琅彩蛋' }
+  },
+  cremona_violin: {
+    key: 'cremona_violin',
+    districtIdx: 4,
+    imageKey: 'relic_cremona_violin',
+    startBid: 1640,
+    baseValue: 4620,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1718 Master Violin', es: 'Violin Maestro 1718', zh: '1718 古制名家提琴' }
+  },
+  artdeco_tiara: {
+    key: 'artdeco_tiara',
+    districtIdx: 4,
+    imageKey: 'relic_artdeco_tiara',
+    startBid: 1800,
+    baseValue: 5050,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1926 Sapphire Tiara', es: 'Tiara Zafiros 1926', zh: '1926 铂金蓝宝冕冠' }
+  },
+  lumiere_cinema_cam: {
+    key: 'lumiere_cinema_cam',
+    districtIdx: 4,
+    imageKey: 'relic_lumiere_cinema_cam',
+    startBid: 1960,
+    baseValue: 5520,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1896 Crank Cinema Cam', es: 'Cinematografo 1896', zh: '1896 手摇电影机' }
+  },
+  benin_mask: {
+    key: 'benin_mask',
+    districtIdx: 5,
+    imageKey: 'relic_benin_mask',
+    startBid: 2100,
+    baseValue: 5900,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1550 Carved Court Mask', es: 'Mascara Real 1550', zh: '1550 黄杨木珊瑚面具' }
+  },
+  aztec_mask: {
+    key: 'aztec_mask',
+    districtIdx: 5,
+    imageKey: 'relic_aztec_mask',
+    startBid: 2250,
+    baseValue: 6350,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Turquoise Serpent Mask', es: 'Mascara Turquesa', zh: '绿松石羽蛇面具' }
+  },
+  tiki_totem: {
+    key: 'tiki_totem',
+    districtIdx: 5,
+    imageKey: 'relic_tiki_totem',
+    startBid: 2380,
+    baseValue: 6700,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1770 Ironwood Totem', es: 'Totem Palo Fierro', zh: '1770 铁木贝雕图腾' }
+  },
+  inca_sun_disk: {
+    key: 'inca_sun_disk',
+    districtIdx: 5,
+    imageKey: 'relic_inca_sun_disk',
+    startBid: 2180,
+    baseValue: 6150,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1510 Gold Sun Disk', es: 'Disco Solar Oro 1510', zh: '1510 纯金太阳神盘' }
+  },
+  persian_astrolabe: {
+    key: 'persian_astrolabe',
+    districtIdx: 5,
+    imageKey: 'relic_persian_astrolabe',
+    startBid: 2320,
+    baseValue: 6520,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1680 Brass Astrolabe', es: 'Astrolabio Laton 1680', zh: '1680 黄铜星盘仪' }
+  },
+  amber_dino_tail: {
+    key: 'amber_dino_tail',
+    districtIdx: 5,
+    imageKey: 'relic_amber_dino_tail',
+    startBid: 2520,
+    baseValue: 7100,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Cretaceous Plume Amber', es: 'Ambar Pluma Prehist.', zh: '白垩纪羽翎琥珀' }
+  },
+  scarab_amulet: {
+    key: 'scarab_amulet',
+    districtIdx: 6,
+    imageKey: 'relic_scarab_amulet',
+    startBid: 2680,
+    baseValue: 7550,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Winged Scarab Pectoral', es: 'Pectoral Escarabajo', zh: '法老青金圣甲虫饰' }
+  },
+  apollo: {
+    key: 'apollo',
+    districtIdx: 6,
+    imageKey: 'relic_apollo',
+    startBid: 2850,
+    baseValue: 8050,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1969 Lunar Chronograph', es: 'Cronografo Lunar 1969', zh: '1969 登月机械计时表' }
+  },
+  genesis_vault: {
+    key: 'genesis_vault',
+    districtIdx: 6,
+    imageKey: 'relic_genesis_vault',
+    startBid: 3020,
+    baseValue: 8550,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '2009 Crypto Cold Vault', es: 'Boveda Genesis 2009', zh: '2009 创世硬件密钥匣' }
+  },
+  alchemist_codex: {
+    key: 'alchemist_codex',
+    districtIdx: 6,
+    imageKey: 'relic_alchemist_codex',
+    startBid: 2760,
+    baseValue: 7800,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1598 Star Codex Vellum', es: 'Codice Estelar 1598', zh: '1598 金箔天体星图典' }
+  },
+  lunar_seismometer: {
+    key: 'lunar_seismometer',
+    districtIdx: 6,
+    imageKey: 'relic_lunar_seismometer',
+    startBid: 2940,
+    baseValue: 8300,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1970 Lunar Seismometer', es: 'Sismometro Lunar 1970', zh: '1970 登月月震仪备份' }
+  },
+  antikythera_orrery: {
+    key: 'antikythera_orrery',
+    districtIdx: 6,
+    imageKey: 'relic_antikythera_orrery',
+    startBid: 3150,
+    baseValue: 8900,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Bronze Gear Orrery', es: 'Planetario de Bronce', zh: '古铜天文齿轮仪' }
+  },
+  intel_4004: {
+    key: 'intel_4004',
+    districtIdx: 7,
+    imageKey: 'relic_intel_4004',
+    startBid: 3320,
+    baseValue: 9400,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1971 Ceramic C4004 CPU', es: 'CPU Ceramico 1971', zh: '1971 陶瓷 C4004 芯片' }
+  },
+  apple_1: {
+    key: 'apple_1',
+    districtIdx: 7,
+    imageKey: 'relic_apple_1',
+    startBid: 3500,
+    baseValue: 9900,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1976 Pioneer Micro PCB', es: 'Placa Micro 1976', zh: '1976 手焊初代主板' }
+  },
+  euv_wafer: {
+    key: 'euv_wafer',
+    districtIdx: 7,
+    imageKey: 'relic_euv_wafer',
+    startBid: 3680,
+    baseValue: 10400,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '3nm Silicon Litho Wafer', es: 'Oblea Litografica 3nm', zh: '3纳米极紫外光刻晶圆' }
+  },
+  magnetic_core_plane: {
+    key: 'magnetic_core_plane',
+    districtIdx: 7,
+    imageKey: 'relic_magnetic_core_plane',
+    startBid: 3400,
+    baseValue: 9600,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1964 Ferrite Core Matrix', es: 'Matriz Ferrita 1964', zh: '1964 磁芯存储矩阵' }
+  },
+  quantum_cryo_stage: {
+    key: 'quantum_cryo_stage',
+    districtIdx: 7,
+    imageKey: 'relic_quantum_cryo_stage',
+    startBid: 3600,
+    baseValue: 10150,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Gold Cryo Quantum Stage', es: 'Etapa Cuantica Dorada', zh: '镀金量子稀释吊篮' }
+  },
+  cyber_glove_proto: {
+    key: 'cyber_glove_proto',
+    districtIdx: 7,
+    imageKey: 'relic_cyber_glove_proto',
+    startBid: 3820,
+    baseValue: 10800,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1989 Fiber VR Glove', es: 'Guante Fibra VR 1989', zh: '1989 光纤虚拟手套' }
+  },
+  illusionist_chest: {
+    key: 'illusionist_chest',
+    districtIdx: 8,
+    imageKey: 'relic_illusionist_chest',
+    startBid: 3980,
+    baseValue: 11250,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1888 Illusionist Coffret', es: 'Cofre Ilusionismo 1888', zh: '1888 魔术师机关箱' }
+  },
+  submini_brass_camera: {
+    key: 'submini_brass_camera',
+    districtIdx: 8,
+    imageKey: 'relic_submini_brass_camera',
+    startBid: 4120,
+    baseValue: 11650,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1958 Matchbox Brass Cam', es: 'Camara Miniatura 1958', zh: '1958 火柴盒铜相机' }
+  },
+  automaton_bird: {
+    key: 'automaton_bird',
+    districtIdx: 8,
+    imageKey: 'relic_automaton_bird',
+    startBid: 4280,
+    baseValue: 12100,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1785 Singing-Bird Box', es: 'Caja Pajaro Autom. 1785', zh: '1785 珐琅机械鸣鸟盒' }
+  },
+  emerald_mariner_compass: {
+    key: 'emerald_mariner_compass',
+    districtIdx: 8,
+    imageKey: 'relic_emerald_mariner_compass',
+    startBid: 4400,
+    baseValue: 12450,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1715 Emerald Compass', es: 'Brujula Esmeralda 1715', zh: '1715 祖母绿太阳罗盘' }
+  },
+  rosewood_puzzle_sphere: {
+    key: 'rosewood_puzzle_sphere',
+    districtIdx: 8,
+    imageKey: 'relic_rosewood_puzzle_sphere',
+    startBid: 4540,
+    baseValue: 12850,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1850 Zodiac Puzzle Orb', es: 'Esfera Zodiaco 1850', zh: '1850 紫檀十二星宫球' }
+  },
+  jeweled_kaleidoscope: {
+    key: 'jeweled_kaleidoscope',
+    districtIdx: 8,
+    imageKey: 'relic_jeweled_kaleidoscope',
+    startBid: 4680,
+    baseValue: 13250,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1872 Gem Kaleidoscope', es: 'Caleidoscopio Joya 1872', zh: '1872 宝石花窗万花筒' }
+  },
+  meteorite_star_medallion: {
+    key: 'meteorite_star_medallion',
+    districtIdx: 9,
+    imageKey: 'relic_meteorite_star_medallion',
+    startBid: 4820,
+    baseValue: 13650,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: 'Star Iron Medallion', es: 'Medallon Meteorito', zh: '前1350 陨铁纯金星盘' }
+  },
+  lunar_dust_canister: {
+    key: 'lunar_dust_canister',
+    districtIdx: 9,
+    imageKey: 'relic_lunar_dust_canister',
+    startBid: 5000,
+    baseValue: 14150,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1971 Lunar Dust Canister', es: 'Capsula Polvo Lunar', zh: '1971 真空月壤样本罐' }
+  },
+  mirror_codex_leaf: {
+    key: 'mirror_codex_leaf',
+    districtIdx: 9,
+    imageKey: 'relic_mirror_codex_leaf',
+    startBid: 5200,
+    baseValue: 14750,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1506 Flight Codex Leaf', es: 'Folio Espejo Vuelo 1506', zh: '1506 镜像飞翼手稿珍页' }
+  },
+  peacock_clock_egg: {
+    key: 'peacock_clock_egg',
+    districtIdx: 9,
+    imageKey: 'relic_peacock_clock_egg',
+    startBid: 5400,
+    baseValue: 15300,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1902 Crystal Peacock Egg', es: 'Huevo Pavo Real 1902', zh: '1902 水晶开屏孔雀钟蛋' }
+  },
+  mars_stereo_cam: {
+    key: 'mars_stereo_cam',
+    districtIdx: 9,
+    imageKey: 'relic_mars_stereo_cam',
+    startBid: 5600,
+    baseValue: 15900,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1997 Mars Stereo Camera', es: 'Camara Marciana 1997', zh: '1997 火星车双目相机' }
+  },
+  platonic_orrery: {
+    key: 'platonic_orrery',
+    districtIdx: 9,
+    imageKey: 'relic_platonic_orrery',
+    startBid: 5850,
+    baseValue: 16600,
+    layers: ['grime', 'rust', 'polish'],
+    titles: { en: '1612 Gold Celestial Orb', es: 'Esfera Platonica 1612', zh: '1612 柏拉图纯金天体仪' }
   }
 };
 
@@ -228,6 +721,8 @@ export const BUYER_PROFILES = [
     name: { en: 'Arthur', es: 'Arturo', zh: '亚瑟' },
     offerBias: 1.02,
     capMult: 1.24,
+    detectChance: 0.54,
+    eyeTagKey: 'counter.eye.mid',
     sprites: {
       neutral: 'buyer_arthur_neutral',
       happy: 'buyer_arthur_happy',
@@ -239,6 +734,8 @@ export const BUYER_PROFILES = [
     name: { en: 'Victoria', es: 'Victoria', zh: '维多利亚' },
     offerBias: 1.06,
     capMult: 1.28,
+    detectChance: 0.78,
+    eyeTagKey: 'counter.eye.sharp',
     sprites: {
       neutral: 'buyer_victoria_neutral',
       happy: 'buyer_victoria_happy',
@@ -250,6 +747,8 @@ export const BUYER_PROFILES = [
     name: { en: 'Marcus', es: 'Marcos', zh: '马库斯' },
     offerBias: 0.98,
     capMult: 1.22,
+    detectChance: 0.32,
+    eyeTagKey: 'counter.eye.easy',
     sprites: {
       neutral: 'buyer_marcus_neutral',
       happy: 'buyer_marcus_happy',
@@ -261,6 +760,8 @@ export const BUYER_PROFILES = [
     name: { en: 'Helena', es: 'Elena', zh: '海伦娜' },
     offerBias: 1.04,
     capMult: 1.26,
+    detectChance: 0.92,
+    eyeTagKey: 'counter.eye.eagle',
     sprites: {
       neutral: 'buyer_helena_neutral',
       happy: 'buyer_helena_happy',
@@ -288,8 +789,193 @@ export const UPGRADE_DEFS = {
     costs: [0, 320, 700, 1300, 2200],
     values: [3, 4, 4, 5, 5],
     capBonus: [0, 0.04, 0.09, 0.14, 0.20]
+  },
+  gallery: {
+    id: 'gallery',
+    maxLevel: 5,
+    costs: [0, 380, 920, 2100, 4400],
+    values: [1.0, 1.30, 1.65, 2.05, 2.50]
   }
 };
+
+export const PROVENANCE_AFFIXES = {
+  standard_issue: {
+    id: 'standard_issue',
+    mult: 1.12,
+    weight: 0.24,
+    decalKey: 'decal_wax_seal',
+    buyerBias: null,
+    label: { en: 'UV Verified +12%', es: 'Verificado UV +12%', zh: '紫光验真 +12%' }
+  },
+  estate_crest: {
+    id: 'estate_crest',
+    mult: 1.38,
+    weight: 0.16,
+    decalKey: 'decal_wax_seal',
+    buyerBias: null,
+    label: { en: 'Estate Wax Crest +38%', es: 'Escudo Lacre +38%', zh: '名门火漆徽章 +38%' }
+  },
+  prototype_serial: {
+    id: 'prototype_serial',
+    mult: 1.56,
+    weight: 0.12,
+    decalKey: 'decal_serial_plate',
+    buyerBias: 'arthur',
+    label: { en: 'Prototype #003 +56%', es: 'Prototipo #003 +56%', zh: '试制编号 #003 +56%' }
+  },
+  master_signed: {
+    id: 'master_signed',
+    mult: 1.48,
+    weight: 0.12,
+    decalKey: 'decal_archive_label',
+    buyerBias: 'victoria',
+    label: { en: 'Master Signed +48%', es: 'Firma Maestro +48%', zh: '名匠亲签铭牌 +48%' }
+  },
+  museum_archive: {
+    id: 'museum_archive',
+    mult: 1.44,
+    weight: 0.10,
+    decalKey: 'decal_archive_label',
+    buyerBias: 'helena',
+    label: { en: 'Archive Tag +44%', es: 'Etiqueta Archivo +44%', zh: '馆藏老编目 +44%' }
+  },
+  rare_misstrike: {
+    id: 'rare_misstrike',
+    mult: 1.80,
+    weight: 0.06,
+    decalKey: 'decal_serial_plate',
+    buyerBias: null,
+    label: { en: 'Error Misstrike +80%', es: 'Acunacion Rara +80%', zh: '绝版错版印记 +80%' }
+  },
+  grey_provenance: {
+    id: 'grey_provenance',
+    mult: 1.18,
+    weight: 0.06,
+    decalKey: 'decal_serial_plate',
+    buyerBias: 'marcus',
+    label: { en: 'Filed Serial +18%', es: 'Serie Limada +18%', zh: '地下暗线磨号 +18%' }
+  },
+  cinema_hero_prop: {
+    id: 'cinema_hero_prop',
+    mult: 1.54,
+    weight: 0.06,
+    decalKey: 'decal_archive_label',
+    buyerBias: 'marcus',
+    label: { en: 'Cinema Hero Prop +54%', es: 'Atrezzo Cine +54%', zh: '影史实拍道具 +54%' }
+  }
+};
+
+export const HIDDEN_CACHES = {
+  cipher_ledger: {
+    id: 'cipher_ledger',
+    imageKey: 'cache_cipher_ledger',
+    bonusRatio: 0.34,
+    title: { en: 'Cipher Ledger', es: 'Libro Cifrado', zh: '暗格密码账本' }
+  },
+  bullion_coin: {
+    id: 'bullion_coin',
+    imageKey: 'cache_bullion_coin',
+    bonusRatio: 0.42,
+    title: { en: 'Gold Sovereign', es: 'Moneda de Oro', zh: '夹层古金币' }
+  },
+  microfilm_capsule: {
+    id: 'microfilm_capsule',
+    imageKey: 'cache_microfilm_capsule',
+    bonusRatio: 0.32,
+    title: { en: 'Microfilm Tube', es: 'Capsula Microfilm', zh: '缩微胶卷铜管' }
+  },
+  wax_signet: {
+    id: 'wax_signet',
+    imageKey: 'cache_wax_signet',
+    bonusRatio: 0.36,
+    title: { en: 'Gold Signet Ring', es: 'Anillo Heradico', zh: '纹章金印戒' }
+  },
+  meteor_shard: {
+    id: 'meteor_shard',
+    imageKey: 'cache_meteor_shard',
+    bonusRatio: 0.44,
+    title: { en: 'Meteorite Slice', es: 'Fragmento Meteorito', zh: '伴生陨铁片' }
+  },
+  silk_cipher_scroll: {
+    id: 'silk_cipher_scroll',
+    imageKey: 'cache_silk_cipher_scroll',
+    bonusRatio: 0.38,
+    title: { en: 'Silk Cipher Scroll', es: 'Pergamino Seda', zh: '桑蚕丝密卷' }
+  }
+};
+
+export const AUCTION_MUTATORS = {
+  standard: {
+    id: 'standard',
+    weight: 0.42,
+    label: { en: 'Standard Lot', es: 'Subasta Normal', zh: '常规拍场' }
+  },
+  blackout: {
+    id: 'blackout',
+    weight: 0.15,
+    label: { en: 'Dark Vault (-12% Rebate)', es: 'Boveda Oscura (-12%)', zh: '断电暗仓 · 返12%' }
+  },
+  fast_gavel: {
+    id: 'fast_gavel',
+    weight: 0.15,
+    label: { en: 'Blitz 9s · 1.5x Trap', es: 'Mazo 9s · 1.5x Trampa', zh: '闪电9秒 · 1.5x赏' }
+  },
+  estate_sealed: {
+    id: 'estate_sealed',
+    weight: 0.14,
+    label: { en: 'VIP Seal (Rare Affix)', es: 'Lote VIP (Raro)', zh: '名门封存 · 必出印' }
+  },
+  double_haul: {
+    id: 'double_haul',
+    weight: 0.14,
+    label: { en: 'Bonus Side-Crate', es: 'Caja Extra', zh: '双拼连环仓 · 附箱' }
+  }
+};
+
+export const COMMISSION_TEMPLATES = [
+  {
+    id: 'bluff_hunter',
+    kind: 'bluff_trap',
+    target: 1,
+    rewardCash: 320,
+    title: { en: 'Trap a Rival in Auction', es: 'Atrapa un Rival', zh: '拍场设局坑对手 1 次' }
+  },
+  {
+    id: 'scam_artist',
+    kind: 'scam_win',
+    target: 1,
+    rewardCash: 480,
+    title: { en: 'Pass Off a Fake at Counter', es: 'Cuela una Copia', zh: '柜台成功售假 1 次' }
+  },
+  {
+    id: 'honest_replica',
+    kind: 'honest_replica',
+    target: 1,
+    rewardCash: 380,
+    title: { en: 'Sell an Honest Stamped Fake', es: 'Vende Copia Honesta', zh: '诚实盖仿品章成交 1 次' }
+  },
+  {
+    id: 'zero_scratch',
+    kind: 'zero_scratch',
+    target: 2,
+    rewardCash: 550,
+    title: { en: 'Sell 2 Zero-Scratch Grade A+', es: '2 Sin Aranazos A+', zh: '零划伤 A+ 成交 2 次' }
+  },
+  {
+    id: 'cache_finder',
+    kind: 'cache_found',
+    target: 1,
+    rewardCash: 360,
+    title: { en: 'Open 1 Hidden Secret Cache', es: 'Abre 1 Caja Oculta', zh: '工坊开启暗格夹层 1 次' }
+  },
+  {
+    id: 'gallery_curator',
+    kind: 'gallery_enshrine',
+    target: 2,
+    rewardCash: 450,
+    title: { en: 'Enshrine 2 Relics in Gallery', es: 'Expon 2 Reliquias', zh: '博物馆入馆 2 件藏品' }
+  }
+];
 
 export function getRelic(key) {
   return V4_RELICS[key] || V4_RELICS.gramophone;
@@ -307,4 +993,9 @@ export function getRelicTitle(key, lang = 'en') {
 export function getDistrictName(idx, lang = 'en') {
   const d = getDistrict(idx);
   return d.name[lang] || d.name.en;
+}
+
+export function getReplicaBaseValue(relicKey) {
+  const relic = getRelic(relicKey);
+  return Math.max(45, Math.round((relic.baseValue * 0.36) / 5) * 5);
 }

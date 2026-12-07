@@ -6,10 +6,21 @@ import {
   canAffordAnyUpgrade,
   recordCollection,
   computeAppraisedValue,
+  getShowcaseSynergy,
+  enshrineRelic,
+  collectGalleryRoundIncome,
+  addReputationXp,
+  addAlignmentPoints,
+  decayRivalGrudges,
+  recordTrickStat,
+  evaluateCommissions,
+  getGalleryCount,
+  getTotalRelicCount,
+  ensureAuctionBailout,
   rollNewEpisode,
   saveStateNow
 } from './state.js';
-import { V4_RELIC_KEYS, BUYER_PROFILES, getRelic, getRelicTitle } from './catalog_v4.js';
+import { V4_RELIC_KEYS, V4_DISTRICTS, BUYER_PROFILES, PROVENANCE_AFFIXES, getRelic, getRelicTitle, getReplicaBaseValue } from './catalog_v4.js';
 import { t, getLang, formatMoney } from './i18n.js';
 import { crazyBridge } from './sdk.js';
 
@@ -74,6 +85,7 @@ export class SceneCounter {
     this.buyerMask = null;
     this.buyerHolder = null;
     this.buyerSprite = null;
+    this.buyerTagCont = null;
     this.buyerNameBg = null;
     this.buyerNameTxt = null;
     this.patienceCont = null;
@@ -105,6 +117,9 @@ export class SceneCounter {
     this.offerPlaque = null;
     this.sellBtn = null;
     this.haggleBtn = null;
+    this.keepBtn = null;
+    this.bluffBtn = null;
+    this.switchBuyerBtn = null;
     this.adBoostBtn = null;
     this.nextBtn = null;
     this.upgradeBtn = null;
@@ -157,6 +172,7 @@ export class SceneCounter {
     this.soldPopTimer = 0;
     this.lastCoinTickAt = 0;
     this.newlyCollectedKey = null;
+    this._saleOutcome = 'none';
 
     this._aliveToken = 0;
   }
@@ -198,6 +214,11 @@ export class SceneCounter {
       this.hooks.onNextLocker();
       return;
     }
+    const bailout = ensureAuctionBailout();
+    if (bailout > 0) {
+      this._notifyCashChange(bailout);
+      this._notifyToast(t('toast.bailout'), 'info');
+    }
     rollNewEpisode({ act: 'auction' });
     this.hooks.switchScene?.('auction', { direction: 1 });
   }
@@ -232,7 +253,7 @@ export class SceneCounter {
       (ep.cleanLayers?.polish || 1)
     ) / 3;
     if (!ep.appraisedValue || ep.appraisedValue < 50) {
-      ep.appraisedValue = computeAppraisedValue(this.relic.key, this.grade, cleanAvg);
+      ep.appraisedValue = computeAppraisedValue(this.relic.key, this.grade, cleanAvg, ep.playerStamp || 'genuine', ep);
     }
 
     // Record to Collection Shelf if Grade A or S
@@ -279,6 +300,19 @@ export class SceneCounter {
     // Patience pips above buyer
     this.patienceCont = new PIXI.Container();
     this.uiLayer.addChild(this.patienceCont);
+
+    // Compact Buyer name + detection-skill badge
+    this.buyerTagCont = new PIXI.Container();
+    this.buyerNameBg = new PIXI.Graphics();
+    this.buyerNameTxt = this.engine.createLabel(
+      'counter_buyer_tag',
+      '',
+      { fontSize: 12, fontWeight: '800', fill: THEME.goldText },
+      176
+    );
+    this.buyerNameTxt.anchor.set(0.5);
+    this.buyerTagCont.addChild(this.buyerNameBg, this.buyerNameTxt);
+    this.uiLayer.addChild(this.buyerTagCont);
 
     // 4. Counter Showcase: Brass pedestal + golden sheen + restored relic + grade wax seal
     const shadowTex = makeRadialGradientTexture(PIXI, 256, [
@@ -370,6 +404,45 @@ export class SceneCounter {
     });
     this.uiLayer.addChild(this.haggleBtn);
 
+    this.keepBtn = this.engine.createButton({
+      id: 'btn_counter_enshrine',
+      label: t('counter.keep_btn'),
+      w: 124,
+      h: 52,
+      variant: 'slate',
+      fontSize: 16,
+      isMain: true,
+      audio: this.audio,
+      onClick: () => this.enshrineNow()
+    });
+    this.uiLayer.addChild(this.keepBtn);
+
+    this.bluffBtn = this.engine.createButton({
+      id: 'btn_counter_bluff',
+      label: t('counter.bluff_btn'),
+      w: 148,
+      h: 44,
+      variant: 'brass',
+      fontSize: 14,
+      isMain: false,
+      audio: this.audio,
+      onClick: () => this.bluffNow()
+    });
+    this.uiLayer.addChild(this.bluffBtn);
+
+    this.switchBuyerBtn = this.engine.createButton({
+      id: 'btn_counter_next_buyer',
+      label: t('counter.next_buyer_btn'),
+      w: 148,
+      h: 44,
+      variant: 'slate',
+      fontSize: 14,
+      isMain: false,
+      audio: this.audio,
+      onClick: () => this.switchBuyer()
+    });
+    this.uiLayer.addChild(this.switchBuyerBtn);
+
     if (!crazyBridge.adsDisabled) {
       this.adBoostBtn = this.engine.createButton({
         id: 'btn_counter_ad_boost',
@@ -450,20 +523,47 @@ export class SceneCounter {
   _buildCollectionShelf() {
     const PIXI = this.engine.PIXI;
     this.shelfCont = new PIXI.Container();
+    this.shelfCont.eventMode = 'static';
+    this.shelfCont.cursor = 'pointer';
+    let shelfPressed = false;
+    this.shelfCont.on('pointerdown', (e) => {
+      e?.stopPropagation?.();
+      shelfPressed = true;
+    });
+    this.shelfCont.on('pointerup', (e) => {
+      e?.stopPropagation?.();
+      if (!shelfPressed) return;
+      shelfPressed = false;
+      this.audio?.playUiClick?.();
+      this.hooks.openGalleryModal?.();
+    });
+    this.shelfCont.on('pointerupoutside', () => {
+      shelfPressed = false;
+    });
+    this.engine.registerInteractive('btn_counter_shelf', this.shelfCont, {
+      onClick: () => {
+        this.audio?.playUiClick?.();
+        this.hooks.openGalleryModal?.();
+      },
+      enabled: true,
+      isMain: false
+    });
+
     this.shelfBg = new PIXI.Graphics();
     this.shelfCont.addChild(this.shelfBg);
 
-    const colCount = Object.keys(gameState.collection || {}).length;
+    const galCount = Math.max(getGalleryCount(), Object.keys(gameState.collection || {}).length);
     this.shelfLabel = this.engine.createLabel(
       'counter_shelf_hdr',
-      `${t('counter.shelf_label')} ${colCount}/${V4_RELIC_KEYS.length}`,
+      `${t('counter.shelf_label')} ${galCount}/${getTotalRelicCount()}`,
       { fontSize: 13, fontWeight: '800', fill: THEME.goldText },
       150
     );
     this.shelfLabel.anchor.set(0.5, 0.5);
     this.shelfCont.addChild(this.shelfLabel);
 
-    this.shelfSlots = V4_RELIC_KEYS.map((key) => {
+    const dist = V4_DISTRICTS[this.relic.districtIdx] || V4_DISTRICTS[0];
+    this.shelfSlots = dist.relicKeys.map((key) => {
       const slot = new PIXI.Container();
       const frame = new PIXI.Graphics();
       const spr = new PIXI.Sprite(this.engine.getTexture(`relic_${key}`));
@@ -481,6 +581,17 @@ export class SceneCounter {
     this.shelfLayer.addChild(this.shelfCont);
   }
 
+  _scheduleProgressiveTexApply(token) {
+    if (this._texApplyScheduled) return;
+    this._texApplyScheduled = true;
+    Promise.resolve().then(() => {
+      this._texApplyScheduled = false;
+      if (!this.mounted || token !== this._aliveToken) return;
+      this._applyTextures();
+      this.resize(this.engine.getLayout());
+    });
+  }
+
   _ensureSceneTextures(token) {
     const keys = [
       'scene_counter',
@@ -494,15 +605,18 @@ export class SceneCounter {
     for (const bp of BUYER_PROFILES) {
       keys.push(bp.sprites.neutral, bp.sprites.happy, bp.sprites.annoyed);
     }
-    for (const rk of V4_RELIC_KEYS) {
+    const dist = V4_DISTRICTS[this.relic.districtIdx] || V4_DISTRICTS[0];
+    for (const rk of dist.relicKeys) {
       keys.push(`relic_${rk}`);
     }
 
-    Promise.all(keys.map((k) => this.engine.ensureTexture(k))).then(() => {
-      if (!this.mounted || token !== this._aliveToken) return;
-      this._applyTextures();
-      this.resize(this.engine.getLayout());
-    });
+    this._applyTextures();
+    for (const k of keys) {
+      this.engine.ensureTexture(k).then(() => {
+        if (!this.mounted || token !== this._aliveToken) return;
+        this._scheduleProgressiveTexApply(token);
+      });
+    }
   }
 
   _applyTextures() {
@@ -530,28 +644,33 @@ export class SceneCounter {
 
   _buildAutoPerks() {
     const g = this.grade;
-    if (g === 'S') {
-      return [
-        { key: 'counter.perk.shiny', icon: 'sparkle', bonusPct: 0.08 },
-        { key: 'counter.perk.mint', icon: 'diamond', bonusPct: 0.09 },
-        { key: 'counter.perk.rare', icon: 'star', bonusPct: 0.08 }
-      ];
+    const list = g === 'S'
+      ? [
+          { key: 'counter.perk.shiny', icon: 'sparkle', bonusPct: 0.08 },
+          { key: 'counter.perk.mint', icon: 'diamond', bonusPct: 0.09 },
+          { key: 'counter.perk.rare', icon: 'star', bonusPct: 0.08 }
+        ]
+      : (g === 'A'
+          ? [
+              { key: 'counter.perk.shiny', icon: 'sparkle', bonusPct: 0.08 },
+              { key: 'counter.perk.works', icon: 'check', bonusPct: 0.07 }
+            ]
+          : (g === 'B'
+              ? [
+                  { key: 'counter.perk.clean', icon: 'sparkle', bonusPct: 0.06 },
+                  { key: 'counter.perk.works', icon: 'check', bonusPct: 0.05 }
+                ]
+              : [{ key: 'counter.perk.clean', icon: 'sparkle', bonusPct: 0.05 }]));
+
+    const ep = gameState.episode;
+    if (ep?.outcome === 'authentic' && ep?.inspected) {
+      const hasSpecialAffix = Boolean(ep.provenanceId && ep.provenanceId !== 'standard_issue');
+      list.push({ key: 'counter.perk.provenance', icon: 'diamond', bonusPct: hasSpecialAffix ? 0.12 : 0.06 });
     }
-    if (g === 'A') {
-      return [
-        { key: 'counter.perk.shiny', icon: 'sparkle', bonusPct: 0.08 },
-        { key: 'counter.perk.works', icon: 'check', bonusPct: 0.07 }
-      ];
+    if (ep?.cacheFound) {
+      list.push({ key: 'counter.perk.cache', icon: 'star', bonusPct: 0.08 });
     }
-    if (g === 'B') {
-      return [
-        { key: 'counter.perk.clean', icon: 'sparkle', bonusPct: 0.06 },
-        { key: 'counter.perk.works', icon: 'check', bonusPct: 0.05 }
-      ];
-    }
-    return [
-      { key: 'counter.perk.clean', icon: 'sparkle', bonusPct: 0.05 }
-    ];
+    return list;
   }
 
   _clearPerkNodes() {
@@ -563,7 +682,7 @@ export class SceneCounter {
     this.perkNodes = [];
   }
 
-  _startBuyerVisit(profile, isFallback = false) {
+  _startBuyerVisit(profile, isFallback = false, carryPatience = null) {
     this._clearPerkNodes();
     this.buyerProfile = profile;
     this.buyerMood = 'neutral';
@@ -575,16 +694,34 @@ export class SceneCounter {
     const ep = gameState.episode;
     const isFirstSale = ep.isStarter || gameState.episodesCompleted === 0;
 
-    // Patience from upgrade (3..5 pips)
+    // Patience from upgrade (3..5 pips); preserve worn patience across manual switches to prevent infinite bluff resets
     const patLv = Math.max(3, Math.min(5, Math.round(getUpgradeEffect('patience') || 3)));
     this.maxPatience = patLv;
-    this.patience = patLv;
+    this.patience = Number.isFinite(carryPatience)
+      ? Math.max(2, Math.min(patLv, Math.round(carryPatience)))
+      : patLv;
 
-    // Compute fair & exciting offer curve
-    const appraised = ep.appraisedValue || this.relic.baseValue;
-    const bias = isFirstSale ? Math.max(1.16, profile.offerBias + 0.12) : profile.offerBias;
+    // Compute fair & exciting offer curve (or honest replica curve if stamped replica)
+    if (ep) ep.buyerId = profile.id;
+    let appraised = computeAppraisedValue(this.relic.key, this.grade, 1.0, ep.playerStamp || 'genuine', ep);
+    let bias = isFirstSale ? Math.max(1.16, profile.offerBias + 0.12) : profile.offerBias;
+    let provFactor = 1.0;
+    if (ep.playerStamp === 'replica') {
+      const repBase = getReplicaBaseValue(this.relic.key);
+      const repMultMap = { marcus: 1.22, arthur: 0.92, victoria: 0.72, helena: 0.65 };
+      appraised = roundToFive(repBase * (repMultMap[profile.id] || 0.85));
+      bias = 1.0;
+    } else if (ep.outcome === 'authentic' && ep.inspected && ep.provenanceId) {
+      const aff = PROVENANCE_AFFIXES[ep.provenanceId];
+      if (aff?.id === 'grey_provenance') {
+        provFactor = profile.id === 'helena' ? 0.82 : (profile.id === 'marcus' ? 1.42 : 1.0);
+      } else if (aff?.buyerBias === profile.id) {
+        provFactor = 1.14;
+      }
+    }
     const fallbackMult = isFallback ? 0.82 : 1.0;
-    this.openingOffer = roundToFive(appraised * bias * fallbackMult);
+    const syn = getShowcaseSynergy();
+    this.openingOffer = roundToFive(appraised * bias * provFactor * fallbackMult * (syn.priceMult || 1));
 
     this.perks = this._buildAutoPerks();
     const totalPerkPct = this.perks.reduce((acc, p) => acc + p.bonusPct, 0);
@@ -600,11 +737,20 @@ export class SceneCounter {
     this.perkTimer = 0;
     this.phase = 'enter';
     this.phaseTime = 0;
+    this._saleOutcome = 'none';
 
     this.sellBtn.visible = true;
     this.haggleBtn.visible = true;
+    if (this.keepBtn) this.keepBtn.visible = true;
+    if (this.bluffBtn) this.bluffBtn.visible = true;
+    if (this.switchBuyerBtn) this.switchBuyerBtn.visible = true;
+    const switchesLeft = Math.max(0, 2 - (ep?.buyerSwitches || 0));
     this.sellBtn.setEnabled(false);
     this.haggleBtn.setEnabled(false);
+    this.keepBtn?.setEnabled?.(false);
+    this.bluffBtn?.setEnabled?.(false);
+    this.switchBuyerBtn?.setVariant?.(switchesLeft > 0 ? 'slate' : 'ghost');
+    this.switchBuyerBtn?.setEnabled?.(switchesLeft > 0);
     if (this.adBoostBtn && !crazyBridge.adsDisabled) {
       this.adBoostBtn.visible = true;
       this.adBoostBtn.setEnabled(false);
@@ -616,6 +762,7 @@ export class SceneCounter {
 
     this._setBuyerMood('neutral');
     this._rebuildPatiencePips();
+    this._layoutBuyerTag();
     this._syncOfferLabels();
 
     this.audio?.playDoorBell?.();
@@ -842,6 +989,103 @@ export class SceneCounter {
     if (this.haggleBtn) {
       this.haggleBtn.setLabel(t('counter.haggle_btn'));
     }
+    if (this.keepBtn) {
+      this.keepBtn.setLabel(t('counter.keep_btn'));
+    }
+    if (this.bluffBtn) {
+      this.bluffBtn.setLabel(t('counter.bluff_btn'));
+    }
+    if (this.switchBuyerBtn) {
+      this.switchBuyerBtn.setLabel(t('counter.next_buyer_btn'));
+    }
+  }
+
+  _layoutBuyerTag() {
+    if (!this.buyerTagCont || !this.buyerNameTxt || !this.buyerNameBg) return;
+    const lang = getLang();
+    const prof = this.buyerProfile || BUYER_PROFILES[0];
+    const bName = prof.name?.[lang] || prof.name?.en || 'Buyer';
+    const eyeTxt = prof.eyeTagKey ? t(prof.eyeTagKey) : '';
+    const pct = Math.round((prof.detectChance ?? 0.54) * 100);
+    this.buyerNameTxt.text = eyeTxt ? `${bName} · ${eyeTxt} ${pct}%` : `${bName} ${pct}%`;
+    const maxW = Math.min(200, this.layout.w * 0.52);
+    this.engine.fitTextToWidth(this.buyerNameTxt, maxW - 18, 9);
+    const bw = Math.max(96, Math.ceil(this.buyerNameTxt.width + 20));
+    const bh = 24;
+    const ep = gameState.episode;
+    const scamRisk = Boolean(ep?.inspected && ep?.outcome === 'counterfeit' && (ep?.playerStamp || 'genuine') === 'genuine');
+    this.buyerNameBg.clear();
+    this.buyerNameBg.roundRect(-bw * 0.5, -bh * 0.5 + 2, bw, bh, 12).fill({ color: 0x090502, alpha: 0.4 });
+    this.buyerNameBg.roundRect(-bw * 0.5, -bh * 0.5, bw, bh, 12)
+      .fill({ color: THEME.walnutDark, alpha: 0.90 })
+      .stroke({ color: scamRisk ? 0xd946ef : THEME.brass, width: scamRisk ? 1.8 : 1.4, alpha: 0.95 });
+  }
+
+  switchBuyer() {
+    if (this.phase !== 'enter' && this.phase !== 'perks' && this.phase !== 'negotiate') return false;
+    const ep = gameState.episode;
+    const used = ep?.buyerSwitches || 0;
+    if (used >= 2) {
+      this._notifyToast(t('toast.no_more_buyers'), 'warn');
+      this.switchBuyerBtn?.setVariant?.('ghost');
+      this.switchBuyerBtn?.setEnabled?.(false);
+      return false;
+    }
+    if (ep) ep.buyerSwitches = used + 1;
+    const carryPat = this.patience < this.maxPatience ? Math.max(2, this.patience) : null;
+    const curIdx = BUYER_PROFILES.findIndex((p) => p.id === this.buyerProfile.id);
+    const next = BUYER_PROFILES[(curIdx + 1) % BUYER_PROFILES.length];
+    this._startBuyerVisit(next, false, carryPat);
+    const name = next.name?.[getLang()] || next.name?.en;
+    this._notifyToast(t('toast.buyer_switched', { name }), 'info');
+    saveStateNow();
+    return true;
+  }
+
+  bluffNow() {
+    if (this.phase !== 'negotiate') return false;
+    const askDelta = Math.max(20, roundToFive(this.currentOffer * 0.26));
+    const asked = this.currentOffer + askDelta;
+    const gullibleMult = (this.buyerProfile.detectChance ?? 0.54) <= 0.55 ? 1.08 : 1.0;
+    const effCap = Math.round(this.buyerCap * gullibleMult);
+
+    if (asked <= effCap) {
+      this.currentOffer = asked;
+      this._setBuyerMood('happy');
+      this.buyerJoyTimer = 0.6;
+      this.offerPlaque?.bounce?.(1.14, 0.25);
+      this.audio?.playBuyerReaction?.(true);
+      addAlignmentPoints('syndicate', 6);
+      this._notifyToast(t('toast.bluff_win'), 'success');
+      this._syncOfferLabels();
+      saveStateNow();
+      return true;
+    }
+
+    this._setBuyerMood('annoyed');
+    this.buyerRecoilTimer = 0.45;
+    const prevP = this.patience;
+    this.patience = Math.max(0, this.patience - 2);
+    for (let p = prevP - 1; p >= this.patience; p--) {
+      this._shatterPip(p);
+    }
+    this._drawPatiencePips();
+    this.audio?.playBuyerReaction?.(false);
+    this.engine.addShake(0.28);
+    this._notifyToast(t('toast.bluff_fail'), 'warn');
+
+    if (this.patience <= 0) {
+      this.phase = 'buyer_exit';
+      this.phaseTime = 0;
+      this.sellBtn.setEnabled(false);
+      this.haggleBtn.setEnabled(false);
+      this.keepBtn?.setEnabled?.(false);
+      this.bluffBtn?.setEnabled?.(false);
+      this.switchBuyerBtn?.setEnabled?.(false);
+      if (this.adBoostBtn) this.adBoostBtn.setEnabled(false);
+      this._notifyToast(t('toast.buyer_left'), 'info');
+    }
+    return false;
   }
 
   haggleNow() {
@@ -876,6 +1120,9 @@ export class SceneCounter {
       this.phaseTime = 0;
       this.sellBtn.setEnabled(false);
       this.haggleBtn.setEnabled(false);
+      this.keepBtn?.setEnabled?.(false);
+      this.bluffBtn?.setEnabled?.(false);
+      this.switchBuyerBtn?.setEnabled?.(false);
       if (this.adBoostBtn) this.adBoostBtn.setEnabled(false);
       this._notifyToast(t('toast.buyer_left'), 'info');
     }
@@ -903,7 +1150,7 @@ export class SceneCounter {
     });
   }
 
-  sellNow() {
+  sellNow(opts = {}) {
     if (this.phase !== 'negotiate' && this.phase !== 'perks') return false;
 
     // If player taps Sell while perks are still popping, finish perks cleanly
@@ -914,35 +1161,185 @@ export class SceneCounter {
 
     const finalPrice = Math.round(this.currentOffer);
     const ep = gameState.episode;
-    ep.soldPrice = finalPrice;
-    gameState.cash = Math.round(gameState.cash + finalPrice);
-    gameState.episodesCompleted = (gameState.episodesCompleted || 0) + 1;
-    gameState.tutorialDone = true;
-    saveStateNow();
-
-    crazyBridge.notifyEpisodeCompleted();
-    if (this.grade === 'S' || ep.isStarter || finalPrice >= 900) {
-      crazyBridge.happytime();
-    }
+    const isCounterfeit = ep.outcome === 'counterfeit';
+    const isGenuineStamp = (ep.playerStamp || 'genuine') === 'genuine';
+    const isReplicaStamp = ep.playerStamp === 'replica';
 
     this.phase = 'sold';
     this.phaseTime = 0;
-    this._setBuyerMood('happy');
-    this.buyerJoyTimer = 0.7;
-    this.audio?.playCashRegister?.();
-    this._notifyCashChange(finalPrice);
+    this._keptInGallery = false;
 
-    // Spawn flying bills & gold coins arcing from counter pedestal -> top-left Cash pill!
-    this._spawnFlyingCashBurst();
+    if (isCounterfeit && isGenuineStamp) {
+      const detectProb = this.buyerProfile.detectChance ?? 0.54;
+      const caught = typeof opts.forceCaught === 'boolean' ? opts.forceCaught : (Math.random() < detectProb);
+      if (caught) {
+        const fineBase = Math.max(ep.purchasePrice || 0, this.relic.startBid || 180);
+        const fine = Math.max(80, roundToFive(fineBase * 0.45));
+        const deducted = Math.min(gameState.cash, fine);
+        ep.soldPrice = 0;
+        gameState.cash = Math.max(0, Math.round(gameState.cash - deducted));
+        addReputationXp(-30);
+        addAlignmentPoints('syndicate', 12);
+        recordTrickStat('scamsCaught');
+        this._saleOutcome = 'busted';
+        this._setBuyerMood('annoyed');
+        this.buyerRecoilTimer = 0.55;
+        this.audio?.playScratchGrit?.();
+        this.engine.addShake(0.45);
+        this._notifyCashChange(-deducted);
+        this._notifyToast(t('toast.scam_caught', { fine: formatMoney(fine) }), 'warn');
+      } else {
+        ep.soldPrice = finalPrice;
+        gameState.cash = Math.round(gameState.cash + finalPrice);
+        addReputationXp(35 + (this.grade === 'S' ? 20 : (this.grade === 'A' ? 10 : 0)));
+        addAlignmentPoints('syndicate', 18);
+        recordTrickStat('scamsWon');
+        crazyBridge.happytime();
+        this._saleOutcome = 'scammed';
+        this._setBuyerMood('happy');
+        this.buyerJoyTimer = 0.85;
+        this.audio?.playFanfare?.();
+        this.audio?.playCashRegister?.();
+        this._notifyCashChange(finalPrice);
+        this._spawnFlyingCashBurst();
+        this._notifyToast(t('toast.scam_win', { cash: formatMoney(finalPrice) }), 'success');
+      }
+    } else if (isCounterfeit && isReplicaStamp) {
+      ep.soldPrice = finalPrice;
+      gameState.cash = Math.round(gameState.cash + finalPrice);
+      addReputationXp(55);
+      addAlignmentPoints('orthodox', 20);
+      recordTrickStat('honestReplicas');
+      this._saleOutcome = 'honest_replica';
+      this._setBuyerMood('happy');
+      this.buyerJoyTimer = 0.7;
+      this.audio?.playCashRegister?.();
+      this._notifyCashChange(finalPrice);
+      this._spawnFlyingCashBurst();
+      this._notifyToast(t('toast.honest_replica'), 'success');
+    } else {
+      ep.soldPrice = finalPrice;
+      gameState.cash = Math.round(gameState.cash + finalPrice);
+      addReputationXp(25 + (this.grade === 'S' ? 20 : (this.grade === 'A' ? 10 : 0)));
+      addAlignmentPoints('orthodox', 10);
+      if (this.grade === 'S' || ep.isStarter || finalPrice >= 900) {
+        crazyBridge.happytime();
+      }
+      this._saleOutcome = 'sold';
+      this._setBuyerMood('happy');
+      this.buyerJoyTimer = 0.7;
+      this.audio?.playCashRegister?.();
+      this._notifyCashChange(finalPrice);
+      this._spawnFlyingCashBurst();
+    }
 
-    // Show celebratory SOLD! stamp
+    gameState.episodesCompleted = (gameState.episodesCompleted || 0) + 1;
+    gameState.tutorialDone = true;
+    decayRivalGrudges();
+
+    const commKinds = [];
+    if (this._saleOutcome === 'scammed') commKinds.push('scam_win');
+    else if (this._saleOutcome === 'honest_replica') commKinds.push('honest_replica');
+    else if (this._saleOutcome === 'sold' && (ep.scratches || 0) === 0 && (this.grade === 'S' || this.grade === 'A')) {
+      commKinds.push('zero_scratch');
+    }
+    for (const ck of commKinds) {
+      const done = evaluateCommissions({ kind: ck, ep });
+      for (const ct of done) {
+        this._notifyCashChange(ct.rewardCash);
+        this._notifyToast(t('toast.contract_done', { cash: formatMoney(ct.rewardCash) }), 'success');
+      }
+    }
+
+    const inc = collectGalleryRoundIncome();
+    if (inc.royalty > 0) {
+      this._notifyCashChange(inc.royalty);
+      if (this._saleOutcome === 'sold') {
+        this._notifyToast(t('toast.royalty_paid', { cash: formatMoney(inc.royalty) }), 'success');
+      }
+    }
+
+    saveStateNow();
+    crazyBridge.notifyEpisodeCompleted();
+
     this._redrawSoldStamp();
     this.soldStamp.visible = true;
     this.soldPopTimer = 0.01;
 
-    // Clean post-sale 2-button footer (ZERO ledger table wall!)
     this.sellBtn.visible = false;
     this.haggleBtn.visible = false;
+    if (this.keepBtn) this.keepBtn.visible = false;
+    if (this.bluffBtn) this.bluffBtn.visible = false;
+    if (this.switchBuyerBtn) this.switchBuyerBtn.visible = false;
+    if (this.adBoostBtn) this.adBoostBtn.visible = false;
+    this.nextBtn.visible = true;
+    this.upgradeBtn.visible = true;
+    this.refreshUpgradeCue();
+    this.resize(this.engine.getLayout());
+    return true;
+  }
+
+  enshrineNow() {
+    if (this.phase !== 'negotiate' && this.phase !== 'perks') return false;
+
+    const ep = gameState.episode;
+    if (ep.playerStamp === 'replica') {
+      this.audio?.playScratchGrit?.();
+      this._notifyToast(t('toast.keep_replica_blocked'), 'warn');
+      return false;
+    }
+    if (ep.outcome === 'counterfeit') {
+      this._setBuyerMood('annoyed');
+      this.audio?.playScratchGrit?.();
+      this.engine.addShake(0.25);
+      this.keepBtn?.setEnabled?.(false);
+      this._notifyToast(t('toast.keep_fake_rejected'), 'warn');
+      return false;
+    }
+
+    if (this.phase === 'perks') {
+      this.currentOffer = this.openingOffer;
+      this.displayOffer = this.openingOffer;
+    }
+
+    enshrineRelic(ep.relicKey, this.grade, this.currentOffer);
+    ep.soldPrice = 0;
+    gameState.episodesCompleted = (gameState.episodesCompleted || 0) + 1;
+    gameState.tutorialDone = true;
+    addAlignmentPoints('orthodox', 15);
+    decayRivalGrudges();
+    const doneGal = evaluateCommissions({ kind: 'gallery_enshrine', ep });
+    for (const ct of doneGal) {
+      this._notifyCashChange(ct.rewardCash);
+      this._notifyToast(t('toast.contract_done', { cash: formatMoney(ct.rewardCash) }), 'success');
+    }
+    saveStateNow();
+
+    crazyBridge.notifyEpisodeCompleted();
+    crazyBridge.happytime();
+
+    this.phase = 'sold';
+    this.phaseTime = 0;
+    this._keptInGallery = true;
+    this._saleOutcome = 'kept';
+    this._setBuyerMood('neutral');
+    this.audio?.playFanfare?.();
+    this._notifyToast(t('toast.enshrined'), 'success');
+
+    const inc = collectGalleryRoundIncome();
+    if (inc.royalty > 0) {
+      this._notifyCashChange(inc.royalty);
+    }
+
+    this._redrawSoldStamp();
+    this.soldStamp.visible = true;
+    this.soldPopTimer = 0.01;
+
+    this.sellBtn.visible = false;
+    this.haggleBtn.visible = false;
+    if (this.keepBtn) this.keepBtn.visible = false;
+    if (this.bluffBtn) this.bluffBtn.visible = false;
+    if (this.switchBuyerBtn) this.switchBuyerBtn.visible = false;
     if (this.adBoostBtn) this.adBoostBtn.visible = false;
     this.nextBtn.visible = true;
     this.upgradeBtn.visible = true;
@@ -1009,7 +1406,21 @@ export class SceneCounter {
 
   _redrawSoldStamp() {
     if (!this.soldStamp || !this.soldStampTxt) return;
-    this.soldStampTxt.text = t('counter.sold_tag');
+    let tagKey = 'counter.sold_tag';
+    let fillCol = THEME.emerald;
+    if (this._keptInGallery || this._saleOutcome === 'kept') {
+      tagKey = 'counter.kept_tag';
+    } else if (this._saleOutcome === 'scammed') {
+      tagKey = 'counter.scammed_tag';
+      fillCol = 0x7c3aed;
+    } else if (this._saleOutcome === 'busted') {
+      tagKey = 'counter.busted_tag';
+      fillCol = THEME.crimson;
+    } else if (this._saleOutcome === 'honest_replica') {
+      tagKey = 'counter.replica_tag';
+      fillCol = THEME.brass;
+    }
+    this.soldStampTxt.text = t(tagKey);
     this.engine.fitTextToWidth(this.soldStampTxt, 156, 16);
     const bw = Math.max(118, Math.ceil(this.soldStampTxt.width + 32));
     const bh = Math.max(44, Math.ceil(this.soldStampTxt.height + 16));
@@ -1017,7 +1428,7 @@ export class SceneCounter {
     g.clear();
     g.roundRect(-bw * 0.5, -bh * 0.5 + 3, bw, bh, 11).fill({ color: 0x090502, alpha: 0.45 });
     g.roundRect(-bw * 0.5, -bh * 0.5, bw, bh, 11)
-      .fill({ color: THEME.emerald, alpha: 0.96 })
+      .fill({ color: fillCol, alpha: 0.96 })
       .stroke({ color: THEME.brassBright, width: 3, alpha: 1 });
   }
 
@@ -1053,9 +1464,10 @@ export class SceneCounter {
     this.relicTitleTxt.text = getRelicTitle(this.relic.key, lang);
     this._layoutRelicTitlePill();
 
-    const colCount = Object.keys(gameState.collection || {}).length;
-    this.shelfLabel.text = `${t('counter.shelf_label')} ${colCount}/${V4_RELIC_KEYS.length}`;
+    const galCount = Math.max(getGalleryCount(), Object.keys(gameState.collection || {}).length);
+    this.shelfLabel.text = `${t('counter.shelf_label')} ${galCount}/${getTotalRelicCount()}`;
     this._syncOfferLabels();
+    this._layoutBuyerTag();
     this.adBoostBtn?.setLabel?.(t('counter.ad_boost_btn'));
     this.nextBtn?.setLabel?.(t('counter.next_btn'));
     this.upgradeBtn?.setLabel?.(t('counter.upgrade_btn'));
@@ -1085,9 +1497,9 @@ export class SceneCounter {
   _layoutCollectionShelf(layout) {
     const { w, h, portrait, landscapeMobile, safeTop } = layout;
 
-    // Neat wooden shelf nested on right parlor wall (below top-right HUD buttons)
-    const cols = portrait ? 3 : 4;
-    const rows = Math.ceil(V4_RELIC_KEYS.length / cols);
+    // Neat wooden shelf nested on right parlor wall (6 relics of active district, tap to open Gallery)
+    const cols = 3;
+    const rows = 2;
     const cell = portrait
       ? (w <= 365 ? 26 : 30)
       : (landscapeMobile ? 28 : Math.min(44, Math.floor(w * 0.034)));
@@ -1103,6 +1515,7 @@ export class SceneCounter {
     this._shelfBottomY = sy + sh;
 
     this.shelfCont.position.set(sx, sy);
+    this.shelfCont.hitArea = new this.engine.PIXI.Rectangle(0, 0, sw, sh);
     const g = this.shelfBg;
     g.clear();
     // Warm crafted mahogany shelf frame matching the sunlit parlor wood
@@ -1117,8 +1530,8 @@ export class SceneCounter {
       g.rect(5, plankY, sw - 10, 3).fill({ color: 0x6b4528, alpha: 0.85 });
     }
 
-    const colCount = Object.keys(gameState.collection || {}).length;
-    this.shelfLabel.text = `${t('counter.shelf_label')} ${colCount}/${V4_RELIC_KEYS.length}`;
+    const shelfCount = Math.max(getGalleryCount(), Object.keys(gameState.collection || {}).length);
+    this.shelfLabel.text = `${t('counter.shelf_label')} ${shelfCount}/${getTotalRelicCount()}`;
     this.engine.fitTextToWidth(this.shelfLabel, sw - 14, 11);
     this.shelfLabel.position.set(sw * 0.5, 12);
 
@@ -1130,8 +1543,9 @@ export class SceneCounter {
       const cy = hdrH + 6 + row * (cell + gap) + cell * 0.5;
       slot.position.set(cx, cy);
 
-      const grade = gameState.collection[slot._key] || null;
-      const owned = grade === 'S' || grade === 'A';
+      const galEntry = gameState.gallery?.[slot._key] || null;
+      const grade = galEntry?.grade || gameState.collection?.[slot._key] || null;
+      const owned = Boolean(galEntry || grade === 'S' || grade === 'A');
 
       slot._frame.clear();
       slot._frame.roundRect(-cell * 0.48, -cell * 0.48, cell * 0.96, cell * 0.96, 6)
@@ -1194,11 +1608,16 @@ export class SceneCounter {
     // Patience pips cleanly centered ABOVE buyer's head with clear headroom above hair
     const pipY = Math.max(safeTop + 18, this._base.buyerY - this._base.buyerH - 18);
     this.patienceCont.position.set(this._base.buyerX, pipY);
+    if (this.buyerTagCont) {
+      this._layoutBuyerTag();
+      this.buyerTagCont.position.set(this._base.buyerX, horizonY - 14);
+    }
     this._layoutPerkNodes();
 
     // 4. Bottom Action Dock (strictly >= 44px, inside safe area)
     const btnH = landscapeMobile ? 46 : 52;
     const btnY = h - safeBottom - btnH * 0.5 - 4;
+    let dockTopY = btnY - btnH * 0.5 - 8;
 
     if (this.phase === 'sold') {
       const pairGap = portrait ? 10 : 16;
@@ -1227,19 +1646,47 @@ export class SceneCounter {
         this.adBoostBtn.setSize(adW, btnH);
         this.adBoostBtn.position.set(startX + sellW + gap + hagW + gap + adW * 0.5, btnY);
       } else {
-        const sellW = portrait ? Math.min(182, Math.floor((w - 34) * 0.55)) : 206;
-        const hagW = portrait ? Math.min(144, Math.floor((w - 34) * 0.42)) : 168;
-        const totW = sellW + hagW + gap;
+        const gap2 = portrait ? 6 : 12;
+        const sellW = portrait ? Math.min(144, Math.floor((w - 36) * 0.41)) : 196;
+        const hagW = portrait ? Math.min(108, Math.floor((w - 36) * 0.31)) : 154;
+        const keepW = portrait ? Math.min(86, Math.floor((w - 36) * 0.25)) : 122;
+        const totW = sellW + hagW + keepW + gap2 * 2;
         const startX = (w - totW) * 0.5;
         this.sellBtn.setSize(sellW, btnH);
         this.sellBtn.position.set(startX + sellW * 0.5, btnY);
         this.haggleBtn.setSize(hagW, btnH);
-        this.haggleBtn.position.set(startX + sellW + gap + hagW * 0.5, btnY);
+        this.haggleBtn.position.set(startX + sellW + gap2 + hagW * 0.5, btnY);
+        if (this.keepBtn) {
+          this.keepBtn.setSize(keepW, btnH);
+          this.keepBtn.position.set(startX + sellW + gap2 + hagW + gap2 + keepW * 0.5, btnY);
+        }
+      }
+
+      if (this.bluffBtn && this.switchBuyerBtn) {
+        if (portrait) {
+          const row2H = 44;
+          const row2Y = btnY - btnH * 0.5 - 6 - row2H * 0.5;
+          const row2Gap = 8;
+          const rw = Math.min(156, Math.floor((w - 34) * 0.5));
+          const rStart = (w - (rw * 2 + row2Gap)) * 0.5;
+          this.bluffBtn.setSize(rw, row2H);
+          this.bluffBtn.position.set(rStart + rw * 0.5, row2Y);
+          this.switchBuyerBtn.setSize(rw, row2H);
+          this.switchBuyerBtn.position.set(rStart + rw + row2Gap + rw * 0.5, row2Y);
+          dockTopY = row2Y - row2H * 0.5 - 6;
+        } else {
+          const railW = landscapeMobile ? 136 : 148;
+          const railX = layout.safeLeft + railW * 0.5;
+          this.switchBuyerBtn.setSize(railW, 44);
+          this.switchBuyerBtn.position.set(railX, safeTop + 6 + 22);
+          this.bluffBtn.setSize(railW, 44);
+          this.bluffBtn.position.set(railX, safeTop + 6 + 44 + 6 + 22);
+        }
       }
     }
 
     // 5. Counter Showcase: Brass Pedestal + Restored Relic + Golden Sheen + Offer Plaque
-    const counterSpanH = Math.max(94, (btnY - btnH * 0.5 - 12) - horizonY);
+    const counterSpanH = Math.max(88, dockTopY - horizonY);
     const pedestalX = portrait ? w * 0.31 : (landscapeMobile ? w * 0.36 : w * 0.42);
     const pedestalY = horizonY + counterSpanH * (portrait ? 0.62 : 0.66);
     const relicSize = portrait
@@ -1280,7 +1727,7 @@ export class SceneCounter {
     this._layoutRelicTitlePill();
     this.relicTitlePill.position.set(
       portrait ? w * 0.5 : pedestalX,
-      Math.min(btnY - btnH * 0.5 - 20, pedestalY + relicSize * 0.28)
+      Math.min(dockTopY - 14, pedestalY + relicSize * 0.28)
     );
 
     // Offer Plaque neatly positioned to the right of the pedestal (ZERO overlap on portrait!)
@@ -1389,8 +1836,13 @@ export class SceneCounter {
       if (this.perksShown >= this.perks.length && this.perkTimer <= 0) {
         this.phase = 'negotiate';
         this.phaseTime = 0;
+        const switchesLeft = Math.max(0, 2 - (gameState.episode?.buyerSwitches || 0));
         this.sellBtn.setEnabled(true);
         this.haggleBtn.setEnabled(true);
+        this.keepBtn?.setEnabled?.(true);
+        this.bluffBtn?.setEnabled?.(true);
+        this.switchBuyerBtn?.setVariant?.(switchesLeft > 0 ? 'slate' : 'ghost');
+        this.switchBuyerBtn?.setEnabled?.(switchesLeft > 0);
         if (this.adBoostBtn && !crazyBridge.adsDisabled && !this.adBoostUsed) {
           this.adBoostBtn.setEnabled(true);
         }
@@ -1517,6 +1969,10 @@ export class SceneCounter {
     return {
       phase: this.phase,
       relicKey: this.relic?.key || null,
+      outcome: gameState.episode?.outcome || 'authentic',
+      playerStamp: gameState.episode?.playerStamp || null,
+      saleOutcome: this._saleOutcome,
+      buyerDetectChance: this.buyerProfile?.detectChance ?? 0.54,
       grade: this.grade,
       buyerId: this.buyerProfile?.id || null,
       buyerMood: this.buyerMood,
@@ -1542,11 +1998,16 @@ export class SceneCounter {
     this.offerPlaque?.destroyWidget?.();
     this.sellBtn?.destroyWidget?.();
     this.haggleBtn?.destroyWidget?.();
+    this.keepBtn?.destroyWidget?.();
+    this.bluffBtn?.destroyWidget?.();
+    this.switchBuyerBtn?.destroyWidget?.();
     this.adBoostBtn?.destroyWidget?.();
     this.nextBtn?.destroyWidget?.();
     this.upgradeBtn?.destroyWidget?.();
 
+    this.engine.unregisterInteractive('btn_counter_shelf');
     this.engine.unregisterText('counter_relic_name');
+    this.engine.unregisterText('counter_buyer_tag');
     this.engine.unregisterText('counter_shelf_hdr');
     this.engine.unregisterText('counter_sold_tag');
 
@@ -1568,9 +2029,15 @@ export class SceneCounter {
     this.offerPlaque = null;
     this.sellBtn = null;
     this.haggleBtn = null;
+    this.keepBtn = null;
+    this.bluffBtn = null;
+    this.switchBuyerBtn = null;
     this.adBoostBtn = null;
     this.nextBtn = null;
     this.upgradeBtn = null;
+    this.buyerTagCont = null;
+    this.buyerNameBg = null;
+    this.buyerNameTxt = null;
     this.root = null;
   }
 }

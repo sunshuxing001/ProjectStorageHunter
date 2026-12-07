@@ -6,6 +6,12 @@ export class CrazyGamesBridge {
   constructor() {
     this.sdk = null;
     this.available = false;
+    this.isReddit = (typeof window !== 'undefined' && window.__SH_PLATFORM__ === 'reddit');
+    this.redditUser = null;
+    this._remoteSaveCache = null;
+    this._remoteOpChain = Promise.resolve();
+    this._pendingSavePayload = null;
+    this._remoteFlushScheduled = false;
     this.adsDisabled = (RELEASE_MODE === 'basic' && !SDK_FORCE_QA_ADS);
     this.adPending = false;
     this.playing = false;
@@ -30,6 +36,12 @@ export class CrazyGamesBridge {
   }
 
   async init() {
+    if (this.isReddit) {
+      this.adsDisabled = true;
+      this.available = false;
+      await this._hydrateRemoteSave();
+      return true;
+    }
     try {
       this.sdk = (typeof window !== 'undefined' && window.CrazyGames && window.CrazyGames.SDK) || null;
       if (!this.sdk) return false;
@@ -140,6 +152,89 @@ export class CrazyGamesBridge {
     } catch (_) {}
   }
 
+  async _hydrateRemoteSave() {
+    if (typeof fetch !== 'function') return false;
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
+    try {
+      const res = await fetch('/api/state', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      });
+      if (!res.ok) return false;
+      const data = await res.json();
+      if (data && data.authenticated) {
+        this.redditUser = {
+          userId: data.userId || null,
+          username: data.username || null
+        };
+        if (typeof data.state === 'string' && data.state.length > 0) {
+          this._remoteSaveCache = data.state;
+          try {
+            localStorage.setItem(SAVE_STORAGE_KEY, data.state);
+          } catch (_) {}
+        } else {
+          try {
+            const localRaw = localStorage.getItem(SAVE_STORAGE_KEY);
+            if (typeof localRaw === 'string' && localRaw.length > 0) {
+              this._remoteSaveCache = localRaw;
+              this._enqueueRemoteSave(localRaw);
+            }
+          } catch (_) {}
+        }
+      } else {
+        this.redditUser = null;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  _enqueueRemoteSave(jsonStr) {
+    if (!this.isReddit || typeof fetch !== 'function') return;
+    this._pendingSavePayload = String(jsonStr);
+    if (this._remoteFlushScheduled) return;
+    this._remoteFlushScheduled = true;
+    this._remoteOpChain = this._remoteOpChain.then(async () => {
+      while (this._pendingSavePayload !== null) {
+        const payload = this._pendingSavePayload;
+        this._pendingSavePayload = null;
+        try {
+          await fetch('/api/state', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ state: payload }),
+            keepalive: true
+          });
+        } catch (_) {}
+      }
+      this._remoteFlushScheduled = false;
+    }).catch(() => {
+      this._remoteFlushScheduled = false;
+    });
+  }
+
+  _enqueueRemoteDelete() {
+    this._remoteSaveCache = null;
+    this._pendingSavePayload = null;
+    if (!this.isReddit || typeof fetch !== 'function') return;
+    this._remoteOpChain = this._remoteOpChain.then(async () => {
+      try {
+        await fetch('/api/state', {
+          method: 'DELETE',
+          credentials: 'same-origin',
+          keepalive: true
+        });
+      } catch (_) {}
+    }).catch(() => {});
+  }
+
   saveData(jsonStr) {
     try {
       if (this.available && this.sdk?.data?.setItem) {
@@ -149,9 +244,16 @@ export class CrazyGamesBridge {
     try {
       localStorage.setItem(SAVE_STORAGE_KEY, jsonStr);
     } catch (_) {}
+    if (this.isReddit) {
+      this._remoteSaveCache = jsonStr;
+      this._enqueueRemoteSave(jsonStr);
+    }
   }
 
   loadData() {
+    if (this.isReddit && this._remoteSaveCache) {
+      return this._remoteSaveCache;
+    }
     try {
       if (this.available && this.sdk?.data?.getItem) {
         const val = this.sdk.data.getItem(SAVE_STORAGE_KEY);
@@ -162,6 +264,20 @@ export class CrazyGamesBridge {
       return localStorage.getItem(SAVE_STORAGE_KEY);
     } catch (_) {
       return null;
+    }
+  }
+
+  removeData() {
+    try {
+      if (this.available && this.sdk?.data?.removeItem) {
+        this.sdk.data.removeItem(SAVE_STORAGE_KEY);
+      }
+    } catch (_) {}
+    try {
+      localStorage.removeItem(SAVE_STORAGE_KEY);
+    } catch (_) {}
+    if (this.isReddit) {
+      this._enqueueRemoteDelete();
     }
   }
 

@@ -8,27 +8,86 @@
  */
 
 export const V4_RELIC_KEYS = [
+  // District 0: Suburban Yard
   'gramophone',
   'mechanic',
   'arcade',
   'pinball_glass',
   'folk_guitar',
   'buried_proto_cart',
+  // District 1: Seaport Docks
   'leica',
   'diving',
   'sextant',
   'ship_chronometer',
   'whaler_scrimshaw',
-  'sunken_watch_0220'
+  'sunken_watch_0220',
+  // District 2: Noble Armory
+  'mansion',
+  'collector',
+  'sabre',
+  'royal_chess_clock',
+  'cipher_rotor',
+  'trick_padlock_puzzle',
+  // District 3: Imperial East
+  'ming_vase',
+  'jade_seal',
+  'bronze_ding',
+  'celadon_incense',
+  'lacquer_screen',
+  'nine_dragon_cup',
+  // District 4: Fine Art Vault
+  'rembrandt',
+  'water_lilies',
+  'faberge',
+  'cremona_violin',
+  'artdeco_tiara',
+  'lumiere_cinema_cam',
+  // District 5: Explorer Crates
+  'benin_mask',
+  'aztec_mask',
+  'tiki_totem',
+  'inca_sun_disk',
+  'persian_astrolabe',
+  'amber_dino_tail',
+  // District 6: Royal Archive
+  'scarab_amulet',
+  'apollo',
+  'genesis_vault',
+  'alchemist_codex',
+  'lunar_seismometer',
+  'antikythera_orrery',
+  // District 7: Digital Vault
+  'intel_4004',
+  'apple_1',
+  'euv_wafer',
+  'magnetic_core_plane',
+  'quantum_cryo_stage',
+  'cyber_glove_proto',
+  // District 8: Curio Vault
+  'illusionist_chest',
+  'submini_brass_camera',
+  'automaton_bird',
+  'emerald_mariner_compass',
+  'rosewood_puzzle_sphere',
+  'jeweled_kaleidoscope',
+  // District 9: Celestial Apex
+  'meteorite_star_medallion',
+  'lunar_dust_canister',
+  'mirror_codex_leaf',
+  'peacock_clock_egg',
+  'mars_stereo_cam',
+  'platonic_orrery'
 ];
 
 export const V4_IMAGES = {
-  // 3 Scene Backgrounds (reused warm painterly V2 plates)
+  // 4 Scene Backgrounds (reused warm painterly V2 plates)
   scene_workbench: 'assets/v2/scene_workbench_topdown.jpg',
   scene_locker: 'assets/v2/scene_locker_bay.jpg',
   scene_counter: 'assets/v2/scene_shop_counter.jpg',
+  scene_gallery: 'assets/v2/scene_gallery_hall.jpg',
 
-  // 12 Launch Relics (District 1 Suburban + District 2 Seaport)
+  // 60 Relics (10 Districts x 6)
   relic_gramophone: 'assets/v2/relic_gramophone_clean.webp',
   relic_mechanic: 'assets/v2/relic_mechanic_clean.webp',
   relic_arcade: 'assets/v2/relic_arcade_clean.webp',
@@ -41,16 +100,82 @@ export const V4_IMAGES = {
   relic_ship_chronometer: 'assets/v2/relic_ship_chronometer_clean.webp',
   relic_whaler_scrimshaw: 'assets/v2/relic_whaler_scrimshaw_clean.webp',
   relic_sunken_watch_0220: 'assets/v2/relic_sunken_watch_0220_clean.webp',
+  relic_mansion: 'assets/v2/relic_mansion_clean.webp',
+  relic_collector: 'assets/v2/relic_collector_clean.webp',
+  relic_sabre: 'assets/v2/relic_sabre_clean.webp',
+  relic_royal_chess_clock: 'assets/v2/relic_royal_chess_clock_clean.webp',
+  relic_cipher_rotor: 'assets/v2/relic_cipher_rotor_clean.webp',
+  relic_trick_padlock_puzzle: 'assets/v2/relic_trick_padlock_puzzle_clean.webp',
+  relic_ming_vase: 'assets/v2/relic_ming_vase_clean.webp',
+  relic_jade_seal: 'assets/v2/relic_jade_seal_clean.webp',
+  relic_bronze_ding: 'assets/v2/relic_bronze_ding_clean.webp',
+  relic_celadon_incense: 'assets/v2/relic_celadon_incense_clean.webp',
+  relic_lacquer_screen: 'assets/v2/relic_lacquer_screen_clean.webp',
+  relic_nine_dragon_cup: 'assets/v2/relic_nine_dragon_cup_clean.webp',
+  relic_rembrandt: 'assets/v2/relic_rembrandt_clean.webp',
+  relic_water_lilies: 'assets/v2/relic_water_lilies_clean.webp',
+  relic_faberge: 'assets/v2/relic_faberge_clean.webp',
+  relic_cremona_violin: 'assets/v2/relic_cremona_violin_clean.webp',
+  relic_artdeco_tiara: 'assets/v2/relic_artdeco_tiara_clean.webp',
+  relic_lumiere_cinema_cam: 'assets/v2/relic_lumiere_cinema_cam_clean.webp',
+  relic_benin_mask: 'assets/v2/relic_benin_mask_clean.webp',
+  relic_aztec_mask: 'assets/v2/relic_aztec_mask_clean.webp',
+  relic_tiki_totem: 'assets/v2/relic_tiki_totem_clean.webp',
+  relic_inca_sun_disk: 'assets/v2/relic_inca_sun_disk_clean.webp',
+  relic_persian_astrolabe: 'assets/v2/relic_persian_astrolabe_clean.webp',
+  relic_amber_dino_tail: 'assets/v2/relic_amber_dino_tail_clean.webp',
+  relic_scarab_amulet: 'assets/v2/relic_scarab_amulet_clean.webp',
+  relic_apollo: 'assets/v2/relic_apollo_clean.webp',
+  relic_genesis_vault: 'assets/v2/relic_genesis_vault_clean.webp',
+  relic_alchemist_codex: 'assets/v2/relic_alchemist_codex_clean.webp',
+  relic_lunar_seismometer: 'assets/v2/relic_lunar_seismometer_clean.webp',
+  relic_antikythera_orrery: 'assets/v2/relic_antikythera_orrery_clean.webp',
+  relic_intel_4004: 'assets/v2/relic_intel_4004_clean.webp',
+  relic_apple_1: 'assets/v2/relic_apple_1_clean.webp',
+  relic_euv_wafer: 'assets/v2/relic_euv_wafer_clean.webp',
+  relic_magnetic_core_plane: 'assets/v2/relic_magnetic_core_plane_clean.webp',
+  relic_quantum_cryo_stage: 'assets/v2/relic_quantum_cryo_stage_clean.webp',
+  relic_cyber_glove_proto: 'assets/v2/relic_cyber_glove_proto_clean.webp',
+  relic_illusionist_chest: 'assets/v2/relic_illusionist_chest_clean.webp',
+  relic_submini_brass_camera: 'assets/v2/relic_submini_brass_camera_clean.webp',
+  relic_automaton_bird: 'assets/v2/relic_automaton_bird_clean.webp',
+  relic_emerald_mariner_compass: 'assets/v2/relic_emerald_mariner_compass_clean.webp',
+  relic_rosewood_puzzle_sphere: 'assets/v2/relic_rosewood_puzzle_sphere_clean.webp',
+  relic_jeweled_kaleidoscope: 'assets/v2/relic_jeweled_kaleidoscope_clean.webp',
+  relic_meteorite_star_medallion: 'assets/v2/relic_meteorite_star_medallion_clean.webp',
+  relic_lunar_dust_canister: 'assets/v2/relic_lunar_dust_canister_clean.webp',
+  relic_mirror_codex_leaf: 'assets/v2/relic_mirror_codex_leaf_clean.webp',
+  relic_peacock_clock_egg: 'assets/v2/relic_peacock_clock_egg_clean.webp',
+  relic_mars_stereo_cam: 'assets/v2/relic_mars_stereo_cam_clean.webp',
+  relic_platonic_orrery: 'assets/v2/relic_platonic_orrery_clean.webp',
 
   // 3 Multi-Layer Dirt / Oxidation / Varnish Textures
   tex_grime_mud: 'assets/v2/tex_grime_mud.webp',
   tex_oxidation_patina: 'assets/v2/tex_oxidation_patina.webp',
   tex_aged_varnish: 'assets/v2/tex_aged_varnish.webp',
 
-  // 3 Core Workshop Tools
+  // 4 Core Workshop Tools (3 Scrubbers + UV Loupe)
   tool_sponge: 'assets/v2/tool_sponge.webp',
   tool_brass_brush: 'assets/v2/tool_brass_brush.webp',
   tool_buff_wheel: 'assets/v2/tool_buff_wheel.webp',
+  tool_uv_loupe: 'assets/v2/tool_brass_loupe_uv.webp',
+
+  // Provenance, Hidden Cache & UV Forgery Decals + Stamps
+  decal_uv_forgery: 'assets/v2/decal_uv_forgery.webp',
+  decal_wax_seal: 'assets/v2/decal_wax_seal.webp',
+  decal_serial_plate: 'assets/v2/decal_serial_plate.webp',
+  decal_archive_label: 'assets/v2/decal_archive_label.webp',
+  decal_secret_seam: 'assets/v2/decal_secret_seam.webp',
+  stamp_seal_genuine: 'assets/v2/stamp_seal_genuine.webp',
+  stamp_seal_replica: 'assets/v2/stamp_seal_replica.webp',
+
+  // 6 Hidden Cache Surprise Relics
+  cache_cipher_ledger: 'assets/v2/cache_cipher_ledger.webp',
+  cache_bullion_coin: 'assets/v2/cache_bullion_coin.webp',
+  cache_microfilm_capsule: 'assets/v2/cache_microfilm_capsule.webp',
+  cache_wax_signet: 'assets/v2/cache_wax_signet.webp',
+  cache_meteor_shard: 'assets/v2/cache_meteor_shard.webp',
+  cache_silk_cipher_scroll: 'assets/v2/cache_silk_cipher_scroll.webp',
 
   // Reused Cutout Setpieces, Clutter Props, FX Sprites & UI Emblem
   setpiece_shutter: 'assets/resources/items/generated/art_v3_setpiece_shutter.webp',
@@ -95,7 +220,13 @@ export const V4_IMAGES = {
   stamp_grade_s: 'assets/v4/stamp_grade_s.webp',
   stamp_grade_a: 'assets/v4/stamp_grade_a.webp',
   stamp_grade_b: 'assets/v4/stamp_grade_b.webp',
-  stamp_grade_c: 'assets/v4/stamp_grade_c.webp'
+  stamp_grade_c: 'assets/v4/stamp_grade_c.webp',
+
+  // 2.5D Museum Gallery Animated Visitors (4x2 sprite sheets)
+  visitor_ochre_walk: 'assets/resources/items/generated/art_v3_visitor_ochre_walk.webp',
+  visitor_teal_walk: 'assets/resources/items/generated/art_v3_visitor_teal_walk.webp',
+  visitor_plum_walk: 'assets/resources/items/generated/art_v3_visitor_plum_walk.webp',
+  visitor_sand_walk: 'assets/resources/items/generated/art_v3_visitor_sand_walk.webp'
 };
 
 export const V4_AUDIO = {
@@ -158,6 +289,21 @@ export const V4_PRIORITY_IMAGES = [
 
 const LOADED_IMAGES = new Map();
 const INFLIGHT_IMAGES = new Map();
+const RELIC_IMAGE_LRU = [];
+const MAX_RESIDENT_RELIC_IMAGES = 20;
+
+function trackRelicLru(key, url) {
+  if (!key || !key.startsWith('relic_') || key === 'relic_gramophone') return;
+  const existingIdx = RELIC_IMAGE_LRU.findIndex((x) => x.key === key);
+  if (existingIdx >= 0) RELIC_IMAGE_LRU.splice(existingIdx, 1);
+  RELIC_IMAGE_LRU.push({ key, url });
+  while (RELIC_IMAGE_LRU.length > MAX_RESIDENT_RELIC_IMAGES) {
+    const evicted = RELIC_IMAGE_LRU.shift();
+    if (!evicted) break;
+    LOADED_IMAGES.delete(evicted.key);
+    if (evicted.url) LOADED_IMAGES.delete(evicted.url);
+  }
+}
 
 /**
  * Resolve a manifest key or relative asset path into a runtime URL (or inlined data URI).
@@ -243,7 +389,10 @@ export function loadImage(keyOrUrl) {
     img.crossOrigin = 'anonymous';
     img.onload = () => {
       LOADED_IMAGES.set(url, img);
-      if (isKey) LOADED_IMAGES.set(keyOrUrl, img);
+      if (isKey) {
+        LOADED_IMAGES.set(keyOrUrl, img);
+        trackRelicLru(keyOrUrl, url);
+      }
       INFLIGHT_IMAGES.delete(url);
       resolve(img);
     };
@@ -284,7 +433,19 @@ export async function preloadPriorityAssets(onProgress) {
  */
 export async function preloadSecondaryAssets(onProgress) {
   const prioritySet = new Set(V4_PRIORITY_IMAGES);
-  const keys = Object.keys(V4_IMAGES).filter((k) => !prioritySet.has(k));
+  const starterDistrictRelics = new Set([
+    'relic_gramophone',
+    'relic_mechanic',
+    'relic_arcade',
+    'relic_pinball_glass',
+    'relic_folk_guitar',
+    'relic_buried_proto_cart'
+  ]);
+  // Avoid OOM on mobile WebViews: preload shared UI/characters/scenes/props + District 0 relics;
+  // stream the remaining 54 district relics on-demand with LRU eviction!
+  const keys = Object.keys(V4_IMAGES).filter(
+    (k) => !prioritySet.has(k) && (!k.startsWith('relic_') || starterDistrictRelics.has(k))
+  );
   const total = Math.max(1, keys.length);
   let done = 0;
   const BATCH_SIZE = 8;
