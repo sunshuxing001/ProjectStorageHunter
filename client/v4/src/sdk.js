@@ -1,4 +1,5 @@
 export const RELEASE_MODE = 'basic';
+export const PLATFORM_TARGET = 'crazygames';
 const SDK_FORCE_QA_ADS = typeof location !== 'undefined' && new URLSearchParams(location.search).get('ads') === '1';
 export const SAVE_STORAGE_KEY = 'sh_v4_save_v1';
 
@@ -50,6 +51,84 @@ export class CrazyGamesBridge {
       this.available = false;
       await this._hydrateRemoteSave();
       return true;
+    }
+    if (PLATFORM_TARGET === 'gamedistribution') {
+      this._gdPendingRewardResolve = null;
+      this._gdPendingPauseResolve = null;
+      if (typeof window !== 'undefined') {
+        window.__SH_GD_EVENT__ = (ev) => {
+          const name = ev?.name;
+          if (name === 'SDK_GAME_PAUSE') {
+            this.platformMuted = true;
+            this.gameplayStop();
+            if (this._onGameLock) this._onGameLock(true);
+            if (this._onMuteChange) this._onMuteChange(true);
+          } else if (name === 'SDK_GAME_START') {
+            this.platformMuted = false;
+            if (this._onGameLock) this._onGameLock(false);
+            if (this._onMuteChange) this._onMuteChange(this.isEffectivelyMuted());
+            if (this._gdPendingPauseResolve) {
+              const r = this._gdPendingPauseResolve;
+              this._gdPendingPauseResolve = null;
+              r(true);
+            }
+          } else if (name === 'SDK_REWARDED_WATCH_COMPLETE') {
+            if (this._gdPendingRewardResolve) {
+              const r = this._gdPendingRewardResolve;
+              this._gdPendingRewardResolve = null;
+              r(true);
+            }
+          }
+        };
+      }
+      this.sdk = (typeof window !== 'undefined' && window.gdsdk) || null;
+      this.available = Boolean(this.sdk);
+      return this.available;
+    }
+    if (PLATFORM_TARGET === 'gamepix') {
+      this.sdk = (typeof window !== 'undefined' && window.GamePix) || null;
+      this.available = Boolean(this.sdk);
+      try {
+        this.sdk?.events?.on?.('pause', () => {
+          this.platformMuted = true;
+          this.gameplayStop();
+          if (this._onGameLock) this._onGameLock(true);
+          if (this._onMuteChange) this._onMuteChange(true);
+        });
+        this.sdk?.events?.on?.('resume', () => {
+          this.platformMuted = false;
+          if (this._onGameLock) this._onGameLock(false);
+          if (this._onMuteChange) this._onMuteChange(this.isEffectivelyMuted());
+        });
+        this.sdkLocale = this.sdk?.lang?.() || null;
+      } catch (_) {}
+      return this.available;
+    }
+    if (PLATFORM_TARGET === 'gamemonetize') {
+      this._gmPendingResolve = null;
+      if (typeof window !== 'undefined') {
+        window.__SH_GM_EVENT__ = (ev) => {
+          const name = ev?.name;
+          if (name === 'SDK_GAME_PAUSE') {
+            this.platformMuted = true;
+            this.gameplayStop();
+            if (this._onGameLock) this._onGameLock(true);
+            if (this._onMuteChange) this._onMuteChange(true);
+          } else if (name === 'SDK_GAME_START') {
+            this.platformMuted = false;
+            if (this._onGameLock) this._onGameLock(false);
+            if (this._onMuteChange) this._onMuteChange(this.isEffectivelyMuted());
+            if (this._gmPendingResolve) {
+              const r = this._gmPendingResolve;
+              this._gmPendingResolve = null;
+              r(true);
+            }
+          }
+        };
+      }
+      this.sdk = (typeof window !== 'undefined' && window.sdk) || null;
+      this.available = Boolean(this.sdk);
+      return this.available;
     }
     try {
       this.sdk = (typeof window !== 'undefined' && window.CrazyGames && window.CrazyGames.SDK) || null;
@@ -396,6 +475,40 @@ export class CrazyGamesBridge {
       };
 
       try {
+        if (PLATFORM_TARGET === 'gamedistribution') {
+          const gd = (typeof window !== 'undefined' && window.gdsdk) || this.sdk;
+          if (!gd?.showAd) { done({ code: 'sdkMissing' }); return; }
+          if (onStarted) onStarted();
+          const p = gd.showAd('interstitial');
+          if (p && typeof p.then === 'function') {
+            p.then(() => done(null)).catch((e) => done(e || { code: 'adError' }));
+          } else {
+            done(null);
+          }
+          return;
+        }
+        if (PLATFORM_TARGET === 'gamepix') {
+          const gpx = (typeof window !== 'undefined' && window.GamePix) || this.sdk;
+          if (!gpx?.interstitialAd) { done({ code: 'sdkMissing' }); return; }
+          if (onStarted) onStarted();
+          gpx.interstitialAd().then(() => done(null)).catch((e) => done(e || { code: 'adError' }));
+          return;
+        }
+        if (PLATFORM_TARGET === 'gamemonetize') {
+          const gm = (typeof window !== 'undefined' && window.sdk) || this.sdk;
+          if (!gm?.showBanner) { done({ code: 'sdkMissing' }); return; }
+          if (onStarted) onStarted();
+          let safety = setTimeout(() => {
+            this._gmPendingResolve = null;
+            done(null);
+          }, 12000);
+          this._gmPendingResolve = () => {
+            clearTimeout(safety);
+            done(null);
+          };
+          gm.showBanner();
+          return;
+        }
         const res = this.sdk.ad.requestAd('midgame', {
           adStarted: () => {
             if (onStarted) onStarted();
@@ -443,6 +556,49 @@ export class CrazyGamesBridge {
       };
 
       try {
+        if (PLATFORM_TARGET === 'gamedistribution') {
+          const gd = (typeof window !== 'undefined' && window.gdsdk) || this.sdk;
+          if (!gd?.showAd) { done({ code: 'sdkMissing' }); return; }
+          if (onStarted) onStarted();
+          let rewardEarned = false;
+          this._gdPendingRewardResolve = () => { rewardEarned = true; };
+          const pre = typeof gd.preloadAd === 'function' ? gd.preloadAd('rewarded') : Promise.resolve();
+          Promise.resolve(pre)
+            .then(() => gd.showAd('rewarded'))
+            .then(() => {
+              this._gdPendingRewardResolve = null;
+              done(rewardEarned ? null : { code: 'skipped' });
+            })
+            .catch((e) => {
+              this._gdPendingRewardResolve = null;
+              done(e || { code: 'adError' });
+            });
+          return;
+        }
+        if (PLATFORM_TARGET === 'gamepix') {
+          const gpx = (typeof window !== 'undefined' && window.GamePix) || this.sdk;
+          if (!gpx?.rewardAd) { done({ code: 'sdkMissing' }); return; }
+          if (onStarted) onStarted();
+          gpx.rewardAd()
+            .then((res) => done(res && res.success ? null : { code: 'skipped' }))
+            .catch((e) => done(e || { code: 'adError' }));
+          return;
+        }
+        if (PLATFORM_TARGET === 'gamemonetize') {
+          const gm = (typeof window !== 'undefined' && window.sdk) || this.sdk;
+          if (!gm?.showBanner) { done({ code: 'sdkMissing' }); return; }
+          if (onStarted) onStarted();
+          let safety = setTimeout(() => {
+            this._gmPendingResolve = null;
+            done(null);
+          }, 15000);
+          this._gmPendingResolve = () => {
+            clearTimeout(safety);
+            done(null);
+          };
+          gm.showBanner();
+          return;
+        }
         const res = this.sdk.ad.requestAd('rewarded', {
           adStarted: () => {
             if (onStarted) onStarted();

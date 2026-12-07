@@ -23,6 +23,7 @@ __pycache__/
 
 # Build outputs (regenerate with: python3 client/tools/build_crazygames.py)
 client/crazygames_build/
+client/dist_platforms/
 client/storage_hunter_crazygames_*.zip
 client/submission/build-manifest.json
 

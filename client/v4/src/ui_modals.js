@@ -39,6 +39,9 @@ const UPGRADE_CARD_ORDER = [
 const LANG_BUTTONS = [
   { code: 'en', btnId: 'btn_lang_en', label: 'EN' },
   { code: 'es', btnId: 'btn_lang_es', label: 'ES' },
+  { code: 'fr', btnId: 'btn_lang_fr', label: 'FR' },
+  { code: 'de', btnId: 'btn_lang_de', label: 'DE' },
+  { code: 'pt', btnId: 'btn_lang_pt', label: 'PT' },
   { code: 'zh', btnId: 'btn_lang_zh', label: '\u4e2d\u6587' }
 ];
 
@@ -1100,9 +1103,10 @@ export class ShellUI {
     const { w, h } = layout;
     const panelW = Math.min(392, w - 24);
     const headerH = 56;
-    const compactH = h < 420;
-    const rowStep = compactH ? 52 : 58;
-    const panelH = Math.min(h - 24, headerH + rowStep * 4 + 26);
+    const compactH = h < 440;
+    const rowStep = compactH ? 49 : 56;
+    const langExtraH = 50;
+    const panelH = Math.min(h - 24, headerH + langExtraH + rowStep * 4 + 24);
 
     const panel = this.engine.createPanel({
       w: panelW,
@@ -1119,30 +1123,33 @@ export class ShellUI {
     const curLang = getLang();
     const audioState = this.audio?.getState?.() || { bgmEnabled: true, sfxEnabled: true };
     const padX = 18;
-    const labelMaxW = Math.max(82, panelW * 0.34);
+    const labelMaxW = Math.max(74, panelW * 0.28);
 
-    // Row 1: Language selector
-    const row1Y = headerH + 34;
+    // Row 1: Language selector (3x2 grid for EN/ES/FR + DE/PT/ZH)
+    const row1Y = headerH + (compactH ? 32 : 34);
     const langLbl = this._addModalLabel(
       'menu_lang_lbl',
       t('menu.lang'),
-      { fontSize: 15, minFontSize: 13, fontWeight: '800', fill: THEME.textLight, align: 'left' },
+      { fontSize: 15, minFontSize: 12, fontWeight: '800', fill: THEME.textLight, align: 'left' },
       labelMaxW
     );
     langLbl.anchor.set(0, 0.5);
-    langLbl.position.set(padX, row1Y);
+    langLbl.position.set(padX, row1Y + 25);
     this._modalCardContainer.addChild(langLbl);
 
-    const langBtnW = Math.max(54, Math.min(68, Math.floor((panelW - padX * 2 - labelMaxW - 20) / 3)));
-    const langGap = 8;
+    const langGap = 6;
+    const langBtnW = Math.max(50, Math.min(64, Math.floor((panelW - padX * 2 - labelMaxW - 14) / 3)));
     const rightEdge = panelW - padX;
     LANG_BUTTONS.forEach((item, idx) => {
-      const bx = rightEdge - (2 - idx) * (langBtnW + langGap) - langBtnW * 0.5;
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const bx = rightEdge - (2 - col) * (langBtnW + langGap) - langBtnW * 0.5;
+      const by = row1Y + row * 50;
       const btn = this.engine.createButton({
         id: item.btnId,
         label: item.label,
         x: bx,
-        y: row1Y,
+        y: by,
         w: langBtnW,
         h: 44,
         variant: curLang === item.code ? 'emerald' : 'ghost',
@@ -1159,7 +1166,7 @@ export class ShellUI {
     });
 
     // Row 2: Music toggle
-    const row2Y = row1Y + rowStep;
+    const row2Y = row1Y + langExtraH + rowStep;
     const bgmLbl = this._addModalLabel(
       'menu_bgm_lbl',
       t('menu.music'),
