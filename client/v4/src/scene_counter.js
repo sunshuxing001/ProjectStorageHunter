@@ -1000,13 +1000,20 @@ export class SceneCounter {
     }
   }
 
+  _getEffectiveDetectChance(prof = this.buyerProfile) {
+    const base = prof?.detectChance ?? 0.54;
+    const gradeBonus = this.grade === 'S' ? 0.10 : (this.grade === 'A' ? 0.04 : 0);
+    const syndBonus = (gameState.syndicatePts || 0) >= 50 ? 0.04 : 0;
+    return clamp(base - gradeBonus - syndBonus, 0.15, 0.95);
+  }
+
   _layoutBuyerTag() {
     if (!this.buyerTagCont || !this.buyerNameTxt || !this.buyerNameBg) return;
     const lang = getLang();
     const prof = this.buyerProfile || BUYER_PROFILES[0];
     const bName = prof.name?.[lang] || prof.name?.en || 'Buyer';
     const eyeTxt = prof.eyeTagKey ? t(prof.eyeTagKey) : '';
-    const pct = Math.round((prof.detectChance ?? 0.54) * 100);
+    const pct = Math.round(this._getEffectiveDetectChance(prof) * 100);
     this.buyerNameTxt.text = eyeTxt ? `${bName} · ${eyeTxt} ${pct}%` : `${bName} ${pct}%`;
     const maxW = Math.min(200, this.layout.w * 0.52);
     this.engine.fitTextToWidth(this.buyerNameTxt, maxW - 18, 9);
@@ -1046,7 +1053,7 @@ export class SceneCounter {
     if (this.phase !== 'negotiate') return false;
     const askDelta = Math.max(20, roundToFive(this.currentOffer * 0.26));
     const asked = this.currentOffer + askDelta;
-    const gullibleMult = (this.buyerProfile.detectChance ?? 0.54) <= 0.55 ? 1.08 : 1.0;
+    const gullibleMult = this._getEffectiveDetectChance(this.buyerProfile) <= 0.55 ? 1.08 : 1.0;
     const effCap = Math.round(this.buyerCap * gullibleMult);
 
     if (asked <= effCap) {
@@ -1170,7 +1177,7 @@ export class SceneCounter {
     this._keptInGallery = false;
 
     if (isCounterfeit && isGenuineStamp) {
-      const detectProb = this.buyerProfile.detectChance ?? 0.54;
+      const detectProb = this._getEffectiveDetectChance(this.buyerProfile);
       const caught = typeof opts.forceCaught === 'boolean' ? opts.forceCaught : (Math.random() < detectProb);
       if (caught) {
         const fineBase = Math.max(ep.purchasePrice || 0, this.relic.startBid || 180);

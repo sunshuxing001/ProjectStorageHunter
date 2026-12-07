@@ -2314,7 +2314,7 @@ export class SceneWorkshop {
         this.audio?.playCoinTick?.(pitch);
       } else if (vp >= 1 && !cl.valueFinished) {
         cl.valueFinished = true;
-        this.valuePlaque.bounce(1.16, 0.24);
+        this.valuePlaque.bounce(1.10, 0.22);
         this.audio?.playCashRegister?.();
       }
     }
@@ -2333,6 +2333,7 @@ export class SceneWorkshop {
           this.stampReplicaBtn.visible = true;
           if (this.sellBtn) this.sellBtn.visible = false;
           if (this.toolButtons.uv) this.toolButtons.uv.visible = true;
+          this.resize(this.engine.getLayout());
         }
         this.stampGenuineBtn.alpha = bp;
         this.stampReplicaBtn.alpha = bp;
@@ -2341,6 +2342,7 @@ export class SceneWorkshop {
         if (bp >= 1) {
           this.phase = 'ready';
           this.engine.resetCamera(0.35);
+          this.resize(this.engine.getLayout());
         }
       } else if (this.sellBtn) {
         if (ep && !ep.playerStamp) ep.playerStamp = 'genuine';
@@ -2883,9 +2885,9 @@ export class SceneWorkshop {
     let relicSize, relicCx, relicCy;
     let toolR, ringR;
 
-    const hasUv = Boolean(this.toolButtons.uv && this.toolButtons.uv.visible);
     const showSplitStamps = Boolean(gameState.episode && !gameState.episode.isStarter);
     const inClimaxOrReady = this.phase === 'climax' || this.phase === 'ready';
+    const hasUv = Boolean(this.toolButtons.uv && (this.toolButtons.uv.visible || (inClimaxOrReady && showSplitStamps)));
 
     if (portrait) {
       // Portrait Mobile (360x640, 390x844):
@@ -2906,7 +2908,7 @@ export class SceneWorkshop {
           if (!btn) return;
           btn.setRadius(toolR);
           if (id === 'uv' && inClimaxOrReady) {
-            btn.position.set(w - toolR - 18, Math.round(progressRowY));
+            btn.position.set(w - toolR - 22, Math.round(progressRowY));
           } else {
             btn.position.set(Math.round(w * 0.5 + (idx - 1.5) * gap), Math.round(bottomRowY));
           }
@@ -2925,11 +2927,15 @@ export class SceneWorkshop {
       this._layoutProgressAndToolPill(w * 0.5, progressRowY, ringR, Math.min(132, w * 0.36));
 
       // Climax Value Plaque & CTA button(s)
+      const sGap = 10;
+      const sW = Math.min(158, Math.floor((w - 38) / 2));
+      const sx0 = Math.round((w - (sW * 2 + sGap)) * 0.5);
       if (this.valuePlaque) {
         if (showSplitStamps && hasUv) {
-          const plaqueW = Math.min(228, w - 96);
+          const leftX = Math.max(14, sx0);
+          const plaqueW = Math.min(232, w - leftX - (toolR * 2 + 44));
           this.valuePlaque.setSize(plaqueW, 56);
-          this.valuePlaque.position.set(Math.round(plaqueW * 0.5 + 16), Math.round(progressRowY));
+          this.valuePlaque.position.set(Math.round(leftX + plaqueW * 0.5), Math.round(progressRowY));
         } else {
           this.valuePlaque.setSize(Math.min(280, w - 32), 58);
           this.valuePlaque.position.set(Math.round(w * 0.5), Math.round(progressRowY));
@@ -2940,11 +2946,8 @@ export class SceneWorkshop {
         this.sellBtn.position.set(Math.round(w * 0.5), Math.round(bottomRowY));
       }
       if (this.stampGenuineBtn && this.stampReplicaBtn) {
-        const sGap = 10;
-        const sW = Math.min(158, Math.floor((w - 38) / 2));
         this.stampGenuineBtn.setSize(sW, 50);
         this.stampReplicaBtn.setSize(sW, 50);
-        const sx0 = (w - (sW * 2 + sGap)) * 0.5;
         this.stampGenuineBtn.position.set(Math.round(sx0 + sW * 0.5), Math.round(bottomRowY));
         this.stampReplicaBtn.position.set(Math.round(sx0 + sW + sGap + sW * 0.5), Math.round(bottomRowY));
       }
@@ -2973,7 +2976,11 @@ export class SceneWorkshop {
           const btn = this.toolButtons[id];
           if (!btn) return;
           btn.setRadius(toolR);
-          btn.position.set(rightX, Math.round(stackCenterY + (idx - 1.5) * stackGap));
+          if (id === 'uv' && inClimaxOrReady) {
+            btn.position.set(rightX, relicCy);
+          } else {
+            btn.position.set(rightX, Math.round(stackCenterY + (idx - 1.5) * stackGap));
+          }
         });
       } else {
         const stackGap = toolR * 2 + (h >= 620 ? 22 : (h >= 440 ? 14 : 10));
