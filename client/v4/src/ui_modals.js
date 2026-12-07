@@ -231,12 +231,12 @@ export class ShellUI {
 
     const redraw = () => {
       bg.clear();
-      bg.roundRect(-half, -half + 3, size, size, 12).fill({ color: 0x090502, alpha: 0.48 });
-      bg.roundRect(-half, -half, size, size, 12)
-        .fill({ color: hovered ? THEME.walnutLight : THEME.walnutDark, alpha: 0.94 })
-        .stroke({ color: hovered ? THEME.brassBright : THEME.brass, width: hovered ? 2.4 : 2, alpha: 0.96 });
-      bg.roundRect(-half + 3, -half + 2, size - 6, 14, 8)
-        .fill({ color: THEME.brassBright, alpha: 0.14 });
+      bg.roundRect(-half, -half + 3, size, size, 8).fill({ color: 0x070402, alpha: 0.52 });
+      bg.roundRect(-half, -half, size, size, 8)
+        .fill({ color: hovered ? THEME.walnutLight : THEME.walnutDark, alpha: 0.96 })
+        .stroke({ color: hovered ? THEME.brassBright : THEME.brass, width: hovered ? 2.0 : 1.6, alpha: 0.92 });
+      bg.moveTo(-half + 7, -half + 1.5).lineTo(half - 7, -half + 1.5)
+        .stroke({ color: THEME.brassBright, width: 1, alpha: 0.35 });
       root.hitArea = new this.PIXI.Rectangle(-half, -half, size, size);
     };
 
@@ -357,12 +357,12 @@ export class ShellUI {
     const h = this._cashPillHeight;
     const g = this._cashBg;
     g.clear();
-    g.roundRect(0, 3, w, h, 22).fill({ color: 0x090502, alpha: 0.48 });
-    g.roundRect(0, 0, w, h, 22)
-      .fill({ color: THEME.walnutDark, alpha: 0.94 })
-      .stroke({ color: THEME.brass, width: 2.2, alpha: 0.96 });
-    g.roundRect(4, 3, w - 8, h * 0.4, 16)
-      .fill({ color: THEME.brassBright, alpha: 0.12 });
+    g.roundRect(0, 3, w, h, 8).fill({ color: 0x070402, alpha: 0.54 });
+    g.roundRect(0, 0, w, h, 8)
+      .fill({ color: THEME.walnutDark, alpha: 0.96 })
+      .stroke({ color: THEME.brass, width: 1.6, alpha: 0.94 });
+    g.moveTo(8, 1.5).lineTo(w - 8, 1.5)
+      .stroke({ color: THEME.brassBright, width: 1, alpha: 0.38 });
 
     const coinX = 22;
     const coinY = h * 0.5;
@@ -571,11 +571,13 @@ export class ShellUI {
       : (this._toastKind === 'warn' || this._toastKind === 'error' ? THEME.crimsonBright : THEME.brass);
 
     this._toastBg.clear();
-    this._toastBg.roundRect(-pillW * 0.5, -pillH * 0.5 + 2, pillW, pillH, 16)
-      .fill({ color: 0x090502, alpha: 0.45 });
-    this._toastBg.roundRect(-pillW * 0.5, -pillH * 0.5, pillW, pillH, 16)
-      .fill({ color: THEME.walnutDark, alpha: 0.95 })
-      .stroke({ color: border, width: 2, alpha: 0.96 });
+    this._toastBg.roundRect(-pillW * 0.5, -pillH * 0.5 + 2, pillW, pillH, 5)
+      .fill({ color: 0x070402, alpha: 0.5 });
+    this._toastBg.roundRect(-pillW * 0.5, -pillH * 0.5, pillW, pillH, 5)
+      .fill({ color: 0x170f0a, alpha: 0.96 })
+      .stroke({ color: THEME.brass, width: 1.3, alpha: 0.85 });
+    this._toastBg.rect(-pillW * 0.5 + 3, -pillH * 0.5 + 5, 3, pillH - 10).fill({ color: border, alpha: 0.95 });
+    this._toastBg.rect(pillW * 0.5 - 6, -pillH * 0.5 + 5, 3, pillH - 10).fill({ color: border, alpha: 0.95 });
 
     // Spec 7: fixed centered right below top bar (y = safeTop + 8), never overlapping focal area, top ticker, or left-rail pills
     let topY = safeTop + 8;
@@ -1483,9 +1485,9 @@ export class ShellUI {
 
       const pagePill = new this.PIXI.Graphics();
       const pageW = navSpanW - navBtnW * 2 - 12;
-      pagePill.roundRect(pad + navBtnW + 6, curY + 2, pageW, navH - 4, 10)
-        .fill({ color: THEME.walnutMid, alpha: 0.92 })
-        .stroke({ color: THEME.brass, width: 1.5 });
+      pagePill.roundRect(pad + navBtnW + 6, curY + 2, pageW, navH - 4, 6)
+        .fill({ color: 0x18100b, alpha: 0.95 })
+        .stroke({ color: THEME.creamBorder, width: 1.4 });
       this._modalCardContainer.addChild(pagePill);
 
       const basePageTxt = t('gallery.dist_page', {
@@ -1891,13 +1893,17 @@ export class ShellUI {
     card.position.set(x, y);
 
     const bg = new PIXI.Graphics();
-    bg.roundRect(0, 0, w, h, 10)
-      .fill({ color: owned ? THEME.walnutMid : 0x1b110b, alpha: owned ? 0.95 : 0.72 })
+    bg.roundRect(0, 0, w, h, 7)
+      .fill({ color: owned ? 0x261a12 : 0x140d08, alpha: owned ? 0.96 : 0.78 })
       .stroke({
-        color: isFeatured ? THEME.brassBright : (owned ? THEME.brass : THEME.creamBorder),
-        width: isFeatured ? 2 : 1.3,
-        alpha: owned ? 0.95 : 0.5
+        color: isFeatured ? THEME.brassBright : (owned ? THEME.brass : 0x422e1f),
+        width: isFeatured ? 1.8 : 1.2,
+        alpha: owned ? 0.92 : 0.55
       });
+    if (owned) {
+      bg.roundRect(3, 3, w - 6, h - 6, 5)
+        .stroke({ color: 0x0d0704, width: 1, alpha: 0.55 });
+    }
     card.addChild(bg);
 
     const thumbSize = compactCell ? 32 : 44;

@@ -2,23 +2,23 @@ import { V4_IMAGES, loadImage, getLoadedImage } from './assets_manifest.js';
 
 export const THEME = {
   bgDark: 0x160f0a,
-  walnutDark: 0x261911,
-  walnutMid: 0x3b2619,
-  walnutLight: 0x523624,
-  brass: 0xd9a74a,
-  brassBright: 0xf4cf76,
-  brassDark: 0x8a6120,
-  emerald: 0x1f8a5b,
-  emeraldBright: 0x2eb67d,
-  emeraldDark: 0x13593a,
-  crimson: 0xb8382c,
-  crimsonBright: 0xdf4d3f,
-  cream: 0xfaf0dc,
-  creamBorder: 0x6b4728,
-  inkDark: 0x24160d,
-  textLight: 0xfff8eb,
-  textMuted: 0xd9c5a7,
-  goldText: 0xffe08a
+  walnutDark: 0x20150e,
+  walnutMid: 0x332116,
+  walnutLight: 0x483020,
+  brass: 0xc9963b,
+  brassBright: 0xebca70,
+  brassDark: 0x7d581b,
+  emerald: 0x1b6948,
+  emeraldBright: 0x278e62,
+  emeraldDark: 0x10422d,
+  crimson: 0x9c2e24,
+  crimsonBright: 0xc94236,
+  cream: 0xf7ebd2,
+  creamBorder: 0x5c3d24,
+  inkDark: 0x1d120a,
+  textLight: 0xf9f1e2,
+  textMuted: 0xcfb999,
+  goldText: 0xf5d67b
 };
 
 const FONT_STACK = 'Georgia, "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif';
@@ -874,19 +874,26 @@ export class StageEngine {
     container.addChild(bg);
 
     const draw = (pw, ph) => {
+      const r = Math.min(10, radius);
       bg.clear();
-      // Drop shadow
-      bg.roundRect(0, 5, pw, ph, radius).fill({ color: 0x090502, alpha: 0.45 });
-      // Main walnut body
-      bg.roundRect(0, 0, pw, ph, radius)
+      // Grounded drop shadow
+      bg.roundRect(0, 5, pw, ph, r).fill({ color: 0x070402, alpha: 0.56 });
+      // Mahogany outer frame
+      bg.roundRect(0, 0, pw, ph, r)
         .fill({ color: fill, alpha })
-        .stroke({ color: borderColor, width: borderWidth, alpha: 0.95 });
-      // Subtle inner brass hairline
-      bg.roundRect(4, 4, Math.max(4, pw - 8), Math.max(4, ph - 8), Math.max(4, radius - 3))
-        .stroke({ color: THEME.brassBright, width: 1, alpha: 0.25 });
-      // Warm upper rim bevel
-      bg.roundRect(6, 2, Math.max(4, pw - 12), 4, 2)
-        .fill({ color: THEME.brassBright, alpha: 0.16 });
+        .stroke({ color: borderColor, width: Math.min(2, borderWidth), alpha: 0.92 });
+      // Inner recessed matte field
+      bg.roundRect(5, 5, Math.max(4, pw - 10), Math.max(4, ph - 10), Math.max(3, r - 3))
+        .stroke({ color: 0x090502, width: 1.2, alpha: 0.65 });
+      // Subtle brass corner L-brackets (antique trunk hardware)
+      const bLen = Math.min(14, Math.floor(Math.min(pw, ph) * 0.12));
+      const pad = 3;
+      const col = THEME.brassBright;
+      bg.moveTo(pad, pad + bLen).lineTo(pad, pad).lineTo(pad + bLen, pad)
+        .moveTo(pw - pad - bLen, pad).lineTo(pw - pad, pad).lineTo(pw - pad, pad + bLen)
+        .moveTo(pad, ph - pad - bLen).lineTo(pad, ph - pad).lineTo(pad + bLen, ph - pad)
+        .moveTo(pw - pad - bLen, ph - pad).lineTo(pw - pad, ph - pad).lineTo(pw - pad, ph - pad - bLen)
+        .stroke({ color: col, width: 1.4, alpha: 0.45 });
     };
 
     draw(w, h);
@@ -942,46 +949,52 @@ export class StageEngine {
 
     const paletteFor = (v) => {
       if (v === 'emerald' || v === 'primary') {
-        return { top: THEME.emeraldBright, base: THEME.emerald, rim: THEME.brassBright, shadow: 0x0d3624 };
+        return { top: 0x3b9d72, base: THEME.emerald, rim: 0xc29947, shadow: 0x0a291b };
       }
       if (v === 'brass' || v === 'gold') {
-        return { top: THEME.brassBright, base: 0xb88128, rim: 0xfff0c2, shadow: 0x4d320d };
+        return { top: 0xe3b963, base: 0x9c6c20, rim: 0xf0d690, shadow: 0x3b2608 };
       }
       if (v === 'danger' || v === 'crimson') {
-        return { top: THEME.crimsonBright, base: THEME.crimson, rim: 0xf4a89c, shadow: 0x4d1510 };
+        return { top: 0xc94f44, base: THEME.crimson, rim: 0xd98c82, shadow: 0x3d0f0b };
       }
-      if (v === 'ghost') {
-        return { top: THEME.walnutLight, base: THEME.walnutMid, rim: THEME.brass, shadow: 0x140c07 };
+      if (v === 'ghost' || v === 'slate') {
+        return { top: 0x5c422f, base: 0x2c1e15, rim: 0x8f6b40, shadow: 0x110b07 };
       }
-      return { top: THEME.walnutLight, base: THEME.walnutDark, rim: THEME.brass, shadow: 0x140c07 };
+      return { top: 0x5c422f, base: THEME.walnutDark, rim: 0x8f6b40, shadow: 0x110b07 };
     };
 
     const redraw = () => {
       const pal = paletteFor(curVariant);
-      const r = Math.min(14, bh * 0.34);
+      const r = Math.min(7, Math.round(bh * 0.18));
       const hw = bw * 0.5;
       const hh = bh * 0.5;
       bg.clear();
 
-      // Tactile 3D lip shadow
-      bg.roundRect(-hw, -hh + 4, bw, bh, r).fill({ color: pal.shadow, alpha: 0.92 });
-      // Main button plate
+      // Grounded 3D base lip
+      bg.roundRect(-hw, -hh + 3, bw, bh, r).fill({ color: pal.shadow, alpha: enabled ? 0.94 : 0.45 });
+      // Matte hardware/baize plate body
       bg.roundRect(-hw, -hh, bw, bh, r)
-        .fill({ color: pal.base, alpha: enabled ? 1 : 0.52 })
-        .stroke({ color: hovered && enabled ? THEME.brassBright : pal.rim, width: hovered ? 2.6 : 2, alpha: enabled ? 0.96 : 0.45 });
-      // Warm top sheen highlight
-      bg.roundRect(-hw + 4, -hh + 3, Math.max(4, bw - 8), Math.max(6, bh * 0.42), Math.max(3, r - 3))
-        .fill({ color: pal.top, alpha: enabled ? 0.34 : 0.12 });
+        .fill({ color: enabled ? pal.base : 0x1d140e, alpha: enabled ? 0.98 : 0.72 })
+        .stroke({
+          color: enabled ? (hovered ? THEME.brassBright : pal.rim) : 0x4f3a27,
+          width: enabled ? (hovered ? 2.0 : 1.5) : 1.0,
+          alpha: enabled ? 0.92 : 0.42
+        });
 
-      // Decorative corner brass rivets on wide CTA buttons
-      if (bw >= 110 && bh >= 44) {
-        const rx = hw - 9;
-        const ry = hh - 9;
-        bg.circle(-rx, -ry, 2).fill({ color: pal.rim, alpha: 0.65 });
-        bg.circle(rx, -ry, 2).fill({ color: pal.rim, alpha: 0.65 });
-        bg.circle(-rx, ry, 2).fill({ color: pal.rim, alpha: 0.65 });
-        bg.circle(rx, ry, 2).fill({ color: pal.rim, alpha: 0.65 });
+      if (enabled) {
+        // Crisp 1px top specular edge + 1px bottom dark recess (no flat glossy blob)
+        bg.moveTo(-hw + r, -hh + 1.5).lineTo(hw - r, -hh + 1.5)
+          .stroke({ color: pal.top, width: 1.2, alpha: 0.65 });
+        bg.moveTo(-hw + r, hh - 1.5).lineTo(hw - r, hh - 1.5)
+          .stroke({ color: 0x080402, width: 1.2, alpha: 0.45 });
+        // Subtle brass side-notch accents on main wide CTAs
+        if (isMain && bw >= 110 && bh >= 44) {
+          const capH = Math.round(bh * 0.38);
+          bg.rect(-hw + 5, -capH * 0.5, 2, capH).fill({ color: pal.rim, alpha: 0.55 });
+          bg.rect(hw - 7, -capH * 0.5, 2, capH).fill({ color: pal.rim, alpha: 0.55 });
+        }
       }
+      txt.alpha = enabled ? 1.0 : 0.52;
 
       // Position icon & label cleanly
       const padX = bw >= 110 ? 16 : 8;
@@ -1318,12 +1331,12 @@ export class StageEngine {
         ? THEME.emeraldBright
         : (curAccent === 'crimson' ? THEME.crimsonBright : THEME.brass);
       bg.clear();
-      bg.roundRect(-hw, -hh + 3, pw, ph, 12).fill({ color: 0x090502, alpha: 0.48 });
-      bg.roundRect(-hw, -hh, pw, ph, 12)
-        .fill({ color: THEME.walnutDark, alpha: 0.94 })
-        .stroke({ color: border, width: 2.2, alpha: 0.96 });
-      bg.roundRect(-hw + 4, -hh + 4, pw - 8, ph - 8, 9)
-        .stroke({ color: THEME.brassBright, width: 1, alpha: 0.2 });
+      bg.roundRect(-hw, -hh + 3, pw, ph, 7).fill({ color: 0x070402, alpha: 0.55 });
+      bg.roundRect(-hw, -hh, pw, ph, 7)
+        .fill({ color: 0x18100b, alpha: 0.96 })
+        .stroke({ color: border, width: 1.8, alpha: 0.92 });
+      bg.roundRect(-hw + 4, -hh + 4, pw - 8, ph - 8, 4)
+        .stroke({ color: 0x453020, width: 1, alpha: 0.65 });
 
       const hasCaption = Boolean(captionTxt.text && captionTxt.text.trim().length > 0);
       captionTxt.visible = hasCaption;
