@@ -210,17 +210,24 @@ export class SceneCounter {
   }
 
   _goNextLocker() {
-    if (typeof this.hooks.onNextLocker === 'function') {
-      this.hooks.onNextLocker();
-      return;
+    const proceed = () => {
+      if (typeof this.hooks.onNextLocker === 'function') {
+        this.hooks.onNextLocker();
+        return;
+      }
+      const bailout = ensureAuctionBailout();
+      if (bailout > 0) {
+        this._notifyCashChange(bailout);
+        this._notifyToast(t('toast.bailout'), 'info');
+      }
+      rollNewEpisode({ act: 'auction' });
+      this.hooks.switchScene?.('auction', { direction: 1 });
+    };
+    if (crazyBridge.canShowMidgameAd(gameState.episodesCompleted || 0)) {
+      crazyBridge.requestMidgameAd({ onFinished: proceed });
+    } else {
+      proceed();
     }
-    const bailout = ensureAuctionBailout();
-    if (bailout > 0) {
-      this._notifyCashChange(bailout);
-      this._notifyToast(t('toast.bailout'), 'info');
-    }
-    rollNewEpisode({ act: 'auction' });
-    this.hooks.switchScene?.('auction', { direction: 1 });
   }
 
   _openUpgrades() {

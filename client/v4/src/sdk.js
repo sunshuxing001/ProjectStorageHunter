@@ -123,9 +123,14 @@ export class CrazyGamesBridge {
               this._gmPendingResolve = null;
               r(true);
             }
+          } else if (name === 'SDK_READY') {
+            this.sdk = (typeof window !== 'undefined' && window.sdk) || this.sdk;
+            this.available = Boolean(this.sdk);
           }
         };
       }
+      this.midgameCooldownMs = 45000;
+      this.minEpisodesForMidgame = 1;
       this.sdk = (typeof window !== 'undefined' && window.sdk) || null;
       this.available = Boolean(this.sdk);
       return this.available;
@@ -440,15 +445,33 @@ export class CrazyGamesBridge {
     this._episodesSinceMidgame += 1;
   }
 
+  _refreshPlatformSdkAvailability() {
+    if (this.isReddit || typeof window === 'undefined') return this.available;
+    if (PLATFORM_TARGET === 'gamedistribution') {
+      this.sdk = window.gdsdk || this.sdk;
+      this.available = Boolean(this.sdk);
+    } else if (PLATFORM_TARGET === 'gamepix') {
+      this.sdk = window.GamePix || this.sdk;
+      this.available = Boolean(this.sdk);
+    } else if (PLATFORM_TARGET === 'gamemonetize') {
+      this.sdk = window.sdk || this.sdk;
+      this.available = Boolean(this.sdk);
+    }
+    return this.available;
+  }
+
   canShowMidgameAd(totalEpisodes = 0) {
+    this._refreshPlatformSdkAvailability();
     if (!this.available || this.adsDisabled || this.adPending) return false;
-    if (totalEpisodes < 2) return false;
+    const minTotal = PLATFORM_TARGET === 'gamemonetize' ? 1 : 2;
+    if (totalEpisodes < minTotal) return false;
     if (this._episodesSinceMidgame < this.minEpisodesForMidgame) return false;
     if (Date.now() - this._lastMidgameTs < this.midgameCooldownMs) return false;
     return true;
   }
 
   requestMidgameAd({ onStarted, onFinished } = {}) {
+    this._refreshPlatformSdkAvailability();
     if (this.adPending || !this.available || this.adsDisabled) {
       if (onFinished) onFinished();
       return Promise.resolve(false);
@@ -524,6 +547,7 @@ export class CrazyGamesBridge {
   }
 
   requestRewardedAd({ onStarted, onFinished, onError } = {}) {
+    this._refreshPlatformSdkAvailability();
     if (this.adPending) return Promise.resolve(false);
     if (!this.available || this.adsDisabled) {
       if (onError) onError({ code: 'adsDisabled' });
