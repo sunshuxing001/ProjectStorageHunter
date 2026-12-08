@@ -71,7 +71,7 @@ PLATFORM_CONFIGS = {
         'zip_name': 'storage_hunter_gamemonetize.zip',
         'head_snippet': """  <script>
     window.SDK_OPTIONS = {
-      gameId: "YOUR_GAMEMONETIZE_GAME_ID",
+      gameId: "pmmfn1ochz44hxqgzcp80p8npvjo1mwg",
       onEvent: function (a) {
         if (typeof window.__SH_GM_EVENT__ === "function") {
           window.__SH_GM_EVENT__(a);
